@@ -26,7 +26,6 @@ RGBController_RoccatHordeAimo::RGBController_RoccatHordeAimo(RoccatHordeAimoCont
 {
     controller          = controller_ptr;
 
-    name                = "Roccat Horde Aimo";
     vendor              = "Roccat";
     type                = DEVICE_TYPE_KEYBOARD;
     description         = "Roccat Horde Aimo Keyboard";

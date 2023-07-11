@@ -11,6 +11,7 @@
 
 #include <libusb.h>
 #include "Detector.h"
+#include "ResourceManager.h"
 #include "CorsairHydro2Controller.h"
 #include "RGBController_CorsairHydro2.h"
 

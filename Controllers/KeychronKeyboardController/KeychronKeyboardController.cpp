@@ -15,21 +15,15 @@
 
 using namespace std::chrono_literals;
 
-KeychronKeyboardController::KeychronKeyboardController(hid_device* dev_handle, const hid_device_info& info)
+KeychronKeyboardController::KeychronKeyboardController(hid_device* dev_handle, const char* /*path*/)
 {
     dev                 = dev_handle;
     version             = "";
-    location            = info.path;
 }
 
 KeychronKeyboardController::~KeychronKeyboardController()
 {
     hid_close(dev);
-}
-
-std::string KeychronKeyboardController::GetDeviceLocation()
-{
-    return("HID: " + location);
 }
 
 std::string KeychronKeyboardController::GetSerialString()

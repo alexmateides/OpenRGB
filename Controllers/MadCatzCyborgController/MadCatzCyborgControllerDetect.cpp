@@ -7,10 +7,9 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include "Detector.h"
+#include "HidDetector.h"
 #include "MadCatzCyborgController.h"
 #include "RGBController_MadCatzCyborg.h"
-#include <hidapi.h>
 
 /*-----------------------------------------------------*\
 | MadCatz Cyborg VID/PID                               |
@@ -26,8 +25,9 @@
 *                                                                                          *
 \******************************************************************************************/
 
-void DetectMadCatzCyborgControllers(hid_device_info* info, const std::string&  /*name*/)
+static Controllers DetectMadCatzCyborgControllers(hid_device_info* info, const std::string& /*name*/)
 {
+    Controllers result;
     hid_device* dev = hid_open_path(info->path);
     
     if(dev)
@@ -36,9 +36,9 @@ void DetectMadCatzCyborgControllers(hid_device_info* info, const std::string&  /
         controller->Initialize();
         
         RGBController_MadCatzCyborg* rgb_controller = new RGBController_MadCatzCyborg(controller);
-        
-        ResourceManager::get()->RegisterRGBController(rgb_controller);
+        result.push_back(rgb_controller);
     }
+    return result;
 }
 
 REGISTER_HID_DETECTOR("MadCatz Cyborg Gaming Light", DetectMadCatzCyborgControllers, MADCATZ_VID, MADCATZ_CYBORG_PID);

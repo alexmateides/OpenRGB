@@ -41,11 +41,10 @@ enum
 class N5312AController
 {
 public:
-    N5312AController(hid_device* dev_handle, const hid_device_info& info);
+    N5312AController(hid_device* dev_handle, const char* path);
     ~N5312AController();
 
     std::string GetSerialString();
-    std::string GetDeviceLocation();
     std::string GetFirmwareVersion();
 
     void        SetColor(RGBColor color);
@@ -54,7 +53,6 @@ public:
 private:
     hid_device* dev;
 
-    std::string location;
     std::string version;
 
     void        SendInit();

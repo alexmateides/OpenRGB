@@ -13,11 +13,10 @@
 #include "RoccatKoneProAirController.h"
 #include "StringUtils.h"
 
-RoccatKoneProAirController::RoccatKoneProAirController(hid_device* dev_handle, const hid_device_info& info)
+RoccatKoneProAirController::RoccatKoneProAirController(hid_device* dev_handle, const char* /*path*/)
 {
     dev                 = dev_handle;
     version             = "";
-    location            = info.path;
 }
 
 RoccatKoneProAirController::~RoccatKoneProAirController()
@@ -41,11 +40,6 @@ std::string RoccatKoneProAirController::GetSerialString()
     }
 
     return(StringUtils::wstring_to_string(serial_string));
-}
-
-std::string RoccatKoneProAirController::GetDeviceLocation()
-{
-    return("HID: " + location);
 }
 
 void RoccatKoneProAirController::SendDirect(std::vector<RGBColor> colors)

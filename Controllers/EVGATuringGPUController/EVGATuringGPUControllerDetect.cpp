@@ -10,6 +10,7 @@
 \*---------------------------------------------------------*/
 
 #include "Detector.h"
+#include "ResourceManager.h"
 #include "EVGAGPUv2Controller.h"
 #include "RGBController_EVGAGPUv2.h"
 #include "i2c_smbus.h"

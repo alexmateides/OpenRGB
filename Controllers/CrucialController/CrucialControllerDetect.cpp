@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <vector>
 #include "Detector.h"
+#include "ResourceManager.h"
 #include "CrucialController.h"
 #include "LogManager.h"
 #include "RGBController_Crucial.h"

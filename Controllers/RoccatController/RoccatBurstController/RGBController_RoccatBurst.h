@@ -33,3 +33,16 @@ private:
     RoccatBurstController* controller;
     unsigned int leds_count;
 };
+
+// Subclasses that only differ in 1 number
+class RGBController_RoccatBurstCore: public RGBController_RoccatBurst
+{
+public:
+    RGBController_RoccatBurstCore(RoccatBurstController* controller_ptr): RGBController_RoccatBurst(controller_ptr, ROCCAT_BURST_CORE_NUMBER_OF_LEDS) {}
+};
+
+class RGBController_RoccatBurstPro: public RGBController_RoccatBurst
+{
+public:
+    RGBController_RoccatBurstPro(RoccatBurstController* controller_ptr): RGBController_RoccatBurst(controller_ptr, ROCCAT_BURST_PRO_NUMBER_OF_LEDS) {}
+};

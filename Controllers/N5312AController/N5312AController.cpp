@@ -14,10 +14,9 @@
 #include "N5312AController.h"
 #include "StringUtils.h"
 
-N5312AController::N5312AController(hid_device* dev_handle, const hid_device_info& info)
+N5312AController::N5312AController(hid_device* dev_handle, const char* /*path*/)
 {
     dev                 = dev_handle;
-    location            = info.path;
     version             = "";
 
     SendInit();
@@ -26,11 +25,6 @@ N5312AController::N5312AController(hid_device* dev_handle, const hid_device_info
 N5312AController::~N5312AController()
 {
     hid_close(dev);
-}
-
-std::string N5312AController::GetDeviceLocation()
-{
-    return("HID: " + location);
 }
 
 std::string N5312AController::GetSerialString()

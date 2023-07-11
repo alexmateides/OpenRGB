@@ -26,11 +26,9 @@ RGBController_PatriotViperMouse::RGBController_PatriotViperMouse(PatriotViperMou
 {
     controller                      = controller_ptr;
 
-    name                            = "Patriot Viper Mouse";
     vendor                          = "Patriot";
     type                            = DEVICE_TYPE_MOUSE;
     description                     = "Patriot Viper Mouse";
-    location                        = controller->GetLocation();
     serial                          = controller->GetSerial();
 
     mode Direct;

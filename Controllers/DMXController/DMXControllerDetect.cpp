@@ -11,6 +11,7 @@
 #include <string>
 #include <vector>
 #include "Detector.h"
+#include "ResourceManager.h"
 #include "RGBController_DMX.h"
 #include "SettingsManager.h"
 

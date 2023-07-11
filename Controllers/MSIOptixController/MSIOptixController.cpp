@@ -13,21 +13,15 @@
 #include "MSIOptixController.h"
 #include "StringUtils.h"
 
-MSIOptixController::MSIOptixController(hid_device* dev_handle, const hid_device_info& info)
+MSIOptixController::MSIOptixController(hid_device* dev_handle, const char* /*path*/)
 {
     dev                 = dev_handle;
-    location            = info.path;
     version             = "";
 }
 
 MSIOptixController::~MSIOptixController()
 {
     hid_close(dev);
-}
-
-std::string MSIOptixController::GetDeviceLocation()
-{
-    return("HID: " + location);
 }
 
 std::string MSIOptixController::GetSerialString()

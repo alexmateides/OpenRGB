@@ -9,8 +9,7 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <hidapi.h>
-#include "Detector.h"
+#include "HidDetector.h"
 #include "HYTEKeyboardController.h"
 #include "RGBController_HYTEKeyboard.h"
 
@@ -24,18 +23,18 @@
 \*---------------------------------------------------------*/
 #define HYTE_KEEB_TKL_PID                           0x0300
 
-void DetectHYTEKeyboard(hid_device_info* info, const std::string& name)
+static Controllers DetectHYTEKeyboard(hid_device_info* info, const std::string& /*name*/)
 {
+    Controllers result;
     hid_device* dev = hid_open_path(info->path);
 
     if(dev)
     {
         HYTEKeyboardController*     controller     = new HYTEKeyboardController(dev, info->path);
         RGBController_HYTEKeyboard* rgb_controller = new RGBController_HYTEKeyboard(controller);
-        rgb_controller->name                            = name;
-
-        ResourceManager::get()->RegisterRGBController(rgb_controller);
+        result.push_back(rgb_controller);
     }
+    return result;
 }
 
 REGISTER_HID_DETECTOR_PU("HYTE Keeb TKL", DetectHYTEKeyboard, HYTE_VID, HYTE_KEEB_TKL_PID, 0xFF11, 0xF0);
