@@ -30,11 +30,10 @@ enum
 class HyperXPulsefireRaidController
 {
 public:
-    HyperXPulsefireRaidController(hid_device* dev_handle, const hid_device_info& info);
+    HyperXPulsefireRaidController(hid_device* dev_handle, const char* path);
     ~HyperXPulsefireRaidController();
 
     std::string GetSerialString();
-    std::string GetDeviceLocation();
     std::string GetFirmwareVersion();
     void        SendColors(std::vector<RGBColor> colors);
     void        SetBrightness(unsigned char brightness);
@@ -43,7 +42,6 @@ protected:
     hid_device* dev;
 
 private:
-    std::string location;
     std::string version;
 
     void        Send(unsigned char* packet);

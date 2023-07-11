@@ -91,11 +91,10 @@ enum
 class KeychronKeyboardController
 {
 public:
-    KeychronKeyboardController(hid_device* dev_handle, const hid_device_info& info);
+    KeychronKeyboardController(hid_device* dev_handle, const char* path);
     ~KeychronKeyboardController();
 
     std::string                 GetSerialString();
-    std::string                 GetDeviceLocation();
     std::string                 GetFirmwareVersion();
 
     void                        SetLedSequencePositions(std::vector<unsigned int> positions);
@@ -105,7 +104,6 @@ protected:
     hid_device* dev;
 
 private:
-    std::string                 location;
     std::string                 version;
     std::vector<unsigned int>   led_sequence_positions;
 

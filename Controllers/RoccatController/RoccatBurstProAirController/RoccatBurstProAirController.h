@@ -37,11 +37,10 @@ enum
 class RoccatBurstProAirController
 {
 public:
-    RoccatBurstProAirController(hid_device* dev_handle, const hid_device_info& info);
+    RoccatBurstProAirController(hid_device* dev_handle, const char* path);
     ~RoccatBurstProAirController();
 
     std::string     GetSerialString();
-    std::string     GetDeviceLocation();
     std::string     GetFirmwareVersion();
 
     void            SetColors(std::vector<RGBColor> colors);
@@ -49,6 +48,5 @@ public:
 
 private:
     hid_device*     dev;
-    std::string     location;
     std::string     version;
 };

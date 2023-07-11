@@ -44,7 +44,7 @@ enum
 class RoccatBurstController
 {
 public:
-    RoccatBurstController(hid_device* dev_handle, const hid_device_info& info);
+    RoccatBurstController(hid_device* dev_handle, const char* path);
     ~RoccatBurstController();
 
     std::string     GetSerialString();
@@ -62,7 +62,6 @@ public:
                             );
 private:
     hid_device*     dev;
-    std::string     location;
     std::string     version;
 
     unsigned int    CalculateCRC(unsigned char* bytes);

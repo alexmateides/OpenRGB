@@ -9,7 +9,7 @@
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
-#include "Detector.h"
+#include "HidDetector.h"
 #include "MintakaKeyboardController.h"
 #include "RGBController_MintakaKeyboard.h"
 
@@ -23,17 +23,18 @@
 \*---------------------------------------------------------*/
 #define VSG_MINTAKA_PID                               0x0256
 
-void DetectMintakaKeyboardControllers(hid_device_info* info, const std::string& name)
+static Controllers DetectMintakaKeyboardControllers(hid_device_info* info, const std::string& /*name*/)
 {
+    Controllers result;
     hid_device* dev = hid_open_path(info->path);
 
     if(dev)
     {
         MintakaKeyboardController*     controller      = new MintakaKeyboardController(dev, *info);
         RGBController_MintakaKeyboard* rgb_controller  = new RGBController_MintakaKeyboard(controller);
-        rgb_controller->name                            = name;
-        ResourceManager::get()->RegisterRGBController(rgb_controller);
+        result.push_back(rgb_controller);
     }
+    return result;
 }
 
 REGISTER_HID_DETECTOR_IPU("VSG Mintaka", DetectMintakaKeyboardControllers, MINTAKA_KEYBOARD_VID, VSG_MINTAKA_PID, 0, 0x0001, 0x06);

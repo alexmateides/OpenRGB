@@ -13,11 +13,10 @@
 #include "RoccatBurstController.h"
 #include "StringUtils.h"
 
-RoccatBurstController::RoccatBurstController(hid_device* dev_handle, const hid_device_info& info)
+RoccatBurstController::RoccatBurstController(hid_device* dev_handle, const char* /*path*/)
 {
     dev                 = dev_handle;
     version             = "";
-    location            = info.path;
 
     SetupDirectMode();
 }
@@ -43,11 +42,6 @@ std::string RoccatBurstController::GetSerialString()
     }
 
     return(StringUtils::wstring_to_string(serial_string));
-}
-
-std::string RoccatBurstController::GetDeviceLocation()
-{
-    return("HID: " + location);
 }
 
 void RoccatBurstController::SetupDirectMode()
