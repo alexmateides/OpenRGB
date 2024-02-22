@@ -805,7 +805,7 @@
     </message>
     <message>
         <source>Start At Login</source>
-        <translation>Avvia All'Accesso</translation>
+        <translation>Avvia All&apos;Accesso</translation>
     </message>
     <message>
         <source>Minimize On Close</source>
@@ -845,11 +845,11 @@
     </message>
     <message>
         <source>Start at Login Status</source>
-        <translation>Stato Avvio all'Accesso</translation>
+        <translation>Stato Avvio all&apos;Accesso</translation>
     </message>
     <message>
         <source>Start At Login Settings:</source>
-        <translation>Impostazioni Avvio All'Accesso:</translation>
+        <translation>Impostazioni Avvio All&apos;Accesso:</translation>
     </message>
     <message>
         <source>Open Settings Folder</source>
@@ -861,7 +861,7 @@
     </message>
     <message>
         <source>Greyscale Tray Icon</source>
-        <translation>Icona in Scala di Grigi nell'Area di Notifica</translation>
+        <translation>Icona in Scala di Grigi nell&apos;Area di Notifica</translation>
     </message>
     <message>
         <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
@@ -869,7 +869,7 @@
     </message>
     <message>
         <source>Set Profile on Exit</source>
-        <translation>Imposta Profilo all'Uscita</translation>
+        <translation>Imposta Profilo all&apos;Uscita</translation>
     </message>
     <message>
         <source>Shared SMBus Access (restart required)</source>
@@ -1029,7 +1029,7 @@
     </message>
     <message>
         <source>Left blank for auto discovering host ip</source>
-        <translation>Lasciato vuoto per l'auto scoperta dell'ip dell'host</translation>
+        <translation>Lasciato vuoto per l&apos;auto scoperta dell&apos;ip dell&apos;host</translation>
     </message>
 </context>
 <context>
@@ -1066,7 +1066,7 @@
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One or more resizable zones have not been configured.  Resizable zones are most commonly used for addressable RGB headers where the size of the connected device cannot be detected automatically.&lt;/p&gt;&lt;p&gt;Please enter the number of LEDs in each zone below.&lt;/p&gt;&lt;p&gt;For more information about calcuating the correct size, please check &lt;a href=&quot;https://openrgb.org/resize&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;this link.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Una o più zone ridimensionabili non sono state configurate.  Le zone ridimensionabili sono comunemente utilizzate per gli header aRGB in cui la dimensione del dispositivo connesso non può essere rilevata automaticamente.&lt;/p&gt;&lt;p&gt;Per favore, inserisci il numero di LED in ciascuna zona qui sotto.&lt;/p&gt;&lt;p&gt;Per ulteriori informazioni riguardo il calcolo della dimensione corretta, si prega di dare un'occhiata a &lt;a href=&quot;https://openrgb.org/resize&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;questo link.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Una o più zone ridimensionabili non sono state configurate.  Le zone ridimensionabili sono comunemente utilizzate per gli header aRGB in cui la dimensione del dispositivo connesso non può essere rilevata automaticamente.&lt;/p&gt;&lt;p&gt;Per favore, inserisci il numero di LED in ciascuna zona qui sotto.&lt;/p&gt;&lt;p&gt;Per ulteriori informazioni riguardo il calcolo della dimensione corretta, si prega di dare un&apos;occhiata a &lt;a href=&quot;https://openrgb.org/resize&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;questo link.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Do not show again</source>
@@ -1103,15 +1103,15 @@
     <name>Ui::OpenRGBDevicePage</name>
     <message>
         <source>Set individual LEDs to static colors.  Safe for use with software-driven effects.</source>
-        <translation>Imposta LED individuali su colori statici. Sicuro per l'utilizzo con effetti guidati dal software.</translation>
+        <translation>Imposta LED individuali su colori statici. Sicuro per l&apos;utilizzo con effetti guidati dal software.</translation>
     </message>
     <message>
         <source>Set individual LEDs to static colors.  Not safe for use with software-driven effects.</source>
-        <translation>Imposta LED individuali su colori statici. Non sicuro per l'utilizzo con effetti guidati dal software.</translation>
+        <translation>Imposta LED individuali su colori statici. Non sicuro per l&apos;utilizzo con effetti guidati dal software.</translation>
     </message>
     <message>
         <source>Sets the entire device or a zone to a single color.</source>
-        <translation>Imposta l'intero dispositivo o una zona su un solo colore.</translation>
+        <translation>Imposta l&apos;intero dispositivo o una zona su un solo colore.</translation>
     </message>
     <message>
         <source>Gradually fades between fully off and fully on.</source>
@@ -1123,11 +1123,11 @@
     </message>
     <message>
         <source>Gradually cycles through the entire color spectrum.  All lights on the device are the same color.</source>
-        <translation>Ripete gradualmente l'intero spettro dei colori. Tutte le luci sul dispositivo sono dello stesso colore.</translation>
+        <translation>Ripete gradualmente l&apos;intero spettro dei colori. Tutte le luci sul dispositivo sono dello stesso colore.</translation>
     </message>
     <message>
         <source>Gradually cycles through the entire color spectrum.  Produces a rainbow pattern that moves.</source>
-        <translation>Ripete gradualmente l'intero spettro dei colori. Produce una fantasia arcobaleno che si muove.</translation>
+        <translation>Ripete gradualmente l&apos;intero spettro dei colori. Produce una fantasia arcobaleno che si muove.</translation>
     </message>
     <message>
         <source>Flashes lights when keys or buttons are pressed.</source>
@@ -1406,7 +1406,7 @@
     <name>Ui::OpenRGBSettingsPage</name>
     <message>
         <source>A problem occurred enabling Start At Login.</source>
-        <translation>Si è verificato un problema nell'attivazione dell'Avvio all'Accesso.</translation>
+        <translation>Si è verificato un problema nell&apos;attivazione dell&apos;Avvio all&apos;Accesso.</translation>
     </message>
     <message>
         <source>English - US</source>
@@ -1414,7 +1414,7 @@
     </message>
     <message>
         <source>System Default</source>
-        <translation type=Predefinita di Sistema></translation>
+        <translation>Predefinita di Sistema</translation>
     </message>
 </context>
 <context>
@@ -1425,7 +1425,7 @@
     </message>
     <message>
         <source>Choose the correct IP for the host</source>
-        <translation>Scegli l'IP corretto per l'host</translation>
+        <translation>Scegli l&apos;IP corretto per l&apos;host</translation>
     </message>
 </context>
 <context>
