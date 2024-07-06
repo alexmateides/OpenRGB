@@ -11,6 +11,8 @@
 
 #pragma once
 
+#include <chrono>
+#include <vector>
 #include <hidapi/hidapi.h>
 #include "RGBController.h"
 
