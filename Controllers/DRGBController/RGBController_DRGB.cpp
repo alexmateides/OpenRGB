@@ -298,10 +298,12 @@ void RGBController_DRGB::DeviceUpdateLEDs()
                     break;
                 }
             }
+            unsigned int    LEDonepackagesize   = 316;
+            unsigned int    LEDpackagesize      = 340;
             unsigned int    col_packets = 1 ;
-            if(led_index > 316)
+            if(led_index > LEDonepackagesize)
             {
-                col_packets = ((led_index - 316) / 340) + (((led_index - 316) % 340) > 0);
+                col_packets = 1 + ((led_index - LEDonepackagesize) / LEDpackagesize) + (((led_index - LEDonepackagesize) % LEDpackagesize) > 0);
             }
             controller->SendPacket(&RGBData[0], col_packets,led_index);
             break;
@@ -334,7 +336,8 @@ void RGBController_DRGB::DeviceUpdateLEDs()
                     break;
                 }
             }
-            unsigned int col_packets    = (led_index / 21) + ((led_index % 64) > 0);
+            unsigned int    LEDpackagesize  = 21;
+            unsigned int    col_packets     = (led_index / LEDpackagesize) + ((led_index % LEDpackagesize) > 0);
             controller->SendPacketFS(&ArrayData[0], 1,0);
             controller->SendPacketFS(&RGBData[0], col_packets,1);
             break;
@@ -353,7 +356,8 @@ void RGBController_DRGB::DeviceUpdateLEDs()
                     RGBData[i * 3 +1]   = (RGBcolors >> 8) & 0xFF;
                     RGBData[i * 3 +2]   = (RGBcolors >> 16) & 0xFF;
                 }
-                unsigned char   NumPackets = (LEDnum / 20) + ((LEDnum % 20) > 0);
+                unsigned int    LEDpackagesize  = 20;
+                unsigned char   NumPackets      = LEDnum / LEDpackagesize + ((LEDnum % LEDpackagesize) > 0);
                 for (unsigned int CurrPacket = 1 ; CurrPacket <= NumPackets; CurrPacket++)
                 {
                     ArrayData[0] = CurrPacket;
