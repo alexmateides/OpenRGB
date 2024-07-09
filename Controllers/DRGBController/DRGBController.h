@@ -16,6 +16,11 @@
 #include <hidapi/hidapi.h>
 #include "RGBController.h"
 
+#define DRGB_V4_ONE_PACKAGE_SIZE    316
+#define DRGB_V4_PACKAGE_SIZE        340
+#define DRGB_V3_PACKAGE_SIZE        21
+#define DRGB_V2_PACKAGE_SIZE        20
+
 class DRGBController
 {
 public:
