@@ -11,6 +11,7 @@
 
 #include <cstring>
 #include "DRGBController.h"
+#include "RGBController_DRGB.h"
 
 using namespace std::chrono_literals;
 
@@ -51,15 +52,13 @@ void DRGBController::SetChannelLEDs(unsigned char /*channel*/, RGBColor* /*color
 
 void DRGBController::SendPacket(unsigned char* colors, unsigned int buf_packets , unsigned int LEDtotal)
 {
-    unsigned int    LEDonepackagesize   = 316;
-    unsigned int    LEDpackagesize      = 340;
     unsigned char   usb_buf[1025];
     unsigned int    buf_idx = 0;
     memset(usb_buf, 0x00, sizeof(usb_buf));
     usb_buf[0x00]   = 0x00;
     unsigned int    HigCount = LEDtotal / 256 >= 1 ? 1 : 0;
-    unsigned int    LowCount = LEDtotal >= LEDonepackagesize ? 60 : (LEDtotal % 256) ;
-    LEDtotal = LEDtotal <= LEDonepackagesize ? 0 : (LEDtotal-LEDonepackagesize);
+    unsigned int    LowCount = LEDtotal >= DRGB_V4_ONE_PACKAGE_SIZE ? 60 : (LEDtotal % 256) ;
+    LEDtotal = LEDtotal <= DRGB_V4_ONE_PACKAGE_SIZE ? 0 : (LEDtotal-DRGB_V4_ONE_PACKAGE_SIZE);
     for(unsigned int i = 0; i < buf_packets; i++)
     {
         usb_buf[1]  = i + 100 ;
@@ -75,8 +74,8 @@ void DRGBController::SendPacket(unsigned char* colors, unsigned int buf_packets 
         if(LEDtotal)
         {
             HigCount    = LEDtotal / 256 >= 1 ? 1 : 0;
-            LowCount    = LEDtotal >= LEDpackagesize ? 84 : (LEDtotal % 256) ;
-            LEDtotal    = LEDtotal <= LEDpackagesize ? 0 : (LEDtotal-LEDpackagesize);
+            LowCount    = LEDtotal >= DRGB_V4_PACKAGE_SIZE ? 84 : (LEDtotal % 256) ;
+            LEDtotal    = LEDtotal <= DRGB_V4_PACKAGE_SIZE ? 0 : (LEDtotal-DRGB_V4_PACKAGE_SIZE);
         }
     }
 }
