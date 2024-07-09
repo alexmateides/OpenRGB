@@ -24,7 +24,7 @@ public:
     std::string     GetSerialString();
     unsigned short  GetDevicePID();
     void            SetChannelLEDs(unsigned char channel, RGBColor * colors, unsigned int num_colors);
-    void            SendPacket(unsigned char* colors,unsigned int buf_packets ,unsigned int Array);
+    void            SendPacket(unsigned char* colors,unsigned int buf_packets ,unsigned int LEDtotal);
     void            SendPacketFS(unsigned char* colors,unsigned int buf_packets ,bool Array);
 private:
     hid_device*             dev;
