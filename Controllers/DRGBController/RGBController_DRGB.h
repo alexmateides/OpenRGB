@@ -32,11 +32,6 @@
 #define DRGB_SIG_CD_PID         0x1211
 #define DRGB_Strimer_PID        0x1215
 
-#define DRGB_V4_ONE_PACKAGE_SIZE    316
-#define DRGB_V4_PACKAGE_SIZE        340
-#define DRGB_V3_PACKAGE_SIZE        21
-#define DRGB_V2_PACKAGE_SIZE        20
-
 class RGBController_DRGB : public RGBController
 {
 public:
