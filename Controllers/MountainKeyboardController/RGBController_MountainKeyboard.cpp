@@ -276,7 +276,7 @@ static unsigned int matrix_num_map_lut[KEYBOARD_MATRIX_NUM_KEYS_NO] =
     IDX_KEY_EN_NUMPAD_MINUS, IDX_KEY_EN_NUMPAD_PLUS, IDX_KEY_EN_NUMPAD_ENTER
 };
 
-static unsigned int matrix_edge_tkl_map_lut[KEYBOARD_MATRIX_EDGE_TKL_KEYS_NO]=
+static unsigned int matrix_edge_tkl_map_lut[KEYBOARD_MATRIX_EDGE_TKL_KEYS_NO] =
 {
     IDX_EDGE_16, IDX_EDGE_17, IDX_EDGE_18, IDX_EDGE_19,
     IDX_EDGE_13, IDX_EDGE_20,
@@ -745,6 +745,7 @@ void RGBController_MountainKeyboard::SetupZones()
                         new_led->name.append(std::to_string(led_idx + 1));
                     }
                     break;
+
                     case 4:
                     {
                         new_led->name = zones[zone_idx].name + " LED";
@@ -757,7 +758,6 @@ void RGBController_MountainKeyboard::SetupZones()
             }
         }
     }
-
     SetupColors();
 
     DeviceUpdateMode();

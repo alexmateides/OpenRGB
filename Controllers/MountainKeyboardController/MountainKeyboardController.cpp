@@ -68,7 +68,6 @@ void MountainKeyboardController::SaveData(unsigned char mode_idx)
     usb_buf[0x02] = MOUNTAIN_KEYBOARD_SAVE_MAGIC1;
     usb_buf[0x05] = mode_idx;
     hid_write(dev, usb_buf, MOUNTAIN_KEYBOARD_USB_BUFFER_SIZE);
-
     std::this_thread::sleep_for(200ms);
 }
 
@@ -428,7 +427,7 @@ void MountainKeyboardController::SendWheelColorChange(unsigned char color_data [
     if (usb_buf != nullptr) {
         usb_buf->fixed_byte_1 = 0x01;
         usb_buf->fixed_byte_2 = 0x02;
-        usb_buf->zero_byte = 0x00;
+        usb_buf->zero_byte    = 0x00;
         usb_buf->r = color_data[0];
         usb_buf->g = color_data[1];
         usb_buf->b = color_data[2];
@@ -452,11 +451,9 @@ wheel_config * MountainKeyboardController::GetWheelConfig() {
         hid_write(dev, usb_buf, MOUNTAIN_KEYBOARD_WHEEL_CONFIG_BUFFER_SIZE);
         memset(usb_buf, 0x00, MOUNTAIN_KEYBOARD_WHEEL_CONFIG_BUFFER_SIZE+1);
         hid_read_timeout(dev, recv_buf, MOUNTAIN_KEYBOARD_WHEEL_CONFIG_BUFFER_SIZE, 1);
-        if (
-            usb_conf->config_start_first == MOUNTAIN_KEYBOARD_WHEEL_CONFIG_FIRST_BYTE &&
-            usb_conf->config_start_second == MOUNTAIN_KEYBOARD_WHEEL_CONFIG_SECOND_BYTE
-            ) {
-
+        if (usb_conf->config_start_first == MOUNTAIN_KEYBOARD_WHEEL_CONFIG_FIRST_BYTE &&
+            usb_conf->config_start_second == MOUNTAIN_KEYBOARD_WHEEL_CONFIG_SECOND_BYTE)
+        {
             return usb_conf;
         }
 
