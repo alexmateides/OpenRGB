@@ -421,10 +421,12 @@ void MountainKeyboardController::SendColorPacketFinishCmd()
     }
 }
 
-void MountainKeyboardController::SendWheelColorChange(unsigned char color_data [3]) {
+void MountainKeyboardController::SendWheelColorChange(unsigned char color_data [3])
+{
 
     wheel_config * usb_buf = GetWheelConfig();
-    if (usb_buf != nullptr) {
+    if (usb_buf != nullptr)
+    {
         usb_buf->fixed_byte_1 = 0x01;
         usb_buf->fixed_byte_2 = 0x02;
         usb_buf->zero_byte    = 0x00;
@@ -436,13 +438,15 @@ void MountainKeyboardController::SendWheelColorChange(unsigned char color_data [
 
 }
 
-wheel_config * MountainKeyboardController::GetWheelConfig() {
+wheel_config * MountainKeyboardController::GetWheelConfig()
+{
 
     unsigned char * usb_buf = new unsigned char [MOUNTAIN_KEYBOARD_WHEEL_CONFIG_BUFFER_SIZE+1];
     unsigned char * recv_buf = &usb_buf[1];
 
 
-    for (int i =0; i < 1000; i++) {
+    for (int i =0; i < 1000; i++)
+    {
 
         memset(usb_buf, 0x00, MOUNTAIN_KEYBOARD_WHEEL_CONFIG_BUFFER_SIZE+1);
         wheel_config * usb_conf = (wheel_config *) usb_buf;
