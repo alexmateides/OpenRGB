@@ -37,26 +37,26 @@ typedef struct
 
 json rgb_fusion_2_smbus_motherboards[] =
 {
-    "B450 AORUS ELITE",
-    "B450 AORUS ELITE V2",
-    "B450 AORUS M",
-    "B450 AORUS PRO WIFI-CF",
-    "B450 AORUS PRO-CF",
-    "B450 AORUS PRO-CF4",
-    "B450 I AORUS PRO WIFI-CF",
-    "B450M DS3H-CF",
-    "X299 DESIGNARE EX-CF",
-    "X399 AORUS XTREME-CF",
-    "X399 DESIGNARE EX-CF",
-    "X470 AORUS GAMING 5 WIFI",
-    "X470 AORUS GAMING 5 WIFI-CF",
-    "X470 AORUS GAMING 7 WIFI-CF",
-    "X470 AORUS GAMING 7 WIFI-50-CF",
-    "X470 AORUS ULTRA GAMING",
-    "X470 AORUS ULTRA GAMING-CF",
-    "B360M AORUS Gaming 3-CF",
-    "Z370 AORUS Gaming 5-CF",
-    "Z370 AORUS Ultra Gaming-CF"
+    "Gigabyte B450 AORUS ELITE",
+    "Gigabyte B450 AORUS ELITE V2",
+    "Gigabyte B450 AORUS M",
+    "Gigabyte B450 AORUS PRO WIFI-CF",
+    "Gigabyte B450 AORUS PRO-CF",
+    "Gigabyte B450 AORUS PRO-CF4",
+    "Gigabyte B450 I AORUS PRO WIFI-CF",
+    "Gigabyte B450M DS3H-CF",
+    "Gigabyte X299 DESIGNARE EX-CF",
+    "Gigabyte X399 AORUS XTREME-CF",
+    "Gigabyte X399 DESIGNARE EX-CF",
+    "Gigabyte X470 AORUS GAMING 5 WIFI",
+    "Gigabyte X470 AORUS GAMING 5 WIFI-CF",
+    "Gigabyte X470 AORUS GAMING 7 WIFI-CF",
+    "Gigabyte X470 AORUS GAMING 7 WIFI-50-CF",
+    "Gigabyte X470 AORUS ULTRA GAMING",
+    "Gigabyte X470 AORUS ULTRA GAMING-CF",
+    "Gigabyte B360M AORUS Gaming 3-CF",
+    "Gigabyte Z370 AORUS Gaming 5-CF",
+    "Gigabyte Z370 AORUS Ultra Gaming-CF"
 };
 
 /******************************************************************************************\
