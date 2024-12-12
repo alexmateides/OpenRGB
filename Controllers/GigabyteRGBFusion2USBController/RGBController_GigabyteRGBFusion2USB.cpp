@@ -32,18 +32,18 @@ static FwdLedHeaders LedLookup
 \*-------------------------------------------------*/
 static MBName MBName2LayoutLookup
 {
-    {"Gigabyte B550 AORUS ELITE",            "STD_ATX"   },
-    {"Gigabyte B550 AORUS PRO",              "STD_ATX"   },
-    {"Gigabyte B550I AORUS PRO AX",          "ITX"       },
-    {"Gigabyte X570 AORUS ELITE",            "STD_ATX"   },
-    {"Gigabyte X570 AORUS MASTER",           "MSTR_ATX_3"},
-    {"Gigabyte X570 AORUS PRO",              "STD_ATX"   },
-    {"Gigabyte X570 AORUS ELITE WIFI",       "STD_ATX"   },
-    {"Gigabyte X570 AORUS PRO WIFI",         "STD_ATX"   },
-    {"Gigabyte X570 AORUS ULTRA",            "STD_ATX"   },
-    {"Gigabyte X570 I AORUS PRO WIFI",       "ITX"       },
-    {"Gigabyte X670E AORUS MASTER",          "MSTR_ATX_2"},
-    {"Gigabyte Z390 AORUS MASTER-CF",        "MSTR_ATX"  },
+    {"B550 AORUS ELITE",            "STD_ATX"   },
+    {"B550 AORUS PRO",              "STD_ATX"   },
+    {"B550I AORUS PRO AX",          "ITX"       },
+    {"X570 AORUS ELITE",            "STD_ATX"   },
+    {"X570 AORUS MASTER",           "MSTR_ATX_3"},
+    {"X570 AORUS PRO",              "STD_ATX"   },
+    {"X570 AORUS ELITE WIFI",       "STD_ATX"   },
+    {"X570 AORUS PRO WIFI",         "STD_ATX"   },
+    {"X570 AORUS ULTRA",            "STD_ATX"   },
+    {"X570 I AORUS PRO WIFI",       "ITX"       },
+    {"X670E AORUS MASTER",          "MSTR_ATX_2"},
+    {"Z390 AORUS MASTER-CF",        "MSTR_ATX"  },
 };
 
 /*-------------------------------------------------*\
