@@ -12,40 +12,63 @@
 
 
 #include <cstring>
-#include <limits>
+#include <string>
 #include <hidapi.h>
 #include "MSIMysticLightCommon.h"
-#include "RGBController.h"
 
-enum MSI_64_MODE
+struct ColorKeyFrame
 {
-    MSI_64_OFF             = 0,
-    MSI_64_STEADY          = 1,
-    MSI_64_BREATHING       = 2,
-    MSI_64_PULSE           = 3,
-    MSI_64_DOUBLE_PULSE    = 4,
-    MSI_64_CYCLE           = 5,
-    MSI_64_SMOOTH_CYCLE    = 6,
+    unsigned char time_frame                      = 0x00;
+    Color color;
 };
 
-class MSIMysticLight64Controller
+const int MSI_1565_KEYFRAME = 11;
+#define MSI_1565_SPEED unsigned char
+
+// 64 bytes long feature
+struct FeaturePacket_MS1565
+{
+    unsigned char       report_id                         = 0x02; // Report ID
+    unsigned char       packet_id                         = 0x02;
+    unsigned char       mode                              = 0x00;
+    unsigned char       speed2                            = 0x00; // Seconds X 100 = duration of animation cycle
+    unsigned char       speed1                            = 0x00; // In little endian
+                                                                  // 1 second => 100 = 0x0064, speed2 = 0x64, speed1 = 0x00
+    const unsigned char unused                            = 0x00;
+    const unsigned char unused2                           = 0x00;
+    const unsigned char unused3                           = 0x0F;
+    const unsigned char unused4                           = 0x01;
+    unsigned char       wave_dir                          = 0x00;
+    ColorKeyFrame       color_keyframe[MSI_1565_KEYFRAME] = {};
+    const unsigned char padding[10]                       = {}; //pad to make the packet size 64 bytes
+};
+
+enum MSI_1565_MODE
+{
+    MSI_1565_OFF             = 0,
+    MSI_1565_STEADY          = 1,
+    MSI_1565_BREATHING       = 2,
+    MSI_1565_CYCLE           = 3,
+    MSI_1565_WAVE            = 4,
+};
+
+class MSIMysticLight1565Controller
 {
 public:
-    MSIMysticLight64Controller
+    MSIMysticLight1565Controller
         (
         hid_device*     handle,
         const char      *path
         );
-    ~MSIMysticLight64Controller();
+    ~MSIMysticLight1565Controller();
 
     void            SetMode
-                        (
-                        MSI_64_MODE        mode,
-                        MSI_SPEED       speed,
-                        MSI_BRIGHTNESS  brightness,
-                        unsigned int num_colors,
-                        Color colors[]
-                        );
+    (
+        MSI_1565_MODE mode,
+        MSI_1565_SPEED speed1,
+        MSI_1565_SPEED speed2,
+        ColorKeyFrame color_keyframes[]
+    );
 
 
     std::string     GetDeviceName();

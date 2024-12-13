@@ -7,13 +7,11 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <algorithm>
-#include <array>
-#include <bitset>
-#include "MSIMysticLight64Controller.h"
+#include "MSIMysticLight1565Controller.h"
+
 #include "StringUtils.h"
 
-MSIMysticLight64Controller::MSIMysticLight64Controller
+MSIMysticLight1565Controller::MSIMysticLight1565Controller
 (
     hid_device *handle,
     const char *path
@@ -26,28 +24,26 @@ MSIMysticLight64Controller::MSIMysticLight64Controller
     }
 }
 
-MSIMysticLight64Controller::~MSIMysticLight64Controller()
+MSIMysticLight1565Controller::~MSIMysticLight1565Controller()
 {
     hid_close(dev);
 }
 
-void MSIMysticLight64Controller::SetMode
+void MSIMysticLight1565Controller::SetMode
 (
-    MSI_64_MODE mode,
-    MSI_SPEED speed,
-    MSI_BRIGHTNESS brightness,
-    unsigned int num_colors,
-    Color colors[]
+    MSI_1565_MODE mode,
+    MSI_1565_SPEED speed1,
+    MSI_1565_SPEED speed2,
+    ColorKeyFrame color_keyframes[]
 )
 {
-    FeaturePacket_64 data;
-    for(int i = 0; i < MSI_64_MAX_COLORS; i++)
+    FeaturePacket_MS1565 data;
+    for(int i = 0; i < MSI_1565_KEYFRAME; i++)
     {
-        data.colors[i] = colors[i];
+        data.color_keyframe[i] = color_keyframes[i];
     }
-    data.speed      = speed;
-    data.brightness = brightness;
-    data.num_colors = num_colors;
+    data.speed2      = speed2;
+    data.speed1     = speed1;
     data.mode       = mode;
     /*-----------------------------------------------------*\
     | Send packet to hardware, return true if successful    |
@@ -56,7 +52,7 @@ void MSIMysticLight64Controller::SetMode
     return;
 }
 
-std::string MSIMysticLight64Controller::GetDeviceName()
+std::string MSIMysticLight1565Controller::GetDeviceName()
 {
     wchar_t tname[256];
 
@@ -83,7 +79,7 @@ std::string MSIMysticLight64Controller::GetDeviceName()
     return(name);
 }
 
-std::string MSIMysticLight64Controller::GetFWVersion()
+std::string MSIMysticLight1565Controller::GetFWVersion()
 {
     /*-----------------------------------------------------*\
     | This device doesn't support firmware version          |
@@ -92,12 +88,12 @@ std::string MSIMysticLight64Controller::GetFWVersion()
     return firmware_version;
 }
 
-std::string MSIMysticLight64Controller::GetDeviceLocation()
+std::string MSIMysticLight1565Controller::GetDeviceLocation()
 {
     return ("HID: " + location);
 }
 
-std::string MSIMysticLight64Controller::GetSerial()
+std::string MSIMysticLight1565Controller::GetSerial()
 {
     wchar_t serial_string[128];
     int ret = hid_get_serial_number_string(dev, serial_string, 128);
