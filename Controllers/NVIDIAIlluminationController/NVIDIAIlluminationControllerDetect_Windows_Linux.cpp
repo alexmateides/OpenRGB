@@ -42,12 +42,18 @@ typedef struct
 
 static const nv_gpu_pci_device device_list[] =
 {
+<<<<<<< HEAD
     {NVIDIA_VEN,    NVIDIA_RTX2070S_DEV,            NVIDIA_VEN,       NVIDIA_RTX2070_FE_SUPER_SUB_DEV,                NVIDIA_ILLUMINATION_V1,     TREATS_RGBW_AS_RGBW,    "NVIDIA GeForce RTX 2070 SUPER FE"            },
     {NVIDIA_VEN,    NVIDIA_RTX2080_A_DEV,           NVIDIA_VEN,       NVIDIA_RTX2080_FE_SUB_DEV,                      NVIDIA_ILLUMINATION_V1,     TREATS_RGBW_AS_RGBW,    "NVIDIA GeForce RTX 2080 FE"                  },
     {NVIDIA_VEN,    NVIDIA_RTX2080S_DEV,            NVIDIA_VEN,       NVIDIA_RTX2080S_FE_SUB_DEV,                     NVIDIA_ILLUMINATION_V1,     TREATS_RGBW_AS_RGBW,    "NVIDIA GeForce RTX 2080 SUPER FE"            },
 <<<<<<< HEAD
     {NVIDIA_VEN,    NVIDIA_RTX2080TI_A_DEV,         NVIDIA_VEN,       NVIDIA_RTX2080TI_FE_SUB_DEV,                    NVIDIA_ILLUMINATION_V1,     TREATS_RGBW_AS_RGBW,    "NVIDIA GeForce RTX 2080 Ti FE"             },
 =======
+=======
+    {NVIDIA_VEN,    NVIDIA_RTX2070S_DEV,            NVIDIA_VEN,       NVIDIA_RTX2070_FE_SUPER_SUB_DEV,                NVIDIA_ILLUMINATION_V1,     TREATS_RGBW_AS_RGBW,    "Nvidia GeForce RTX 2070 SUPER FE"            },
+    {NVIDIA_VEN,    NVIDIA_RTX2080_A_DEV,           NVIDIA_VEN,       NVIDIA_RTX2080_FE_SUB_DEV,                      NVIDIA_ILLUMINATION_V1,     TREATS_RGBW_AS_RGBW,    "Nvidia GeForce RTX 2080 FE"                  },
+    {NVIDIA_VEN,    NVIDIA_RTX2080S_DEV,            NVIDIA_VEN,       NVIDIA_RTX2080S_FE_SUB_DEV,                     NVIDIA_ILLUMINATION_V1,     TREATS_RGBW_AS_RGBW,    "Nvidia GeForce RTX 2080 SUPER FE"            },
+>>>>>>> d1239f0e (Adjustment)
     {NVIDIA_VEN,    NVIDIA_RTX2080TI_A_DEV,         NVIDIA_VEN,       NVIDIA_RTX2080TI_FE_SUB_DEV,                    NVIDIA_ILLUMINATION_V1,     TREATS_RGBW_AS_RGBW,    "NVIDIA GeForce RTX 2080 Ti FE"               },
 >>>>>>> 432da434 (Adjust and fix names of several devices)
     {NVIDIA_VEN,    NVIDIA_RTX3050_DEV,             NVIDIA_VEN,       GAINWARD_RTX3050_SUB_DEV,                       NVIDIA_ILLUMINATION_V1,     TREATS_RGBW_AS_RGB,     "Gainward GeForce RTX 3050 LHR"               },
