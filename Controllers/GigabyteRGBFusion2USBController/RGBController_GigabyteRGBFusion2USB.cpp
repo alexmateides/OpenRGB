@@ -32,7 +32,7 @@ static FwdLedHeaders LedLookup
 \*-------------------------------------------------*/
 static MBName MBName2LayoutLookup
 {
-    {"550 AORUS ELITE",            "STD_ATX"   },
+    {"B550 AORUS ELITE",            "STD_ATX"   },
     {"B550 AORUS PRO",              "STD_ATX"   },
     {"B550I AORUS PRO AX",          "ITX"       },
     {"X570 AORUS ELITE",            "STD_ATX"   },
