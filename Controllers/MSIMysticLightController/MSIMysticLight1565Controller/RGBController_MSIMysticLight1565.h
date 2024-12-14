@@ -12,13 +12,13 @@
 
 
 #include "RGBController.h"
-#include "MSIMysticLight64Controller.h"
+#include "MSIMysticLight1565Controller.h"
 
-class RGBController_MSIMysticLight64 : public RGBController
+class RGBController_MSIMysticLight1565 : public RGBController
 {
 public:
-    RGBController_MSIMysticLight64(MSIMysticLight64Controller* controller_ptr);
-    ~RGBController_MSIMysticLight64();
+    RGBController_MSIMysticLight1565(MSIMysticLight1565Controller* controller_ptr);
+    ~RGBController_MSIMysticLight1565();
 
     void        SetupZones();
     void        ResizeZone(int zone, int new_size);
@@ -30,12 +30,12 @@ public:
     void        DeviceUpdateMode();
 
 private:
-    MSIMysticLight64Controller*       controller;
+    MSIMysticLight1565Controller*       controller;
     void        SetupModes();
     void        SetupMode
                 (
                 const char      *name,
-                MSI_64_MODE      mode,
+                MSI_1565_MODE      mode,
                 unsigned int     flags
                 );
 };

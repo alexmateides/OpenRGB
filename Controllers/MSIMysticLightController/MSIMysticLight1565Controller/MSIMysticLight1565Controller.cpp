@@ -10,6 +10,7 @@
 #include "MSIMysticLight1565Controller.h"
 
 #include "StringUtils.h"
+#include "hidapi.h"
 
 MSIMysticLight1565Controller::MSIMysticLight1565Controller
 (
@@ -37,10 +38,16 @@ void MSIMysticLight1565Controller::SetMode
     ColorKeyFrame color_keyframes[]
 )
 {
+    unsigned char buf[64] = {};
+    buf[0] = 0x02;
+    buf[1] = 0x01;
+    buf[2] = 0x0F;
+    hid_send_feature_report(dev, buf, sizeof(buf));
+
     FeaturePacket_MS1565 data;
-    for(int i = 0; i < MSI_1565_KEYFRAME; i++)
+    for(int i = 0; i < 2/*MAX_MSI_1565_KEYFRAMES*/; i++) // TODO: needs number of keyframes?
     {
-        data.color_keyframe[i] = color_keyframes[i];
+        data.color_keyframes[i] = color_keyframes[i];
     }
     data.speed2      = speed2;
     data.speed1     = speed1;

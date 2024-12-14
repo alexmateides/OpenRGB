@@ -7,40 +7,41 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include "RGBController_MSIMysticLight64.h"
+#include "RGBController_MSIMysticLight1565.h"
+#include "MSIMysticLight1565Controller.h"
 
 /**------------------------------------------------------------------*\
-    @name MSI GL66 Mystic Light Keyboard (64 Byte)
+    @name MSI MS-1565 Mystic Light Keyboard (64 Byte)
     @category Keyboard
     @type USB
     @save :robot:
     @effects :white_check_mark:
-    @detectors DetectMSIMysticLight64Controllers
+    @detectors DetectMSIMysticLight1565Controller
     @comment
 \*-------------------------------------------------------------------*/
 
-RGBController_MSIMysticLight64::RGBController_MSIMysticLight64
+RGBController_MSIMysticLight1565::RGBController_MSIMysticLight1565
 (
-    MSIMysticLight64Controller *controller_ptr
+    MSIMysticLight1565Controller *controller_ptr
 )
 {
     controller  = controller_ptr;
     name        = controller->GetDeviceName();
     vendor      = "MSI";
     type        = DEVICE_TYPE_KEYBOARD;
-    description = "MSI Mystic Light Device (64-byte)";
+    description = "MSI Mystic Light MS-1565";
     version     = controller->GetFWVersion();
     location    = controller->GetDeviceLocation();
     serial      = controller->GetSerial();
     SetupZones();
 }
 
-RGBController_MSIMysticLight64::~RGBController_MSIMysticLight64()
+RGBController_MSIMysticLight1565::~RGBController_MSIMysticLight1565()
 {
     delete controller;
 }
 
-void RGBController_MSIMysticLight64::ResizeZone
+void RGBController_MSIMysticLight1565::ResizeZone
 (
     int /*zone*/,
     int /*new_size*/
@@ -48,10 +49,10 @@ void RGBController_MSIMysticLight64::ResizeZone
 {
 }
 
-void RGBController_MSIMysticLight64::SetupZones()
+void RGBController_MSIMysticLight1565::SetupZones()
 {
     zone msi_zone;
-    msi_zone.name       = "MSI Zone";
+    msi_zone.name       = "kbd Zone";
     msi_zone.type       = ZONE_TYPE_SINGLE;
     msi_zone.leds_min   = 1;
     msi_zone.leds_max   = 1;
@@ -66,19 +67,19 @@ void RGBController_MSIMysticLight64::SetupZones()
     SetupColors();
 }
 
-void RGBController_MSIMysticLight64::DeviceUpdateMode()
+void RGBController_MSIMysticLight1565::DeviceUpdateMode()
 {
     DeviceUpdateLEDs();
 }
 
-void RGBController_MSIMysticLight64::DeviceUpdateLEDs()
+void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
 {
     mode &Mode = modes[active_mode];
-    MSI_64_MODE msi_mode = (MSI_64_MODE)Mode.value;
-    MSI_SPEED speed = (MSI_SPEED)Mode.speed;
-    MSI_BRIGHTNESS brightness = (MSI_BRIGHTNESS)(Mode.brightness);
-    Color led_colors[MSI_64_MAX_COLORS] = {};
-    unsigned int num_colors = 0;
+    MSI_1565_MODE msi_mode = (MSI_1565_MODE)Mode.value;
+    //MSI_SPEED speed = (MSI_SPEED)Mode.speed;
+    //MSI_BRIGHTNESS brightness = (MSI_BRIGHTNESS)(Mode.brightness);
+    //Color led_colors[MSI_64_MAX_COLORS] = {};
+    /*unsigned int num_colors = 0;
     if(Mode.flags & MODE_FLAG_HAS_MODE_SPECIFIC_COLOR)
     {
         num_colors = (unsigned int)Mode.colors.size();
@@ -88,35 +89,48 @@ void RGBController_MSIMysticLight64::DeviceUpdateLEDs()
             led_colors[i].G = RGBGetGValue(Mode.colors[i]);
             led_colors[i].B = RGBGetBValue(Mode.colors[i]);
         }
-    }
-    controller->SetMode(msi_mode, speed, brightness, num_colors, led_colors);
+    }*/
+    ColorKeyFrame ck[2];
+    ck[0].time_frame = 0;
+    ck[0].color.R = RGBGetRValue(Mode.colors[0]);
+    ck[0].color.G = RGBGetGValue(Mode.colors[0]);
+    ck[0].color.B = RGBGetBValue(Mode.colors[0]);
+
+    ck[1].time_frame = 100;
+    ck[1].color.R = RGBGetRValue(Mode.colors[0]);
+    ck[1].color.G = RGBGetGValue(Mode.colors[0]);
+    ck[1].color.B = RGBGetBValue(Mode.colors[0]);
+
+    ColorKeyFrame color_keyframes[2] = {};
+
+    color_keyframes[0] = ck[0];
+    color_keyframes[1] = ck[1];
+
+    controller->SetMode(msi_mode, 0, 0, color_keyframes);
 }
 
-void RGBController_MSIMysticLight64::UpdateZoneLEDs(int /*zone*/)
+void RGBController_MSIMysticLight1565::UpdateZoneLEDs(int /*zone*/)
 {
     DeviceUpdateLEDs();
 }
 
-void RGBController_MSIMysticLight64::UpdateSingleLED(int /*led*/)
+void RGBController_MSIMysticLight1565::UpdateSingleLED(int /*led*/)
 {
     DeviceUpdateLEDs();
 }
 
-void RGBController_MSIMysticLight64::SetupModes()
+void RGBController_MSIMysticLight1565::SetupModes()
 {
-    unsigned int TRANSITION=MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR;
-    SetupMode("Off", MSI_64_MODE::MSI_64_OFF, 0);
-    SetupMode("Static",                MSI_64_MODE::MSI_64_STEADY,         MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
-    SetupMode("Breathing",             MSI_64_MODE::MSI_64_BREATHING,      TRANSITION);
-    SetupMode("Flashing",              MSI_64_MODE::MSI_64_PULSE,          TRANSITION);
-    SetupMode("Double Flashing",       MSI_64_MODE::MSI_64_DOUBLE_PULSE,   TRANSITION);
-    SetupMode("Spectrum Cycle",        MSI_64_MODE::MSI_64_CYCLE,          TRANSITION);
-    SetupMode("Smooth Spectrum Cycle", MSI_64_MODE::MSI_64_SMOOTH_CYCLE,   TRANSITION);
+    //unsigned int TRANSITION=MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR;
+    //SetupMode("Off", MSI_1565_MODE::MSI_1565_OFF, 0);
+    SetupMode("Static",MSI_1565_MODE::MSI_1565_STEADY, /*MODE_FLAG_HAS_BRIGHTNESS |*/ MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
+    //SetupMode("Breathing",             MSI_1565_MODE::MSI_1565_BREATHING,      TRANSITION);
+    //SetupMode("Spectrum Cycle",        MSI_1565_MODE::MSI_1565_CYCLE,          TRANSITION);
 }
-void RGBController_MSIMysticLight64::SetupMode
+void RGBController_MSIMysticLight1565::SetupMode
 (
     const char *name,
-    MSI_64_MODE mod,
+    MSI_1565_MODE mod,
     unsigned int flags
 )
 {
@@ -143,18 +157,18 @@ void RGBController_MSIMysticLight64::SetupMode
         Mode.colors_max = 1;
         if (flags & MODE_FLAG_HAS_SPEED)
         {
-            Mode.colors_max = MSI_64_MAX_COLORS;
+            //Mode.colors_max = MSI_1565_MAX_COLORS;
         }
     /*-------------------------------------------------*\
     | Set up colors for rainbow cycle                   |
     \*-------------------------------------------------*/
-        Mode.colors.push_back(0x000000FF);
-        Mode.colors.push_back(0x000050FF);
+        Mode.colors.push_back(0x00FF0000);
+        /*Mode.colors.push_back(0x000050FF);
         Mode.colors.push_back(0x0000FFFF);
         Mode.colors.push_back(0x0000FF00);
         Mode.colors.push_back(0x00FF0000);
         Mode.colors.push_back(0x00FF0096);
-        Mode.colors.push_back(0x00FF00FF);
+        Mode.colors.push_back(0x00FF00FF);*/
     }
     modes.push_back(Mode);
 }
