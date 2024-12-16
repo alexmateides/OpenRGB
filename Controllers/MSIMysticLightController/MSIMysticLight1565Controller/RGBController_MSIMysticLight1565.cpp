@@ -108,20 +108,7 @@ void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
 {
     mode &Mode = modes[active_mode];
     MSI_1565_MODE msi_mode = (MSI_1565_MODE)Mode.value;
-    //MSI_SPEED speed = (MSI_SPEED)Mode.speed;
-    //MSI_BRIGHTNESS brightness = (MSI_BRIGHTNESS)(Mode.brightness);
-    //Color led_colors[MSI_64_MAX_COLORS] = {};
-    /*unsigned int num_colors = 0;
-    if(Mode.flags & MODE_FLAG_HAS_MODE_SPECIFIC_COLOR)
-    {
-        num_colors = (unsigned int)Mode.colors.size();
-        for(unsigned int i = 0; i < num_colors; i++)
-        {
-            led_colors[i].R = RGBGetRValue(Mode.colors[i]);
-            led_colors[i].G = RGBGetGValue(Mode.colors[i]);
-            led_colors[i].B = RGBGetBValue(Mode.colors[i]);
-        }
-    }*/
+
     ColorKeyFrame ck[2];
     ck[0].time_frame = 0;
     ck[0].color.R = RGBGetRValue(Mode.colors[0]);
@@ -155,7 +142,7 @@ void RGBController_MSIMysticLight1565::SetupModes()
 {
     //unsigned int TRANSITION=MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR;
     SetupMode("Off", MSI_1565_MODE::MSI_1565_OFF, 0);
-    SetupMode("Static",MSI_1565_MODE::MSI_1565_STEADY, MODE_FLAG_HAS_MODE_SPECIFIC_COLOR /*| MODE_FLAG_HAS_MODE_SPECIFIC_COLOR*/);
+    SetupMode("Steady",MSI_1565_MODE::MSI_1565_STEADY, MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
     //SetupMode("Breathing",             MSI_1565_MODE::MSI_1565_BREATHING,      TRANSITION);
     //SetupMode("Spectrum Cycle",        MSI_1565_MODE::MSI_1565_CYCLE,          TRANSITION);
 }
@@ -175,39 +162,15 @@ void RGBController_MSIMysticLight1565::SetupMode
         Mode.color_mode= MODE_COLORS_NONE;
         Mode.colors_min = 0;
         Mode.colors_max = 0;
-        Mode.colors.push_back(0);
+        Mode.colors.resize(1);
     }
-    /*if(flags & MODE_FLAG_HAS_BRIGHTNESS)
-    {
-        Mode.brightness_min = MSI_BRIGHTNESS_LEVEL_10;
-        Mode.brightness_max = MSI_BRIGHTNESS_LEVEL_100;
-        Mode.brightness     = MSI_BRIGHTNESS_LEVEL_100;
-    }
-    if(flags & MODE_FLAG_HAS_SPEED)
-    {
-        Mode.speed_min = MSI_SPEED_LOW;
-        Mode.speed_max = MSI_SPEED_HIGH;
-        Mode.speed     = MSI_SPEED_LOW;
-    }*/
+
     if(flags & MODE_FLAG_HAS_MODE_SPECIFIC_COLOR)
     {
-        Mode.color_mode= MSI_MODE_COLOR_RING_DOUBLE_FLASHING;
+        Mode.color_mode= MODE_COLORS_MODE_SPECIFIC;
         Mode.colors_min = 1;
         Mode.colors_max = 1;
-        /*if (flags & MODE_FLAG_HAS_SPEED)
-        {
-            Mode.colors_max = MSI_1565_MAX_COLORS;
-        }*/
-    /*-------------------------------------------------*\
-    | Set up colors for rainbow cycle                   |
-    \*-------------------------------------------------*/
-        Mode.colors.push_back(0xFFFFFF);
-        Mode.colors.push_back(0x000050FF);
-        Mode.colors.push_back(0x0000FFFF);
-        Mode.colors.push_back(0x0000FF00);
-        Mode.colors.push_back(0x00FF0000);
-        Mode.colors.push_back(0x00FF0096);
-        Mode.colors.push_back(0x00FF00FF);
+        Mode.colors.resize(1);
     }
     modes.push_back(Mode);
 }

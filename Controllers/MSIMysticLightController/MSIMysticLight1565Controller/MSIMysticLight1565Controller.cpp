@@ -45,13 +45,14 @@ void MSIMysticLight1565Controller::SetMode
     hid_send_feature_report(dev, buf, sizeof(buf));
 
     FeaturePacket_MS1565 data;
+    data.mode = (unsigned char)(mode);
     for(int i = 0; i < 2/*MAX_MSI_1565_KEYFRAMES*/; i++) // TODO: needs number of keyframes?
     {
         data.color_keyframes[i] = color_keyframes[i];
     }
     data.speed2      = speed2;
     data.speed1     = speed1;
-    data.mode       = mode;
+
     /*-----------------------------------------------------*\
     | Send packet to hardware, return true if successful    |
     \*-----------------------------------------------------*/
