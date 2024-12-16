@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| RGBController_MSIMysticLight1565.cpp                          |
+| RGBController_MSIMysticLight1565.cpp                      |
 |                                                           |
 |   Driver for MSI Mystic Light MS-1565 keyboard leds       |
 |                                                           |
@@ -109,6 +109,17 @@ void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
     mode &Mode = modes[active_mode];
     MSI_1565_MODE msi_mode = (MSI_1565_MODE)Mode.value;
 
+    /*---------------------------------*\
+    | speed is cycle duration in 1/100s |
+    | Mode.speed = 0 % => speed = 1200  |
+    | Mode.speed = 50 % => speed = 750  |
+    | Mode.speed = 100 % => speed = 300 |
+    \*---------------------------------*/
+
+    unsigned int speed = 1200 - 9 * Mode.speed;
+    unsigned char speed2 =  (unsigned char)(speed & 0xFF);
+    unsigned char speed1 =  (unsigned char)((speed & 0xFF00) >> 8);
+
     ColorKeyFrame ck[2];
     ck[0].time_frame = 0;
     ck[0].color.R = RGBGetRValue(Mode.colors[0]);
@@ -125,7 +136,7 @@ void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
     color_keyframes[0] = ck[0];
     color_keyframes[1] = ck[1];
 
-    controller->SetMode(msi_mode, 0, 0, color_keyframes);
+    controller->SetMode(msi_mode, speed1, speed2, color_keyframes);
 }
 
 void RGBController_MSIMysticLight1565::UpdateZoneLEDs(int /*zone*/)
@@ -140,10 +151,10 @@ void RGBController_MSIMysticLight1565::UpdateSingleLED(int /*led*/)
 
 void RGBController_MSIMysticLight1565::SetupModes()
 {
-    //unsigned int TRANSITION=MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR;
+    unsigned int TRANSITION = MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR;
     SetupMode("Off", MSI_1565_MODE::MSI_1565_OFF, 0);
     SetupMode("Steady",MSI_1565_MODE::MSI_1565_STEADY, MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
-    //SetupMode("Breathing",             MSI_1565_MODE::MSI_1565_BREATHING,      TRANSITION);
+    SetupMode("Breathing",             MSI_1565_MODE::MSI_1565_BREATHING,      TRANSITION);
     //SetupMode("Spectrum Cycle",        MSI_1565_MODE::MSI_1565_CYCLE,          TRANSITION);
 }
 void RGBController_MSIMysticLight1565::SetupMode
@@ -157,6 +168,7 @@ void RGBController_MSIMysticLight1565::SetupMode
     Mode.name = name;
     Mode.value  = mod;
     Mode.flags  = flags;
+
     if (Mode.value == MSI_1565_MODE::MSI_1565_OFF)
     {
         Mode.color_mode= MODE_COLORS_NONE;
@@ -164,13 +176,23 @@ void RGBController_MSIMysticLight1565::SetupMode
         Mode.colors_max = 0;
         Mode.colors.resize(1);
     }
-
-    if(flags & MODE_FLAG_HAS_MODE_SPECIFIC_COLOR)
+    else
     {
-        Mode.color_mode= MODE_COLORS_MODE_SPECIFIC;
-        Mode.colors_min = 1;
-        Mode.colors_max = 1;
-        Mode.colors.resize(1);
+        if(flags & MODE_FLAG_HAS_MODE_SPECIFIC_COLOR)
+        {
+            Mode.color_mode= MODE_COLORS_MODE_SPECIFIC;
+            Mode.colors_min = 1;
+            Mode.colors_max = 1;
+            Mode.colors.resize(1);
+        }
+
+        if(flags & MODE_FLAG_HAS_SPEED)
+        {
+            Mode.speed_min = 0;
+            Mode.speed_max = 100;
+            Mode.speed     = 50;
+        }
     }
+
     modes.push_back(Mode);
 }
