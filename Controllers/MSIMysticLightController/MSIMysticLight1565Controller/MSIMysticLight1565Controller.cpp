@@ -35,6 +35,7 @@ void MSIMysticLight1565Controller::SetMode
     MSI_1565_MODE mode,
     MSI_1565_SPEED speed1,
     MSI_1565_SPEED speed2,
+    MSI_1565_WAVE_DIRECTION wave_dir,
     ColorKeyFrame color_keyframes[]
 )
 {
@@ -53,6 +54,7 @@ void MSIMysticLight1565Controller::SetMode
     data.speed2      = speed2;
     data.speed1     = speed1;
 
+    data.wave_dir = (unsigned char)(wave_dir);
     /*-----------------------------------------------------*\
     | Send packet to hardware, return true if successful    |
     \*-----------------------------------------------------*/

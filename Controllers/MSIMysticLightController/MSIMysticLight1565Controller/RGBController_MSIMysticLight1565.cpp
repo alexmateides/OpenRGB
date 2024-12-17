@@ -121,6 +121,8 @@ void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
     unsigned char speed2 =  (unsigned char)(speed & 0xFF);
     unsigned char speed1 =  (unsigned char)((speed & 0xFF00) >> 8);
 
+    MSI_1565_WAVE_DIRECTION wave_direction = (MSI_1565_WAVE_DIRECTION)(Mode.direction);
+
     const size_t colors_size = Mode.colors.size();
 
     ColorKeyFrame ck[MAX_MSI_1565_KEYFRAMES] = {};
@@ -137,7 +139,7 @@ void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
     ck[colors_size].color.B = RGBGetBValue(Mode.colors[0]);
 
 
-    controller->SetMode(msi_mode, speed1, speed2, ck);
+    controller->SetMode(msi_mode, speed1, speed2, wave_direction, ck);
 }
 
 void RGBController_MSIMysticLight1565::UpdateZoneLEDs(int /*zone*/)
@@ -157,6 +159,7 @@ void RGBController_MSIMysticLight1565::SetupModes()
     SetupMode("Steady",MSI_1565_MODE::MSI_1565_STEADY, MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
     SetupMode("Breathing",MSI_1565_MODE::MSI_1565_BREATHING,TRANSITION);
     SetupMode("Color Cycle",MSI_1565_MODE::MSI_1565_CYCLE,TRANSITION);
+    SetupMode("Wave", MSI_1565_MODE::MSI_1565_WAVE, TRANSITION | MODE_FLAG_HAS_DIRECTION_LR);
 }
 void RGBController_MSIMysticLight1565::SetupMode
 (
@@ -196,11 +199,16 @@ void RGBController_MSIMysticLight1565::SetupMode
         }
     }
 
-    if(flags & MODE_FLAG_HAS_SPEED)
+    if (flags & MODE_FLAG_HAS_SPEED)
     {
         Mode.speed_min = 0;
         Mode.speed_max = 100;
         Mode.speed     = 50;
+    }
+
+    if (flags & MODE_FLAG_HAS_DIRECTION_LR)
+    {
+        Mode.direction     = 0;
     }
 
     modes.push_back(Mode);

@@ -53,6 +53,12 @@ enum MSI_1565_MODE
     MSI_1565_WAVE            = 4,
 };
 
+enum MSI_1565_WAVE_DIRECTION
+{
+    MSI_1565_WAVE_DIRECTION_RIGHT_TO_LEFT = 0,
+    MSI_1565_WAVE_DIRECTION_LEFT_TO_RIGHT = 1
+};
+
 class MSIMysticLight1565Controller
 {
 public:
@@ -68,6 +74,7 @@ public:
         MSI_1565_MODE mode,
         MSI_1565_SPEED speed1,
         MSI_1565_SPEED speed2,
+        MSI_1565_WAVE_DIRECTION wave_dir,
         ColorKeyFrame color_keyframes[]
     );
 
