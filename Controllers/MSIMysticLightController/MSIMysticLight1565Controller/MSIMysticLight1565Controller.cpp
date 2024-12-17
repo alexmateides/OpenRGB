@@ -46,7 +46,7 @@ void MSIMysticLight1565Controller::SetMode
 
     FeaturePacket_MS1565 data;
     data.mode = (unsigned char)(mode);
-    for(int i = 0; i < 2/*MAX_MSI_1565_KEYFRAMES*/; i++) // TODO: needs number of keyframes?
+    for(int i = 0; i < MAX_MSI_1565_KEYFRAMES; i++)
     {
         data.color_keyframes[i] = color_keyframes[i];
     }

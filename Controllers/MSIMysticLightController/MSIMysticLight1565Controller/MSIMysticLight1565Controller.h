@@ -22,7 +22,7 @@ struct ColorKeyFrame
     Color color;
 };
 
-#define MAX_MSI_1565_KEYFRAMES 11
+#define MAX_MSI_1565_KEYFRAMES 10
 
 typedef unsigned char MSI_1565_SPEED;
 
