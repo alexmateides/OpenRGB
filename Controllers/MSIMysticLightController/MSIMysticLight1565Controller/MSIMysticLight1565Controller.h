@@ -41,7 +41,7 @@ struct FeaturePacket_MS1565
     const unsigned char unused4                                = 0x01;
     unsigned char       wave_dir                               = 0x00;
     ColorKeyFrame       color_keyframes[MAX_MSI_1565_KEYFRAMES] = {};
-    const unsigned char padding[10]                            = {}; //pad to make the packet size 64 bytes
+    const unsigned char padding[14]                            = {}; //pad to make the packet size 64 bytes
 };
 
 enum MSI_1565_MODE
