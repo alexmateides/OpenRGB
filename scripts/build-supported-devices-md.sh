@@ -39,9 +39,9 @@ declare -a UNICODE=($WHITE_CHECK_MARK $ROTATING_LIGHT $ROBOT $TOOLS $NO_ENTRY $C
 ## The HID list is produced from each "REGISTER_DETECTOR" macro replacement.
 DLM=$'\x01'
 ## | callback_function | VID | PID | Name |
-HID_LIST=$(grep -hR -e "static\ HIDDeviceDetector" . | sed -e "s/^.*\(\".*\"\), \(.*\), \([0-9ABCDEFx]*\), \([0-9ABCDEFx]*\).*,.*,.*,.*;$/\2${DLM}\3${DLM}\4${DLM}\1/g")
+HID_LIST=$(grep -hR -e "static\ HIDDeviceDetector" . | sed -e "s/^.*\(\".*\"\), \(.*\), \([0-9ABCDEFx]*\), \([0-9ABCDEFx]*\).*,.*,.*,.*;$/\2${DLM}\3${DLM}\4${DLM}0${DLM}0${DLM}\1/g")
 I2C_LIST=$(grep -hR -e "static\ I2CPCIDeviceDetector" . | sed -e "s/^.*\(\".*\"\), \(.*\), \([0-9ABCDEFx]*\), \([0-9ABCDEFx]*\), \([0-9ABCDEFx]*\), \([0-9ABCDEFx]*\),.*;$/\2${DLM}\3${DLM}\4${DLM}\5${DLM}\6${DLM}\1/")
-DUMMY_LIST=$(grep -hR -e DUMMY_DEVICE_DETECTOR\( ${CONTROLLER_PATH} | sed -e "s/^.*\(\".*\"\), \(.*\), \([0-9ABCDEFx]*\), \([0-9ABCDEFx]*\) ).*/\2${DLM}\3${DLM}\4${DLM}\1/")
+DUMMY_LIST=$(grep -hR -e DUMMY_DEVICE_DETECTOR\( ${CONTROLLER_PATH} | sed -e "s/^.*\(\".*\"\), \(.*\), \([0-9ABCDEFx]*\), \([0-9ABCDEFx]*\) ).*/\2${DLM}\3${DLM}\4${DLM}0${DLM}0${DLM}\1/")
 
 printf "%s\n%s\n%s" "$HID_LIST" "$I2C_LIST" "$DUMMY_LIST" > "device.list"
 
@@ -82,15 +82,7 @@ do
         #Filter the list for all devices that use this detector
         text=$(printf "%s\n%s\n%s" "$HID_LIST" "$I2C_LIST" "$DUMMY_LIST" | grep ${detector} | cut -d: -f 2- | sed -e 's/"//g')
         if [[ -z ${text} ]]; then
-            case $type in
-                I2C | SMBus)
-                    text=$(printf %s "$DATA" | grep @device |  sed -e 's/@device *//g' -e 's/^ *//g' -e "s/^/0${DLM}0${DLM}0${DLM}0${DLM}0${DLM}/" -e "s/$$/${DLM}0/")
-                    echo $text
-                    ;;
-                *)
-                    # echo "${detector} was not found in the list"
-                    ;;
-            esac
+            echo "${detector} was not found in the list"
         fi
 
         #Replace the detector string with the list of devices
@@ -106,7 +98,7 @@ do
         do
             case $type in
                 USB)
-                    IFS="${DLM}" read null vid pid device_name null <<< "${device}"
+                    IFS="${DLM}" read null vid pid null null device_name null <<< "${device}"
                     #Remove leading hex signifier from $vid and $pid
                     vid=${vid/0x/}
                     pid=${pid/0x/}

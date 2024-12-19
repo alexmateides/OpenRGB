@@ -36,7 +36,7 @@ const RGBColor default_colors[] =
     @save :x:
     @direct :white_check_mark:
     @effects :white_check_mark:
-    @detectors DetectKingstonFuryDRAMControllers
+    @detectors DetectKingstonFuryDDR4Controllers,DetectKingstonFuryDDR5Controllers
     @comment
 \*-------------------------------------------------------------------*/
 
