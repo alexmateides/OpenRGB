@@ -82,7 +82,15 @@ do
         #Filter the list for all devices that use this detector
         text=$(printf "%s\n%s\n%s" "$HID_LIST" "$I2C_LIST" "$DUMMY_LIST" | grep ${detector} | cut -d: -f 2- | sed -e 's/"//g')
         if [[ -z ${text} ]]; then
-            echo "${detector} was not found in the list"
+            case $type in
+                I2C | SMBus)
+                    text=$(printf %s "$DATA" | grep @device |  sed -e 's/@device *//g' -e 's/^ *//g' -e "s/^/0${DLM}0${DLM}0${DLM}0${DLM}0${DLM}/" -e "s/$$/${DLM}0/")
+                    echo $text
+                    ;;
+                *)
+                    # echo "${detector} was not found in the list"
+                    ;;
+            esac
         fi
 
         #Replace the detector string with the list of devices

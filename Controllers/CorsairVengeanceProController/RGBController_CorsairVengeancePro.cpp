@@ -19,6 +19,7 @@
     @direct :white_check_mark:
     @effects :white_check_mark:
     @detectors DetectCorsairVengeanceProControllers
+    @device Corsair Vengeance PRO
     @comment
 \*-------------------------------------------------------------------*/
 

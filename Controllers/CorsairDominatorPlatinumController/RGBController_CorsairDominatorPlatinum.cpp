@@ -19,6 +19,8 @@
     @direct :white_check_mark:
     @effects :x:
     @detectors DetectCorsairDominatorPlatinumControllers
+    @device Corsair Vengeance RS
+    @device Corsair Vengeance RT
     @comment
         The Corsair Dominator controller chip can be found on several
         Corsair memory sticks which have different LED counts. This can be controlled
