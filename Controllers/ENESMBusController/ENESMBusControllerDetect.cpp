@@ -482,3 +482,22 @@ REGISTER_I2C_PCI_DETECTOR("ASUS TUF RX 7800 XT GAMING OC",                      
 REGISTER_I2C_PCI_DETECTOR("ASUS TUF RX 7800 XT GAMING WHITE OC",                DetectENESMBusGPUControllers,   AMD_GPU_VEN,    AMD_NAVI32_DEV,             ASUS_SUB_VEN,   ASUS_TUF_RX_7800XT_O16G_WHITE_GAMING,           0x67);
 REGISTER_I2C_PCI_DETECTOR("ASUS TUF RX 7900 XT 020G GAMING",                    DetectENESMBusGPUControllers,   AMD_GPU_VEN,    AMD_NAVI31_DEV,             ASUS_SUB_VEN,   ASUS_TUF_RX_7900XT_020G_GAMING,                 0x67);
 REGISTER_I2C_PCI_DETECTOR("ASUS TUF RX 7900 XTX O24G GAMING",                   DetectENESMBusGPUControllers,   AMD_GPU_VEN,    AMD_NAVI31_DEV,             ASUS_SUB_VEN,   ASUS_TUF_RX_7900XTX_O24G_GAMING,                0x67);
+
+/*----------------------------------------------------------------------------------------------------------*\
+| Entries for the list of supported devices                                                                  |
+|                                                                                                            |
+| DUMMY_DEVICE_DETECTOR("ADATA XPG Spectrix D35G DDR4", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )      |
+| DUMMY_DEVICE_DETECTOR("ADATA XPG Spectrix D41 DDR4", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )       |
+| DUMMY_DEVICE_DETECTOR("ADATA XPG Spectrix D60G DDR4", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )      |
+| DUMMY_DEVICE_DETECTOR("ADATA XPG Lancer DDR5", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )             |
+| DUMMY_DEVICE_DETECTOR("fanxiang DDR4", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )                     |
+| DUMMY_DEVICE_DETECTOR("gSkill Trident Z DDR4", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )             |
+| DUMMY_DEVICE_DETECTOR("gSkill Trident Z DDR5", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )             |
+| DUMMY_DEVICE_DETECTOR("Gigastone Game PRO DDR4", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )           |
+| DUMMY_DEVICE_DETECTOR("Gigastone Game Trubo DDR4", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )         |
+| DUMMY_DEVICE_DETECTOR("Lexar Ares DDR4", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )                   |
+| DUMMY_DEVICE_DETECTOR("Mushkin Redline Lumina Black DDR4", DetectENESMBusDRAMControllers, 0x0000, 0x0000 ) |
+| DUMMY_DEVICE_DETECTOR("Patriot Viper Venom DDR5", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )          |
+| DUMMY_DEVICE_DETECTOR("TeamGroup T-Force Delta DDR4", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )      |
+| DUMMY_DEVICE_DETECTOR("thermaltake ToughRAM DDR4", DetectENESMBusDRAMControllers, 0x0000, 0x0000 )         |
+\*----------------------------------------------------------------------------------------------------------*/

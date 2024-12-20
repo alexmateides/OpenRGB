@@ -158,3 +158,11 @@ void DetectHyperXDRAMControllers(std::vector<i2c_smbus_interface*> &busses)
 }   /* DetectHyperXDRAMControllers() */
 
 REGISTER_I2C_DETECTOR("HyperX DRAM", DetectHyperXDRAMControllers);
+/*-------------------------------------------------------------------------------------------------------*\
+| Entries for the list of supported devices                                                               |
+|                                                                                                         |
+| DUMMY_DEVICE_DETECTOR("Kingston HyperX Fury DDR4", DetectHyperXDRAMControllers, 0x0000, 0x0000 )        |
+| DUMMY_DEVICE_DETECTOR("Kingston HyperX Renegade DDR4", DetectHyperXDRAMControllers, 0x0000, 0x0000 )    |
+| DUMMY_DEVICE_DETECTOR("Kingston Fury Beast DDR4", DetectHyperXDRAMControllers, 0x0000, 0x0000 )         |
+| DUMMY_DEVICE_DETECTOR("Kingston Fury Renegade DDR4", DetectHyperXDRAMControllers, 0x0000, 0x0000 )      |
+\*-------------------------------------------------------------------------------------------------------*/
