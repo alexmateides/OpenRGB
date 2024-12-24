@@ -34,7 +34,6 @@ RGBController_MSIMysticLight1565::RGBController_MSIMysticLight1565
     version     = controller->GetFWVersion();
     location    = controller->GetDeviceLocation();
     serial      = controller->GetSerial();
-    SetupZones();
     SetupModes();
     SetupColors();
 }
@@ -54,48 +53,6 @@ void RGBController_MSIMysticLight1565::ResizeZone
 
 void RGBController_MSIMysticLight1565::SetupZones()
 {
-    zone left_zone;
-    left_zone.name       = "Left";
-    left_zone.type       = ZONE_TYPE_SINGLE;
-    left_zone.leds_min   = 1;
-    left_zone.leds_max   = 1;
-    left_zone.leds_count = 1;
-    left_zone.matrix_map = NULL;
-    zones.push_back(left_zone);
-
-    zone mid_left_zone;
-    mid_left_zone.name       = "Mid Left";
-    mid_left_zone.type       = ZONE_TYPE_SINGLE;
-    mid_left_zone.leds_min   = 1;
-    mid_left_zone.leds_max   = 1;
-    mid_left_zone.leds_count = 1;
-    mid_left_zone.matrix_map = NULL;
-    zones.push_back(mid_left_zone);
-
-    zone mid_right_zone;
-    mid_right_zone.name       = "Mid Right";
-    mid_right_zone.type       = ZONE_TYPE_SINGLE;
-    mid_right_zone.leds_min   = 1;
-    mid_right_zone.leds_max   = 1;
-    mid_right_zone.leds_count = 1;
-    mid_right_zone.matrix_map = NULL;
-    zones.push_back(mid_right_zone);
-
-    zone right_zone;
-    right_zone.name       = "Right";
-    right_zone.type       = ZONE_TYPE_SINGLE;
-    right_zone.leds_min   = 1;
-    right_zone.leds_max   = 1;
-    right_zone.leds_count = 1;
-    right_zone.matrix_map = NULL;
-    zones.push_back(right_zone);
-
-    led msi_led;
-    msi_led.name = "MSI LED";
-    leds.push_back(msi_led);
-    leds.push_back(msi_led);
-    leds.push_back(msi_led);
-    leds.push_back(msi_led);
 }
 
 void RGBController_MSIMysticLight1565::DeviceUpdateMode()
@@ -141,12 +98,10 @@ void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
 
 void RGBController_MSIMysticLight1565::UpdateZoneLEDs(int /*zone*/)
 {
-    DeviceUpdateLEDs();
 }
 
 void RGBController_MSIMysticLight1565::UpdateSingleLED(int /*led*/)
 {
-    DeviceUpdateLEDs();
 }
 
 void RGBController_MSIMysticLight1565::SetupModes()
