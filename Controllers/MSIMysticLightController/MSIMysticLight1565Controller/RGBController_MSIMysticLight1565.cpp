@@ -11,6 +11,7 @@
 #include "MSIMysticLight1565Controller.h"
 #include "MSIMysticLightCommon.h"
 #include "RGBController.h"
+
 #include <cstddef>
 
 /**------------------------------------------------------------------*\
@@ -64,6 +65,7 @@ void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
 {
     mode &Mode = modes[active_mode];
     MSI_1565_MODE msi_mode = (MSI_1565_MODE)Mode.value;
+    MS_1565_ZONE zone = controller->mode_zones[active_mode];
 
     /*----------------------------------*\
     | speed is cycle duration in 1/100s  |
@@ -93,7 +95,7 @@ void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
     ck[colors_size].color.G = RGBGetGValue(Mode.colors[0]);
     ck[colors_size].color.B = RGBGetBValue(Mode.colors[0]);
 
-    controller->SetMode(msi_mode, speed1, speed2, wave_direction, ck);
+    controller->SetMode(msi_mode, speed1, speed2, wave_direction, zone, ck);
 }
 
 void RGBController_MSIMysticLight1565::UpdateZoneLEDs(int /*zone*/)
@@ -107,22 +109,23 @@ void RGBController_MSIMysticLight1565::UpdateSingleLED(int /*led*/)
 void RGBController_MSIMysticLight1565::SetupModes()
 {
     //unsigned int TRANSITION = MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR;
-    SetupMode("Off",        MSI_1565_MODE::MSI_1565_OFF,0);
-    SetupMode("Steady",     MSI_1565_MODE::MSI_1565_STEADY,   MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
+    SetupMode("Off",        MSI_1565_MODE::MSI_1565_OFF, 0, MS_1565_ZONE_DEVICE);
+    SetupMode("Steady",     MSI_1565_MODE::MSI_1565_STEADY,   MODE_FLAG_HAS_MODE_SPECIFIC_COLOR, MS_1565_ZONE_DEVICE);
     SetupMode("Breathing",  MSI_1565_MODE::MSI_1565_BREATHING,MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
-                                                                                MODE_FLAG_HAS_SPEED);
+                                                                                MODE_FLAG_HAS_SPEED, MS_1565_ZONE_DEVICE);
     SetupMode("Color Cycle",MSI_1565_MODE::MSI_1565_CYCLE,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
-                                                                                MODE_FLAG_HAS_SPEED);
+                                                                                MODE_FLAG_HAS_SPEED, MS_1565_ZONE_DEVICE);
     SetupMode("Wave",       MSI_1565_MODE::MSI_1565_WAVE,     MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
                                                                                 MODE_FLAG_HAS_SPEED |
-                                                                                MODE_FLAG_HAS_DIRECTION_LR);
+                                                                                MODE_FLAG_HAS_DIRECTION_LR, MS_1565_ZONE_DEVICE);
 }
 
 void RGBController_MSIMysticLight1565::SetupMode
 (
     const char *name,
     MSI_1565_MODE mod,
-    unsigned int flags
+    unsigned int flags,
+    MS_1565_ZONE zone
 )
 {
     mode Mode;
@@ -137,6 +140,7 @@ void RGBController_MSIMysticLight1565::SetupMode
         Mode.colors_max = 0;
         Mode.colors.resize(1);
         modes.push_back(Mode);
+        controller->mode_zones.push_back(zone);
         return;
     }
 
@@ -169,4 +173,5 @@ void RGBController_MSIMysticLight1565::SetupMode
     }
 
     modes.push_back(Mode);
+    controller->mode_zones.push_back(zone);
 }

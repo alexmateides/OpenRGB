@@ -11,6 +11,16 @@
 
 #include "StringUtils.h"
 #include "hidapi.h"
+#include <map>
+
+std::map<MS_1565_ZONE, unsigned char> zone_map =
+{
+    { MS_1565_ZONE_1, 1 },
+    { MS_1565_ZONE_2, 2 },
+    { MS_1565_ZONE_3, 4 },
+    { MS_1565_ZONE_4, 8 },
+    { MS_1565_ZONE_DEVICE, 15}
+};
 
 MSIMysticLight1565Controller::MSIMysticLight1565Controller
 (
@@ -36,13 +46,14 @@ void MSIMysticLight1565Controller::SetMode
     MSI_1565_SPEED speed1,
     MSI_1565_SPEED speed2,
     MSI_1565_WAVE_DIRECTION wave_dir,
+    MS_1565_ZONE zone,
     ColorKeyFrame color_keyframes[]
 )
 {
     unsigned char buf[64] = {};
     buf[0] = 0x02;
     buf[1] = 0x01;
-    buf[2] = 0x0F;
+    buf[2] = zone_map[zone];
     hid_send_feature_report(dev, buf, sizeof(buf));
 
     FeaturePacket_MS1565 data;

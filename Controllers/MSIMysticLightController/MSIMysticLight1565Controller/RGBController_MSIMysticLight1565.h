@@ -34,11 +34,11 @@ private:
     void        SetupModes();
     void        SetupMode
                 (
-                const char      *name,
-                MSI_1565_MODE      mode,
-                unsigned int     flags
+                const char    *name,
+                MSI_1565_MODE  mode,
+                unsigned int   flags,
+                MS_1565_ZONE  zone
                 );
 };
-
 
 #endif // RGBCONTROLLER_MSIMYSTICLIGHT1565_H

@@ -10,11 +10,12 @@
 #ifndef MSIMYSTICLIGHT1565CONTROLLER_H
 #define MSIMYSTICLIGHT1565CONTROLLER_H
 
+#include "MSIMysticLightCommon.h"
 
 #include <cstring>
 #include <string>
 #include <hidapi.h>
-#include "MSIMysticLightCommon.h"
+#include <vector>
 
 struct ColorKeyFrame
 {
@@ -59,6 +60,15 @@ enum MSI_1565_WAVE_DIRECTION
     MSI_1565_WAVE_DIRECTION_LEFT_TO_RIGHT = 1
 };
 
+enum MS_1565_ZONE
+{
+    MS_1565_ZONE_1 = 1,
+    MS_1565_ZONE_2,
+    MS_1565_ZONE_3,
+    MS_1565_ZONE_4,
+    MS_1565_ZONE_DEVICE
+};
+
 class MSIMysticLight1565Controller
 {
 public:
@@ -75,6 +85,7 @@ public:
         MSI_1565_SPEED speed1,
         MSI_1565_SPEED speed2,
         MSI_1565_WAVE_DIRECTION wave_dir,
+        MS_1565_ZONE zone,
         ColorKeyFrame color_keyframes[]
     );
 
@@ -84,8 +95,9 @@ public:
     std::string     GetFWVersion();
     std::string     GetSerial();
 
-private:
+    std::vector<MS_1565_ZONE>           mode_zones;
 
+private:
     hid_device*                     dev;
     std::string                     location;
 };
