@@ -24,7 +24,7 @@
 using namespace std::chrono_literals;
 
 /*----------------------------------------------------------------------*\
-| Windows defines "interface" for some reason.  Workaround  this         |
+| Windows defines "interface" for some reason.  Work around  this        |
 \*----------------------------------------------------------------------*/
 #ifdef interface
 #undef interface
