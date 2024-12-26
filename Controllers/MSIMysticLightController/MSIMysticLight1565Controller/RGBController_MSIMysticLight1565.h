@@ -31,20 +31,20 @@ public:
 
 private:
     MSIMysticLight1565Controller*       controller;
+
     void        SetupModes();
     void        SetupMode
                 (
                 const std::string name,
-                MSI_1565_MODE     mode,
+                MS_1565_MODE     mode,
                 unsigned int      flags,
                 MS_1565_ZONE      zone
                 );
     void        SetupZonesMode
                 (
                 const std::string name,
-                MSI_1565_MODE mod,
+                MS_1565_MODE mod,
                 unsigned int flags
-                //MS_1565_ZONE zone
                 );
 };
 

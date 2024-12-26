@@ -15,10 +15,10 @@
 
 std::map<MS_1565_ZONE, unsigned char> zone_map =
 {
-    { MS_1565_ZONE_1, 1 },
-    { MS_1565_ZONE_2, 2 },
-    { MS_1565_ZONE_3, 4 },
-    { MS_1565_ZONE_4, 8 },
+    { MS_1565_ZONE_1,      1 },
+    { MS_1565_ZONE_2,      2 },
+    { MS_1565_ZONE_3,      4 },
+    { MS_1565_ZONE_4,      8 },
     { MS_1565_ZONE_DEVICE, 15}
 };
 
@@ -42,10 +42,10 @@ MSIMysticLight1565Controller::~MSIMysticLight1565Controller()
 
 void MSIMysticLight1565Controller::SetMode
 (
-    MSI_1565_MODE mode,
-    MSI_1565_SPEED speed1,
-    MSI_1565_SPEED speed2,
-    MSI_1565_WAVE_DIRECTION wave_dir,
+    MS_1565_MODE mode,
+    MS_1565_SPEED speed1,
+    MS_1565_SPEED speed2,
+    MS_1565_WAVE_DIRECTION wave_dir,
     MS_1565_ZONE zone,
     ColorKeyFrame color_keyframes[]
 )
@@ -58,12 +58,12 @@ void MSIMysticLight1565Controller::SetMode
 
     FeaturePacket_MS1565 data;
     data.mode = (unsigned char)(mode);
-    for(int i = 0; i < MAX_MSI_1565_KEYFRAMES; i++)
+    for(int i = 0; i < MAX_MS_1565_KEYFRAMES; i++)
     {
         data.color_keyframes[i] = color_keyframes[i];
     }
     data.speed2      = speed2;
-    data.speed1     = speed1;
+    data.speed1      = speed1;
 
     data.wave_dir = (unsigned char)(wave_dir);
     /*-----------------------------------------------------*\
