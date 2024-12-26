@@ -108,15 +108,15 @@ void RGBController_MSIMysticLight1565::UpdateSingleLED(int /*led*/)
 
 void RGBController_MSIMysticLight1565::SetupModes()
 {
-    SetupZonesMode("Off",       MSI_1565_MODE::MSI_1565_OFF,      0);
-    SetupZonesMode("Steady",    MSI_1565_MODE::MSI_1565_STEADY,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
-    SetupZonesMode("Breathing", MSI_1565_MODE::MSI_1565_BREATHING, MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
-                                                                                    MODE_FLAG_HAS_SPEED);
-    SetupMode("Color Cycle",MSI_1565_MODE::MSI_1565_CYCLE,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
-                                                                                MODE_FLAG_HAS_SPEED, MS_1565_ZONE_DEVICE);
-    SetupMode("Wave",       MSI_1565_MODE::MSI_1565_WAVE,     MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
-                                                                                MODE_FLAG_HAS_SPEED |
-                                                                                MODE_FLAG_HAS_DIRECTION_LR, MS_1565_ZONE_DEVICE);
+    SetupZonesMode("Off",         MSI_1565_MODE::MSI_1565_OFF,       0);
+    SetupZonesMode("Steady",      MSI_1565_MODE::MSI_1565_STEADY,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
+    SetupZonesMode("Breathing",   MSI_1565_MODE::MSI_1565_BREATHING, MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
+                                                                                      MODE_FLAG_HAS_SPEED);
+    SetupZonesMode("Color Cycle", MSI_1565_MODE::MSI_1565_CYCLE,     MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
+                                                                                      MODE_FLAG_HAS_SPEED);
+    SetupZonesMode("Wave",        MSI_1565_MODE::MSI_1565_WAVE,      MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
+                                                                                      MODE_FLAG_HAS_SPEED |
+                                                                                      MODE_FLAG_HAS_DIRECTION_LR);
 }
 
 void RGBController_MSIMysticLight1565::SetupMode
