@@ -108,8 +108,11 @@ void RGBController_MSIMysticLight1565::UpdateSingleLED(int /*led*/)
 
 void RGBController_MSIMysticLight1565::SetupModes()
 {
-    //unsigned int TRANSITION = MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR;
     SetupMode("Off",        MSI_1565_MODE::MSI_1565_OFF, 0, MS_1565_ZONE_DEVICE);
+    SetupMode("Off zone 1", MSI_1565_MODE::MSI_1565_OFF, 0, MS_1565_ZONE_1);
+    SetupMode("Off zone 2", MSI_1565_MODE::MSI_1565_OFF, 0, MS_1565_ZONE_2);
+    SetupMode("Off zone 3", MSI_1565_MODE::MSI_1565_OFF, 0, MS_1565_ZONE_3);
+    SetupMode("Off zone 4", MSI_1565_MODE::MSI_1565_OFF, 0, MS_1565_ZONE_4);
     SetupMode("Steady",     MSI_1565_MODE::MSI_1565_STEADY,   MODE_FLAG_HAS_MODE_SPECIFIC_COLOR, MS_1565_ZONE_DEVICE);
     SetupMode("Breathing",  MSI_1565_MODE::MSI_1565_BREATHING,MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
                                                                                 MODE_FLAG_HAS_SPEED, MS_1565_ZONE_DEVICE);
