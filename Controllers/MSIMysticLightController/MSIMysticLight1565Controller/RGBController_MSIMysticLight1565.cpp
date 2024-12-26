@@ -108,23 +108,10 @@ void RGBController_MSIMysticLight1565::UpdateSingleLED(int /*led*/)
 
 void RGBController_MSIMysticLight1565::SetupModes()
 {
-    SetupZonesMode("Off", MSI_1565_MODE::MSI_1565_OFF, 0);
-
-    SetupMode("Steady",     MSI_1565_MODE::MSI_1565_STEADY,   MODE_FLAG_HAS_MODE_SPECIFIC_COLOR, MS_1565_ZONE_DEVICE);
-    SetupMode("Steady zone 1",MSI_1565_MODE::MSI_1565_STEADY,   MODE_FLAG_HAS_MODE_SPECIFIC_COLOR, MS_1565_ZONE_1);
-    SetupMode("Steady zone 2",MSI_1565_MODE::MSI_1565_STEADY,   MODE_FLAG_HAS_MODE_SPECIFIC_COLOR, MS_1565_ZONE_2);
-    SetupMode("Steady zone 3",MSI_1565_MODE::MSI_1565_STEADY,   MODE_FLAG_HAS_MODE_SPECIFIC_COLOR, MS_1565_ZONE_3);
-    SetupMode("Steady zone 4",MSI_1565_MODE::MSI_1565_STEADY,   MODE_FLAG_HAS_MODE_SPECIFIC_COLOR, MS_1565_ZONE_4);
-
-
-    SetupMode("Breathing",  MSI_1565_MODE::MSI_1565_BREATHING,MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
-                                                                                MODE_FLAG_HAS_SPEED, MS_1565_ZONE_DEVICE);
-    for (int idx = 0; idx < 4; idx++)
-    {
-        SetupMode("Breathing zone " + std::to_string(idx + 1), MSI_1565_MODE::MSI_1565_BREATHING,
-        MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_SPEED, MS_1565_ZONE(idx + 1));
-    }
-
+    SetupZonesMode("Off",       MSI_1565_MODE::MSI_1565_OFF,      0);
+    SetupZonesMode("Steady",    MSI_1565_MODE::MSI_1565_STEADY,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
+    SetupZonesMode("Breathing", MSI_1565_MODE::MSI_1565_BREATHING, MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
+                                                                                    MODE_FLAG_HAS_SPEED);
     SetupMode("Color Cycle",MSI_1565_MODE::MSI_1565_CYCLE,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
                                                                                 MODE_FLAG_HAS_SPEED, MS_1565_ZONE_DEVICE);
     SetupMode("Wave",       MSI_1565_MODE::MSI_1565_WAVE,     MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
