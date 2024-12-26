@@ -41,24 +41,23 @@ RGBController_Yeelight::RGBController_Yeelight(YeelightController* controller_pt
     | "Static" to prevent effect engine use, as the standard    |
     | interface is limited to a very low update rate            |
     \*---------------------------------------------------------*/
-    if(controller->GetMusicMode())
-    {
-        mode Direct;
-        Direct.name       = "Direct";
-        Direct.value      = 0;
-        Direct.flags      = MODE_FLAG_HAS_PER_LED_COLOR;
-        Direct.color_mode = MODE_COLORS_PER_LED;
-        modes.push_back(Direct);
-    }
-    else
-    {
-        mode Static;
-        Static.name       = "Static";
-        Static.value      = 0;
-        Static.flags      = MODE_FLAG_HAS_PER_LED_COLOR;
-        Static.color_mode = MODE_COLORS_PER_LED;
-        modes.push_back(Static);
-    }
+
+    mode Static;
+    Static.name       = "Static";
+    Static.value      = 0;
+    Static.flags      = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_BRIGHTNESS;
+    Static.color_mode = MODE_COLORS_PER_LED;
+    Static.brightness     = YEELIGHT_BRIGHTNESS_MAX;
+    Static.brightness_min = YEELIGHT_BRIGHTNESS_MIN;
+    Static.brightness_max = YEELIGHT_BRIGHTNESS_MAX;
+    modes.push_back(Static);
+
+    mode Direct;
+    Direct.name       = "Direct";
+    Direct.value      = 0;
+    Direct.flags      = MODE_FLAG_HAS_PER_LED_COLOR;
+    Direct.color_mode     = MODE_COLORS_PER_LED;
+    modes.push_back(Direct);
 
     SetupZones();
 }
