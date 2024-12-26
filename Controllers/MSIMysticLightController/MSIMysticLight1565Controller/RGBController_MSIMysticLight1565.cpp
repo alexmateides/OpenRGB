@@ -109,7 +109,7 @@ void RGBController_MSIMysticLight1565::UpdateSingleLED(int /*led*/)
 void RGBController_MSIMysticLight1565::SetupModes()
 {
     SetupZonesMode("Off",         MS_1565_MODE::MS_1565_OFF,       0);
-    SetupZonesMode("Steady",      MS_1565_MODE::MS_1565_STEADY,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
+    SetupZonesMode("Static",      MS_1565_MODE::MS_1565_STEADY,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
     SetupZonesMode("Breathing",   MS_1565_MODE::MS_1565_BREATHING, MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
                                                                                       MODE_FLAG_HAS_SPEED);
     SetupZonesMode("Color Cycle", MS_1565_MODE::MS_1565_CYCLE,     MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
