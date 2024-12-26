@@ -34,10 +34,10 @@ private:
     void        SetupModes();
     void        SetupMode
                 (
-                const char    *name,
-                MSI_1565_MODE  mode,
-                unsigned int   flags,
-                MS_1565_ZONE  zone
+                const std::string name,
+                MSI_1565_MODE     mode,
+                unsigned int      flags,
+                MS_1565_ZONE      zone
                 );
 };
 

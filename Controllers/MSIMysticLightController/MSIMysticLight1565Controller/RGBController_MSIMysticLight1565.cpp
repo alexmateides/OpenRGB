@@ -123,6 +123,12 @@ void RGBController_MSIMysticLight1565::SetupModes()
 
     SetupMode("Breathing",  MSI_1565_MODE::MSI_1565_BREATHING,MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
                                                                                 MODE_FLAG_HAS_SPEED, MS_1565_ZONE_DEVICE);
+    for (int idx = 0; idx < 4; idx++)
+    {
+        SetupMode("Breathing zone " + std::to_string(idx + 1), MSI_1565_MODE::MSI_1565_BREATHING,
+        MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_SPEED, MS_1565_ZONE(idx + 1));
+    }
+
     SetupMode("Color Cycle",MSI_1565_MODE::MSI_1565_CYCLE,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
                                                                                 MODE_FLAG_HAS_SPEED, MS_1565_ZONE_DEVICE);
     SetupMode("Wave",       MSI_1565_MODE::MSI_1565_WAVE,     MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
@@ -132,7 +138,7 @@ void RGBController_MSIMysticLight1565::SetupModes()
 
 void RGBController_MSIMysticLight1565::SetupMode
 (
-    const char *name,
+    const std::string name,
     MSI_1565_MODE mod,
     unsigned int flags,
     MS_1565_ZONE zone
