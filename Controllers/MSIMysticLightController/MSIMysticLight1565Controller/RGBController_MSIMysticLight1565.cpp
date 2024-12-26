@@ -108,11 +108,7 @@ void RGBController_MSIMysticLight1565::UpdateSingleLED(int /*led*/)
 
 void RGBController_MSIMysticLight1565::SetupModes()
 {
-    SetupMode("Off",        MSI_1565_MODE::MSI_1565_OFF, 0, MS_1565_ZONE_DEVICE);
-    SetupMode("Off zone 1", MSI_1565_MODE::MSI_1565_OFF, 0, MS_1565_ZONE_1);
-    SetupMode("Off zone 2", MSI_1565_MODE::MSI_1565_OFF, 0, MS_1565_ZONE_2);
-    SetupMode("Off zone 3", MSI_1565_MODE::MSI_1565_OFF, 0, MS_1565_ZONE_3);
-    SetupMode("Off zone 4", MSI_1565_MODE::MSI_1565_OFF, 0, MS_1565_ZONE_4);
+    SetupZonesMode("Off", MSI_1565_MODE::MSI_1565_OFF, 0);
 
     SetupMode("Steady",     MSI_1565_MODE::MSI_1565_STEADY,   MODE_FLAG_HAS_MODE_SPECIFIC_COLOR, MS_1565_ZONE_DEVICE);
     SetupMode("Steady zone 1",MSI_1565_MODE::MSI_1565_STEADY,   MODE_FLAG_HAS_MODE_SPECIFIC_COLOR, MS_1565_ZONE_1);
@@ -190,4 +186,18 @@ void RGBController_MSIMysticLight1565::SetupMode
 
     modes.push_back(Mode);
     controller->mode_zones.push_back(zone);
+}
+
+void RGBController_MSIMysticLight1565::SetupZonesMode
+(
+    const std::string name,
+    MSI_1565_MODE mod,
+    unsigned int flags
+)
+{
+    SetupMode(name, mod, flags, MS_1565_ZONE_DEVICE);
+    for (int idx = 0; idx < 4; idx++)
+    {
+        SetupMode(name + " zone " + std::to_string(idx + 1), mod, flags, MS_1565_ZONE(idx + 1));
+    }
 }

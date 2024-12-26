@@ -39,6 +39,13 @@ private:
                 unsigned int      flags,
                 MS_1565_ZONE      zone
                 );
+    void        SetupZonesMode
+                (
+                const std::string name,
+                MSI_1565_MODE mod,
+                unsigned int flags
+                //MS_1565_ZONE zone
+                );
 };
 
 #endif // RGBCONTROLLER_MSIMYSTICLIGHT1565_H
