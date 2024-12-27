@@ -84,7 +84,8 @@ void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
 
     ColorKeyFrame ck[MAX_MS_1565_KEYFRAMES] = {};
 
-    for (size_t idx = 0; idx < colors_size; idx++) {
+    for(size_t idx = 0; idx < colors_size; idx++)
+    {
         ck[idx].time_frame = idx * 100 / colors_size;
         ck[idx].color.R = RGBGetRValue(Mode.colors[idx]);
         ck[idx].color.G = RGBGetGValue(Mode.colors[idx]);
@@ -132,7 +133,7 @@ void RGBController_MSIMysticLight1565::SetupMode
     Mode.value  = mod;
     Mode.flags  = flags;
 
-    if (Mode.value == MS_1565_MODE::MS_1565_OFF)
+    if(Mode.value == MS_1565_MODE::MS_1565_OFF)
     {
         Mode.color_mode= MODE_COLORS_NONE;
         Mode.colors_min = 0;
@@ -147,26 +148,25 @@ void RGBController_MSIMysticLight1565::SetupMode
     {
         Mode.color_mode= MODE_COLORS_MODE_SPECIFIC;
         Mode.colors_min = 1;
-        if (Mode.value == MS_1565_MODE::MS_1565_STEADY)
+        if(Mode.value == MS_1565_MODE::MS_1565_STEADY)
         {
             Mode.colors_max = 1;
-            Mode.colors.resize(1);
         }
         else
         {
             Mode.colors_max = MAX_MS_1565_KEYFRAMES - 1;
-            Mode.colors.resize(MAX_MS_1565_KEYFRAMES - 1);
         }
+        Mode.colors.resize(Mode.colors_max);
     }
 
-    if (flags & MODE_FLAG_HAS_SPEED)
+    if(flags & MODE_FLAG_HAS_SPEED)
     {
         Mode.speed_min = 0;
         Mode.speed_max = 100;
         Mode.speed     = 50;
     }
 
-    if (flags & MODE_FLAG_HAS_DIRECTION_LR)
+    if(flags & MODE_FLAG_HAS_DIRECTION_LR)
     {
         Mode.direction     = 0;
     }
@@ -183,7 +183,7 @@ void RGBController_MSIMysticLight1565::SetupZonesMode
 )
 {
     SetupMode(name, mod, flags, MS_1565_ZONE_DEVICE);
-    for (int idx = 0; idx < 4; idx++)
+    for(int idx = 0; idx < 4; idx++)
     {
         SetupMode(name + " zone " + std::to_string(idx + 1), mod, flags, MS_1565_ZONE(idx + 1));
     }
