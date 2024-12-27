@@ -21,7 +21,7 @@ OpenRGBYeelightSettingsPage::OpenRGBYeelightSettingsPage(QWidget *parent) :
     json                yeelight_settings;
 
     /*-------------------------------------------------*\
-    | Get Philips Wiz settings                          |
+    | Get Yeelight settings                             |
     \*-------------------------------------------------*/
     yeelight_settings = ResourceManager::get()->GetSettingsManager()->GetSettings("YeelightDevices");
 
@@ -107,7 +107,14 @@ void OpenRGBYeelightSettingsPage::on_SaveYeelightConfigurationButton_clicked()
 
     for(unsigned int device_idx = 0; device_idx < entries.size(); device_idx++)
     {
+<<<<<<< HEAD
         yeelight_settings["devices"][device_idx] = entries[device_idx]->saveSettings();
+=======
+        /*-------------------------------------------------*\
+        | Required parameters                               |
+        \*-------------------------------------------------*/
+        yeelight_settings["devices"][device_idx]["ip"]          = entries[device_idx]->ui->IPEdit->text().toStdString();
+>>>>>>> 1c9472f2 (Unused settings removed)
     }
 
     ResourceManager::get()->GetSettingsManager()->SetSettings("YeelightDevices", yeelight_settings);
