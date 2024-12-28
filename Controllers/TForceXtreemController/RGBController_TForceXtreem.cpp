@@ -28,12 +28,6 @@ RGBController_TForceXtreem::RGBController_TForceXtreem(TForceXtreemController * 
 {
     controller  = controller_ptr;
 
-    /*---------------------------------------------------------*\
-    | Determine name and type (DRAM or Motherboard) by checking |
-    | the ENE controller's version string                       |
-    \*---------------------------------------------------------*/
-    version     = controller->GetDeviceName();
-
     type    = DEVICE_TYPE_DRAM;
     name    = "T-Force Xtreem RGB";
     vendor  = "TeamGroup";
@@ -51,7 +45,7 @@ RGBController_TForceXtreem::RGBController_TForceXtreem(TForceXtreemController * 
     mode Off;
     Off.name                    = "Off";
     Off.value                   = XTREEM_MODE_OFF;
-    Off.flags                   = save_flag;
+    Off.flags                   = 0;
     Off.color_mode              = MODE_COLORS_NONE;
     modes.push_back(Off);
 
@@ -149,7 +143,7 @@ int RGBController_TForceXtreem::GetDeviceMode()
     return(active_mode);
 }
 
-void RGBController_ENESMBus::DeviceUpdateLEDs()
+void RGBController_TForceXtreem::DeviceUpdateLEDs()
 {
     if(GetMode() == 0)
     {
@@ -162,7 +156,7 @@ void RGBController_ENESMBus::DeviceUpdateLEDs()
 
 }
 
-void RGBController_ENESMBus::UpdateZoneLEDs(int zone)
+void RGBController_TForceXtreem::UpdateZoneLEDs(int zone)
 {
     for(std::size_t led_idx = 0; led_idx < zones[zone].leds_count; led_idx++)
     {
@@ -183,7 +177,7 @@ void RGBController_ENESMBus::UpdateZoneLEDs(int zone)
     }
 }
 
-void RGBController_ENESMBus::UpdateSingleLED(int led)
+void RGBController_TForceXtreem::UpdateSingleLED(int led)
 {
     RGBColor color    = colors[led];
     unsigned char red = RGBGetRValue(color);
@@ -200,121 +194,42 @@ void RGBController_ENESMBus::UpdateSingleLED(int led)
     }
 }
 
-void RGBController_ENESMBus::SetupZones()
+void RGBController_TForceXtreem::SetupZones()
 {
     /*---------------------------------------------------------*\
-    | Search through all LEDs and create zones for each channel |
-    | type                                                      |
+    | Set up zone                                               |
     \*---------------------------------------------------------*/
-    for(unsigned int cfg_zone_idx = 0; cfg_zone_idx < ENE_NUM_ZONES; cfg_zone_idx++)
-    {
-        /*---------------------------------------------------------*\
-        | Get the number of LEDs in the zone                        |
-        \*---------------------------------------------------------*/
-        unsigned int leds_in_zone = controller->GetLEDCount(cfg_zone_idx);
-
-        if(leds_in_zone > 0)
-        {
-            /*---------------------------------------------------------*\
-            | Search through existing zones to make sure we don't       |
-            | create a duplicate zone                                   |
-            \*---------------------------------------------------------*/
-            bool matched                    = false;
-            std::size_t existing_zone_idx   = 0;
-
-            for(existing_zone_idx = 0; existing_zone_idx < zones.size(); existing_zone_idx++)
-            {
-                if(controller->GetChannelName(cfg_zone_idx) == zones[existing_zone_idx].name)
-                {
-                    matched = true;
-                    break;
-                }
-            }
-
-            /*---------------------------------------------------------*\
-            | If zone does not already exist, create it                 |
-            \*---------------------------------------------------------*/
-            if(matched == false)
-            {
-                zone* new_zone = new zone();
-
-                /*---------------------------------------------------------*\
-                | Set zone name to channel name                             |
-                \*---------------------------------------------------------*/
-                new_zone->name = controller->GetChannelName(cfg_zone_idx);
-
-                /*---------------------------------------------------------*\
-                | Set zone LED count to LEDs in zone                        |
-                \*---------------------------------------------------------*/
-                new_zone->leds_count = leds_in_zone;
-
-                /*---------------------------------------------------------*\
-                | Push new zone to zones vector                             |
-                \*---------------------------------------------------------*/
-                zones.push_back(*new_zone);
-            }
-            /*---------------------------------------------------------*\
-            | Otherwise, add the number of LEDs from this zone to the   |
-            | existing one.                                             |
-            \*---------------------------------------------------------*/
-            else
-            {
-                zones[existing_zone_idx].leds_count += leds_in_zone;
-            }
-        }
-    }
+    zone new_zone;
+    new_zone.name           = "DRAM";
+    new_zone.type           = ZONE_TYPE_LINEAR;
+    new_zone.leds_min       = XTREEM_LED_COUNT;
+    new_zone.leds_max       = XTREEM_LED_COUNT;
+    new_zone.leds_count     = XTREEM_LED_COUNT;
+    new_zone.matrix_map     = NULL;
+    zones.push_back(new_zone);
 
     /*---------------------------------------------------------*\
-    | Finish setting up the zones                               |
+    | Set up LEDs                                               |
     \*---------------------------------------------------------*/
-    for(std::size_t zone_idx = 0; zone_idx < zones.size(); zone_idx++)
+    for(std::size_t led_idx = 0; led_idx < zones[0].leds_count; led_idx++)
     {
-        zones[zone_idx].leds_min    = zones[zone_idx].leds_count;
-        zones[zone_idx].leds_max    = zones[zone_idx].leds_count;
-
-        if(zones[zone_idx].leds_count > 1)
-        {
-            zones[zone_idx].type    = ZONE_TYPE_LINEAR;
-        }
-        else
-        {
-            zones[zone_idx].type    = ZONE_TYPE_SINGLE;
-        }
-
-        zones[zone_idx].matrix_map  = NULL;
-    }
-
-    /*---------------------------------------------------------*\
-    | Create LED entries for each zone                          |
-    \*---------------------------------------------------------*/
-    unsigned int led_idx = 0;
-    for(std::size_t zone_idx = 0; zone_idx < zones.size(); zone_idx++)
-    {
-        for(std::size_t zone_led_idx = 0; zone_led_idx < zones[zone_idx].leds_count; zone_led_idx++)
-        {
-            led* new_led = new led();
-
-            new_led->name = zones[zone_idx].name + " LED ";
-            new_led->name.append(std::to_string(zone_led_idx + 1));
-
-            new_led->value = led_idx;
-            led_idx++;
-
-            leds.push_back(*new_led);
-        }
+        led new_led;
+        new_led.name        = "DRAM LED ";
+        new_led.name.append(std::to_string(led_idx));
+        leds.push_back(new_led);
     }
 
     SetupColors();
 }
 
-void RGBController_ENESMBus::ResizeZone(int /*zone*/, int /*new_size*/)
+void RGBController_TForceXtreem::ResizeZone(int /*zone*/, int /*new_size*/)
 {
     /*---------------------------------------------------------*\
     | This device does not support resizing zones               |
     \*---------------------------------------------------------*/
 }
 
-void RGBController_ENESMBus::DeviceUpdateMode()
+void RGBController_TForceXtreem::DeviceUpdateMode()
 {
     if (modes[active_mode].value == 0xFFFF)
     {

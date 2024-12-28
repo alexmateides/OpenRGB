@@ -52,7 +52,7 @@ static const unsigned char xtreem_ram_addresses[] =
 *                                                                                          *
 \******************************************************************************************/
 
-unsigned char ENERegisterRead(i2c_smbus_interface* bus, ene_dev_id dev, ene_register reg)
+static unsigned char ENERegisterRead(i2c_smbus_interface* bus, ene_dev_id dev, ene_register reg)
 {
     //Write ENE register
     bus->i2c_smbus_write_word_data(dev, 0x00, ((reg << 8) & 0xFF00) | ((reg >> 8) & 0x00FF));
@@ -71,7 +71,7 @@ unsigned char ENERegisterRead(i2c_smbus_interface* bus, ene_dev_id dev, ene_regi
 *                                                                                          *
 \******************************************************************************************/
 
-void ENERegisterWrite(i2c_smbus_interface* bus, ene_dev_id dev, ene_register reg, unsigned char val)
+static void ENERegisterWrite(i2c_smbus_interface* bus, ene_dev_id dev, ene_register reg, unsigned char val)
 {
     //Write ENE register
     bus->i2c_smbus_write_word_data(dev, 0x00, ((reg << 8) & 0xFF00) | ((reg >> 8) & 0x00FF));
@@ -113,15 +113,16 @@ bool TestForTForceXtreemController(i2c_smbus_interface* bus, unsigned char addre
 
         LOG_DEBUG("[%s] Detected an I2C device at address %02X, testing register range", DETECTOR_NAME, address);
 
-        for (int i = 0xA0; i < 0xB0; i++)
+        for (int i = 0x90; i < 0xA0; i++)
         {
             res = bus->i2c_smbus_read_byte_data(address, i);
 
-            if (res != (i - 0xA0))
+            if (res != (i - 0x90))
             {
                 LOG_VERBOSE("[%s] Detection failed testing register %02X.  Expected %02X, got %02X.", DETECTOR_NAME, i, (i - 0xA0), res);
 
                 pass = false;
+                break;
             }
         }
     }
@@ -141,30 +142,31 @@ bool TestForTForceXtreemController(i2c_smbus_interface* bus, unsigned char addre
 *                                                                                          *
 \******************************************************************************************/
 
-void DetectTForceXTreemControllers(i2c_smbus_interface* bus, std::vector<SPDWrapper*> &slots)
+void DetectTForceXtreemControllers(i2c_smbus_interface* bus, std::vector<SPDWrapper*> &slots)
 {
-    int address_list_idx = -1;
 
     LOG_DEBUG("[%s] Remapping ENE SMBus RAM modules on 0x77", DETECTOR_NAME);
 
     for(SPDWrapper *slot : slots)
     {
-        int res = bus->i2c_smbus_write_quick(0x77, I2C_SMBUS_WRITE);
+        int address_list_idx = slot->index();
+        int res;
 
-        if (res < 0)
+        /*-------------------------------------------------*\
+        | Full test to avoid conflicts with other ENE DRAMs |
+        \*-------------------------------------------------*/
+        if (!TestForTForceXtreemController(bus, 0x77))
         {
-            LOG_DEBUG("[ENE SMBus DRAM] No device detected at 0x77, aborting remap");
+            LOG_DEBUG("[%s] No device detected at 0x77, aborting remap", DETECTOR_NAME);
 
             break;
         }
 
         do
         {
-            address_list_idx++;
-
             if(address_list_idx < XTREEM_RAM_ADDRESS_COUNT)
             {
-                LOG_DEBUG("[ENE SMBus DRAM] Testing address %02X to see if there is a device there", xtreem_ram_addresses[address_list_idx]);
+                LOG_DEBUG("[%s] Testing address %02X to see if there is a device there", DETECTOR_NAME, xtreem_ram_addresses[address_list_idx]);
 
                 res = bus->i2c_smbus_write_quick(xtreem_ram_addresses[address_list_idx], I2C_SMBUS_WRITE);
             }
@@ -172,19 +174,20 @@ void DetectTForceXTreemControllers(i2c_smbus_interface* bus, std::vector<SPDWrap
             {
                 break;
             }
+            address_list_idx++;
         } while (res >= 0);
 
         if(address_list_idx < XTREEM_RAM_ADDRESS_COUNT)
         {
-            LOG_DEBUG("[ENE SMBus DRAM] Remapping slot %d to address %02X", slot, xtreem_ram_addresses[address_list_idx]);
+            LOG_DEBUG("[%s] Remapping slot %d to address %02X", DETECTOR_NAME, slot, xtreem_ram_addresses[address_list_idx]);
 
-            ENERegisterWrite(bus, 0x77, XTREEM_REG_SLOT_INDEX, slot);
+            ENERegisterWrite(bus, 0x77, XTREEM_REG_SLOT_INDEX, slot->index());
             ENERegisterWrite(bus, 0x77, XTREEM_REG_I2C_ADDRESS, (xtreem_ram_addresses[address_list_idx] << 1));
         }
     }
 
     // Add ENE controllers at their remapped addresses
-    for (address_list_idx = 0; address_list_idx < XTREEM_RAM_ADDRESS_COUNT; address_list_idx++)
+    for (unsigned int address_list_idx = 0; address_list_idx < XTREEM_RAM_ADDRESS_COUNT; address_list_idx++)
     {
         if (TestForTForceXtreemController(bus, xtreem_ram_addresses[address_list_idx]))
         {

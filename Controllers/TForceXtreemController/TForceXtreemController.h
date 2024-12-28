@@ -13,6 +13,7 @@
 
 #include <string>
 #include "RGBController.h"
+#include "i2c_smbus.h"
 
 #define XTREEM_APPLY_VAL                0x01        /* Value for Apply Changes Register     */
 #define XTREEM_LED_COUNT                15
