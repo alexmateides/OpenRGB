@@ -1,0 +1,86 @@
+/*---------------------------------------------------------*\
+| TForceXtreemController.h                                  |
+|                                                           |
+|   Driver for T-Force Xtreem DRAM                          |
+|                                                           |
+|   Milan Cermak (krysmanta)                    28 Dec 2024 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
+
+#pragma once
+
+#include <string>
+#include "RGBController.h"
+
+#define XTREEM_APPLY_VAL                0x01        /* Value for Apply Changes Register     */
+#define XTREEM_LED_COUNT                15
+
+typedef unsigned short	ene_register;
+typedef unsigned char	ene_dev_id;
+
+enum
+{
+    XTREEM_REG_DIRECT                   = 0xE020,   /* "Direct Access" Selection Register   */
+    XTREEM_REG_MODE                     = 0xE021,   /* Mode Selection Register              */
+    XTREEM_REG_SPEED                    = 0xE022,   /* Speed Control Register               */
+    XTREEM_REG_DIRECTION                = 0xE023,   /* Direction Control Register           */
+    XTREEM_REG_APPLY                    = 0xE02F,   /* Apply Changes Register               */
+    XTREEM_REG_SLOT_INDEX               = 0xE0F8,   /* Slot Index Register (RAM only)       */
+    XTREEM_REG_I2C_ADDRESS              = 0xE0F9,   /* I2C Address Register (RAM only)      */
+    XTREEM_REG_COLORS_DIRECT            = 0xE300,   /* Colors for Direct Mode 45 bytes      */
+    XTREEM_REG_COLORS_EFFECT            = 0xE500,   /* Colors for Internal Effects 45 bytes */
+};
+
+enum
+{
+    XTREEM_MODE_OFF                     = 0,        /* OFF mode                             */
+    XTREEM_MODE_STATIC                  = 1,        /* Static color mode                    */
+    XTREEM_NUMBER_MODES                             /* Number of Aura modes                 */
+};
+
+enum
+{
+    XTREEM_SPEED_SLOWEST                = 0x04,     /* Slowest effect speed                 */
+    XTREEM_SPEED_SLOW                   = 0x03,     /* Slow effect speed                    */
+    XTREEM_SPEED_NORMAL                 = 0x02,     /* Normal effect speed                  */
+    XTREEM_SPEED_FAST                   = 0x01,     /* Fast effect speed                    */
+    XTREEM_SPEED_FASTEST                = 0x00,     /* Fastest effect speed                 */
+};
+
+enum
+{
+    XTREEM_DIRECTION_FORWARD            = 0x0,      /* Forward effect direction             */
+    XTREEM_DIRECTION_REVERSE            = 0x1,      /* Reverse effect direction             */
+};
+
+class TForceXtreemController
+{
+public:
+    TForceXtreemController(i2c_smbus_interface *bus, ene_dev_id dev);
+    ~TForceXtreemController();
+
+    std::string   GetDeviceLocation();
+    unsigned int  GetLEDCount(unsigned int cfg_zone);
+    unsigned char GetLEDRed(unsigned int led);
+    unsigned char GetLEDGreen(unsigned int led);
+    unsigned char GetLEDBlue(unsigned int led);
+    unsigned char GetLEDRedEffect(unsigned int led);
+    unsigned char GetLEDGreenEffect(unsigned int led);
+    unsigned char GetLEDBlueEffect(unsigned int led);
+    void          SetAllColorsDirect(RGBColor* colors);
+    void          SetAllColorsEffect(RGBColor* colors);
+    void          SetDirect(unsigned char direct);
+    void          SetLEDColorDirect(unsigned int led, unsigned char red, unsigned char green, unsigned char blue);
+    void          SetLEDColorEffect(unsigned int led, unsigned char red, unsigned char green, unsigned char blue);
+    void          SetMode(unsigned char mode, unsigned char speed, unsigned char direction);
+
+    unsigned char ENERegisterRead(ene_register reg);
+    void          ENERegisterWrite(ene_register reg, unsigned char val);
+    void          ENERegisterWriteBlock(ene_register reg, unsigned char * data, unsigned char sz);
+
+private:
+    i2c_smbus_interface *   bus;
+    ene_dev_id              dev;
+};
