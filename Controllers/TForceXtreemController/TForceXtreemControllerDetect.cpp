@@ -28,7 +28,7 @@ using namespace std::chrono_literals;
 /*----------------------------------------------------------------------*\
 | This list contains the available SMBus addresses for mapping ENE RAM   |
 \*----------------------------------------------------------------------*/
-#define XTREEM_RAM_ADDRESS_COUNT  8
+#define XTREEM_RAM_ADDRESS_COUNT  12
 
 static const unsigned char xtreem_ram_addresses[] =
 {
@@ -39,7 +39,11 @@ static const unsigned char xtreem_ram_addresses[] =
     0x74,
     0x75,
     0x76,
-    0x78
+    0x78,
+    0x39,
+    0x3a,
+    0x3c,
+    0x3d
 };
 
 /******************************************************************************************\
@@ -149,7 +153,7 @@ void DetectTForceXtreemControllers(i2c_smbus_interface* bus, std::vector<SPDWrap
 
     for(SPDWrapper *slot : slots)
     {
-        int address_list_idx = slot->index();
+        int address_list_idx = slot->index() - 1;
         int res;
 
         /*-------------------------------------------------*\
@@ -164,6 +168,8 @@ void DetectTForceXtreemControllers(i2c_smbus_interface* bus, std::vector<SPDWrap
 
         do
         {
+            address_list_idx++;
+
             if(address_list_idx < XTREEM_RAM_ADDRESS_COUNT)
             {
                 LOG_DEBUG("[%s] Testing address %02X to see if there is a device there", DETECTOR_NAME, xtreem_ram_addresses[address_list_idx]);
@@ -174,7 +180,6 @@ void DetectTForceXtreemControllers(i2c_smbus_interface* bus, std::vector<SPDWrap
             {
                 break;
             }
-            address_list_idx++;
         } while (res >= 0);
 
         if(address_list_idx < XTREEM_RAM_ADDRESS_COUNT)

@@ -30,8 +30,8 @@ enum
     XTREEM_REG_APPLY                    = 0xE02F,   /* Apply Changes Register               */
     XTREEM_REG_SLOT_INDEX               = 0xE0F8,   /* Slot Index Register (RAM only)       */
     XTREEM_REG_I2C_ADDRESS              = 0xE0F9,   /* I2C Address Register (RAM only)      */
-    XTREEM_REG_COLORS_DIRECT            = 0xE300,   /* Colors for Direct Mode 45 bytes      */
-    XTREEM_REG_COLORS_EFFECT            = 0xE500,   /* Colors for Internal Effects 45 bytes */
+    XTREEM_REG_COLORS_DIRECT            = 0xE100,   /* Colors for Direct Mode 45 bytes      */
+    XTREEM_REG_COLORS_EFFECT            = 0xE300,   /* Colors for Internal Effects 45 bytes */
 };
 
 enum
