@@ -7,8 +7,8 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#ifndef MSIMYSTICLIGHT1565CONTROLLER_H
-#define MSIMYSTICLIGHT1565CONTROLLER_H
+#ifndef MSIMYSTICLIGHTKBCONTROLLER_H
+#define MSIMYSTICLIGHTKBCONTROLLER_H
 
 #include "MSIMysticLightCommon.h"
 

@@ -7,12 +7,12 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#ifndef RGBCONTROLLER_MSIMYSTICLIGHT1565_H
-#define RGBCONTROLLER_MSIMYSTICLIGHT1565_H
+#ifndef RGBCONTROLLER_MSIMYSTICLIGHTKB_H
+#define RGBCONTROLLER_MSIMYSTICLIGHTKB_H
 
 
 #include "RGBController.h"
-#include "MSIMysticLight1565Controller.h"
+#include "MSIMysticLightKBController.h"
 
 class RGBController_MSIMysticLight1565 : public RGBController
 {

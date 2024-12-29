@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| RGBController_MSIMysticLight1565.cpp                      |
+| RGBController_MSIMysticLightKB.cpp                      |
 |                                                           |
 |   Driver for MSI Mystic Light MS-1565 keyboard leds       |
 |                                                           |
@@ -7,8 +7,8 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include "RGBController_MSIMysticLight1565.h"
-#include "MSIMysticLight1565Controller.h"
+#include "RGBController_MSIMysticLightKB.h"
+#include "MSIMysticLightKBController.h"
 #include "MSIMysticLightCommon.h"
 #include "RGBController.h"
 
