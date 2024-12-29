@@ -18,6 +18,9 @@
     @name MSI MS-1565 Mystic Light Keyboard (64 Byte)
     @category Keyboard
     @type USB
+    @save :robot:
+    @direct :white_check_mark:
+    @effects :white_check_mark:
     @detectors DetectMSIMysticLight1565Controller
     @comment
 \*-------------------------------------------------------------------*/
