@@ -56,6 +56,26 @@ RGBController_TForceXtreem::RGBController_TForceXtreem(TForceXtreemController * 
     Static.color_mode           = MODE_COLORS_PER_LED;
     modes.push_back(Static);
 
+    mode Breathing;
+    Breathing.name              = "Breathing";
+    Breathing.value             = XTREEM_MODE_BREATHING;
+    Breathing.flags             = MODE_FLAG_HAS_RANDOM_COLOR | MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_SPEED;
+    Breathing.color_mode        = MODE_COLORS_PER_LED;
+    Breathing.speed_min         = XTREEM_SPEED_SLOWEST;
+    Breathing.speed_max         = XTREEM_SPEED_FASTEST;
+    Breathing.speed             = XTREEM_SPEED_NORMAL;
+    modes.push_back(Breathing);
+
+    mode Flashing;
+    Flashing.name               = "Flashing";
+    Flashing.value              = XTREEM_MODE_FLASHING;
+    Flashing.flags              = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_SPEED;
+    Flashing.color_mode         = MODE_COLORS_PER_LED;
+    Flashing.speed_min          = XTREEM_SPEED_SLOWEST;
+    Flashing.speed_max          = XTREEM_SPEED_FASTEST;
+    Flashing.speed              = XTREEM_SPEED_NORMAL;
+    modes.push_back(Flashing);
+
     SetupZones();
 
     /*-------------------------------------------------*\

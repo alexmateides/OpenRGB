@@ -48,25 +48,6 @@ static const unsigned char xtreem_ram_addresses[] =
 
 /******************************************************************************************\
 *                                                                                          *
-*   ENERegisterRead                                                                        *
-*                                                                                          *
-*       A standalone version of the ENESMBusController::ENERegisterRead function for       *
-*       access to ENE devices without instancing the ENESMBusController class or reading   *
-*       the config table from the device.                                                  *
-*                                                                                          *
-\******************************************************************************************/
-
-static unsigned char ENERegisterRead(i2c_smbus_interface* bus, ene_dev_id dev, ene_register reg)
-{
-    //Write ENE register
-    bus->i2c_smbus_write_word_data(dev, 0x00, ((reg << 8) & 0xFF00) | ((reg >> 8) & 0x00FF));
-
-    //Read ENE value
-    return(bus->i2c_smbus_read_byte_data(dev, 0x81));
-}
-
-/******************************************************************************************\
-*                                                                                          *
 *   ENERegisterWrite                                                                       *
 *                                                                                          *
 *       A standalone version of the ENESMBusController::ENERegisterWrite function for      *

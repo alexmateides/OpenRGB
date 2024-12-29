@@ -35,7 +35,7 @@ std::string TForceXtreemController::GetDeviceLocation()
     return(return_string);
 }
 
-unsigned int TForceXtreemController::GetLEDCount(unsigned int cfg_zone)
+unsigned int TForceXtreemController::GetLEDCount()
 {
     return(XTREEM_LED_COUNT);
 }

@@ -38,6 +38,8 @@ enum
 {
     XTREEM_MODE_OFF                     = 0,        /* OFF mode                             */
     XTREEM_MODE_STATIC                  = 1,        /* Static color mode                    */
+    XTREEM_MODE_BREATHING               = 2,        /* Breathing effect mode                */
+    XTREEM_MODE_FLASHING                = 3,        /* Flashing effect mode                 */
     XTREEM_NUMBER_MODES                             /* Number of Aura modes                 */
 };
 
@@ -63,7 +65,7 @@ public:
     ~TForceXtreemController();
 
     std::string   GetDeviceLocation();
-    unsigned int  GetLEDCount(unsigned int cfg_zone);
+    unsigned int  GetLEDCount();
     unsigned char GetLEDRed(unsigned int led);
     unsigned char GetLEDGreen(unsigned int led);
     unsigned char GetLEDBlue(unsigned int led);
