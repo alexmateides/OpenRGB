@@ -40,34 +40,40 @@ unsigned int TForceXtreemController::GetLEDCount(unsigned int cfg_zone)
     return(XTREEM_LED_COUNT);
 }
 
+/*---------------------------------------------------*\
+| LEDs are in a single strip that is folded in half.  |
+| That makes the LED order: 0-14-1-13-2-...-7-9-8     |
+\*---------------------------------------------------*/
+#define XTREEM_LED_OFFSET(x) ((((x) & 0x01) > 0) ? XTREEM_LED_COUNT - 1 - ((x) >> 1) : ((x) >> 1))
+
 unsigned char TForceXtreemController::GetLEDRed(unsigned int led)
 {
-    return(ENERegisterRead(XTREEM_REG_COLORS_DIRECT + ( 3 * led )));
+    return(ENERegisterRead(XTREEM_REG_COLORS_DIRECT + ( 3 * XTREEM_LED_OFFSET(led) )));
 }
 
 unsigned char TForceXtreemController::GetLEDGreen(unsigned int led)
 {
-    return(ENERegisterRead(XTREEM_REG_COLORS_DIRECT + ( 3 * led ) + 2));
+    return(ENERegisterRead(XTREEM_REG_COLORS_DIRECT + ( 3 * XTREEM_LED_OFFSET(led) ) + 2));
 }
 
 unsigned char TForceXtreemController::GetLEDBlue(unsigned int led)
 {
-    return(ENERegisterRead(XTREEM_REG_COLORS_DIRECT + ( 3 * led ) + 1));
+    return(ENERegisterRead(XTREEM_REG_COLORS_DIRECT + ( 3 * XTREEM_LED_OFFSET(led) ) + 1));
 }
 
 unsigned char TForceXtreemController::GetLEDRedEffect(unsigned int led)
 {
-    return(ENERegisterRead(XTREEM_REG_COLORS_EFFECT + ( 3 * led )));
+    return(ENERegisterRead(XTREEM_REG_COLORS_EFFECT + ( 3 * XTREEM_LED_OFFSET(led) )));
 }
 
 unsigned char TForceXtreemController::GetLEDGreenEffect(unsigned int led)
 {
-    return(ENERegisterRead(XTREEM_REG_COLORS_EFFECT + ( 3 * led ) + 2));
+    return(ENERegisterRead(XTREEM_REG_COLORS_EFFECT + ( 3 * XTREEM_LED_OFFSET(led) ) + 2));
 }
 
 unsigned char TForceXtreemController::GetLEDBlueEffect(unsigned int led)
 {
-    return(ENERegisterRead(XTREEM_REG_COLORS_EFFECT + ( 3 * led ) + 1));
+    return(ENERegisterRead(XTREEM_REG_COLORS_EFFECT + ( 3 * XTREEM_LED_OFFSET(led) ) + 1));
 }
 
 void TForceXtreemController::SetAllColorsDirect(RGBColor* colors)
@@ -75,11 +81,12 @@ void TForceXtreemController::SetAllColorsDirect(RGBColor* colors)
     unsigned char* color_buf   = new unsigned char[XTREEM_LED_COUNT * 3];
     unsigned int   bytes_sent  = 0;
 
-    for(unsigned int i = 0; i < (XTREEM_LED_COUNT * 3); i += 3)
+    for(unsigned int i = 0; i < XTREEM_LED_COUNT; i++)
     {
-        color_buf[i + 0] = RGBGetRValue(colors[i / 3]);
-        color_buf[i + 1] = RGBGetBValue(colors[i / 3]);
-        color_buf[i + 2] = RGBGetGValue(colors[i / 3]);
+        unsigned int offset = 3 * XTREEM_LED_OFFSET(i);
+        color_buf[offset + 0] = RGBGetRValue(colors[i]);
+        color_buf[offset + 1] = RGBGetBValue(colors[i]);
+        color_buf[offset + 2] = RGBGetGValue(colors[i]);
     }
 
     while(bytes_sent < (XTREEM_LED_COUNT * 3))
@@ -97,11 +104,12 @@ void TForceXtreemController::SetAllColorsEffect(RGBColor* colors)
     unsigned char* color_buf   = new unsigned char[XTREEM_LED_COUNT * 3];
     unsigned int   bytes_sent  = 0;
 
-    for(unsigned int i = 0; i < (XTREEM_LED_COUNT * 3); i += 3)
+    for(unsigned int i = 0; i < XTREEM_LED_COUNT; i++)
     {
-        color_buf[i + 0] = RGBGetRValue(colors[i / 3]);
-        color_buf[i + 1] = RGBGetBValue(colors[i / 3]);
-        color_buf[i + 2] = RGBGetGValue(colors[i / 3]);
+        unsigned int offset = 3 * XTREEM_LED_OFFSET(i);
+        color_buf[offset + 0] = RGBGetRValue(colors[i]);
+        color_buf[offset + 1] = RGBGetBValue(colors[i]);
+        color_buf[offset + 2] = RGBGetGValue(colors[i]);
     }
 
     while(bytes_sent < (XTREEM_LED_COUNT * 3))
@@ -127,14 +135,14 @@ void TForceXtreemController::SetLEDColorDirect(unsigned int led, unsigned char r
 {
     unsigned char colors[3] = { red, blue, green };
 
-    ENERegisterWriteBlock(XTREEM_REG_COLORS_DIRECT + ( 3 * led ), colors, 3);
+    ENERegisterWriteBlock(XTREEM_REG_COLORS_DIRECT + ( 3 * XTREEM_LED_OFFSET(led) ), colors, 3);
 }
 
 void TForceXtreemController::SetLEDColorEffect(unsigned int led, unsigned char red, unsigned char green, unsigned char blue)
 {
     unsigned char colors[3] = { red, blue, green };
 
-    ENERegisterWriteBlock(XTREEM_REG_COLORS_EFFECT + (3 * led), colors, 3);
+    ENERegisterWriteBlock(XTREEM_REG_COLORS_EFFECT + (3 * XTREEM_LED_OFFSET(led)), colors, 3);
 
     ENERegisterWrite(XTREEM_REG_APPLY, XTREEM_APPLY_VAL);
 }

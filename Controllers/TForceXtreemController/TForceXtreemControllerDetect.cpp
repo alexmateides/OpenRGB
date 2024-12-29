@@ -121,9 +121,9 @@ bool TestForTForceXtreemController(i2c_smbus_interface* bus, unsigned char addre
         {
             res = bus->i2c_smbus_read_byte_data(address, i);
 
-            if (res != (i - 0x90))
+            if (res != (i - 0x80))
             {
-                LOG_VERBOSE("[%s] Detection failed testing register %02X.  Expected %02X, got %02X.", DETECTOR_NAME, i, (i - 0xA0), res);
+                LOG_VERBOSE("[%s] Detection failed testing register %02X.  Expected %02X, got %02X.", DETECTOR_NAME, i, (i - 0x80), res);
 
                 pass = false;
                 break;
