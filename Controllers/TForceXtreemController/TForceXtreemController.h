@@ -36,10 +36,21 @@ enum
 
 enum
 {
-    XTREEM_MODE_OFF                     = 0,        /* OFF mode                             */
-    XTREEM_MODE_STATIC                  = 1,        /* Static color mode                    */
-    XTREEM_MODE_BREATHING               = 2,        /* Breathing effect mode                */
-    XTREEM_MODE_FLASHING                = 3,        /* Flashing effect mode                 */
+    XTREEM_MODE_OFF                       = 0,      /* OFF mode                             */
+    XTREEM_MODE_STATIC                    = 1,      /* Static color mode                    */
+    XTREEM_MODE_BREATHING                 = 2,      /* Breathing effect mode                */
+    XTREEM_MODE_FLASHING                  = 3,      /* Flashing effect mode                 */
+    XTREEM_MODE_SPECTRUM_CYCLE            = 4,      /* Spectrum Cycle mode                  */
+    XTREEM_MODE_RAINBOW                   = 5,      /* Rainbow effect mode                  */
+    XTREEM_MODE_SPECTRUM_CYCLE_BREATHING  = 6,      /* Rainbow Breathing effect mode        */
+    XTREEM_MODE_CHASE_FADE                = 7,      /* Chase with Fade effect mode          */
+    XTREEM_MODE_SPECTRUM_CYCLE_CHASE_FADE = 8,      /* Chase with Fade, Rainbow effect mode */
+    XTREEM_MODE_CHASE                     = 9,      /* Chase effect mode                    */
+    XTREEM_MODE_SPECTRUM_CYCLE_CHASE      = 10,     /* Chase with Rainbow effect mode       */
+    XTREEM_MODE_SPECTRUM_CYCLE_WAVE       = 11,     /* Wave effect mode                     */
+    XTREEM_MODE_CHASE_RAINBOW_PULSE       = 12,     /* Chase with  Rainbow Pulse effect mode*/
+    XTREEM_MODE_RANDOM_FLICKER            = 13,     /* Random flicker effect mode           */
+    XTREEM_MODE_DOUBLE_FADE               = 14,     /* Rainbow fade to dual color           */
     XTREEM_NUMBER_MODES                             /* Number of Aura modes                 */
 };
 

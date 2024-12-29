@@ -76,6 +76,59 @@ RGBController_TForceXtreem::RGBController_TForceXtreem(TForceXtreemController * 
     Flashing.speed              = XTREEM_SPEED_NORMAL;
     modes.push_back(Flashing);
 
+    mode SpectrumCycle;
+    SpectrumCycle.name          = "Spectrum Cycle";
+    SpectrumCycle.value         = XTREEM_MODE_SPECTRUM_CYCLE;
+    SpectrumCycle.flags         = MODE_FLAG_HAS_SPEED;
+    SpectrumCycle.color_mode    = MODE_COLORS_NONE;
+    SpectrumCycle.speed_min     = XTREEM_SPEED_SLOWEST;
+    SpectrumCycle.speed_max     = XTREEM_SPEED_FASTEST;
+    SpectrumCycle.speed         = XTREEM_SPEED_NORMAL;
+    modes.push_back(SpectrumCycle);
+
+    mode Rainbow;
+    Rainbow.name                = "Rainbow";
+    Rainbow.value               = XTREEM_MODE_RAINBOW;
+    Rainbow.flags               = MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_DIRECTION_LR;
+    Rainbow.color_mode          = MODE_COLORS_NONE;
+    Rainbow.speed_min           = XTREEM_SPEED_SLOWEST;
+    Rainbow.speed_max           = XTREEM_SPEED_FASTEST;
+    Rainbow.speed               = XTREEM_SPEED_NORMAL;
+    Rainbow.direction           = MODE_DIRECTION_LEFT;
+    modes.push_back(Rainbow);
+
+    mode ChaseFade;
+    ChaseFade.name              = "Chase Fade";
+    ChaseFade.value             = XTREEM_MODE_CHASE_FADE;
+    ChaseFade.flags             = MODE_FLAG_HAS_RANDOM_COLOR | MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_DIRECTION_LR;
+    ChaseFade.color_mode        = MODE_COLORS_PER_LED;
+    ChaseFade.speed_min         = XTREEM_SPEED_SLOWEST;
+    ChaseFade.speed_max         = XTREEM_SPEED_FASTEST;
+    ChaseFade.speed             = XTREEM_SPEED_NORMAL;
+    ChaseFade.direction         = MODE_DIRECTION_LEFT;
+    modes.push_back(ChaseFade);
+
+    mode Chase;
+    Chase.name                  = "Chase";
+    Chase.value                 = XTREEM_MODE_CHASE;
+    Chase.flags                 = MODE_FLAG_HAS_RANDOM_COLOR | MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_DIRECTION_LR;
+    Chase.color_mode            = MODE_COLORS_PER_LED;
+    Chase.speed_min             = XTREEM_SPEED_SLOWEST;
+    Chase.speed_max             = XTREEM_SPEED_FASTEST;
+    Chase.speed                 = XTREEM_SPEED_NORMAL;
+    ChaseFade.direction         = MODE_DIRECTION_LEFT;
+    modes.push_back(Chase);
+
+    mode RandomFlicker;
+    RandomFlicker.name          = "Random Flicker";
+    RandomFlicker.value         = XTREEM_MODE_RANDOM_FLICKER;
+    RandomFlicker.flags         = MODE_FLAG_HAS_SPEED;
+    RandomFlicker.color_mode    = MODE_COLORS_NONE;
+    RandomFlicker.speed_min     = XTREEM_SPEED_SLOWEST;
+    RandomFlicker.speed_max     = XTREEM_SPEED_FASTEST;
+    RandomFlicker.speed         = XTREEM_SPEED_NORMAL;
+    modes.push_back(RandomFlicker);
+
     SetupZones();
 
     /*-------------------------------------------------*\
@@ -109,7 +162,26 @@ int RGBController_TForceXtreem::GetDeviceMode()
     switch(dev_mode)
     {
         case XTREEM_MODE_OFF:
+        case XTREEM_MODE_RAINBOW:
+        case XTREEM_MODE_SPECTRUM_CYCLE:
+        case XTREEM_MODE_RANDOM_FLICKER:
+        case XTREEM_MODE_DOUBLE_FADE:
             color_mode = MODE_COLORS_NONE;
+            break;
+
+        case XTREEM_MODE_SPECTRUM_CYCLE_CHASE:
+            dev_mode   = XTREEM_MODE_CHASE;
+            color_mode = MODE_COLORS_RANDOM;
+            break;
+
+        case XTREEM_MODE_SPECTRUM_CYCLE_BREATHING:
+            dev_mode   = XTREEM_MODE_BREATHING;
+            color_mode = MODE_COLORS_RANDOM;
+            break;
+
+        case XTREEM_MODE_SPECTRUM_CYCLE_CHASE_FADE:
+            dev_mode   = XTREEM_MODE_CHASE_FADE;
+            color_mode = MODE_COLORS_RANDOM;
             break;
     }
 
@@ -127,7 +199,14 @@ int RGBController_TForceXtreem::GetDeviceMode()
 
             if(modes[mode].flags & MODE_FLAG_HAS_DIRECTION_LR)
             {
-                modes[mode].direction   = direction;
+                if(direction == XTREEM_DIRECTION_FORWARD)
+                {
+                    modes[mode].direction   = MODE_DIRECTION_RIGHT;
+                }
+                else
+                {
+                    modes[mode].direction   = MODE_DIRECTION_LEFT;
+                }
             }
 
             break;
@@ -261,6 +340,22 @@ void RGBController_TForceXtreem::DeviceUpdateMode()
         int new_speed       = 0;
         int new_direction   = 0;
 
+        if(modes[active_mode].color_mode == MODE_COLORS_RANDOM)
+        {
+            switch(new_mode)
+            {
+            case XTREEM_MODE_CHASE:
+                new_mode = XTREEM_MODE_SPECTRUM_CYCLE_CHASE;
+                break;
+            case XTREEM_MODE_BREATHING:
+                new_mode = XTREEM_MODE_SPECTRUM_CYCLE_BREATHING;
+                break;
+            case XTREEM_MODE_CHASE_FADE:
+                new_mode = XTREEM_MODE_SPECTRUM_CYCLE_CHASE_FADE;
+                break;
+            }
+        }
+
         if(modes[active_mode].flags & MODE_FLAG_HAS_SPEED)
         {
             new_speed = modes[active_mode].speed;
@@ -271,11 +366,11 @@ void RGBController_TForceXtreem::DeviceUpdateMode()
             switch(modes[active_mode].direction)
             {
                 case MODE_DIRECTION_LEFT:
-                    new_direction = XTREEM_DIRECTION_FORWARD;
+                    new_direction = XTREEM_DIRECTION_REVERSE;
                     break;
 
                 case MODE_DIRECTION_RIGHT:
-                    new_direction = XTREEM_DIRECTION_REVERSE;
+                    new_direction = XTREEM_DIRECTION_FORWARD;
                     break;
             }
         }
