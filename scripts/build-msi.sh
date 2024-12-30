@@ -4,6 +4,8 @@ GITPARAM="?inline=false"
 WEBSITE="www.openrgb.org"
 ICONFILE="qt/OpenRGB.ico"
 LICENSEFILE="scripts/License.rtf"
+BANNERIMAGE="scripts/banner.bmp"
+DIALOGBACKGROUND="scripts/dialog_background.bmp"
 ZIP="/jobs/artifacts/master/download?job=Windows+64"
 
 PRODUCTID=$(uuidgen -n @url -N ${WEBSITE} --sha1 | awk '{ print toupper($0) }')
@@ -37,6 +39,14 @@ ICONID=$(basename "$ICONFILE")
 LICENSEID=$(basename "$LICENSEFILE")
 #echo -e "\nGetting ${PRODUCTNAME}'s icon from repo:\t"$LICENSEID
 #wget -O ${LICENSEID} "${GITURL}${LICENSEFILE}${GITPARAM}"
+
+BANNERID=$(basename "$BANNERIMAGE")
+#echo -e "\nGetting ${PRODUCTNAME}'s icon from repo:\t"$BANNERID
+#wget -O ${BANNERID} "${GITURL}${BANNERIMAGE}${GITPARAM}"
+
+DIALOGBAKROUNDID=$(basename "$DIALOGBACKGROUND")
+#echo -e "\nGetting ${PRODUCTNAME}'s icon from repo:\t"$DIALOGBAKROUNDID
+#wget -O ${DIALOGBAKROUNDID} "${GITURL}${DIALOGBACKGROUND}${GITPARAM}"
 
 #echo -e "\nProcessing latest Windows 64 package from " $GITURL
 #ZIPFILE=${PRODUCTNAME,,}".zip";
@@ -90,7 +100,7 @@ XML_ACTION_FIRSTRUN="\t<CustomAction Id='LaunchOpenRGB' FileKey='${EXE_ID}' ExeC
 XML_ICON="\t<Icon Id='OpenRGBIcon' SourceFile='${ICONFILE}'/>\n"
 XML_PROPERTY="\t<Property Id='ARPPRODUCTICON' Value='OpenRGBIcon'/>\n"
 XML_ACTIONS_EXECUTE="\t<InstallExecuteSequence>\n\t\t<Custom Action='LaunchOpenRGBAdmin' After='InstallFiles'>NOT Installed</Custom>\n\t\t<Custom Action='LaunchOpenRGB' After='InstallFinalize'>NOT Installed</Custom>\n\t</InstallExecuteSequence>\n"
-XML_WIX_UI="\t<UIRef Id='WixUI_Minimal'/>\n\t<UIRef Id='WixUI_ErrorProgressText'/>\n\t<WixVariable Id='WixUILicenseRtf' Value='${LICENSEFILE}'/>\n"
+XML_WIX_UI="\t<UIRef Id='WixUI_Minimal'/>\n\t<UIRef Id='WixUI_ErrorProgressText'/>\n\t<WixVariable Id='WixUILicenseRtf' Value='${LICENSEFILE}'/>\n\t<WixVariable Id='WixUIBannerBmp' Value='${BANNERIMAGE}'/>\n\t<WixVariable Id='WixUIDialogBmp' Value='${DIALOGBACKGROUND}'/>\n"
 XML_METADATA="$XML_PACKAGE $XML_MEDIA $XML_CONDITIONS $XML_ACTION_RUNAS_ADMIN $XML_ACTION_FIRSTRUN $XML_ICON $XML_PROPERTY $XML_ACTIONS_EXECUTE $XML_WIX_UI"
 
 XML_STARTMENU="\t\t<Directory Id='ProgramMenuFolder' Name='Programs'>\n\t\t\t<Component Id='ProgramMenuShortcut' Guid='"$(uuidgen -t | awk '{ print toupper($0) }')"'>\n\t\t\t\t<Shortcut Id='startmenu${PRODUCTNAME}' Directory='ProgramMenuFolder' Name='${PRODUCTNAME}' Target='[#${EXE_ID}]' WorkingDirectory='INSTALLDIR' Advertise='no'/>\n\t\t\t\t<RemoveFolder Id='ProgramMenuShortcut' On='uninstall'/>\n\t\t\t\t<RegistryValue Root='HKCU' Key='Software\[Manufacturer]\[ProductName]' Type='string' Value='' KeyPath='yes'/>\n\t\t\t</Component>\n\t\t</Directory>\n"
