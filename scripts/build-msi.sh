@@ -33,26 +33,9 @@ echo -e "Vendor:\t\t" $VENDOR
 echo -e "Version:\t" $VERSION
 
 ICONID=$(basename "$ICONFILE")
-#echo -e "\n\nGetting ${PRODUCTNAME}'s icon from repo:\t"$ICONID
-#wget -O ${ICONID} "${GITURL}${ICONFILE}${GITPARAM}"
-
 LICENSEID=$(basename "$LICENSEFILE")
-#echo -e "\nGetting ${PRODUCTNAME}'s icon from repo:\t"$LICENSEID
-#wget -O ${LICENSEID} "${GITURL}${LICENSEFILE}${GITPARAM}"
-
 BANNERID=$(basename "$BANNERIMAGE")
-#echo -e "\nGetting ${PRODUCTNAME}'s icon from repo:\t"$BANNERID
-#wget -O ${BANNERID} "${GITURL}${BANNERIMAGE}${GITPARAM}"
-
 DIALOGBAKROUNDID=$(basename "$DIALOGBACKGROUND")
-#echo -e "\nGetting ${PRODUCTNAME}'s icon from repo:\t"$DIALOGBAKROUNDID
-#wget -O ${DIALOGBAKROUNDID} "${GITURL}${DIALOGBACKGROUND}${GITPARAM}"
-
-#echo -e "\nProcessing latest Windows 64 package from " $GITURL
-#ZIPFILE=${PRODUCTNAME,,}".zip";
-#echo -e "Zipfile:\t${ZIPFILE}\nZip:\t\t${ZIP}"
-#wget -O ${ZIPFILE} "${GITURL}${ZIP}"
-#unzip ${ZIPFILE}
 
 #Wix and / or Wine have issues with the mixed upper and lower case letters
 WORKING_PATH="orgb/"
