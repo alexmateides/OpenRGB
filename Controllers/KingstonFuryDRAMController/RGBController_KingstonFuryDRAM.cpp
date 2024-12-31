@@ -38,6 +38,11 @@ const RGBColor default_colors[] =
     @effects :white_check_mark:
     @detectors DetectKingstonFuryDDR4Controllers,DetectKingstonFuryDDR5Controllers
     @comment
+        Verified models:
+        Kingston Fury Beast DDR4
+        Kingston Fury Beast White DDR4
+        Kingston Fury Renegade DDR4
+        Kingston Fury Beast DDR5
 \*-------------------------------------------------------------------*/
 
 RGBController_KingstonFuryDRAM::RGBController_KingstonFuryDRAM(KingstonFuryDRAMController* controller_ptr)

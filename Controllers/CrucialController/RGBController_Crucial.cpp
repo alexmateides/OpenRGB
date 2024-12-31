@@ -20,6 +20,8 @@
     @effects :white_check_mark:
     @detectors DetectCrucialControllers
     @comment
+        Verified models:
+        Crucial Ballistix RGB DDR4
 \*-------------------------------------------------------------------*/
 
 RGBController_Crucial::RGBController_Crucial(CrucialController* controller_ptr)

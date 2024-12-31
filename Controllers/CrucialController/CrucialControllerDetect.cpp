@@ -234,8 +234,3 @@ void DetectCrucialControllers(std::vector<i2c_smbus_interface*> &busses)
 }   /* DetectCrucialControllers() */
 
 REGISTER_I2C_DETECTOR("Crucial Ballistix", DetectCrucialControllers);
-/*-------------------------------------------------------------------------------------------------*\
-| Entries for the list of supported devices                                                         |
-|                                                                                                   |
-| DUMMY_DEVICE_DETECTOR("Crucial Ballistix DDR4", DetectCrucialControllers, 0x0000, 0x0000 )        |
-\*-------------------------------------------------------------------------------------------------*/

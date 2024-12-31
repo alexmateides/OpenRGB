@@ -198,11 +198,3 @@ void DetectKingstonFuryDDR5Controllers(i2c_smbus_interface* bus, std::vector<SPD
 
 REGISTER_I2C_DIMM_DETECTOR("Kingston Fury DDR4 DRAM", DetectKingstonFuryDDR4Controllers, JEDEC_KINGSTON, SPD_DDR4_SDRAM);
 REGISTER_I2C_DIMM_DETECTOR("Kingston Fury DDR5 DRAM", DetectKingstonFuryDDR5Controllers, JEDEC_KINGSTON, SPD_DDR5_SDRAM);
-/*-------------------------------------------------------------------------------------------------------------*\
-| Entries for the list of supported devices                                                                     |
-|                                                                                                               |
-| DUMMY_DEVICE_DETECTOR("Kingston Fury Beast DDR4", DetectKingstonFuryDDR4Controllers, 0x0000, 0x0000 )         |
-| DUMMY_DEVICE_DETECTOR("Kingston Fury Beast White DDR4", DetectKingstonFuryDDR4Controllers, 0x0000, 0x0000 )   |
-| DUMMY_DEVICE_DETECTOR("Kingston Fury Renegade DDR4", DetectKingstonFuryDDR4Controllers, 0x0000, 0x0000 )      |
-| DUMMY_DEVICE_DETECTOR("Kingston Fury Beast DDR5", DetectKingstonFuryDDR5Controllers, 0x0000, 0x0000 )         |
-\*-------------------------------------------------------------------------------------------------------------*/

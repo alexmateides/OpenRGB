@@ -89,8 +89,3 @@ void DetectGigabyteRGBFusion2DRAMControllers(std::vector<i2c_smbus_interface*>& 
 }   /* DetectGigabyteRGBFusion2DRAMControllers() */
 
 REGISTER_I2C_DETECTOR("Gigabyte RGB Fusion 2 DRAM", DetectGigabyteRGBFusion2DRAMControllers);
-/*-----------------------------------------------------------------------------------------------------------*\
-| Entries for the list of supported devices                                                                   |
-|                                                                                                             |
-| DUMMY_DEVICE_DETECTOR("Gigabyte Aorus RGB DDR4", DetectGigabyteRGBFusion2DRAMControllers, 0x0000, 0x0000 )  |
-\*-----------------------------------------------------------------------------------------------------------*/

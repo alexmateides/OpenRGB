@@ -20,6 +20,8 @@
     @effects :white_check_mark:
     @detectors DetectCorsairVengeanceProControllers
     @comment
+        Verified models:
+        Corsair Vengeace RGB PRO DDR 4
 \*-------------------------------------------------------------------*/
 
 RGBController_CorsairVengeancePro::RGBController_CorsairVengeancePro(CorsairVengeanceProController* controller_ptr)

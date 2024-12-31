@@ -20,6 +20,11 @@
     @effects :white_check_mark:
     @detectors DetectHyperXDRAMControllers
     @comment
+        Verified models:
+        Kingston HyperX Fury DDR4
+        Kingston HyperX Predator DDR4
+        Kingston Fury Beast DDR4
+        Kingston Fury Renegade DDR4
 \*-------------------------------------------------------------------*/
 
 RGBController_HyperXDRAM::RGBController_HyperXDRAM(HyperXDRAMController* controller_ptr)

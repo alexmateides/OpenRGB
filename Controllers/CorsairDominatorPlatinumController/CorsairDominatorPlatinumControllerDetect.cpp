@@ -175,10 +175,3 @@ void DetectCorsairDominatorPlatinumControllers(std::vector<i2c_smbus_interface *
 }   /* DetectCorsairDominatorPlatinumControllers() */
 
 REGISTER_I2C_DETECTOR(CORSAIR_DOMINATOR_PLATINUM_NAME, DetectCorsairDominatorPlatinumControllers);
-/*---------------------------------------------------------------------------------------------------------------*\
-| Entries for the list of supported devices                                                                       |
-|                                                                                                                 |
-| DUMMY_DEVICE_DETECTOR("Corsair Vengeance RS DDR4", DetectCorsairDominatorPlatinumControllers, 0x0000, 0x0000 )  |
-| DUMMY_DEVICE_DETECTOR("Corsair Vengeance RT DDR4", DetectCorsairDominatorPlatinumControllers, 0x0000, 0x0000 )  |
-| DUMMY_DEVICE_DETECTOR("Corsair Vengeance RGB DDR5", DetectCorsairDominatorPlatinumControllers, 0x0000, 0x0000 ) |
-\*---------------------------------------------------------------------------------------------------------------*/

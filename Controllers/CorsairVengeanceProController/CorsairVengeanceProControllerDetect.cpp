@@ -105,8 +105,3 @@ void DetectCorsairVengeanceProControllers(std::vector<i2c_smbus_interface*> &bus
 }   /* DetectCorsairVengeanceProControllers() */
 
 REGISTER_I2C_DETECTOR("Corsair Vengeance Pro", DetectCorsairVengeanceProControllers);
-/*----------------------------------------------------------------------------------------------------------*\
-| Entries for the list of supported devices                                                                  |
-|                                                                                                            |
-| DUMMY_DEVICE_DETECTOR("Corsair Vengeance PRO DDR4", DetectCorsairVengeanceProControllers, 0x0000, 0x0000 ) |
-\*----------------------------------------------------------------------------------------------------------*/
