@@ -668,15 +668,21 @@ void OpenRGBDialog2::closeEvent(QCloseEvent *event)
 
 void OpenRGBDialog2::keyPressEvent(QKeyEvent *event)
 {
-    if (event->key() == Qt::Key_F11) {
-        if (isFullScreen()) {
-            showNormal(); // Exit fullscreen
-        } else {
-            showFullScreen(); // Enter fullscreen
+    if(event->key() == Qt::Key_F11)
+    {
+        if(isFullScreen())
+        {
+            showNormal();
         }
-        event->accept(); // Mark event as handled
-    } else {
-        QMainWindow::keyPressEvent(event); // Pass unhandled events to the base class
+        else
+        {
+            showFullScreen();
+        }
+        event->accept();
+    }
+    else
+    {
+        QMainWindow::keyPressEvent(event);
     }
 }
 
