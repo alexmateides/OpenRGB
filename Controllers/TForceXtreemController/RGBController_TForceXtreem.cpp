@@ -22,6 +22,8 @@
     @effects :white_check_mark:
     @detectors DetectTForceXtreemControllers
     @comment
+        Verified models:
+        TeamGroup T-Force Xtreem ARGB DDR4
 \*-------------------------------------------------------------------*/
 
 RGBController_TForceXtreem::RGBController_TForceXtreem(TForceXtreemController * controller_ptr)
@@ -129,6 +131,126 @@ RGBController_TForceXtreem::RGBController_TForceXtreem(TForceXtreemController * 
     RandomFlicker.speed         = XTREEM_SPEED_NORMAL;
     modes.push_back(RandomFlicker);
 
+    mode Unnamed14;
+    Unnamed14.name              = "Unnamed 14";
+    Unnamed14.value             = XTREEM_MODE_UNNAMED_14;
+    Unnamed14.flags             = MODE_FLAG_HAS_SPEED;
+    Unnamed14.color_mode        = MODE_COLORS_NONE;
+    Unnamed14.speed_min         = XTREEM_SPEED_SLOWEST;
+    Unnamed14.speed_max         = XTREEM_SPEED_FASTEST;
+    Unnamed14.speed             = XTREEM_SPEED_NORMAL;
+    modes.push_back(Unnamed14);
+
+    mode Unnamed15;
+    Unnamed15.name              = "Unnamed 15";
+    Unnamed15.value             = XTREEM_MODE_UNNAMED_15;
+    Unnamed15.flags             = MODE_FLAG_HAS_SPEED;
+    Unnamed15.color_mode        = MODE_COLORS_NONE;
+    Unnamed15.speed_min         = XTREEM_SPEED_SLOWEST;
+    Unnamed15.speed_max         = XTREEM_SPEED_FASTEST;
+    Unnamed15.speed             = XTREEM_SPEED_NORMAL;
+    modes.push_back(Unnamed15);
+
+    mode Unnamed16;
+    Unnamed16.name              = "Unnamed 16";
+    Unnamed16.value             = XTREEM_MODE_UNNAMED_16;
+    Unnamed16.flags             = MODE_FLAG_HAS_SPEED;
+    Unnamed16.color_mode        = MODE_COLORS_NONE;
+    Unnamed16.speed_min         = XTREEM_SPEED_SLOWEST;
+    Unnamed16.speed_max         = XTREEM_SPEED_FASTEST;
+    Unnamed16.speed             = XTREEM_SPEED_NORMAL;
+    modes.push_back(Unnamed16);
+
+    mode Unnamed17;
+    Unnamed17.name          = "Unnamed 17";
+    Unnamed17.value         = XTREEM_MODE_UNNAMED_17;
+    Unnamed17.flags         = MODE_FLAG_HAS_SPEED;
+    Unnamed17.color_mode    = MODE_COLORS_NONE;
+    Unnamed17.speed_min     = XTREEM_SPEED_SLOWEST;
+    Unnamed17.speed_max     = XTREEM_SPEED_FASTEST;
+    Unnamed17.speed         = XTREEM_SPEED_NORMAL;
+    modes.push_back(Unnamed17);
+
+    mode Unnamed18;
+    Unnamed18.name          = "Unnamed 18";
+    Unnamed18.value         = XTREEM_MODE_UNNAMED_18;
+    Unnamed18.flags         = MODE_FLAG_HAS_SPEED;
+    Unnamed18.color_mode    = MODE_COLORS_NONE;
+    Unnamed18.speed_min     = XTREEM_SPEED_SLOWEST;
+    Unnamed18.speed_max     = XTREEM_SPEED_FASTEST;
+    Unnamed18.speed         = XTREEM_SPEED_NORMAL;
+    modes.push_back(Unnamed18);
+
+    mode Unnamed19;
+    Unnamed19.name          = "Unnamed 19";
+    Unnamed19.value         = XTREEM_MODE_UNNAMED_19;
+    Unnamed19.flags         = MODE_FLAG_HAS_SPEED;
+    Unnamed19.color_mode    = MODE_COLORS_NONE;
+    Unnamed19.speed_min     = XTREEM_SPEED_SLOWEST;
+    Unnamed19.speed_max     = XTREEM_SPEED_FASTEST;
+    Unnamed19.speed         = XTREEM_SPEED_NORMAL;
+    modes.push_back(Unnamed19);
+
+    mode Unnamed20;
+    Unnamed20.name          = "Unnamed 20";
+    Unnamed20.value         = XTREEM_MODE_UNNAMED_20;
+    Unnamed20.flags         = MODE_FLAG_HAS_SPEED;
+    Unnamed20.color_mode    = MODE_COLORS_NONE;
+    Unnamed20.speed_min     = XTREEM_SPEED_SLOWEST;
+    Unnamed20.speed_max     = XTREEM_SPEED_FASTEST;
+    Unnamed20.speed         = XTREEM_SPEED_NORMAL;
+    modes.push_back(Unnamed20);
+
+    mode Unnamed21;
+    Unnamed21.name          = "Unnamed 21";
+    Unnamed21.value         = XTREEM_MODE_UNNAMED_21;
+    Unnamed21.flags         = MODE_FLAG_HAS_SPEED;
+    Unnamed21.color_mode    = MODE_COLORS_NONE;
+    Unnamed21.speed_min     = XTREEM_SPEED_SLOWEST;
+    Unnamed21.speed_max     = XTREEM_SPEED_FASTEST;
+    Unnamed21.speed         = XTREEM_SPEED_NORMAL;
+    modes.push_back(Unnamed21);
+
+    mode Unnamed22;
+    Unnamed22.name          = "Unnamed 22";
+    Unnamed22.value         = XTREEM_MODE_UNNAMED_22;
+    Unnamed22.flags         = MODE_FLAG_HAS_SPEED;
+    Unnamed22.color_mode    = MODE_COLORS_NONE;
+    Unnamed22.speed_min     = XTREEM_SPEED_SLOWEST;
+    Unnamed22.speed_max     = XTREEM_SPEED_FASTEST;
+    Unnamed22.speed         = XTREEM_SPEED_NORMAL;
+    modes.push_back(Unnamed22);
+
+    mode Unnamed23;
+    Unnamed23.name          = "Unnamed 23";
+    Unnamed23.value         = XTREEM_MODE_UNNAMED_23;
+    Unnamed23.flags         = MODE_FLAG_HAS_SPEED;
+    Unnamed23.color_mode    = MODE_COLORS_NONE;
+    Unnamed23.speed_min     = XTREEM_SPEED_SLOWEST;
+    Unnamed23.speed_max     = XTREEM_SPEED_FASTEST;
+    Unnamed23.speed         = XTREEM_SPEED_NORMAL;
+    modes.push_back(Unnamed23);
+
+    mode Unnamed24;
+    Unnamed24.name          = "Unnamed 24";
+    Unnamed24.value         = XTREEM_MODE_UNNAMED_24;
+    Unnamed24.flags         = MODE_FLAG_HAS_SPEED;
+    Unnamed24.color_mode    = MODE_COLORS_NONE;
+    Unnamed24.speed_min     = XTREEM_SPEED_SLOWEST;
+    Unnamed24.speed_max     = XTREEM_SPEED_FASTEST;
+    Unnamed24.speed         = XTREEM_SPEED_NORMAL;
+    modes.push_back(Unnamed24);
+
+    mode TForceXtreem;
+    TForceXtreem.name          = "T-Force Xtreem";
+    TForceXtreem.value         = XTREEM_MODE_TFORCE_XTREEM;
+    TForceXtreem.flags         = MODE_FLAG_HAS_SPEED;
+    TForceXtreem.color_mode    = MODE_COLORS_NONE;
+    TForceXtreem.speed_min     = XTREEM_SPEED_SLOWEST;
+    TForceXtreem.speed_max     = XTREEM_SPEED_FASTEST;
+    TForceXtreem.speed         = XTREEM_SPEED_NORMAL;
+    modes.push_back(TForceXtreem);
+
     SetupZones();
 
     /*-------------------------------------------------*\
@@ -165,7 +287,6 @@ int RGBController_TForceXtreem::GetDeviceMode()
         case XTREEM_MODE_RAINBOW:
         case XTREEM_MODE_SPECTRUM_CYCLE:
         case XTREEM_MODE_RANDOM_FLICKER:
-        case XTREEM_MODE_DOUBLE_FADE:
             color_mode = MODE_COLORS_NONE;
             break;
 
