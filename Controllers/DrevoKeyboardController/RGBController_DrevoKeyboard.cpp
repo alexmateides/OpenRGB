@@ -1,10 +1,10 @@
 /*-----------------------------------------*\
-|  RGBController_DrevoKeyboard.cpp        |
+|  RGBController_DrevoKeyboard.cpp           |
 |                                           |
-|  Generic RGB Interface for Drevo RGB    |
+|  Generic RGB Interface for Drevo RGB      |
 |  keyboard devices                         |
 |                                           |
-|  Diogo Trindade (diogotr7)    3/4/2021    |
+|  Dennis blokland (diogotr7)    1/1/2024   |
 \*-----------------------------------------*/
 
 #include "RGBController_DrevoKeyboard.h"
