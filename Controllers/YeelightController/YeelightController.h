@@ -45,7 +45,6 @@ public:
     void StartUDPSession();
     void KeepAlive();
     void SetPower(bool power = true, int transition_time = 50);
-    void SetBrightness(int brightness, int transition_time = 50);
     void SetColor(unsigned char red, unsigned char green, unsigned char blue);
     void SetColorTemperature(int color_temperature, int brightness);
 
