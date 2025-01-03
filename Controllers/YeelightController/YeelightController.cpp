@@ -35,6 +35,8 @@ YeelightController::YeelightController(std::string ip)
 
     StartUDPSession();
     SetPower();
+    ListenForErrorsRun = 1;
+    ListenForErrors = new std::thread(&YeelightController::ListenForErrorsFunction, this);
 }
 
 void YeelightController::StartUDPSession()
@@ -59,7 +61,7 @@ void YeelightController::StartUDPSession()
         std::string command_str = command.dump() + "\r\n";
         port.udp_write((char*)command_str.c_str(), (int)command_str.length());
 
-        int size = port.udp_listen_timeout(recv_buf, sizeof(recv_buf), 1, 0);
+        int size = port.udp_listen_timeout(recv_buf, 1024, 1, 0);
         if (size > 0)
         {
             std::string response(recv_buf, size);
@@ -72,7 +74,8 @@ void YeelightController::StartUDPSession()
                     session_active = true;
 
                     LOG_DEBUG("[YeelightController] Session successfully initialized.");
-                    std::thread(&YeelightController::KeepAlive, this).detach();
+                    std::thread(&YeelightController::SendKeepAlivePackets, this).detach();
+                    // std::thread(&YeelightController::ListenForErrors, this).detach();
                     return;
                 }
             }
@@ -87,11 +90,10 @@ void YeelightController::StartUDPSession()
     }
 }
 
-
-void YeelightController::KeepAlive()
+void YeelightController::SendKeepAlivePackets()
 {
     const int keep_alive_interval = 10;
-    char recv_buf[1024];
+    //char recv_buf[1024];
 
     json command;
 
@@ -118,15 +120,35 @@ void YeelightController::KeepAlive()
             last_command_time = now;
         }
 
+        std::this_thread::sleep_for(std::chrono::seconds(5));
+    }
+
+    LOG_DEBUG("[YeelightController] KeepAlive packet sender exiting.");
+}
+
+void YeelightController::ListenForErrorsFunction()
+{
+    char recv_buf[1024];
+
+    LOG_DEBUG("[YeelightController] Error listener started.");
+
+    while (ListenForErrorsRun.load())
+    {
         /*-----------------------------------------------------------------*\
-        | Receive up to 1024 bytes from the device with a 100ms timeout     |
+        | Receive packets with error                                        |
         \*-----------------------------------------------------------------*/
-        int size = port.udp_listen(recv_buf, sizeof(recv_buf));
+        int size = port.udp_listen(recv_buf, 1024);
 
         if (size > 0)
         {
+            std::string response(recv_buf, size);
             try
             {
+                /*-----------------------------------------------------------------*\
+                | Responses are not null-terminated, so add termination             |
+                \*-----------------------------------------------------------------*/
+                recv_buf[size] = '\0';
+
                 /*-----------------------------------------------------------------*\
                 | Convert null-terminated response to JSON                          |
                 \*-----------------------------------------------------------------*/
@@ -135,12 +157,11 @@ void YeelightController::KeepAlive()
                 /*-----------------------------------------------------------------*\
                 | Check for error in the response                                   |
                 \*-----------------------------------------------------------------*/
-                if (response.contains("error") && response["error"].contains("code") && response["error"]["code"] == -1)
+                if (response.contains("error"))
                 {
                     LOG_ERROR("[YeelightController] Invalid session detected. Restarting...");
                     session_active = false;
                     StartUDPSession();
-                    return;
                 }
             }
             catch (const std::exception& e)
@@ -148,11 +169,9 @@ void YeelightController::KeepAlive()
                 LOG_ERROR("[YeelightController] Failed to parse response: %s", e.what());
             }
         }
-
-        std::this_thread::sleep_for(std::chrono::seconds(5));
     }
 
-    LOG_DEBUG("[YeelightController] KeepAlive thread exiting.");
+    LOG_DEBUG("[YeelightController] Listening thread exiting.");
 }
 
 YeelightController::~YeelightController()

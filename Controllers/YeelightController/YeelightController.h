@@ -43,7 +43,8 @@ public:
     std::string GetUniqueID();
 
     void StartUDPSession();
-    void KeepAlive();
+    void SendKeepAlivePackets();
+    void ListenForErrorsFunction();
     void SetPower(bool power = true, int transition_time = 50);
     void SetColor(unsigned char red, unsigned char green, unsigned char blue);
     void SetColorTemperature(int color_temperature, int brightness);
@@ -53,6 +54,8 @@ private:
     std::string token;
     std::chrono::steady_clock::time_point last_command_time;
     std::atomic<bool> session_active;
+    std::thread*        ListenForErrors;
+    std::atomic<bool>   ListenForErrorsRun;
     net_port port;
     bool current_power_state;
     net_port music_mode_server;
