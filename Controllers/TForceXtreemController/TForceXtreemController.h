@@ -50,17 +50,17 @@ enum
     XTREEM_MODE_SPECTRUM_CYCLE_WAVE       = 11,     /* Wave effect mode                     */
     XTREEM_MODE_CHASE_RAINBOW_PULSE       = 12,     /* Chase with  Rainbow Pulse effect mode*/
     XTREEM_MODE_RANDOM_FLICKER            = 13,     /* Random flicker effect mode           */
-    XTREEM_MODE_UNNAMED_14                = 14,     /* Unnamed mode 14                      */
-    XTREEM_MODE_UNNAMED_15                = 15,     /* Unnamed mode 15                      */
-    XTREEM_MODE_UNNAMED_16                = 16,     /* Unnamed mode 16                      */
-    XTREEM_MODE_UNNAMED_17                = 17,     /* Unnamed mode 17                      */
-    XTREEM_MODE_UNNAMED_18                = 18,     /* Unnamed mode 18                      */
-    XTREEM_MODE_UNNAMED_19                = 19,     /* Unnamed mode 19                      */
-    XTREEM_MODE_UNNAMED_20                = 20,     /* Unnamed mode 20                      */
-    XTREEM_MODE_UNNAMED_21                = 21,     /* Unnamed mode 21                      */
-    XTREEM_MODE_UNNAMED_22                = 22,     /* Unnamed mode 22                      */
-    XTREEM_MODE_UNNAMED_23                = 23,     /* Unnamed mode 23                      */
-    XTREEM_MODE_UNNAMED_24                = 24,     /* Unnamed mode 24                      */
+    XTREEM_MODE_STACK                     = 14,     /* Stacking effect mode                 */
+    XTREEM_MODE_PONG                      = 15,     /* Pong effect mode                     */
+    XTREEM_MODE_FILLUP                    = 16,     /* Fill up effect mode                  */
+    XTREEM_MODE_NEON                      = 17,     /* Neon effect mode                     */
+    XTREEM_MODE_COLOR_WAVE                = 18,     /* Color Wave effect mode               */
+    XTREEM_MODE_COLOR_DOUBLE_WAVE         = 19,     /* Color double wave effect mode        */
+    XTREEM_MODE_MIXER                     = 20,     /* Mixer effect mode                    */
+    XTREEM_MODE_SPECTRUM_CYCLE_2          = 21,     /* Spectrum cycle 2 effect mode         */
+    XTREEM_MODE_FIRE_BREATHING            = 22,     /* Color shift breathing effect mode    */
+    XTREEM_MODE_SPECTRUM_CYCLE_3          = 23,     /* Spectrum cycle 3 effect mode         */
+    XTREEM_MODE_SLITHER                   = 24,     /* Slither effect mode                  */
     XTREEM_MODE_TFORCE_XTREEM             = 25,     /* Default T-Force Xtreem mode          */
     XTREEM_NUMBER_MODES                             /* Number of Aura modes                 */
 };
