@@ -233,11 +233,12 @@ private:
     bool ProcessPreDetection();
     void ProcessPostDetection();
     bool IsAnyDimmDetectorEnabled(json &detector_settings);
-    void RunCoroutine(std::function<void()>);
-    void DetectDevicesThreadFunction();
+    void RunInBackgroundThread(std::function<void()>);
+    void BackgroundThreadFunction();
 
     /*-------------------------------------------------------------------------------------*\
-    | "Coroutine" functions that may be scheduled for the background thread                 |
+    | Functions that must be run in the background thread                                   |
+    | These are not related to STL coroutines, yet this name is the most convenient         |
     \*-------------------------------------------------------------------------------------*/
     void InitCoroutine();
     void DetectDevicesCoroutine();
@@ -327,11 +328,11 @@ private:
     \*-------------------------------------------------------------------------------------*/
     std::thread *                               DetectDevicesThread;
     std::mutex                                  DetectDeviceMutex;
-    std::function<void()>                       ScheduledCoroutine;
-    std::mutex                                  CoroutineStateMutex;
-    std::condition_variable                     CoroutineStartTrigger; // NOTE: wakes up the background detection thread
+    std::function<void()>                       ScheduledBackgroundFunction;
+    std::mutex                                  BackgroundThreadStateMutex;
+    std::condition_variable                     BackgroundFunctionStartTrigger; // NOTE: wakes up the background detection thread
 
-    std::atomic<bool>                           coroutine_thread_running;
+    std::atomic<bool>                           background_thread_running;
     std::atomic<bool>                           detection_is_required;
     std::atomic<unsigned int>                   detection_percent;
     std::atomic<unsigned int>                   detection_prev_size;
