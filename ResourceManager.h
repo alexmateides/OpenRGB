@@ -227,14 +227,21 @@ public:
     void WaitForDeviceDetection();
 
 private:
-    void DetectDevicesThreadFunction();
     void UpdateDetectorSettings();
     void SetupConfigurationDirectory();
     bool AttemptLocalConnection();
-    void InitThreadFunction();
     bool ProcessPreDetection();
     void ProcessPostDetection();
     bool IsAnyDimmDetectorEnabled(json &detector_settings);
+    void RunCoroutine(std::function<void()>);
+    void DetectDevicesThreadFunction();
+
+    /*-------------------------------------------------------------------------------------*\
+    | "Coroutine" functions that may be scheduled for the background thread                 |
+    \*-------------------------------------------------------------------------------------*/
+    void InitCoroutine();
+    void DetectDevicesCoroutine();
+    void HidExitCoroutine();
 
     /*-------------------------------------------------------------------------------------*\
     | Static pointer to shared instance of ResourceManager                                  |
@@ -318,10 +325,13 @@ private:
     /*-------------------------------------------------------------------------------------*\
     | Detection Thread and Detection State                                                  |
     \*-------------------------------------------------------------------------------------*/
-    std::thread *                               DetectDevicesThread; // Used for rescan
-    std::thread *                               InitThread; // Used for initial scan, initial network scan, server startup
+    std::thread *                               DetectDevicesThread;
     std::mutex                                  DetectDeviceMutex;
+    std::function<void()>                       ScheduledCoroutine;
+    std::mutex                                  CoroutineStateMutex;
+    std::condition_variable                     CoroutineStartTrigger; // NOTE: wakes up the background detection thread
 
+    std::atomic<bool>                           coroutine_thread_running;
     std::atomic<bool>                           detection_is_required;
     std::atomic<unsigned int>                   detection_percent;
     std::atomic<unsigned int>                   detection_prev_size;
