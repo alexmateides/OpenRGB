@@ -90,14 +90,14 @@ void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
     for(size_t idx = 0; idx < colors_size; idx++)
     {
         ck[idx].time_frame = idx * 100 / colors_size;
-        ck[idx].color.R = RGBGetRValue(Mode.colors[idx]);
-        ck[idx].color.G = RGBGetGValue(Mode.colors[idx]);
-        ck[idx].color.B = RGBGetBValue(Mode.colors[idx]);
+        ck[idx].color.R = RGBGetRValue(Mode.colors[idx]) * Mode.brightness / 100;
+        ck[idx].color.G = RGBGetGValue(Mode.colors[idx]) * Mode.brightness / 100;
+        ck[idx].color.B = RGBGetBValue(Mode.colors[idx]) * Mode.brightness / 100;
     }
     ck[colors_size].time_frame = 100;
-    ck[colors_size].color.R = RGBGetRValue(Mode.colors[0]);
-    ck[colors_size].color.G = RGBGetGValue(Mode.colors[0]);
-    ck[colors_size].color.B = RGBGetBValue(Mode.colors[0]);
+    ck[colors_size].color.R = RGBGetRValue(Mode.colors[0]) * Mode.brightness / 100;
+    ck[colors_size].color.G = RGBGetGValue(Mode.colors[0]) * Mode.brightness / 100;
+    ck[colors_size].color.B = RGBGetBValue(Mode.colors[0]) * Mode.brightness / 100;
 
     controller->SetMode(msi_mode, speed1, speed2, wave_direction, zone, ck);
 }
@@ -113,13 +113,17 @@ void RGBController_MSIMysticLight1565::UpdateSingleLED(int /*led*/)
 void RGBController_MSIMysticLight1565::SetupModes()
 {
     SetupZonesMode("Off",         MS_1565_MODE::MS_1565_OFF,       0);
-    SetupZonesMode("Static",      MS_1565_MODE::MS_1565_STEADY,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR);
+    SetupZonesMode("Static",      MS_1565_MODE::MS_1565_STEADY,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
+                                                                                      MODE_FLAG_HAS_BRIGHTNESS);
     SetupZonesMode("Breathing",   MS_1565_MODE::MS_1565_BREATHING, MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
-                                                                                      MODE_FLAG_HAS_SPEED);
+                                                                                      MODE_FLAG_HAS_SPEED |
+                                                                                      MODE_FLAG_HAS_BRIGHTNESS);
     SetupZonesMode("Color Cycle", MS_1565_MODE::MS_1565_CYCLE,     MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
-                                                                                      MODE_FLAG_HAS_SPEED);
+                                                                                      MODE_FLAG_HAS_SPEED |
+                                                                                      MODE_FLAG_HAS_BRIGHTNESS);
     SetupZonesMode("Wave",        MS_1565_MODE::MS_1565_WAVE,      MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
                                                                                       MODE_FLAG_HAS_SPEED |
+                                                                                      MODE_FLAG_HAS_BRIGHTNESS |
                                                                                       MODE_FLAG_HAS_DIRECTION_LR);
 }
 
@@ -168,6 +172,13 @@ void RGBController_MSIMysticLight1565::SetupMode
         Mode.speed_max = 100;
         Mode.speed     = 50;
     }
+
+    if(flags & MODE_FLAG_HAS_BRIGHTNESS)
+    {
+        Mode.brightness_min = 0;
+        Mode.brightness_max = 100;
+    }
+    Mode.brightness = 100;
 
     if(flags & MODE_FLAG_HAS_DIRECTION_LR)
     {
