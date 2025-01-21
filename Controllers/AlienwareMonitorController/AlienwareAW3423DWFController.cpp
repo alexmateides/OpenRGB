@@ -51,10 +51,20 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GetReportResponse()
     unsigned char response[192] = {0x00};
 
     // Send get report request
-    hid_send_feature_report(dev, get_report, sizeof(get_report));
+    int send_res = hid_send_feature_report(dev, get_report, sizeof(get_report));
+    if (send_res < 0)
+    {
+        std::cout << "Error sending feature report: " << hid_error(dev) << std::endl;
+        return {};
+    }
 
     // Read first 16 bytes of response
     int res = hid_get_feature_report(dev, response, 16);
+    if (res < 0)
+    {
+        std::cout << "Error getting feature report: " << hid_error(dev) << std::endl;
+        return {};
+    }
 
     if (res > 0)
     {
@@ -66,7 +76,8 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GetReportResponse()
         }
         std::cout << std::endl;
 
-        return std::vector<unsigned char>(response, response + res);
+        // Account for report ID byte in the response
+        return std::vector<unsigned char>(response, response + (res - 1));
     }
 
     return {};
