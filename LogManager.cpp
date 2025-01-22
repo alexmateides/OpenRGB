@@ -74,10 +74,9 @@ void LogManager::configure(json config, const filesystem::path& defaultDir)
         | current "logfile", starting with the oldest ones     |
         | (according to the timestamp in their filename)       |
         | i.e. with the lexicographically smallest filename    |
-        | -1 equals no limit (default)                         |
-        |  0 equals logging is effectively disabled            |
+        | 0 or less equals no limit (default)                  |
         \*----------------------------------------------------*/
-        int loglimit = 270;
+        int loglimit = 0;
         if(config.contains("file_count_limit") && config["file_count_limit"].is_number_integer())
         {
             loglimit = config["file_count_limit"];
@@ -94,7 +93,7 @@ void LogManager::configure(json config, const filesystem::path& defaultDir)
         \*-----------------------------------------*/
         std::string logtempl = "OpenRGB_#.log";
 
-        if(log_file_enabled && loglimit != 0)
+        if(log_file_enabled)
         {
 
             /*-------------------------------------------------*\
@@ -401,7 +400,7 @@ void LogManager::UnregisterDialogShowCallback(LogDialogShowCallback callback, vo
 
 void LogManager::rotate_logs(const filesystem::path& folder, const filesystem::path& templ, int max_count)
 {
-    if(max_count < 0)
+    if(max_count < 1)
     {
         return;
     }
