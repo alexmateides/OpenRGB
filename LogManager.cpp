@@ -77,7 +77,7 @@ void LogManager::configure(json config, const filesystem::path& defaultDir)
         | -1 equals no limit (default)                         |
         |  0 equals logging is effectively disabled            |
         \*----------------------------------------------------*/
-        int loglimit = -1;
+        int loglimit = 270;
         if(config.contains("file_count_limit") && config["file_count_limit"].is_number_integer())
         {
             loglimit = config["file_count_limit"];
@@ -88,9 +88,14 @@ void LogManager::configure(json config, const filesystem::path& defaultDir)
             log_file_enabled = config["log_file"];
         }
 
+        /*-----------------------------------------*\
+        | Default template for the logfile name     |
+        | The # symbol is replaced with a timestamp |
+        \*-----------------------------------------*/
+        std::string logtempl = "OpenRGB_#.log";
+
         if(log_file_enabled && loglimit != 0)
         {
-            std::string logtempl = "OpenRGB_#.log";
 
             /*-------------------------------------------------*\
             | If the logfile is defined in the configuration,   |
@@ -134,6 +139,12 @@ void LogManager::configure(json config, const filesystem::path& defaultDir)
             }
             filesystem::create_directories(p.parent_path());
 
+            /*----------------------------------------------*\
+            | "Log rotation": remove old log files exceeding |
+            | the current configured limit                   |
+            \*----------------------------------------------*/
+            rotate_logs(p.parent_path(), filesystem::u8path(logtempl).filename(), loglimit);
+
             /*-------------------------------------------------*\
             | Open the logfile                                  |
             \*-------------------------------------------------*/
@@ -147,8 +158,6 @@ void LogManager::configure(json config, const filesystem::path& defaultDir)
             log_stream << "    Launched: " << time_string << std::endl;
             log_stream << "====================================================================================================" << std::endl;
             log_stream << std::endl;
-
-            rotate_logs(p.parent_path(), filesystem::u8path(logtempl).filename(), loglimit);
         }
     }
 
@@ -454,10 +463,10 @@ void LogManager::rotate_logs(const filesystem::path& folder, const filesystem::p
     }
     std::sort(valid_paths.begin(), valid_paths.end());
 
-    size_t remove_count = valid_paths.size() - max_count;
-    if(remove_count > valid_paths.size() - 1) // for max_count <= 0 and to prevent any possible errors in the above logic; at least 1 log file (current) must remain
+    size_t remove_count = valid_paths.size() - max_count + 1; // NOTE: the "1" extra file to remove creates space for the one we're about to create
+    if(remove_count > valid_paths.size()) // for max_count <= 0 and to prevent any possible errors in the above logic
     {
-        remove_count = valid_paths.size() - 1;
+        remove_count = valid_paths.size();
     }
 
     for(size_t i = 0; i < remove_count; ++i)
