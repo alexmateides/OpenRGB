@@ -5,7 +5,7 @@ RGBController_AlienwareAW3423DWF::RGBController_AlienwareAW3423DWF(AlienwareAW34
 {
     name        = "Alienware AW3423DWF";
     vendor      = "Alienware";
-    type        = DEVICE_TYPE_UNKNOWN;
+    type        = DEVICE_TYPE_ACCESSORY;
     description = "Alienware QD-OLED Monitor";
     location    = controller->GetLocation();
     serial      = controller->GetSerialString();
@@ -25,11 +25,9 @@ RGBController_AlienwareAW3423DWF::~RGBController_AlienwareAW3423DWF()
     delete controller;
 }
 
-// Le reste du code existant reste inchangé...
-
 void RGBController_AlienwareAW3423DWF::SetupZones()
 {
-    std::vector<std::string> led_names = {"Alien", "Number", "Switch"};
+    std::vector<std::string> led_names = {"Alien", "Number", "Switch", "All"};
 
     for(const auto& name : led_names)
     {
@@ -71,6 +69,7 @@ void RGBController_AlienwareAW3423DWF::UpdateSingleLED(int led)
     case 0: led_id = 0x01; break;  // Alien
     case 1: led_id = 0x02; break;  // Number
     case 2: led_id = 0x08; break;  // Switch
+    case 3: led_id = 0x0b; break;  // All
     }
 
     RGBColor color = colors[led];
