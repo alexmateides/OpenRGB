@@ -1,9 +1,19 @@
+/*---------------------------------------------------------*\
+| AlienwareAW3423DWFController.h                            |
+|                                                           |
+|   Driver for the Alienware AW3423DWF monitor              |
+|                                                           |
+|   Ferréol DUBOIS COLI (Fefe_du_973)           23 Jan 2025 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
+
 #pragma once
 
 #include <hidapi.h>
 #include <vector>
 #include <string>
-#include <thread>
 
 class AlienwareAW3423DWFController
 {
@@ -18,8 +28,8 @@ public:
 private:
     hid_device* dev;
     std::string location;
-    unsigned char endpoint_out = 0x02; // Endpoint correct pour l'écriture
-    unsigned char endpoint_in = 0x81;  // Endpoint correct pour la lecture
+    unsigned char endpoint_out = 0x02;
+    unsigned char endpoint_in = 0x81;
 
     static const std::vector<std::vector<unsigned char>> OEM_KEYS;
 

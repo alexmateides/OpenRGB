@@ -3,10 +3,25 @@
 #include "RGBController_AlienwareAW3423DWF.h"
 #include <hidapi.h>
 
+/*---------------------------------------------------------*\
+| Alienware AW3423DWF Vendor ID                             |
+\*---------------------------------------------------------*/
 #define ALIENWARE_VID            0x187C
+
+/*---------------------------------------------------------*\
+| Alienware AW3423DWF Vendor ID                             |
+\*---------------------------------------------------------*/
 #define ALIENWARE_PID            0x100E
 #define ALIENWARE_USAGE_PAGE     0xFFDA
 #define ALIENWARE_USAGE          0x00DA
+
+/******************************************************************************************\
+*                                                                                          *
+*   AlienwareAW3423DWFControllerDetect                                                     *
+*                                                                                          *
+*       Tests the USB address to see if an Alienware AW3423DWF exists there.               *
+*                                                                                          *
+\******************************************************************************************/
 
 void DetectAlienwareAW3423DWFControllers(hid_device_info* info, const std::string&)
 {

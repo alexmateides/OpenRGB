@@ -1,3 +1,14 @@
+/*---------------------------------------------------------*\
+| RGBController_AlienwareAW3423DWF.h                        |
+|                                                           |
+|   RGBController for the Alienware AW3423DWF monitor       |
+|                                                           |
+|   Ferréol DUBOIS COLI (Fefe_du_973)           23 Jan 2025 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
+
 #include "RGBController_AlienwareAW3423DWF.h"
 
 RGBController_AlienwareAW3423DWF::RGBController_AlienwareAW3423DWF(AlienwareAW3423DWFController* controller_ptr) :
@@ -27,7 +38,8 @@ RGBController_AlienwareAW3423DWF::~RGBController_AlienwareAW3423DWF()
 
 void RGBController_AlienwareAW3423DWF::SetupZones()
 {
-    std::vector<std::string> led_names = {"Alien", "Number", "Switch", "All"};
+    //std::vector<std::string> led_names = {"Alien", "Number", "Switch", "All"};
+    std::vector<std::string> led_names = {"All"};
 
     for(const auto& name : led_names)
     {
@@ -63,14 +75,16 @@ void RGBController_AlienwareAW3423DWF::UpdateZoneLEDs(int zone)
 
 void RGBController_AlienwareAW3423DWF::UpdateSingleLED(int led)
 {
-    unsigned char led_id = 0x01;
-    switch(led)
-    {
-    case 0: led_id = 0x01; break;  // Alien
-    case 1: led_id = 0x02; break;  // Number
-    case 2: led_id = 0x08; break;  // Switch
-    case 3: led_id = 0x0b; break;  // All
-    }
+    //unsigned char led_id = 0x01;
+    //switch(led)
+    //{
+    //case 0: led_id = 0x01; break;  // Alien
+    //case 1: led_id = 0x02; break;  // Number
+    //case 2: led_id = 0x08; break;  // Switch
+    //case 3: led_id = 0x0b; break;  // All
+    //}
+
+    unsigned char led_id = 0x0b;
 
     RGBColor color = colors[led];
     controller->SendColor(led_id,
