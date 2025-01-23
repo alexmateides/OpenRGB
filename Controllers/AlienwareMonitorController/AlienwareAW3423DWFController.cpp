@@ -46,86 +46,80 @@ void AlienwareAW3423DWFController::SendControlPacket(const unsigned char *data, 
 
 std::vector<unsigned char> AlienwareAW3423DWFController::GetReportResponse()
 {
-    unsigned char get_report[8] = {0xa1, 0x01, 0x00, 0x01, 0x00, 0x00, 0xc0, 0x00};
+    uint8_t buffer[193];
 
-    unsigned char response[192] = {0x00};
+    memset(buffer, 0, 193);
 
-    // Send get report request
-    int send_res = hid_send_feature_report(dev, get_report, sizeof(get_report));
+    int send_res = hid_get_input_report(dev, buffer, 193);
     if (send_res < 0)
     {
-        std::cout << "Error sending feature report: " << hid_error(dev) << std::endl;
-        return {};
+        std::wcout << "Error sending feature report: " << hid_error(dev) << std::endl;
     }
 
-    // Read first 16 bytes of response
-    int res = hid_get_feature_report(dev, response, 16);
-    if (res < 0)
+    std::wcout << "Response bytes: ";
+    for (int i = 1; i < 17; i++)
     {
-        std::cout << "Error getting feature report: " << hid_error(dev) << std::endl;
-        return {};
+        std::wcout << std::hex << (int)buffer[i] << " ";
     }
+    std::wcout << std::endl;
 
-    if (res > 0)
-    {
-        // Print the raw bytes for debugging
-        std::cout << "Response bytes: ";
-        for (int i = 0; i < 16; i++)
-        {
-            std::cout << std::hex << (int)response[i] << " ";
-        }
-        std::cout << std::endl;
-
-        // Account for report ID byte in the response
-        return std::vector<unsigned char>(response, response + (res - 1));
-    }
-
-    return {};
+    return std::vector<unsigned char>(buffer + 1, buffer + 18);
 }
 
 void AlienwareAW3423DWFController::PerformLogin()
 {
     // Étape 1: Envoi SET_REPORT avec interface 0x20
     unsigned char init_packet[64] = {
-        0x00, 0x40, 0xE1, 0x01};
+        0x40, 0xE1, 0x01};
     SendControlPacket(init_packet, 4);
-    std::this_thread::sleep_for(50ms);
 
     // Étape 2: GET_REPORT sur interface 0x20
     auto response = GetReportResponse();
 
-    std::this_thread::sleep_for(5000ms);
     // Étape 3: Génération clé avec index 7
     auto key = GenerateKey(response, 7);
 
     // Étape 4: Envoi login packet sur interface 0x20
     unsigned char login_packet[192] = {0x00};
-    login_packet[1] = 0x40;
-    login_packet[2] = 0xE1;
-    login_packet[3] = 0x02;
-    memcpy(login_packet + 65, key.data(), key.size());
+    login_packet[0] = 0x40;
+    login_packet[1] = 0xE1;
+    login_packet[2] = 0x02;
+    memcpy(login_packet + 64, key.data(), key.size());
 
     SendControlPacket(login_packet, 192);
-    std::this_thread::sleep_for(50ms);
 }
 
 void AlienwareAW3423DWFController::SendColor(unsigned char led_id, unsigned char r, unsigned char g, unsigned char b)
 {
+    unsigned char led_id_2 = (led_id == 0x01) ? 0xf6 : (led_id == 0x02) ? 0xf5 : (led_id == 0x08) ? 0xff : 0xfc;
+
+    std::wcout << "Sending color to LED " << std::hex << (int)led_id << " with RGB values: " << (int)r << ", " << (int)g << ", " << (int)b << std::endl;
+
     PerformLogin();
 
     // Construction du paquet couleur pour interface 0x20
-    unsigned char color_packet[75] = {
-        0x00, 0x40, 0xC6, 0x00, 0x00, 0x00, 0x00, 0x0A, 0x00, 0x6E, 0x00, 0x82,
-        0x51, 0x87, 0xD0, 0x04};
+    unsigned char color_packet[192] = {0x00}; // Initialize all to 0x00
 
-    color_packet[69] = led_id;
-    color_packet[70] = r;
-    color_packet[71] = g;
-    color_packet[72] = b;
-    color_packet[73] = 0x64;
-    color_packet[74] = (led_id == 0x01) ? 0xF6 : 0xF5;
+    // Set the initial values
+    color_packet[0] = 0x40;
+    color_packet[1] = 0xC6;
+    color_packet[6] = 0x0A;
+    color_packet[8] = 0x6E;
+    color_packet[10] = 0x82;
+    color_packet[64] = 0x51;
+    color_packet[65] = 0x87;
+    color_packet[66] = 0xD0;
+    color_packet[67] = 0x04;
 
-    hid_send_feature_report(dev, color_packet, 75);
+    // Set the color values
+    color_packet[68] = led_id;
+    color_packet[69] = r;
+    color_packet[70] = g;
+    color_packet[71] = b;
+    color_packet[72] = 0x64;
+    color_packet[73] = led_id_2;
+
+    SendControlPacket(color_packet, 192);
 }
 
 std::vector<unsigned char> AlienwareAW3423DWFController::GenerateKey(
