@@ -105,11 +105,7 @@ void AlienwareAW3423DWFController::SendColor(unsigned char led_id, unsigned char
     color_packet[72] = 0x64;
     color_packet[73] = led_id_2;
 
-    for (int i = 0; i < 5; i++)
-    {
-
-        SendControlPacket(color_packet, 192);
-    }
+    SendControlPacket(color_packet, 192);
 }
 
 std::vector<unsigned char> AlienwareAW3423DWFController::GenerateKey(
