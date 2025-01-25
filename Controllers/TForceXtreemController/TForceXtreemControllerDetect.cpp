@@ -28,7 +28,7 @@ using namespace std::chrono_literals;
 /*----------------------------------------------------------------------*\
 | This list contains the available SMBus addresses for mapping ENE RAM   |
 \*----------------------------------------------------------------------*/
-#define XTREEM_RAM_ADDRESS_COUNT  12
+#define XTREEM_RAM_ADDRESS_COUNT  13
 
 static const unsigned char xtreem_ram_addresses[] =
 {
@@ -41,22 +41,22 @@ static const unsigned char xtreem_ram_addresses[] =
     0x76,
     0x78,
     0x39,
-    0x3a,
-    0x3c,
-    0x3d
+    0x3A,
+    0x3B,
+    0x3C,
+    0x3D
 };
 
 /******************************************************************************************\
 *                                                                                          *
-*   ENERegisterWrite                                                                       *
+*   XtreemRegisterWrite                                                                    *
 *                                                                                          *
-*       A standalone version of the ENESMBusController::ENERegisterWrite function for      *
-*       access to ENE devices without instancing the ENESMBusController class or reading   *
-*       the config table from the device.                                                  *
+*       A standalone version of the TForceXtreemController::ENERegisterWrite function for  *
+*       access to ENE devices without instancing the TForceXtreemController class.         *
 *                                                                                          *
 \******************************************************************************************/
 
-static void ENERegisterWrite(i2c_smbus_interface* bus, ene_dev_id dev, ene_register reg, unsigned char val)
+static void XtreemRegisterWrite(i2c_smbus_interface* bus, ene_dev_id dev, ene_register reg, unsigned char val)
 {
     //Write ENE register
     bus->i2c_smbus_write_word_data(dev, 0x00, ((reg << 8) & 0xFF00) | ((reg >> 8) & 0x00FF));
@@ -70,12 +70,8 @@ static void ENERegisterWrite(i2c_smbus_interface* bus, ene_dev_id dev, ene_regis
 *   TestForENESMBusController                                                              *
 *                                                                                          *
 *       Tests the given address to see if an ENE controller exists there.  First does a    *
-*       quick write to test for a response, and if so does a simple read at 0xA0 to test   *
-*       for incrementing values 0...F which was observed at this location during data dump *
-*                                                                                          *
-*       Also tests for the string "Micron" in the ENE register space.  Crucial (Micron)    *
-*       DRAM modules use an ENE controller with custom, incompatible firmware and must     *
-*       be excluded from this controller.                                                  *
+*       quick write to test for a response, and if so does a simple read at 0x90 to test   *
+*       for incrementing values 10...1F which was observed at this location                *
 *                                                                                          *
 \******************************************************************************************/
 
@@ -123,7 +119,7 @@ bool TestForTForceXtreemController(i2c_smbus_interface* bus, unsigned char addre
 *           Detects T-Force Xtreem controllers on DRAM devices                             *
 *                                                                                          *
 *           bus - pointer to i2c_smbus_interface where device is connected                 *
-*           dev - I2C address of device                                                    *
+*           slots - SPD accessors to occupied slots                                        *
 *                                                                                          *
 \******************************************************************************************/
 
@@ -167,8 +163,8 @@ void DetectTForceXtreemControllers(i2c_smbus_interface* bus, std::vector<SPDWrap
         {
             LOG_DEBUG("[%s] Remapping slot %d to address %02X", DETECTOR_NAME, slot, xtreem_ram_addresses[address_list_idx]);
 
-            ENERegisterWrite(bus, 0x77, XTREEM_REG_SLOT_INDEX, slot->index());
-            ENERegisterWrite(bus, 0x77, XTREEM_REG_I2C_ADDRESS, (xtreem_ram_addresses[address_list_idx] << 1));
+            XtreemRegisterWrite(bus, 0x77, XTREEM_REG_SLOT_INDEX, slot->index());
+            XtreemRegisterWrite(bus, 0x77, XTREEM_REG_I2C_ADDRESS, (xtreem_ram_addresses[address_list_idx] << 1));
         }
     }
 
