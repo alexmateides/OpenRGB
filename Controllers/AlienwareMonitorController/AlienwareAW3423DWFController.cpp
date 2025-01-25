@@ -11,6 +11,8 @@
 
 #include "AlienwareAW3423DWFController.h"
 #include <cstring>
+#include <bitset>
+
 
 const std::vector<std::vector<unsigned char>> AlienwareAW3423DWFController::OEM_KEYS = {
     {
@@ -78,12 +80,6 @@ void AlienwareAW3423DWFController::SendColor(unsigned char led_id, unsigned char
     unsigned char led_id_2 = (led_id == 0x01) ? 0xf6 : (led_id == 0x02) ? 0xf5
                                                    : (led_id == 0x08)   ? 0xff
                                                                         : 0xfc;
-
-    //if (led_id != 0x0b)
-    //{
-    //    return;
-    //}
-
     PerformLogin();
 
     unsigned char color_packet[192] = {0x00};
@@ -112,6 +108,10 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GenerateKey(
     const std::vector<unsigned char> &response, int key_index)
 {
     std::vector<unsigned char> syn_key(8, 0);
+
+    if (key_index < 0 || key_index >= (int)OEM_KEYS.size()) {
+        return syn_key;
+    }
     const auto &oem_key = OEM_KEYS[key_index];
 
     size_t sk_idx = 0, ok_idx = 0;
@@ -129,21 +129,40 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GenerateKey(
     }
 
     std::vector<unsigned char> out_buffer;
-    if ((response[15] | (response[0] << 8)) % 2 != 0)
+
+    uint16_t v15 = static_cast<uint16_t>(response[15]) |
+                   (static_cast<uint16_t>(response[0]) << 8);
+    bool parity_odd = (std::bitset<16>(v15).count() % 2 != 0);
+
+    if (parity_odd)
     {
-        out_buffer = std::vector<unsigned char>(response.begin(), response.begin() + 8);
-        unsigned char idx = response[14] & 0x07;
-        out_buffer[idx] ^= response[idx + 8];
+        size_t end = std::min<size_t>(8, response.size());
+        out_buffer = std::vector<unsigned char>(response.begin(), response.begin() + end);
+
+        if (response.size() > 14) {
+            unsigned char idx = response[14] & 0x07;
+            if ((idx + 8) < response.size()) {
+                out_buffer[idx] ^= response[idx + 8];
+            }
+        }
     }
     else
     {
-        out_buffer = std::vector<unsigned char>(response.begin() + 8, response.end());
-        unsigned char idx = response[6] & 0x07;
-        out_buffer[idx] ^= response[idx];
+        size_t start = std::min<size_t>(8, response.size());
+        size_t end = std::min<size_t>(start + 8, response.size());
+        out_buffer = std::vector<unsigned char>(response.begin() + start, response.begin() + end);
+
+        if (response.size() > 6) {
+            unsigned char idx = response[6] & 0x07;
+            if (idx < response.size()) {
+                out_buffer[idx] ^= response[idx];
+            }
+        }
     }
 
-    for (size_t i = 0; i < 8; i++)
+    for (size_t i = 0; i < 8 && i < out_buffer.size(); i++) {
         syn_key[i] ^= out_buffer[i];
+    }
 
     return syn_key;
 }

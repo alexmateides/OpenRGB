@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| RGBController_AlienwareAW3423DWF.h                        |
+| RGBController_AlienwareAW3423DWF.cpp                      |
 |                                                           |
 |   RGBController for the Alienware AW3423DWF monitor       |
 |                                                           |
@@ -10,6 +10,9 @@
 \*---------------------------------------------------------*/
 
 #include "RGBController_AlienwareAW3423DWF.h"
+#include <thread>
+
+using namespace std::chrono_literals;
 
 RGBController_AlienwareAW3423DWF::RGBController_AlienwareAW3423DWF(AlienwareAW3423DWFController* controller_ptr) :
     controller(controller_ptr)
@@ -28,32 +31,33 @@ RGBController_AlienwareAW3423DWF::RGBController_AlienwareAW3423DWF(AlienwareAW34
     Direct.color_mode = MODE_COLORS_PER_LED;
     modes.push_back(Direct);
 
-    SetupZones();
-}
+    mode Static;
+    Static.name       = "Static (indivdual LED control)";
+    Static.value      = 1;
+    Static.flags      = MODE_FLAG_HAS_PER_LED_COLOR;
+    Static.color_mode = MODE_COLORS_PER_LED;
+    modes.push_back(Static);
 
-RGBController_AlienwareAW3423DWF::~RGBController_AlienwareAW3423DWF()
-{
-    delete controller;
+    SetupZones();
 }
 
 void RGBController_AlienwareAW3423DWF::SetupZones()
 {
-    //std::vector<std::string> led_names = {"Alien", "Number", "Switch", "All"};
-    std::vector<std::string> led_names = {"All"};
+    std::vector<std::string> led_names = {"Alien", "Number", "Switch", "All"};
+
+    zone new_zone;
+    new_zone.name          = "Monitor Lighting";
+    new_zone.type          = ZONE_TYPE_LINEAR;
+    new_zone.leds_min      = led_names.size();
+    new_zone.leds_max      = led_names.size();
+    new_zone.leds_count    = led_names.size();
+    new_zone.matrix_map    = NULL;
+    zones.push_back(new_zone);
 
     for(const auto& name : led_names)
     {
-        zone new_zone;
-        new_zone.name          = name;
-        new_zone.type          = ZONE_TYPE_SINGLE;
-        new_zone.leds_min      = 1;
-        new_zone.leds_max      = 1;
-        new_zone.leds_count    = 1;
-        new_zone.matrix_map    = NULL;
-        zones.push_back(new_zone);
-
         led new_led;
-        new_led.name           = name;
+        new_led.name = name;
         leds.push_back(new_led);
     }
 
@@ -62,29 +66,31 @@ void RGBController_AlienwareAW3423DWF::SetupZones()
 
 void RGBController_AlienwareAW3423DWF::DeviceUpdateLEDs()
 {
-    for(unsigned int led_idx = 0; led_idx < leds.size(); led_idx++)
+    if(modes[active_mode].value == 0)
     {
-        UpdateSingleLED(led_idx);
+        UpdateSingleLED(3);
     }
-}
-
-void RGBController_AlienwareAW3423DWF::UpdateZoneLEDs(int zone)
-{
-    UpdateSingleLED(zone);
+    else
+    {
+        for(unsigned int led_idx = 0; led_idx < leds.size() - 1; led_idx++)
+        {
+            UpdateSingleLED(led_idx);
+            std::this_thread::sleep_for(200ms);
+        }
+    }
 }
 
 void RGBController_AlienwareAW3423DWF::UpdateSingleLED(int led)
 {
-    //unsigned char led_id = 0x01;
-    //switch(led)
-    //{
-    //case 0: led_id = 0x01; break;  // Alien
-    //case 1: led_id = 0x02; break;  // Number
-    //case 2: led_id = 0x08; break;  // Switch
-    //case 3: led_id = 0x0b; break;  // All
-    //}
+    unsigned char led_id = 0x00;
 
-    unsigned char led_id = 0x0b;
+    switch(led)
+    {
+    case 0: led_id = 0x01; break;  // Alien
+    case 1: led_id = 0x02; break;  // Number
+    case 2: led_id = 0x08; break;  // Switch
+    case 3: led_id = 0x0b; break;
+    }
 
     RGBColor color = colors[led];
     controller->SendColor(led_id,
@@ -93,5 +99,17 @@ void RGBController_AlienwareAW3423DWF::UpdateSingleLED(int led)
                           RGBGetBValue(color));
 }
 
+RGBController_AlienwareAW3423DWF::~RGBController_AlienwareAW3423DWF()
+{
+    delete controller;
+}
+
+void RGBController_AlienwareAW3423DWF::UpdateZoneLEDs(int zone)
+{
+}
+
+void RGBController_AlienwareAW3423DWF::DeviceUpdateMode()
+{
+}
+
 void RGBController_AlienwareAW3423DWF::ResizeZone(int, int) {}
-void RGBController_AlienwareAW3423DWF::DeviceUpdateMode() {}
