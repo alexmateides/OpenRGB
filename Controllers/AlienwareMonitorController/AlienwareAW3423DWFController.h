@@ -34,7 +34,7 @@ private:
     static const std::vector<std::vector<unsigned char>> OEM_KEYS;
 
     void PerformLogin();
-    std::vector<unsigned char> GenerateKey(const std::vector<unsigned char>& response, int key_index);
+    std::vector<unsigned char> GenerateKey(const std::vector<unsigned char>& response);
     void SendControlPacket(const unsigned char* data, size_t length);
     std::vector<unsigned char> GetReportResponse();
 };

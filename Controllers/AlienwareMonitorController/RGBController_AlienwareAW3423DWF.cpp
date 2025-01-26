@@ -14,6 +14,23 @@
 
 using namespace std::chrono_literals;
 
+/**------------------------------------------------------------------*\
+    @name AW3423DWF
+    @category Accessory
+    @type USB
+    @save :x:
+    @direct :white_check_mark:
+    @effects :x:
+    @detectors DetectAlienwareAW3423DWFControllers
+    @comment The prefered way of interacting with this device is
+    to use the direct mode, in this mode you cannot choose the
+    individual LED colors (all the LED will be the same color) BUT
+    the frame rate of the color will be more than 3 times higher
+    (better for dynamic effects). However, If you still want to
+    individually control your LEDs set the mode to Static, here
+    you will be able to individually set a different color for each
+    LED but don't expect a frame rate higher than 1fps.
+\*-------------------------------------------------------------------*/
 RGBController_AlienwareAW3423DWF::RGBController_AlienwareAW3423DWF(AlienwareAW3423DWFController* controller_ptr) :
     controller(controller_ptr)
 {
