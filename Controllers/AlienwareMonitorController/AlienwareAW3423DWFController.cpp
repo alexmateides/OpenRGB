@@ -39,7 +39,6 @@ AlienwareAW3423DWFController::AlienwareAW3423DWFController(hid_device *dev_handl
 void AlienwareAW3423DWFController::SendControlPacket(const unsigned char *data, size_t length)
 {
     unsigned char buffer[256] = {0x00};
-    buffer[0] = 0x00;
     memcpy(buffer + 1, data, length);
 
     hid_write(dev, buffer, length + 1);
@@ -58,8 +57,10 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GetReportResponse()
 
 void AlienwareAW3423DWFController::PerformLogin()
 {
-    unsigned char init_packet[64] = {
-        0x40, 0xE1, 0x01};
+    unsigned char init_packet[64] = 
+    {
+        0x40, 0xE1, 0x01
+    };
     SendControlPacket(init_packet, 4);
 
     auto response = GetReportResponse();
@@ -84,10 +85,10 @@ void AlienwareAW3423DWFController::SendColor(unsigned char led_id, unsigned char
 
     unsigned char color_packet[192] = {0x00};
 
-    color_packet[0] = 0x40;
-    color_packet[1] = 0xC6;
-    color_packet[6] = 0x0A;
-    color_packet[8] = 0x6E;
+    color_packet[0]  = 0x40;
+    color_packet[1]  = 0xC6;
+    color_packet[6]  = 0x0A;
+    color_packet[8]  = 0x6E;
     color_packet[10] = 0x82;
     color_packet[64] = 0x51;
     color_packet[65] = 0x87;
@@ -109,7 +110,8 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GenerateKey(
 {
     std::vector<unsigned char> syn_key(8, 0);
 
-    if (key_index < 0 || key_index >= (int)OEM_KEYS.size()) {
+    if (key_index < 0 || key_index >= (int)OEM_KEYS.size()) 
+    {
         return syn_key;
     }
     const auto &oem_key = OEM_KEYS[key_index];
@@ -139,9 +141,11 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GenerateKey(
         size_t end = std::min<size_t>(8, response.size());
         out_buffer = std::vector<unsigned char>(response.begin(), response.begin() + end);
 
-        if (response.size() > 14) {
+        if (response.size() > 14) 
+        {
             unsigned char idx = response[14] & 0x07;
-            if ((idx + 8) < response.size()) {
+            if ((idx + 8) < response.size()) 
+            {
                 out_buffer[idx] ^= response[idx + 8];
             }
         }
@@ -152,15 +156,18 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GenerateKey(
         size_t end = std::min<size_t>(start + 8, response.size());
         out_buffer = std::vector<unsigned char>(response.begin() + start, response.begin() + end);
 
-        if (response.size() > 6) {
+        if (response.size() > 6) 
+        {
             unsigned char idx = response[6] & 0x07;
-            if (idx < response.size()) {
+            if (idx < response.size()) 
+            {
                 out_buffer[idx] ^= response[idx];
             }
         }
     }
 
-    for (size_t i = 0; i < 8 && i < out_buffer.size(); i++) {
+    for (size_t i = 0; i < 8 && i < out_buffer.size(); i++) 
+    {
         syn_key[i] ^= out_buffer[i];
     }
 
