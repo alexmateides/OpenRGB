@@ -164,8 +164,7 @@ INCLUDEPATH +=                                                                  
     RGBController/                                                                              \
     qt/                                                                                         \
     SPDAccessor/                                                                                \
-    SuspendResume/                                                                              \
-    stb/
+    SuspendResume/
 
 HEADERS +=                                                                                      \
     $$GUI_H                                                                                     \
