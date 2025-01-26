@@ -86,9 +86,9 @@ void RGBController_AlienwareAW3423DWF::UpdateSingleLED(int led)
 
     switch(led)
     {
-    case 0: led_id = 0x01; break;  // Alien
-    case 1: led_id = 0x02; break;  // Number
-    case 2: led_id = 0x08; break;  // Switch
+    case 0: led_id = 0x01; break;
+    case 1: led_id = 0x02; break;
+    case 2: led_id = 0x08; break;
     case 3: led_id = 0x0b; break;
     }
 
