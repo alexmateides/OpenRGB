@@ -333,7 +333,7 @@ void RGBController_NZXTHue2::SetupZones()
                 break;
 
             case 0x1D: //F360 RGB Core Fan Case Version (360mm)
-                device_name = "F360 RGB Core Fan Case Version (360mm)";
+                device_name = "F360 Core fan case version (360mm)";
                 break;
 
             default:
