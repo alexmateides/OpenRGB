@@ -80,7 +80,7 @@
     <message>
         <location filename="../OpenRGBDMXSettingsPage/OpenRGBDMXSettingsEntry.ui" line="20"/>
         <source>E131 settings entry</source>
-        <translation>Ввод параметров E131</translation>
+        <translation>Ввод параметров DMX</translation>
     </message>
     <message>
         <location filename="../OpenRGBDMXSettingsPage/OpenRGBDMXSettingsEntry.ui" line="32"/>
