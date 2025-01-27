@@ -241,35 +241,35 @@ unsigned char Mountain60KeyboardController::ConvertDirection(unsigned int direct
     unsigned char ret;
     switch(direction)
     {
-        case MODE_DIRECTION_LEFT:
-        {
-            ret = rotation?MOUNTAIN60_KEYBOARD_DIRECTION_ANTICLK:MOUNTAIN60_KEYBOARD_DIRECTION_LEFT;
-        }
-        break;
+    case MODE_DIRECTION_LEFT:
+    {
+        ret = rotation?MOUNTAIN60_KEYBOARD_DIRECTION_ANTICLK:MOUNTAIN60_KEYBOARD_DIRECTION_LEFT;
+    }
+    break;
 
-        case MODE_DIRECTION_RIGHT:
-        {
-            ret = rotation?MOUNTAIN60_KEYBOARD_DIRECTION_CLK:MOUNTAIN60_KEYBOARD_DIRECTION_RIGHT;
-        }
-        break;
+    case MODE_DIRECTION_RIGHT:
+    {
+        ret = rotation?MOUNTAIN60_KEYBOARD_DIRECTION_CLK:MOUNTAIN60_KEYBOARD_DIRECTION_RIGHT;
+    }
+    break;
 
-        case MODE_DIRECTION_UP:
-        {
-            ret = MOUNTAIN60_KEYBOARD_DIRECTION_UP;
-        }
-        break;
+    case MODE_DIRECTION_UP:
+    {
+        ret = MOUNTAIN60_KEYBOARD_DIRECTION_UP;
+    }
+    break;
 
-        case MODE_DIRECTION_DOWN:
-        {
-            ret = MOUNTAIN60_KEYBOARD_DIRECTION_DOWN;
-        }
-        break;
+    case MODE_DIRECTION_DOWN:
+    {
+        ret = MOUNTAIN60_KEYBOARD_DIRECTION_DOWN;
+    }
+    break;
 
-        default:
-        {
-            ret = MOUNTAIN60_KEYBOARD_DIRECTION_LEFT;
-        }
-        break;
+    default:
+    {
+        ret = MOUNTAIN60_KEYBOARD_DIRECTION_LEFT;
+    }
+    break;
     }
     return ret;
 }
