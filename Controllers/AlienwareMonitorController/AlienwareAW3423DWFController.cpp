@@ -10,6 +10,7 @@
 \*---------------------------------------------------------*/
 
 #include "AlienwareAW3423DWFController.h"
+#include "StringUtils.h"
 #include <cstring>
 #include <bitset>
 
@@ -42,9 +43,9 @@ void AlienwareAW3423DWFController::PerformLogin()
     };
     SendControlPacket(init_packet, 4);
 
-    auto response = GetReportResponse();
+    std::vector<unsigned char> response = GetReportResponse();
 
-    auto key = GenerateKey(response);
+    std::vector<unsigned char> key = GenerateKey(response);
 
     unsigned char login_packet[192] = {0x00};
     login_packet[0] = 0x40;
@@ -94,11 +95,11 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GenerateKey(
     };
 
     size_t sk_idx = 0, ok_idx = 0;
-    while (ok_idx < oem_key.size() && sk_idx < 8)
+    while(ok_idx < oem_key.size() && sk_idx < 8)
     {
         unsigned char ok_sub_len = (oem_key[ok_idx] & 1) + ((oem_key[ok_idx] & 0x10) >> 4);
 
-        for (unsigned int i = 0; i < ok_sub_len && sk_idx < 8; i++)
+        for(unsigned int i = 0; i < ok_sub_len && sk_idx < 8; i++)
         {
             syn_key[sk_idx] = oem_key[ok_idx + 1] ^ oem_key[ok_idx];
             ok_idx++;
@@ -113,15 +114,15 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GenerateKey(
                    (static_cast<uint16_t>(response[0]) << 8);
     bool parity_odd = (std::bitset<16>(v15).count() % 2 != 0);
 
-    if (parity_odd)
+    if(parity_odd)
     {
         size_t end = std::min<size_t>(8, response.size());
         out_buffer = std::vector<unsigned char>(response.begin(), response.begin() + end);
 
-        if (response.size() > 14) 
+        if(response.size() > 14) 
         {
             unsigned char idx = response[14] & 0x07;
-            if ((idx + 8) < response.size()) 
+            if((idx + 8) < response.size()) 
             {
                 out_buffer[idx] ^= response[idx + 8];
             }
@@ -133,17 +134,17 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GenerateKey(
         size_t end = std::min<size_t>(start + 8, response.size());
         out_buffer = std::vector<unsigned char>(response.begin() + start, response.begin() + end);
 
-        if (response.size() > 6) 
+        if(response.size() > 6) 
         {
             unsigned char idx = response[6] & 0x07;
-            if (idx < response.size()) 
+            if(idx < response.size()) 
             {
                 out_buffer[idx] ^= response[idx];
             }
         }
     }
 
-    for (size_t i = 0; i < 8 && i < out_buffer.size(); i++) 
+    for(size_t i = 0; i < 8 && i < out_buffer.size(); i++) 
     {
         syn_key[i] ^= out_buffer[i];
     }
@@ -153,7 +154,7 @@ std::vector<unsigned char> AlienwareAW3423DWFController::GenerateKey(
 
 AlienwareAW3423DWFController::~AlienwareAW3423DWFController()
 {
-    if (dev)
+    if(dev)
     {
         hid_close(dev);
         dev = nullptr;
@@ -168,10 +169,10 @@ std::string AlienwareAW3423DWFController::GetLocation()
 std::string AlienwareAW3423DWFController::GetSerialString()
 {
     wchar_t serial[256];
-    if (hid_get_serial_number_string(dev, serial, 256) >= 0)
+    if(hid_get_serial_number_string(dev, serial, 256) >= 0)
     {
         std::wstring ws(serial);
-        return std::string(ws.begin(), ws.end());
+        return wstring_to_string(ws);
     }
     return "";
 }

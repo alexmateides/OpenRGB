@@ -71,7 +71,7 @@ void RGBController_AlienwareAW3423DWF::SetupZones()
     new_zone.matrix_map    = NULL;
     zones.push_back(new_zone);
 
-    for(const auto& name : led_names)
+    for(const std::string& name : led_names)
     {
         led new_led;
         new_led.name = name;
