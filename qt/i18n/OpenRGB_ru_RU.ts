@@ -80,17 +80,17 @@
     <message>
         <location filename="../OpenRGBDMXSettingsPage/OpenRGBDMXSettingsEntry.ui" line="20"/>
         <source>E131 settings entry</source>
-        <translation type="unfinished">Ввод параметров DMX</translation>
+        <translation>Ввод параметров DMX</translation>
     </message>
     <message>
         <location filename="../OpenRGBDMXSettingsPage/OpenRGBDMXSettingsEntry.ui" line="32"/>
         <source>Brightness Channel:</source>
-        <translation type="unfinished"></translation>
+        <translation>Канал яркости:</translation>
     </message>
     <message>
         <location filename="../OpenRGBDMXSettingsPage/OpenRGBDMXSettingsEntry.ui" line="42"/>
         <source>Blue Channel:</source>
-        <translation type="unfinished"></translation>
+        <translation>Канал синего:</translation>
     </message>
     <message>
         <location filename="../OpenRGBDMXSettingsPage/OpenRGBDMXSettingsEntry.ui" line="55"/>
@@ -100,12 +100,12 @@
     <message>
         <location filename="../OpenRGBDMXSettingsPage/OpenRGBDMXSettingsEntry.ui" line="62"/>
         <source>Green Channel:</source>
-        <translation type="unfinished"></translation>
+        <translation>Канал зелёного:</translation>
     </message>
     <message>
         <location filename="../OpenRGBDMXSettingsPage/OpenRGBDMXSettingsEntry.ui" line="69"/>
         <source>Red Channel:</source>
-        <translation type="unfinished"></translation>
+        <translation>Канал красного:</translation>
     </message>
     <message>
         <location filename="../OpenRGBDMXSettingsPage/OpenRGBDMXSettingsEntry.ui" line="82"/>
@@ -123,7 +123,7 @@
     <message>
         <location filename="../OpenRGBDMXSettingsPage/OpenRGBDMXSettingsPage.ui" line="14"/>
         <source>E131 settings page</source>
-        <translation type="unfinished">Параметры DMX</translation>
+        <translation>Параметры E131</translation>
     </message>
     <message>
         <location filename="../OpenRGBDMXSettingsPage/OpenRGBDMXSettingsPage.ui" line="20"/>
@@ -333,7 +333,7 @@
     <message>
         <location filename="../OpenRGBDialog/OpenRGBDialog.ui" line="108"/>
         <source>Toggle LED View</source>
-        <translation>LED View (On/Off)</translation>
+        <translation>Показывать LED (Вкл/Выкл)</translation>
     </message>
     <message>
         <location filename="../OpenRGBDialog/OpenRGBDialog.ui" line="115"/>
@@ -376,14 +376,6 @@
         <location filename="../OpenRGBDialog/OpenRGBDialog.ui" line="200"/>
         <source>Save Profile with custom name</source>
         <translation>Сохранить профиль с другим названием</translation>
-    </message>
-</context>
-<context>
-    <name>OpenRGBDialogUi</name>
-    <message>
-        <location filename="../OpenRGBDialog/OpenRGBDialog.ui" line="14"/>
-        <source>OpenRGB</source>
-        <translation></translation>
     </message>
     <message>
         <location filename="../OpenRGBDialog/OpenRGBDialog.ui" line="63"/>
@@ -663,7 +655,7 @@
     <message>
         <location filename="../OpenRGBKasaSmartSettingsPage/OpenRGBKasaSmartSettingsPage.ui" line="14"/>
         <source>Form</source>
-        <translation type="unfinished">Форма</translation>
+        <translation>Форма</translation>
     </message>
     <message>
         <location filename="../OpenRGBKasaSmartSettingsPage/OpenRGBKasaSmartSettingsPage.ui" line="20"/>
@@ -892,7 +884,7 @@
     <message>
         <location filename="../OpenRGBPhilipsWizSettingsPage/OpenRGBPhilipsWizSettingsEntry.ui" line="59"/>
         <source>White Strategy:</source>
-        <translation type="unfinished"></translation>
+        <translation>Стратегия белого:</translation>
     </message>
     <message>
         <location filename="../OpenRGBPhilipsWizSettingsPage/OpenRGBPhilipsWizSettingsEntry.ui" line="20"/>
@@ -1615,7 +1607,7 @@
     <message>
         <location filename="../OpenRGBZonesBulkResizer/OpenRGBZonesBulkResizer.ui" line="39"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One or more resizable zones have not been configured.  Resizable zones are most commonly used for addressable RGB headers where the size of the connected device cannot be detected automatically.&lt;/p&gt;&lt;p&gt;Please enter the number of LEDs in each zone below.&lt;/p&gt;&lt;p&gt;For more information about calcuating the correct size, please check &lt;a href=&quot;https://openrgb.org/resize.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;this link.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Найдена не настроенная зона изменяемого размера. Созы изменяемого размера обычно используются для разъёмов адресной ленты, где размер подключенной ленты не может быть определён автоматически.&lt;/p&gt;&lt;p&gt;Пожалуйста, введите количество светодиодов для каждой такой зоны.&lt;/p&gt;&lt;p&gt;Подробнее о расчёте правильного размера см. &lt;a href=&quot;https://openrgb.org/resize.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;здесь.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Найдена не настроенная зона изменяемого размера. Зоны изменяемого размера обычно используются для разъёмов адресной ленты, где размер подключенной ленты не может быть определён автоматически.&lt;/p&gt;&lt;p&gt;Пожалуйста, введите количество светодиодов для каждой такой зоны.&lt;/p&gt;&lt;p&gt;Подробнее о расчёте правильного размера см. &lt;a href=&quot;https://openrgb.org/resize.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;здесь.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../OpenRGBZonesBulkResizer/OpenRGBZonesBulkResizer.ui" line="49"/>
@@ -2009,12 +2001,12 @@
     <message>
         <location filename="../OpenRGBPhilipsWizSettingsPage/OpenRGBPhilipsWizSettingsEntry.cpp" line="21"/>
         <source>Average</source>
-        <translation type="unfinished"></translation>
+        <translation>Среднего уровня</translation>
     </message>
     <message>
         <location filename="../OpenRGBPhilipsWizSettingsPage/OpenRGBPhilipsWizSettingsEntry.cpp" line="22"/>
         <source>Minimum</source>
-        <translation type="unfinished"></translation>
+        <translation>Минимума</translation>
     </message>
 </context>
 <context>
