@@ -12,6 +12,18 @@
 #include "stb_image_write.h"
 #include "RGBController_ElgatoStreamDeck.h"
 
+/**------------------------------------------------------------------*\
+    @name Elgato Stream Deck MK.2 15 Buttons
+    @category Accessory
+    @type USB
+    @save :x:
+    @direct :white_check_mark:
+    @effects :x:
+    @detectors DetectElgatoStreamDeckControllers
+    @comment 
+\*-------------------------------------------------------------------*/
+
+
 RGBController_ElgatoStreamDeck::RGBController_ElgatoStreamDeck(ElgatoStreamDeckController *controller_ptr) : controller(controller_ptr)
 {
     name = "Elgato Stream Deck MK.2";

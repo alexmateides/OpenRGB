@@ -164,7 +164,7 @@ INCLUDEPATH +=                                                                  
     qt/                                                                                         \
     SPDAccessor/                                                                                \
     SuspendResume/                                                                              \
-    stb/
+    dependencies/stb/
 
 HEADERS +=                                                                                      \
     $$GUI_H                                                                                     \
