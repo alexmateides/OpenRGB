@@ -15,12 +15,15 @@
 #include "Mountain60KeyboardController.h"
 #include "StringUtils.h"
 
+
+static const unsigned char alive_values[] = { 0x00,0x14,0x2B,0x3C,0x50,0x64,0x78,0x8C,0xA0, 0xB4};
 using namespace std::chrono_literals;
 
 Mountain60KeyboardController::Mountain60KeyboardController(hid_device* dev_handle, const char* path)
 {
     dev         = dev_handle;
     location    = path;
+    Frankenstein();
 }
 
 Mountain60KeyboardController::~Mountain60KeyboardController()
@@ -46,10 +49,67 @@ std::string Mountain60KeyboardController::GetSerialString()
     return(StringUtils::wstring_to_string(serial_string));
 }
 
+void Mountain60KeyboardController::Keep_Alive(){
+    unsigned char stream_control = 0;
+    unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
+    unsigned char usb_buf2[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
+    memset(usb_buf, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    memset(usb_buf2, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    stream_control = 0x14;
+    usb_buf[0x01] = 0x08; //constant data
+    usb_buf[0x02] = 0x46; //constant data
+    usb_buf[0x03] = 0x23; //constant data
+    usb_buf[0x04] = 0xEA; //constant data
+    hid_send_feature_report(dev, usb_buf, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    for (int idx = 0; idx < sizeof(alive_values) / sizeof(alive_values[0])  ; ++idx) {
+        if (idx == (sizeof(alive_values) / sizeof(alive_values[0]))-1) {
+            stream_control = 0x0C;
+        }
+        memset(usb_buf2, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+        usb_buf2[0x01] = 0x28; //constant data
+        usb_buf2[0x02] = 0x46; //constant data
+        usb_buf2[0x03] = 0x23; //constant data
+        usb_buf2[0x04] = 0xEA; //constant data
+        usb_buf2[0x05] = alive_values[idx];
+        usb_buf2[0x09] = stream_control;
+        hid_send_feature_report(dev, usb_buf2, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    }
+}
+
+void Mountain60KeyboardController::Frankenstein(){
+    unsigned char usb_buf_03[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
+    unsigned char usb_buf_20[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
+    memset(usb_buf_03, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    memset(usb_buf_20, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    usb_buf_03[0x02] = 0x46; //constant data
+    usb_buf_03[0x03] = 0x23; //constant data
+    usb_buf_03[0x04] = 0xEA; //constant data
+    usb_buf_20[0x02] = 0x46; //constant data
+    usb_buf_20[0x03] = 0x23; //constant data
+    usb_buf_20[0x04] = 0xEA; //constant data
+    usb_buf_20[0x05] = 0x01; //constant data
+    hid_send_feature_report(dev, usb_buf_03, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    hid_send_feature_report(dev, usb_buf_20, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    std::this_thread::sleep_for(200ms);
+}
+
+void Mountain60KeyboardController::PrepareCommand()
+{
+    unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
+    Keep_Alive();
+    memset(usb_buf, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    usb_buf[0x01] = 0x30;
+    usb_buf[0x02] = 0x46; //constant data
+    usb_buf[0x03] = 0x23; //constant data
+    usb_buf[0x04] = 0xEA; //constant data
+    hid_send_feature_report(dev, usb_buf, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    std::this_thread::sleep_for(200ms);
+}
+
 void Mountain60KeyboardController::SelectMode(unsigned char mode_idx)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
+    Keep_Alive();
     memset(usb_buf, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
     usb_buf[0x01] = MOUNTAIN60_KEYBOARD_SELECT_MODE_CMD;
     usb_buf[0x02] = 0x46; //constant data
@@ -65,7 +125,7 @@ void Mountain60KeyboardController::SelectMode(unsigned char mode_idx)
 void Mountain60KeyboardController::SaveData(unsigned char mode_idx)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
+    Keep_Alive();
     memset(usb_buf, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
     usb_buf[0x01] = MOUNTAIN60_KEYBOARD_SAVE_CMD;
     usb_buf[0x02] = 0x46; //constant data
@@ -106,7 +166,7 @@ unsigned char Mountain60KeyboardController::NormalizeBrightness(unsigned char br
 void Mountain60KeyboardController::SendColorStaticCmd(M60_color_setup setup)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
+    Keep_Alive();
     /*NORMALIZE BRIGHTNESS*/
     setup.brightness = NormalizeBrightness(setup.brightness);
 
@@ -132,7 +192,7 @@ void Mountain60KeyboardController::SendColorStaticCmd(M60_color_setup setup)
 void Mountain60KeyboardController::SendColorWaveCmd(M60_color_setup setup)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
+    Keep_Alive();
     /*NORMALIZE BRIGHTNESS*/
     setup.brightness = NormalizeBrightness(setup.brightness);
 
@@ -185,7 +245,7 @@ void Mountain60KeyboardController::SendColorWaveCmd(M60_color_setup setup)
 void Mountain60KeyboardController::SendColorTornadoCmd(M60_color_setup setup)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
+    Keep_Alive();
     /*NORMALIZE BRIGHTNESS*/
     setup.brightness = NormalizeBrightness(setup.brightness);
 
@@ -224,7 +284,7 @@ void Mountain60KeyboardController::SendColorTornadoCmd(M60_color_setup setup)
 void Mountain60KeyboardController::SendColorBreathingCmd( M60_color_setup setup)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
+    Keep_Alive();
     /*NORMALIZE BRIGHTNESS*/
     setup.brightness = NormalizeBrightness(setup.brightness);
 
@@ -277,7 +337,7 @@ void Mountain60KeyboardController::SendColorBreathingCmd( M60_color_setup setup)
 void Mountain60KeyboardController::SendColorMatrixCmd(M60_color_setup setup)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
+    Keep_Alive();
     /*NORMALIZE BRIGHTNESS*/
     setup.brightness = NormalizeBrightness(setup.brightness);
 
@@ -306,7 +366,7 @@ void Mountain60KeyboardController::SendColorMatrixCmd(M60_color_setup setup)
 void Mountain60KeyboardController::SendColorYetiCmd(M60_color_setup setup)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
+    Keep_Alive();
     /*NORMALIZE BRIGHTNESS*/
     setup.brightness = NormalizeBrightness(setup.brightness);
 
@@ -335,7 +395,7 @@ void Mountain60KeyboardController::SendColorYetiCmd(M60_color_setup setup)
 void Mountain60KeyboardController::SendColorReactiveCmd(M60_color_setup setup)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
+    Keep_Alive();
     /*NORMALIZE BRIGHTNESS*/
     setup.brightness = NormalizeBrightness(setup.brightness);
 
@@ -364,7 +424,7 @@ void Mountain60KeyboardController::SendColorReactiveCmd(M60_color_setup setup)
 void Mountain60KeyboardController::SendDirectStartPacketCmd(unsigned char brightness)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
+    Keep_Alive();
     brightness = NormalizeBrightness(brightness);
 
     memset(usb_buf, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
@@ -381,13 +441,12 @@ void Mountain60KeyboardController::SendDirectStartPacketCmd(unsigned char bright
 void Mountain60KeyboardController::SendDirectPacketCmd(unsigned char stream_control, unsigned char *data, unsigned int data_size)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
     memset(usb_buf, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_HEADER_SIZE);
     usb_buf[0x01] = MOUNTAIN60_KEYBOARD_MAP_DIRECT_CMD;
     usb_buf[0x02] = 0x46; //constant data
     usb_buf[0x03] = 0x23; //constant data
     usb_buf[0x04] = 0xEA; //constant data
-    usb_buf[0x04] = stream_control;
+    usb_buf[0x05] = stream_control;
 
     if(data_size <= MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE)
     {
@@ -404,7 +463,6 @@ void Mountain60KeyboardController::SendDirectPacketCmd(unsigned char stream_cont
 void Mountain60KeyboardController::SendDirectPacketFinishCmd()
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-
     memset(usb_buf, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
     usb_buf[0x01] = MOUNTAIN60_KEYBOARD_END_DIRECT_CMD;
     usb_buf[0x02] = 0x46; //constant data
@@ -422,14 +480,14 @@ void Mountain60KeyboardController::SendDirect(bool quick_mode, unsigned char bri
     unsigned char *data_ptr     = color_data;
     unsigned char *prv_data_ptr = prv_buffer;
     unsigned int  data_len      = data_size;
-    unsigned char stream_control_flag = 0x0A;
-
+    unsigned char stream_control_flag = 0x0a;
+    Keep_Alive();
     if(MOUNTAIN60_KEYBOARD_TRANSFER_BUFFER_SIZE >= data_len)
     {
         if(!quick_mode)
         {
             SendDirectStartPacketCmd(brightness);
-            unsigned char stream_control_flag = 0x0E;
+            stream_control_flag = 0x0e;
         }
         while(data_len>0)
         {
