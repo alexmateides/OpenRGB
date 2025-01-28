@@ -37,7 +37,7 @@
 #define MOUNTAIN60_KEYBOARD_TRANSFER_BUFFER_SIZE          (4*MOUNTAIN60_KEYBOARD_MAX_TRANSFER_COLORS)
 
 #define MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE                65
-#define MOUNTAIN60_KEYBOARD_USB_BUFFER_HEADER_SIZE          8
+#define MOUNTAIN60_KEYBOARD_USB_BUFFER_HEADER_SIZE          9
 #define MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE    \
 (MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE-MOUNTAIN60_KEYBOARD_USB_BUFFER_HEADER_SIZE)
 
@@ -140,7 +140,10 @@ public:
     std::string     GetDeviceLocation();
     std::string     GetSerialString();
 
+    void Frankenstein();
+    void Keep_Alive();
     void SendOffCmd();
+    void PrepareCommand();
     void SendColorStaticCmd(M60_color_setup setup);
     void SendColorWaveCmd(M60_color_setup setup);
     void SendColorTornadoCmd(M60_color_setup setup);
