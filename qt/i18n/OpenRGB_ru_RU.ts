@@ -1804,7 +1804,7 @@
     <message>
         <location filename="../OpenRGBPluginsPage/OpenRGBPluginsPage.cpp" line="246"/>
         <source>The plugin will be fully removed after restarting OpenRGB.</source>
-        <translation>Подключаемый модуль будет полностью удалён после перезапуска OpenRGB.</translation>
+        <translation>Плагин будет полностью удалён после перезапуска OpenRGB.</translation>
     </message>
 </context>
 <context>
