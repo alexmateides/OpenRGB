@@ -11,6 +11,7 @@
 
 #include "RGBControllerKeyNames.h"
 #include "RGBController_Mountain60Keyboard.h"
+#include "KeyboardLayoutManager.h"
 
 static const unsigned char mountain60_speed_values   [MOUNTAIN60_KEYBOARD_SPEED_MAX+1] = { 0x00,  0x19,  0x32,  0x4b,  0x64};
 
@@ -39,6 +40,90 @@ static const unsigned char mountain60_speed_values   [MOUNTAIN60_KEYBOARD_SPEED_
 /*-------------------------------*\
 | TODO: Detect detached keypad    |
 \*-------------------------------*/
+
+std::vector<unsigned int> mountain60_keyboard_key_id_values =
+{
+    /*  ESC    1     2     3     4     5     6     7     8     9     0     -    =   BSPC    */
+        0,    22,   23,   24,   25,   26,   27,   28,   29,   30,   31,   32,   33,   34,
+    /*  TAB    Q     W     E     R     T     Y     U     I     O     P     [     ]     \    */
+        42,   43,   44,   45,   46,   47,   48,   49,   50,   51,   52,   53,   53,   55,
+    /* CPLK    A     S     D     F     G     H     J     K     L     ;     "         ENTR   */
+        63,   64,   65,   66,   67,   68,   69,   70,   71,   72,   73,   74,         76,
+    /* LSFT    Z     X     C     V     B     N     M     ,     .     /   RSFT  ARWU   DEL   */
+        84,   85,   86,   87,   88,   89,   90,   91,   92,   93,   94,   97,   99,   56,
+    /* LCTL  LWIN  LALT               SPC              RALT  RFNC  FNC   ARWL  ARWD  ARWR   */
+        105,  106,  107,                110,                  113,  115,  119,  120,  121,
+};
+
+layout_values mountain60_layout =
+{
+    mountain60_keyboard_key_id_values,
+    {
+        /*------------------------------------------*\
+        |   No regional layout fix for the moment   |
+        \*------------------------------------------*/
+    },
+};
+
+keyboard_keymap_overlay_values mountain60_keyboard_overlay =
+    {
+    KEYBOARD_SIZE::KEYBOARD_SIZE_SIXTY,
+    mountain60_layout,
+    {
+        /*---------------------------------------------------------------------------------------------------------*\
+        | Edit Keys                                                                                                 |
+        |   Zone,   Row,    Column,     Value,      Key,                        OpCode,                             |
+        \*---------------------------------------------------------------------------------------------------------*/
+        //upper edge
+        {   0,      0,      0,          126,        "Edge 1",              KEYBOARD_OPCODE_INSERT_ROW,         },
+        {   0,      0,      1,          127,        "Edge 2",              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      2,          128,        "Edge 3",              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      3,          129,        "Edge 4",              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      4,          130,        "Edge 5",              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      5,          131,        "Edge 6",              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      6,          132,        "Edge 7",              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      7,          133,        "Edge 8",              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      8,          134,        "Edge 9",              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      9,          135,        "Edge 10",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      10,         136,        "Edge 11",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      11,         137,        "Edge 12",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      12,         138,        "Edge 13",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      13,         139,        "Edge 14",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      14,         140,        "Edge 15",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      15,         141,        "Edge 16",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        //down edge
+        {   0,      5,      0,          163,        "Edge 38",             KEYBOARD_OPCODE_INSERT_ROW,         },
+        {   0,      5,      1,          162,        "Edge 37",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      2,          161,        "Edge 36",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      3,          160,        "Edge 35",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      4,          159,        "Edge 34",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      5,          158,        "Edge 33",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      6,          157,        "Edge 32",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      7,          156,        "Edge 31",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      8,          155,        "Edge 30",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      9,          154,        "Edge 29",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      10,         153,        "Edge 28",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      11,         152,        "Edge 27",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      12,         151,        "Edge 26",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      13,         150,        "Edge 25",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      14,         149,        "Edge 24",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      15,         148,        "Edge 23",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        //left edge
+        {   0,      1,      0,          169,        "Edge 44",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      2,      0,          168,        "Edge 43",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      3,      0,          167,        "Edge 42",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      4,      0,          166,        "Edge 41",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      0,          165,        "Edge 40",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      6,      0,          164,        "Edge 39",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        //right edge
+        {   0,      1,      15,         142,        "Edge 17",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      2,      15,         143,        "Edge 18",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      3,      15,         144,        "Edge 19",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      4,      15,         145,        "Edge 20",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      15,         146,        "Edge 21",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      6,      15,         147,        "Edge 22",             KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        }
+};
 
 enum
 {
@@ -830,6 +915,7 @@ RGBController_Mountain60Keyboard::~RGBController_Mountain60Keyboard()
     /*---------------------------------------------------------*\
     | Delete the matrix map                                     |
     \*---------------------------------------------------------*/
+    /*
     for(unsigned int zone_index = 0; zone_index < zones.size(); zone_index++)
     {
         if(zones[zone_index].matrix_map != NULL)
@@ -837,6 +923,7 @@ RGBController_Mountain60Keyboard::~RGBController_Mountain60Keyboard()
             delete zones[zone_index].matrix_map;
         }
     }
+    */
 
     delete controller;
 }
@@ -846,7 +933,7 @@ void RGBController_Mountain60Keyboard::SetupZones()
     /*---------------------------------------------------------*\
     | Set up zones                                              |
     \*---------------------------------------------------------*/
-    for(unsigned int zone_idx = 0; zone_idx < sizeof(zone_definitions)/sizeof(zone_definitions[0]); zone_idx++)
+    /*for(unsigned int zone_idx = 0; zone_idx < sizeof(zone_definitions)/sizeof(zone_definitions[0]); zone_idx++)
     {
         zone new_zone;
 
@@ -898,6 +985,36 @@ void RGBController_Mountain60Keyboard::SetupZones()
             }
         }
     }
+    */
+    zone new_zone;
+
+    new_zone.name               = "Mountain 60 - No Numpad";
+    new_zone.type               = ZONE_TYPE_MATRIX;
+    \
+    KeyboardLayoutManager new_kb(KEYBOARD_LAYOUT_ANSI_QWERTY, KEYBOARD_SIZE_SIXTY, mountain60_layout);
+    matrix_map_type * new_map   = new matrix_map_type;
+
+    new_zone.matrix_map         = new_map;
+    new_zone.matrix_map->height = new_kb.GetRowCount();
+    new_zone.matrix_map->width  = new_kb.GetColumnCount();
+
+    new_zone.matrix_map->map    = new unsigned int[new_map->height * new_map->width];
+    new_zone.leds_count         = new_kb.GetKeyCount();
+    new_zone.leds_min           = new_zone.leds_count;
+    new_zone.leds_max           = new_zone.leds_count;
+
+    new_kb.GetKeyMap(new_map->map, KEYBOARD_MAP_FILL_TYPE_INDEX, new_map->height, new_map->width);
+
+    for(unsigned int led_idx = 0; led_idx < new_zone.leds_count; led_idx++)
+    {
+        led new_led;
+
+        new_led.name                = new_kb.GetKeyNameAt(led_idx);
+        new_led.value               = new_kb.GetKeyValueAt(led_idx);
+        leds.push_back(new_led);
+    }
+
+    zones.push_back(new_zone);
     SetupColors();
 
     DeviceUpdateMode();
@@ -918,49 +1035,12 @@ void RGBController_Mountain60Keyboard::DeviceUpdate(const mode& current_mode)
     {
         unsigned char color_data[MOUNTAIN60_KEYBOARD_TRANSFER_BUFFER_SIZE] = {0};
 
-        for(unsigned int led_idx = 0; led_idx < colors.size(); led_idx++)
+        for(unsigned int led_idx = 0; led_idx < leds.size(); led_idx++)
         {
-            if(led_idx < zones[0].leds_count)
-            {
-                unsigned int zone_led_idx = led_idx;
-                unsigned int idx = zone_definitions[0].ptr_lut[zone_led_idx];
-                color_data[(4 * idx)] = idx;
-                color_data[(4 * idx)+1] = RGBGetRValue(colors[led_idx]);
-                color_data[(4 * idx)+2] = RGBGetGValue(colors[led_idx]);
-                color_data[(4 * idx)+3] = RGBGetBValue(colors[led_idx]);
-            }
-            else if (led_idx < zones[0].leds_count + zones[1].leds_count)
-            {
-                unsigned int zone_led_idx = led_idx - zones[0].leds_count;
-                unsigned int idx = zone_definitions[1].ptr_lut[zone_led_idx];
-                color_data[(4 * idx)] = idx;
-                color_data[(4 * idx)+1] = RGBGetRValue(colors[led_idx]);
-                color_data[(4 * idx)+2] = RGBGetGValue(colors[led_idx]);
-                color_data[(4 * idx)+3] = RGBGetBValue(colors[led_idx]);
-
-            }
-            else if (led_idx < zones[0].leds_count + zones[1].leds_count + zones[2].leds_count)
-            {
-                unsigned int zone_led_idx = led_idx - zones[0].leds_count - zones[1].leds_count;
-                unsigned int idx = zone_definitions[2].ptr_lut[zone_led_idx];
-                color_data[(4 * idx)] = idx;
-                color_data[(4 * idx)+1] = RGBGetRValue(colors[led_idx]);
-                color_data[(4 * idx)+2] = RGBGetGValue(colors[led_idx]);
-                color_data[(4 * idx)+3] = RGBGetBValue(colors[led_idx]);
-            }
-            else if (led_idx < zones[0].leds_count + zones[1].leds_count + zones[2].leds_count + zones[3].leds_count)
-            {
-                unsigned int zone_led_idx = led_idx - zones[0].leds_count - zones[1].leds_count - zones[2].leds_count;
-                unsigned int idx = zone_definitions[3].ptr_lut[zone_led_idx];
-                color_data[(4 * idx)] = idx;
-                color_data[(4 * idx)+1] = RGBGetRValue(colors[led_idx]);
-                color_data[(4 * idx)+2] = RGBGetGValue(colors[led_idx]);
-                color_data[(4 * idx)+3] = RGBGetBValue(colors[led_idx]);
-            }
-
+           color_data[leds[led_idx].value] = colors[led_idx];
         }
 
-        /*---------------------------------------------------------*\
+            /*---------------------------------------------------------*\
             | Check if we running pseud DIRECT mode or CUSTOM one       |
             \*---------------------------------------------------------*/
         if(current_mode.flags & MODE_FLAG_MANUAL_SAVE)
