@@ -482,45 +482,42 @@ void Mountain60KeyboardController::SendDirect(bool quick_mode, unsigned char bri
     unsigned int  data_len      = data_size;
     unsigned char stream_control_flag = 0x0a;
     Keep_Alive();
-    if(MOUNTAIN60_KEYBOARD_TRANSFER_BUFFER_SIZE >= data_len)
+    if(!quick_mode)
     {
-        if(!quick_mode)
-        {
-            SendDirectStartPacketCmd(brightness);
-            stream_control_flag = 0x0e;
-        }
-        while(data_len>0)
-        {
-            if(data_len >= MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE)
-            {
-                if(first_call || !quick_mode || memcmp(data_ptr,prv_data_ptr,MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE))
-                {
-                    Mountain60KeyboardController::SendDirectPacketCmd(stream_control_flag,data_ptr,MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE);
-                    memcpy(prv_data_ptr,data_ptr,MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE);
-                }
-                data_ptr        += MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE;
-                prv_data_ptr    += MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE;
-                data_len        -= MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE;
-            }
-            else
-            {
-                unsigned char stream_control_flag = 0x0A;
-                if(first_call || !quick_mode || memcmp(data_ptr,prv_data_ptr,data_len))
-                {
-                    Mountain60KeyboardController::SendDirectPacketCmd(stream_control_flag,data_ptr,data_len);
-                    memcpy(prv_data_ptr,data_ptr,data_len);
-                }
-                data_len = 0;
-            }
-        }
-        if(!quick_mode)
-        {
-            SendDirectPacketFinishCmd();
-        }
-        if (first_call)
-        {
-            first_call = false;
-        }
-        SaveData(MOUNTAIN60_KEYBOARD_IDX_CUSTOM);
+        SendDirectStartPacketCmd(brightness);
+        stream_control_flag = 0x0e;
     }
+    while(data_len>0)
+    {
+        if(data_len >= MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE)
+        {
+            if(first_call || !quick_mode || memcmp(data_ptr,prv_data_ptr,MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE))
+            {
+                Mountain60KeyboardController::SendDirectPacketCmd(stream_control_flag,data_ptr,MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE);
+                memcpy(prv_data_ptr,data_ptr,MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE);
+            }
+            data_ptr        += MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE;
+            prv_data_ptr    += MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE;
+            data_len        -= MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE;
+        }
+        else
+        {
+            unsigned char stream_control_flag = 0x0A;
+            if(first_call || !quick_mode || memcmp(data_ptr,prv_data_ptr,data_len))
+            {
+                Mountain60KeyboardController::SendDirectPacketCmd(stream_control_flag,data_ptr,data_len);
+                memcpy(prv_data_ptr,data_ptr,data_len);
+            }
+            data_len = 0;
+        }
+    }
+    if(!quick_mode)
+    {
+        SendDirectPacketFinishCmd();
+    }
+    if (first_call)
+    {
+        first_call = false;
+    }
+    SaveData(MOUNTAIN60_KEYBOARD_IDX_CUSTOM);
 }
