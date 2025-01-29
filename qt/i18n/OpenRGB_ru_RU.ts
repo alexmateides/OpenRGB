@@ -1799,7 +1799,7 @@
     <message>
         <location filename="../OpenRGBPluginsPage/OpenRGBPluginsPage.cpp" line="246"/>
         <source>Restart Needed</source>
-        <translation>Неоходим перезапуск</translation>
+        <translation>Требуется перезапуск</translation>
     </message>
     <message>
         <location filename="../OpenRGBPluginsPage/OpenRGBPluginsPage.cpp" line="246"/>
