@@ -21,6 +21,7 @@
 #define MOUNTAIN60_KEYBOARD_SPEED_MIN                0
 #define MOUNTAIN60_KEYBOARD_SPEED_MAX                4
 #define MOUNTAIN60_KEYBOARD_SPEED_DEFAULT            3
+#define MOUNTAIN60_KEEP_LIVE_PERIOD           200ms
 
 enum
 {
@@ -51,10 +52,12 @@ public:
 
     void        DeviceUpdateMode();
     void        DeviceSaveMode();
+    void        UpdateMountain();
 
 private:
     Mountain60KeyboardController* controller;
     unsigned char ConvertDirection(unsigned int direction, bool rotation);
     void          DeviceUpdate(const mode& current_mode);
-
+    std::thread*                            mountain_thread;
+    std::atomic<bool>                       mountaint_thread_running;
 };
