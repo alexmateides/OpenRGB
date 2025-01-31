@@ -23,7 +23,7 @@ void DetectElgatoStreamDeckControllers(hid_device_info* info, const std::string&
         hid_device* dev = hid_open_path(info->path);
         if(dev)
         {
-            ElgatoStreamDeckController* controller = new ElgatoStreamDeckController(dev, info->path);
+            ElgatoStreamDeckController* controller         = new ElgatoStreamDeckController(dev, info->path);
             RGBController_ElgatoStreamDeck* rgb_controller = new RGBController_ElgatoStreamDeck(controller);
             ResourceManager::get()->RegisterRGBController(rgb_controller);
         }
