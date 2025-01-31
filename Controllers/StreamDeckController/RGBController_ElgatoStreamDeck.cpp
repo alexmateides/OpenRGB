@@ -9,8 +9,8 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 #define STB_IMAGE_WRITE_IMPLEMENTATION
-#include "stb_image_write.h"
 #include "RGBController_ElgatoStreamDeck.h"
+#include "stb_image_write.h"
 
 /**------------------------------------------------------------------*\
     @name Elgato Stream Deck MK.2 15 Buttons
@@ -22,7 +22,6 @@
     @detectors DetectElgatoStreamDeckControllers
     @comment 
 \*-------------------------------------------------------------------*/
-
 
 RGBController_ElgatoStreamDeck::RGBController_ElgatoStreamDeck(ElgatoStreamDeckController *controller_ptr) : controller(controller_ptr)
 {
@@ -62,7 +61,7 @@ void RGBController_ElgatoStreamDeck::SetupZones()
 
     zones.push_back(deck_zone);
 
-    for (unsigned int i = 0; i < 15; i++)
+    for(unsigned int i = 0; i < 15; i++)
     {
         led new_led;
         new_led.name = "Button " + std::to_string(i + 1);
@@ -82,7 +81,7 @@ std::vector<unsigned char> RGBController_ElgatoStreamDeck::CreateButtonImage(con
     unsigned char g = RGBGetGValue(color);
     unsigned char b = RGBGetBValue(color);
 
-    for (int i = 0; i < width * height; i++)
+    for(int i = 0; i < width * height; i++)
     {
         pixels[i * 3 + 0] = r;
         pixels[i * 3 + 1] = g;
@@ -92,7 +91,7 @@ std::vector<unsigned char> RGBController_ElgatoStreamDeck::CreateButtonImage(con
     std::vector<unsigned char> jpegData;
     stbi_write_jpg_to_func([](void *context, void *data, int size)
                            {
-        auto* vec = static_cast<std::vector<unsigned char>*>(context);
+        std::vector<unsigned char>* vec = static_cast<std::vector<unsigned char>*>(context);
         vec->insert(vec->end(), static_cast<unsigned char*>(data), static_cast<unsigned char*>(data) + size); }, &jpegData, width, height, 3, pixels.data(), 95); // Quality 95
 
     return jpegData;
@@ -101,7 +100,7 @@ std::vector<unsigned char> RGBController_ElgatoStreamDeck::CreateButtonImage(con
 void RGBController_ElgatoStreamDeck::DeviceUpdateLEDs()
 {
     std::vector<std::vector<unsigned char>> buttonImages;
-    for (unsigned int i = 0; i < leds.size(); i++)
+    for(unsigned int i = 0; i < leds.size(); i++)
     {
         buttonImages.push_back(CreateButtonImage(colors[i]));
     }

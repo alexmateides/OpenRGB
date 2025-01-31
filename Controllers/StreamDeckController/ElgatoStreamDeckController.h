@@ -12,8 +12,8 @@
 #pragma once
 
 #include <hidapi.h>
-#include <vector>
 #include <string>
+#include <vector>
 
 class ElgatoStreamDeckController
 {

@@ -11,8 +11,8 @@
 
 #pragma once
 
-#include "RGBController.h"
 #include "ElgatoStreamDeckController.h"
+#include "RGBController.h"
 
 class RGBController_ElgatoStreamDeck : public RGBController
 {

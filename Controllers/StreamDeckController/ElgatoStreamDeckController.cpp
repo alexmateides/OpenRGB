@@ -9,10 +9,10 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include "ElgatoStreamDeckController.h"
-#include "StringUtils.h"
 #include <cstring>
 #include <vector>
+#include "ElgatoStreamDeckController.h"
+#include "StringUtils.h"
 
 ElgatoStreamDeckController::ElgatoStreamDeckController(hid_device* dev_handle, const char* path) :
     dev(dev_handle), location(path)
