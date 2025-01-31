@@ -47,106 +47,106 @@ static const unsigned char mountain60_speed_values   [MOUNTAIN60_KEYBOARD_SPEED_
 \*-------------------------------*/
 
 std::vector<unsigned int> mountain60_keyboard_key_id_values =
-{
-    /*  ESC    1     2     3     4     5     6     7     8     9     0     -    =   BSPC    */
+    {
+        /*  ESC    1     2     3     4     5     6     7     8     9     0     -    =   BSPC    */
         0,    22,   23,   24,   25,   26,   27,   28,   29,   30,   31,   32,   33,   34,
-    /*  TAB    Q     W     E     R     T     Y     U     I     O     P     [     ]     \    */
+        /*  TAB    Q     W     E     R     T     Y     U     I     O     P     [     ]     \    */
         42,   43,   44,   45,   46,   47,   48,   49,   50,   51,   52,   53,   53,   55,
-    /* CPLK    A     S     D     F     G     H     J     K     L     ;     "         ENTR   */
+        /* CPLK    A     S     D     F     G     H     J     K     L     ;     "         ENTR   */
         63,   64,   65,   66,   67,   68,   69,   70,   71,   72,   73,   74,         76,
-    /* LSFT    Z     X     C     V     B     N     M     ,     .     /   RSFT  ARWU   DEL   */
+        /* LSFT    Z     X     C     V     B     N     M     ,     .     /   RSFT  ARWU   DEL   */
         84,   85,   86,   87,   88,   89,   90,   91,   92,   93,   2,   97,   94,   56,
-    /* LCTL  LWIN  LALT               SPC              RALT  RFNC  FNC   ARWL  ARWD  ARWR   */
+        /* LCTL  LWIN  LALT               SPC              RALT  RFNC  FNC   ARWL  ARWD  ARWR   */
         105,  106,  107,                110,                  113,  115,  119,  120,  121,
 };
 
 layout_values mountain60_layout =
-{
-    mountain60_keyboard_key_id_values,
     {
-        /*------------------------------------------*\
+        mountain60_keyboard_key_id_values,
+        {
+            /*------------------------------------------*\
         |   No regional layout fix for the moment   |
         \*------------------------------------------*/
-    },
+        },
 };
 
 keyboard_keymap_overlay_values  mountain60_keyboard_overlay =
     {
-    KEYBOARD_SIZE::KEYBOARD_SIZE_SIXTY,
-    mountain60_layout,
-    {
-        /*-------------------------------------------------------------------------------------------------------------*\
+        KEYBOARD_SIZE::KEYBOARD_SIZE_SIXTY,
+        mountain60_layout,
+        {
+         /*-------------------------------------------------------------------------------------------------------------*\
         | Edit Keys                                                                                                     |
         |   Zone,   Row,    Column,     Value,      Key,                        OpCode,                                 |
         \*-------------------------------------------------------------------------------------------------------------*/
-        {   0,      4,      14,         121,        KEY_EN_RIGHT_ARROW,         KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      4,      13,         120,        KEY_EN_DOWN_ARROW,          KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      4,      12,         119,        KEY_EN_LEFT_ARROW,          KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      3,      13,          99,        KEY_EN_UP_ARROW,            KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      3,      12,          97,        KEY_EN_RIGHT_SHIFT,         KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      2,      13,          76,        KEY_EN_ANSI_ENTER,          KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      3,       0,          84,        KEY_EN_LEFT_SHIFT,          KEYBOARD_OPCODE_SWAP_ONLY,              },
-        //upper edge
-        {   0,      0,      0,          126,        "Edge 1",                   KEYBOARD_OPCODE_INSERT_ROW,             },
-        {   0,      0,      1,          127,        "Edge 2",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      2,          128,        "Edge 3",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      3,          129,        "Edge 4",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      4,          130,        "Edge 5",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      5,          131,        "Edge 6",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      6,          132,        "Edge 7",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      7,          133,        "Edge 8",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      8,          134,        "Edge 9",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      9,          135,        "Edge 10",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      10,         136,        "Edge 11",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      11,         137,        "Edge 12",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      12,         138,        "Edge 13",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      13,         139,        "Edge 14",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      14,         140,        "Edge 15",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      0,      15,         141,        "Edge 16",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        //down edge
-        {   0,      6,      1,          163,        "Edge 38",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      2,          162,        "Edge 37",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      3,          161,        "Edge 36",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      4,          160,        "Edge 35",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      5,          159,        "Edge 34",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      6,          158,        "Edge 33",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      7,          157,        "Edge 32",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      8,          156,        "Edge 31",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      9,          155,        "Edge 30",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      10,         154,        "Edge 29",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      11,         153,        "Edge 28",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      12,         152,        "Edge 27",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      13,         151,        "Edge 26",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      14,         150,        "Edge 25",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      15,         149,        "Edge 24",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      16,         148,        "Edge 23",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        //left edge
-        {   0,      1,      0,          169,        "Edge 44",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      2,      0,          168,        "Edge 43",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      3,      0,          167,        "Edge 42",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      4,      0,          166,        "Edge 41",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      5,      0,          165,        "Edge 40",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      6,      0,          164,        "Edge 39",                  KEYBOARD_OPCODE_SWAP_ONLY,              },
-        //right edge
-        {   0,      0,      16,         142,        "Edge 17",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      1,      16,         143,        "Edge 18",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      2,      16,         144,        "Edge 19",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      3,      16,         145,        "Edge 20",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      4,      16,         146,        "Edge 21",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        {   0,      5,      16,         147,        "Edge 22",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
-        //fix some layout that got shifted due to OPCODES
-        {   0,      4,       3,          85,         KEY_EN_Z,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      4,       4,          86,         KEY_EN_X,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      4,       5,          87,         KEY_EN_C,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      4,       6,          88,         KEY_EN_V,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      4,       7,          89,         KEY_EN_B,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      4,       8,          90,         KEY_EN_N,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      4,       9,          91,         KEY_EN_M,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      4,      10,          92,         KEY_EN_COMMA,              KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      4,      11,          93,         KEY_EN_PERIOD,             KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      2,      13,          54,         KEY_EN_RIGHT_BRACKET,      KEYBOARD_OPCODE_SWAP_ONLY,              },
-        {   0,      4,      15,          56,         KEY_EN_DELETE,             KEYBOARD_OPCODE_SWAP_ONLY,              },
-    }
+         {   0,      4,      14,         121,        KEY_EN_RIGHT_ARROW,         KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      4,      13,         120,        KEY_EN_DOWN_ARROW,          KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      4,      12,         119,        KEY_EN_LEFT_ARROW,          KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      3,      13,          99,        KEY_EN_UP_ARROW,            KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      3,      12,          97,        KEY_EN_RIGHT_SHIFT,         KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      2,      13,          76,        KEY_EN_ANSI_ENTER,          KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      3,       0,          84,        KEY_EN_LEFT_SHIFT,          KEYBOARD_OPCODE_SWAP_ONLY,              },
+         //upper edge
+         {   0,      0,      0,          126,        "Edge 1",                   KEYBOARD_OPCODE_INSERT_ROW,             },
+         {   0,      0,      1,          127,        "Edge 2",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      2,          128,        "Edge 3",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      3,          129,        "Edge 4",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      4,          130,        "Edge 5",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      5,          131,        "Edge 6",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      6,          132,        "Edge 7",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      7,          133,        "Edge 8",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      8,          134,        "Edge 9",                   KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      9,          135,        "Edge 10",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      10,         136,        "Edge 11",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      11,         137,        "Edge 12",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      12,         138,        "Edge 13",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      13,         139,        "Edge 14",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      14,         140,        "Edge 15",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      0,      15,         141,        "Edge 16",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         //down edge
+         {   0,      6,      1,          163,        "Edge 38",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      2,          162,        "Edge 37",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      3,          161,        "Edge 36",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      4,          160,        "Edge 35",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      5,          159,        "Edge 34",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      6,          158,        "Edge 33",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      7,          157,        "Edge 32",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      8,          156,        "Edge 31",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      9,          155,        "Edge 30",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      10,         154,        "Edge 29",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      11,         153,        "Edge 28",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      12,         152,        "Edge 27",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      13,         151,        "Edge 26",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      14,         150,        "Edge 25",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      15,         149,        "Edge 24",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      16,         148,        "Edge 23",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         //left edge
+         {   0,      1,      0,          169,        "Edge 44",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      2,      0,          168,        "Edge 43",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      3,      0,          167,        "Edge 42",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      4,      0,          166,        "Edge 41",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      5,      0,          165,        "Edge 40",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      6,      0,          164,        "Edge 39",                  KEYBOARD_OPCODE_SWAP_ONLY,              },
+         //right edge
+         {   0,      0,      16,         142,        "Edge 17",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      1,      16,         143,        "Edge 18",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      2,      16,         144,        "Edge 19",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      3,      16,         145,        "Edge 20",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      4,      16,         146,        "Edge 21",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         {   0,      5,      16,         147,        "Edge 22",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
+         //fix some layout that got shifted due to OPCODES
+         {   0,      4,       3,          85,         KEY_EN_Z,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      4,       4,          86,         KEY_EN_X,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      4,       5,          87,         KEY_EN_C,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      4,       6,          88,         KEY_EN_V,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      4,       7,          89,         KEY_EN_B,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      4,       8,          90,         KEY_EN_N,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      4,       9,          91,         KEY_EN_M,                  KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      4,      10,          92,         KEY_EN_COMMA,              KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      4,      11,          93,         KEY_EN_PERIOD,             KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      2,      13,          54,         KEY_EN_RIGHT_BRACKET,      KEYBOARD_OPCODE_SWAP_ONLY,              },
+         {   0,      4,      15,          56,         KEY_EN_DELETE,             KEYBOARD_OPCODE_SWAP_ONLY,              },
+         }
 };
 
 
@@ -373,7 +373,7 @@ void RGBController_Mountain60Keyboard::SetupZones()
     new_zone.name               = "Mountain 60 - No Numpad";
     new_zone.type               = ZONE_TYPE_MATRIX;
     \
-    KeyboardLayoutManager new_kb(KEYBOARD_LAYOUT_ANSI_QWERTY, KEYBOARD_SIZE_SIXTY, mountain60_layout);
+        KeyboardLayoutManager new_kb(KEYBOARD_LAYOUT_ANSI_QWERTY, KEYBOARD_SIZE_SIXTY, mountain60_layout);
     matrix_map_type * new_map   = new matrix_map_type;
     new_kb.ChangeKeys(mountain60_keyboard_overlay);
 
