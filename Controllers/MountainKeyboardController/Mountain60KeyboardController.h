@@ -13,6 +13,7 @@
 
 #include <string>
 #include <hidapi.h>
+#include "RGBController.h"
 
 /*-----------------------------------------------------*\
 | Mountain vendor ID                                    |
@@ -140,10 +141,8 @@ public:
     std::string     GetDeviceLocation();
     std::string     GetSerialString();
 
-    void Frankenstein();
     void Keep_Alive();
     void SendOffCmd();
-    void PrepareCommand();
     void SendColorStaticCmd(M60_color_setup setup);
     void SendColorWaveCmd(M60_color_setup setup);
     void SendColorTornadoCmd(M60_color_setup setup);
@@ -154,8 +153,10 @@ public:
 
     unsigned char NormalizeBrightness(unsigned char brightness);
 
-    void SendDirect(bool quick_mode, unsigned char brightness, unsigned char *color_data, unsigned int color_count);
+    void SendDirect(bool quick_mode, unsigned char brightness,unsigned char* color_data, unsigned int color_count);
 
+    void UnlockUpdates();
+    void LockUpdates();
 
     void SaveData(unsigned char mode_idx);
     void SelectMode(unsigned char mode_idx);
@@ -167,4 +168,5 @@ private:
 
     hid_device*             dev;
     std::string             location;
+    std::atomic<bool>       update_keyboard;
 };
