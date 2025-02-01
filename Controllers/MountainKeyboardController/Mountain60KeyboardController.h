@@ -19,6 +19,7 @@
 | Mountain vendor ID                                    |
 \*-----------------------------------------------------*/
 #define MOUNTAIN60_VID                        0x3282
+
 /*-----------------------------------------------------*\
 | Everest keyboard product IDs                          |
 \*-----------------------------------------------------*/
@@ -27,8 +28,6 @@
 /*-----------------------------------------------------*\
 | Everest 60 keyboard Interface - Usage - Usage Page    |
 \*-----------------------------------------------------*/
-
-
 #define MOUNTAIN60_EVEREST_60_INTERFACE       2
 #define MOUNTAIN60_EVEREST_60_U               0x01
 #define MOUNTAIN60_EVEREST_60_UP              0xffff
@@ -44,31 +43,13 @@
 
     enum
 {
+    MOUNTAIN60_KEYBOARD_CHECK_NUMPAD          = 0x08,
     MOUNTAIN60_KEYBOARD_SELECT_MODE_CMD       = 0x16,
     MOUNTAIN60_KEYBOARD_SEND_CMD              = 0x17,
-    MOUNTAIN60_KEYBOARD_SAVE_CMD              = 0x1A,
     MOUNTAIN60_KEYBOARD_START_DIRECT_CMD      = 0x34,
     MOUNTAIN60_KEYBOARD_MAP_DIRECT_CMD        = 0x35,
-    MOUNTAIN60_KEYBOARD_END_DIRECT_CMD        = 0x36
-};
-
-enum
-{
-    MOUNTAIN60_KEYBOARD_SEND_COLOR_DATA_CMD   = 0x46,
-    MOUNTAIN60_KEYBOARD_SEND_COLOR_EDGE_CMD   = 0x2D,
-    MOUNTAIN60_KEYBOARD_CONFIRM_CMD           = 0xA0
-};
-
-enum
-{
-    MOUNTAIN60_KEYBOARD_STATIC_MSG            = 0x00,
-    MOUNTAIN60_KEYBOARD_COLOR_WAVE_MSG        = 0x04,
-    MOUNTAIN60_KEYBOARD_TORNADO_MSG           = 0x07,
-    MOUNTAIN60_KEYBOARD_BREATHING_MSG         = 0x01,
-    MOUNTAIN60_KEYBOARD_REACTIVE_MSG          = 0x03,
-    MOUNTAIN60_KEYBOARD_MATRIX_MSG            = 0x09,
-    MOUNTAIN60_KEYBOARD_CUSTOM_MSG            = 0x0A,
-    MOUNTAIN60_KEYBOARD_OFF_MSG               = 0x0C
+    MOUNTAIN60_KEYBOARD_END_DIRECT_CMD        = 0x36,
+    MOUNTAIN60_KEYBOARD_SAVE_CMD              = 0x1A,
 };
 
 enum
@@ -100,6 +81,13 @@ enum
     MOUNTAIN60_KEYBOARD_DIRECTION_RIGHT       = 0x00,
     MOUNTAIN60_KEYBOARD_DIRECTION_ANTICLK     = 0x0A,
     MOUNTAIN60_KEYBOARD_DIRECTION_CLK         = 0x09,
+};
+
+enum
+{
+    MOUNTAIN60_KEYBOARD_NO_MUMPAD             = 0x00,
+    MOUNTAIN60_KEYBOARD_NUMPAD_RIGHT          = 0x02,
+    MOUNTAIN60_KEYBOARD_NUMPAD_LEFT           = 0x01
 };
 
 #define  MOUNTAIN60_KEYBOARD_SAVE_MAGIC1  0x55
@@ -141,7 +129,8 @@ public:
     std::string     GetDeviceLocation();
     std::string     GetSerialString();
 
-    void Keep_Alive();
+
+    unsigned char CheckNumpad();
     void SendOffCmd();
     void SendColorStaticCmd(M60_color_setup setup);
     void SendColorWaveCmd(M60_color_setup setup);
@@ -166,6 +155,7 @@ private:
     void SendDirectPacketCmd(unsigned char stream_control, unsigned char *data, unsigned int data_size);
     void SendDirectPacketFinishCmd();
 
+    unsigned char           current_numpad_mode;
     hid_device*             dev;
     std::string             location;
     std::atomic<bool>       update_keyboard;

@@ -21,7 +21,7 @@
 #define MOUNTAIN60_KEYBOARD_SPEED_MIN                0
 #define MOUNTAIN60_KEYBOARD_SPEED_MAX                4
 #define MOUNTAIN60_KEYBOARD_SPEED_DEFAULT            3
-#define MOUNTAIN60_KEEP_LIVE_PERIOD           200ms
+#define MOUNTAIN60_KEEP_LIVE_PERIOD              200ms
 
 enum
 {
@@ -60,4 +60,6 @@ private:
     void          DeviceUpdate(const mode& current_mode);
     std::thread*                            mountain_thread;
     std::atomic<bool>                       mountaint_thread_running;
+    std::atomic<bool>                       update_device;
+    unsigned char                           current_numpad_mode;
 };
