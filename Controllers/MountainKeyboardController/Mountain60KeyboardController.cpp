@@ -48,40 +48,34 @@ std::string Mountain60KeyboardController::GetSerialString()
     return(StringUtils::wstring_to_string(serial_string));
 }
 
-void Mountain60KeyboardController::UnlockUpdates()
-{
-    update_keyboard = (true);
-}
 
-void Mountain60KeyboardController::LockUpdates()
+unsigned char Mountain60KeyboardController::CheckNumpad()
 {
-    update_keyboard = false;
-}
-
-void Mountain60KeyboardController::Keep_Alive()
-{
-    if (update_keyboard.load())
+    unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
+    unsigned char read[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
+    unsigned char mountain_numpad;
+    memset(usb_buf, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    usb_buf[0x01] = MOUNTAIN60_KEYBOARD_CHECK_NUMPAD;
+    usb_buf[0x02] = 0x46; //constant data
+    usb_buf[0x03] = 0x23; //constant data
+    usb_buf[0x04] = 0xEA; //constant data
+    hid_send_feature_report(dev, usb_buf, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    std::this_thread::sleep_for(100ms);
+    memset(read, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    hid_get_feature_report(dev, read, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    if (read[0x01] == MOUNTAIN60_KEYBOARD_CHECK_NUMPAD && read[0x02] == 0x46 && read[0x03] == 0x23)
     {
-        unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-        unsigned char read[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
-        memset(usb_buf, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
-        usb_buf[0x01] = 0x08; //constant data
-        usb_buf[0x02] = 0x46; //constant data
-        usb_buf[0x03] = 0x23; //constant data
-        usb_buf[0x04] = 0xEA; //constant data
-        hid_send_feature_report(dev, usb_buf, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
-        std::this_thread::sleep_for(100ms);
-        memset(read, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
-        hid_get_feature_report(dev, read, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+        mountain_numpad = read[0x05];
+        return mountain_numpad;
     }
-
+    return 5;
 }
-
 
 
 void Mountain60KeyboardController::SelectMode(unsigned char mode_idx)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
+    unsigned char read[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
     memset(usb_buf, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
     usb_buf[0x01] = MOUNTAIN60_KEYBOARD_SELECT_MODE_CMD;
     usb_buf[0x02] = 0x46; //constant data
@@ -90,8 +84,9 @@ void Mountain60KeyboardController::SelectMode(unsigned char mode_idx)
     usb_buf[0x05] = 0x01; //constant data
     usb_buf[0x09] = mode_idx;
     hid_send_feature_report(dev, usb_buf, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
-    SaveData(mode_idx);
-    std::this_thread::sleep_for(200ms);
+    std::this_thread::sleep_for(100ms);
+    memset(read, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
+    hid_get_feature_report(dev, read, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
 }
 
 void Mountain60KeyboardController::SaveData(unsigned char mode_idx)
@@ -445,14 +440,13 @@ void Mountain60KeyboardController::SendDirectPacketFinishCmd()
 
 void Mountain60KeyboardController::SendDirect(bool quick_mode, unsigned char brightness, unsigned char* color_data, unsigned int data_size)
 {
-    static bool first_call                                                      = true;
     static unsigned char prv_buffer[MOUNTAIN60_KEYBOARD_TRANSFER_BUFFER_SIZE]   = {0xff};
-
     unsigned char *data_ptr                                                     = color_data;
 
     unsigned char *prv_data_ptr                                                 = prv_buffer;
     unsigned int  data_len                                                      = data_size;
     unsigned char stream_control_flag                                           = 0x0a;
+
     if(!quick_mode)
     {
         SendDirectStartPacketCmd(brightness);
@@ -471,20 +465,13 @@ void Mountain60KeyboardController::SendDirect(bool quick_mode, unsigned char bri
         else
         {
             unsigned char stream_control_flag = 0x0A;
-            if(first_call || !quick_mode || memcmp(data_ptr,prv_data_ptr,data_len))
-            {
-                Mountain60KeyboardController::SendDirectPacketCmd(stream_control_flag,data_ptr,data_len);
-                memcpy(prv_data_ptr,data_ptr,data_len);
-            }
+            Mountain60KeyboardController::SendDirectPacketCmd(stream_control_flag,data_ptr,data_len);
+            memcpy(prv_data_ptr,data_ptr,data_len);
             data_len = 0;
         }
     }
     if(!quick_mode)
     {
         SendDirectPacketFinishCmd();
-    }
-    if (first_call)
-    {
-        first_call = false;
     }
 }
