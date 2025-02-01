@@ -301,7 +301,6 @@ TRANSLATIONS +=                                                                 
     qt/i18n/OpenRGB_de_DE.ts                                                                    \
     qt/i18n/OpenRGB_el_GR.ts                                                                    \
     qt/i18n/OpenRGB_en_US.ts                                                                    \
-    qt/i18n/OpenRGB_en_AU.ts                                                                    \
     qt/i18n/OpenRGB_en_GB.ts                                                                    \
     qt/i18n/OpenRGB_es_ES.ts                                                                    \
     qt/i18n/OpenRGB_fr_FR.ts                                                                    \
