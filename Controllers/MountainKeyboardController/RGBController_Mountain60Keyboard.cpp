@@ -18,28 +18,6 @@ using namespace std::chrono_literals;
 
 static const unsigned char mountain60_speed_values   [MOUNTAIN60_KEYBOARD_SPEED_MAX+1] = { 0x00,  0x19,  0x32,  0x4b,  0x64};
 
-//0xFFFFFFFF indicates an unused entry in matrix
-#define NA  0xFFFFFFFF
-
-#define KEYBOARD_MATRIX_TKL_HEIGHT            5
-#define KEYBOARD_MATRIX_TKL_WIDTH            15
-#define KEYBOARD_MATRIX_TKL_KEYS_NO          64
-
-#define KEYBOARD_MATRIX_NUM_HEIGHT            5
-#define KEYBOARD_MATRIX_NUM_WIDTH             4
-#define KEYBOARD_MATRIX_NUM_KEYS_NO          17
-
-#define KEYBOARD_MATRIX_EDGE_TKL_HEIGHT       8
-#define KEYBOARD_MATRIX_EDGE_TKL_WIDTH       18
-#define KEYBOARD_MATRIX_EDGE_TKL_KEYS_NO     44
-
-#define KEYBOARD_MATRIX_EDGE_NUMPAD_HEIGHT    8
-#define KEYBOARD_MATRIX_EDGE_NUMPAD_WIDTH     7
-#define KEYBOARD_MATRIX_EDGE_NUMPAD_KEYS_NO  22
-
-#define KEYBOARD_MATRIX_KEYS_NO              (KEYBOARD_MATRIX_TKL_KEYS_NO + KEYBOARD_MATRIX_NUM_KEYS_NO)
-#define KEYBOARD_MATRIX_EDGE_KEYS_NO         (KEYBOARD_MATRIX_EDGE_TKL_KEYS_NO + KEYBOARD_MATRIX_EDGE_NUMPAD_KEYS_NO)
-
 #define KEYBOARD_KEY_INDEX_MAX_VALUE        191
 
 /*-------------------------------*\
@@ -219,7 +197,7 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
 
     mode Direct;
     Direct.name                         = "Direct";
-    Direct.value                        = MOUNTAIN60_KEYBOARD_IDX_CUSTOM;
+    Direct.value                        = MOUNTAIN60_KEYBOARD_MODE_CUSTOM;
     Direct.flags                        = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_MANUAL_SAVE;
     Direct.brightness_min               = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN;
     Direct.brightness                   = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
@@ -229,14 +207,14 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
 
     mode Off;
     Off.name                            = "Off";
-    Off.value                           = MOUNTAIN60_KEYBOARD_IDX_OFF;
+    Off.value                           = MOUNTAIN60_KEYBOARD_MODE_OFF;
     Off.flags                           = MODE_FLAG_MANUAL_SAVE;
     Off.color_mode                      = MODE_COLORS_NONE;
     modes.push_back(Off);
 
     mode Static;
     Static.name                         = "Static";
-    Static.value                        = MOUNTAIN60_KEYBOARD_IDX_STATIC;
+    Static.value                        = MOUNTAIN60_KEYBOARD_MODE_STATIC;
     Static.flags                        = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_MANUAL_SAVE;
     Static.brightness_min               = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN;
     Static.brightness                   = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
@@ -249,7 +227,7 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
 
     mode ColorWaveRainbow;
     ColorWaveRainbow.name               = "Rainbow Wave";
-    ColorWaveRainbow.value              = MOUNTAIN60_KEYBOARD_IDX_COLOR_WAVE;
+    ColorWaveRainbow.value              = MOUNTAIN60_KEYBOARD_MODE_COLOR_WAVE;
     ColorWaveRainbow.flags              = MODE_FLAG_HAS_RANDOM_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_DIRECTION_LR | MODE_FLAG_HAS_DIRECTION_UD | MODE_FLAG_MANUAL_SAVE;
     ColorWaveRainbow.brightness_min     = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN;
     ColorWaveRainbow.brightness         = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
@@ -262,7 +240,7 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
 
     mode ColorWave;
     ColorWave.name                      = "ColorWave";
-    ColorWave.value                     = MOUNTAIN60_KEYBOARD_IDX_COLOR_WAVE;
+    ColorWave.value                     = MOUNTAIN60_KEYBOARD_MODE_COLOR_WAVE;
     ColorWave.flags                     = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_DIRECTION_LR | MODE_FLAG_HAS_DIRECTION_UD | MODE_FLAG_MANUAL_SAVE;
     ColorWave.brightness_min            = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN;
     ColorWave.brightness                = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
@@ -278,7 +256,7 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
 
     mode Tornado;
     Tornado.name                        = "Tornado";
-    Tornado.value                       = MOUNTAIN60_KEYBOARD_IDX_TORNADO;
+    Tornado.value                       = MOUNTAIN60_KEYBOARD_MODE_TORNADO;
     Tornado.flags                       = MODE_FLAG_HAS_RANDOM_COLOR | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_DIRECTION_LR | MODE_FLAG_MANUAL_SAVE;
     Tornado.brightness_min              = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN;
     Tornado.brightness                  = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
@@ -289,12 +267,12 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
     Tornado.colors_min                  = 1;
     Tornado.colors_max                  = 1;
     Tornado.colors.resize(1);
-    Tornado.color_mode                  = MODE_COLORS_MODE_SPECIFIC | MODE_COLORS_RANDOM;
+    Tornado.color_mode                  = MODE_COLORS_MODE_SPECIFIC;
     modes.push_back(Tornado);
 
     mode Breathing;
     Breathing.name                      = "Breathing";
-    Breathing.value                     = MOUNTAIN60_KEYBOARD_IDX_BREATHING;
+    Breathing.value                     = MOUNTAIN60_KEYBOARD_MODE_BREATHING;
     Breathing.flags                     = MODE_FLAG_HAS_RANDOM_COLOR | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_MANUAL_SAVE;
     Breathing.brightness_min            = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN;
     Breathing.brightness                = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
@@ -305,12 +283,12 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
     Breathing.colors_min                = 1;
     Breathing.colors_max                = 2;
     Breathing.colors.resize(2);
-    Breathing.color_mode                = MODE_COLORS_MODE_SPECIFIC | MODE_COLORS_RANDOM;
+    Breathing.color_mode                = MODE_COLORS_MODE_SPECIFIC;
     modes.push_back(Breathing);
 
     mode Reactive;
     Reactive.name                       = "Reactive";
-    Reactive.value                      = MOUNTAIN60_KEYBOARD_IDX_REACTIVE;
+    Reactive.value                      = MOUNTAIN60_KEYBOARD_MODE_REACTIVE;
     Reactive.flags                      = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_MANUAL_SAVE;
     Reactive.brightness_min             = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN;
     Reactive.brightness                 = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
@@ -326,7 +304,7 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
 
     mode Matrix;
     Matrix.name                         = "Matrix";
-    Matrix.value                        = MOUNTAIN60_KEYBOARD_IDX_MATRIX;
+    Matrix.value                        = MOUNTAIN60_KEYBOARD_MODE_MATRIX;
     Matrix.flags                        = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_MANUAL_SAVE;
     Matrix.brightness_min               = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN;
     Matrix.brightness                   = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
@@ -342,7 +320,7 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
 
     mode Yeti;
     Yeti.name                         = "Yeti";
-    Yeti.value                        = MOUNTAIN60_KEYBOARD_IDX_YETI;
+    Yeti.value                        = MOUNTAIN60_KEYBOARD_MODE_YETI;
     Yeti.flags                        = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_MANUAL_SAVE;
     Yeti.brightness_min               = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN;
     Yeti.brightness                   = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
@@ -394,7 +372,7 @@ void RGBController_Mountain60Keyboard::SetupZones()
 
     new_zone.name               = "Mountain Everest 60";
     new_zone.type               = ZONE_TYPE_MATRIX;
-    \
+
     KeyboardLayoutManager new_kb(KEYBOARD_LAYOUT_ANSI_QWERTY, KEYBOARD_SIZE_SIXTY, mountain60_layout);
     matrix_map_type * new_map   = new matrix_map_type;
     new_kb.ChangeKeys(mountain60_keyboard_overlay_no_numpad);
@@ -410,7 +388,7 @@ void RGBController_Mountain60Keyboard::SetupZones()
     new_zone.leds_min           = new_zone.leds_count;
     new_zone.leds_max           = new_zone.leds_count;
 
-    new_kb.GetKeyMap(new_map->map, KEYBOARD_MAP_FILL_TYPE_COUNT, new_map->height, new_map->width);
+    new_kb.GetKeyMap(new_map->map, KEYBOARD_MAP_FILL_TYPE_COUNT);
 
     for(unsigned int led_idx = 0; led_idx < new_zone.leds_count; led_idx++)
     {
@@ -445,7 +423,7 @@ void RGBController_Mountain60Keyboard::DeviceUpdate(const mode& current_mode)
     {
         switch(current_mode.value)
         {
-        case MOUNTAIN60_KEYBOARD_IDX_CUSTOM:
+        case MOUNTAIN60_KEYBOARD_MODE_CUSTOM:
         {
             unsigned char* color_data = new unsigned char[(leds.size()*4)];
 
@@ -465,7 +443,7 @@ void RGBController_Mountain60Keyboard::DeviceUpdate(const mode& current_mode)
                 color_data[idx + 3] = RGBGetBValue(colors[led_idx]);
             }
             controller->SendDirect(false, current_mode.brightness, color_data, (leds.size()*4));
-
+            delete[] color_data;
         }
         break;
         default:
@@ -497,14 +475,13 @@ void RGBController_Mountain60Keyboard::UpdateSingleLED(int /*led*/)
 
 void RGBController_Mountain60Keyboard::DeviceUpdateMode()
 {
-    static int prv_mode =-1;
-    mode current_mode = modes[active_mode];
-    if(prv_mode != current_mode.value)
+    static mode current_mode;
+    if(modes[active_mode].value != current_mode.value)
     {
-        controller->SelectMode(current_mode.value);
-        prv_mode = current_mode.value;
+        current_mode = modes[active_mode];
+        controller->SelectMode(modes[active_mode].value);
     }
-    DeviceUpdate(current_mode);
+    DeviceUpdate(modes[active_mode]);
 }
 
 void RGBController_Mountain60Keyboard::DeviceSaveMode()

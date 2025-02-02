@@ -86,11 +86,11 @@ void Mountain60KeyboardController::SendModeDetails(const mode* current_mode)
 
     usb_buf[0x05] = current_mode->value;
 
-    usb_buf[0x07] = current_mode->value != MOUNTAIN60_KEYBOARD_IDX_STATIC ? mountain60_static_values[current_mode->speed] : 0x32;
+    usb_buf[0x07] = current_mode->value == MOUNTAIN60_KEYBOARD_MODE_STATIC ? 0x32 : mountain60_static_values[current_mode->speed];
     usb_buf[0x08] = mountain60_static_values[current_mode->brightness];
     usb_buf[0x09] = current_mode->color_mode != MODE_COLORS_RANDOM ? color_mode[current_mode->colors.size() - 1] : MOUNTAIN60_KEYBOARD_COLOR_MODE_RAINBOW;
 
-    usb_buf[0x0A] = ConvertDirection(current_mode->direction,current_mode->value == MOUNTAIN60_KEYBOARD_IDX_TORNADO);
+    usb_buf[0x0A] = ConvertDirection(current_mode->direction,current_mode->value == MOUNTAIN60_KEYBOARD_MODE_TORNADO);
 
     for (int idx = 0; idx < current_mode->colors.size(); ++idx) {
         unsigned int offset = 12 + (idx * 3);
