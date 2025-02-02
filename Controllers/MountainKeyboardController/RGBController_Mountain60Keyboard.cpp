@@ -229,7 +229,7 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
     ColorWaveRainbow.speed_min          = MOUNTAIN60_KEYBOARD_SPEED_MIN;
     ColorWaveRainbow.speed              = MOUNTAIN60_KEYBOARD_SPEED_DEFAULT;
     ColorWaveRainbow.speed_max          = MOUNTAIN60_KEYBOARD_SPEED_MAX;
-    ColorWaveRainbow.color_mode         = MODE_COLORS_RANDOM;
+    ColorWaveRainbow.color_mode         = MODE_COLORS_NONE;
     modes.push_back(ColorWaveRainbow);
 
     mode ColorWave;
