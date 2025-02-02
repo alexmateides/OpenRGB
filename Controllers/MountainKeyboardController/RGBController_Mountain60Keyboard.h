@@ -49,3 +49,4 @@ private:
     std::atomic<bool>                       update_device;
     std::atomic<bool>                       found_device;
 };
+s
