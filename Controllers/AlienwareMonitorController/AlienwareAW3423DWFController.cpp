@@ -172,7 +172,7 @@ std::string AlienwareAW3423DWFController::GetSerialString()
     if(hid_get_serial_number_string(dev, serial, 256) >= 0)
     {
         std::wstring ws(serial);
-        return wstring_to_string(ws);
+        return StringUtils::wstring_to_string(ws);
     }
     return "";
 }
