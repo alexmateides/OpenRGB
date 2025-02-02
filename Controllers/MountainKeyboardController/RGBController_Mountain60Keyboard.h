@@ -21,7 +21,7 @@
 #define MOUNTAIN60_KEYBOARD_SPEED_MIN                0
 #define MOUNTAIN60_KEYBOARD_SPEED_MAX                4
 #define MOUNTAIN60_KEYBOARD_SPEED_DEFAULT            2
-#define MOUNTAIN60_KEEP_LIVE_PERIOD              1000ms
+#define MOUNTAIN60_KEEP_LIVE_PERIOD              500ms
 
 
 class RGBController_Mountain60Keyboard : public RGBController
