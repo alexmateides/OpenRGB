@@ -1028,6 +1028,10 @@
         <source>Connected Clients:</source>
         <translation>接続中のクライアント:</translation>
     </message>
+    <message>
+        <source>Server Host:</source>
+        <translation>サーバーホスト:</translation>
+    </message>
 </context>
 <context>
     <name>OpenRGBSettingsPageUi</name>
@@ -1037,6 +1041,10 @@
         <translation>設定ページ</translation>
     </message>
     <message>
+        <source>Load Window Geometry</source>
+        <translation>ウィンドウジオメトリをロード</translation>
+    </message>
+    <message>
         <source>Enable Log File (restart required)</source>
         <translation>ログファイルを有効にする(再起動が必要)</translation>
     </message>
@@ -1044,6 +1052,10 @@
         <location filename="../OpenRGBSettingsPage.ui" line="212"/>
         <source>Minimize On Close</source>
         <translation>閉じる時は最小化させる</translation>
+    </message>
+    <message>
+        <source>Save Geometry On Close</source>
+        <translation>ウィンドウジオメトリを閉じるときに保存</translation>
     </message>
     <message>
         <location filename="../OpenRGBSettingsPage.ui" line="182"/>
