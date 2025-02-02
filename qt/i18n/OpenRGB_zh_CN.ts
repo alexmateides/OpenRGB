@@ -1273,21 +1273,6 @@
     </message>
 </context>
 <context>
-    <name>OpenRGBVisualMapTab</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">表单</translation>
-    </message>
-    <message>
-        <source>Tab 1</source>
-        <translation type="vanished">选项卡 1</translation>
-    </message>
-    <message>
-        <source>Tab 2</source>
-        <translation type="vanished">选项卡 2</translation>
-    </message>
-</context>
-<context>
     <name>OpenRGBYeelightSettingsEntryUi</name>
     <message>
         <location filename="../OpenRGBYeelightSettingsPage/OpenRGBYeelightSettingsEntry.ui" line="20"/>
@@ -1413,72 +1398,6 @@
     <message>
         <source>Open plugin folder</source>
         <translation type="vanished">打开插件文件夹</translation>
-    </message>
-</context>
-<context>
-    <name>RadialRainbow</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">表单</translation>
-    </message>
-    <message>
-        <source>X position</source>
-        <translation type="vanished">X 位置</translation>
-    </message>
-    <message>
-        <source>Y position</source>
-        <translation type="vanished">Y 位置</translation>
-    </message>
-    <message>
-        <source>Shape</source>
-        <translation type="vanished">形状</translation>
-    </message>
-</context>
-<context>
-    <name>RotatingBeam</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">表单</translation>
-    </message>
-    <message>
-        <source>Mode</source>
-        <translation type="vanished">模式</translation>
-    </message>
-    <message>
-        <source>Thickness</source>
-        <translation type="vanished">厚度</translation>
-    </message>
-</context>
-<context>
-    <name>RotatingRainbow</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">表单</translation>
-    </message>
-</context>
-<context>
-    <name>Sequence</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">表单</translation>
-    </message>
-    <message>
-        <source>Colors</source>
-        <translation type="vanished">颜色数</translation>
-    </message>
-</context>
-<context>
-    <name>ShaderFileTabHeader</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">表单</translation>
-    </message>
-</context>
-<context>
-    <name>TabHeader</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">表单</translation>
     </message>
 </context>
 <context>
