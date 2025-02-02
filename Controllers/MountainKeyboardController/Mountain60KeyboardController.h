@@ -93,3 +93,4 @@ private:
     hid_device*     dev;
     std::string     location;
 };
+s
