@@ -16,12 +16,12 @@
 #include "Mountain60KeyboardController.h"
 
 #define MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN           0
-#define MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX         100
+#define MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX           4
 
 #define MOUNTAIN60_KEYBOARD_SPEED_MIN                0
 #define MOUNTAIN60_KEYBOARD_SPEED_MAX                4
 #define MOUNTAIN60_KEYBOARD_SPEED_DEFAULT            3
-#define MOUNTAIN60_KEEP_LIVE_PERIOD              200ms
+#define MOUNTAIN60_KEEP_LIVE_PERIOD              1000ms
 
 enum
 {
@@ -56,10 +56,9 @@ public:
 
 private:
     Mountain60KeyboardController* controller;
-    unsigned char ConvertDirection(unsigned int direction, bool rotation);
     void          DeviceUpdate(const mode& current_mode);
     std::thread*                            mountain_thread;
     std::atomic<bool>                       mountaint_thread_running;
     std::atomic<bool>                       update_device;
-    unsigned char                           current_numpad_mode;
+    std::atomic<bool>                       found_device;
 };

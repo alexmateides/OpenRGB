@@ -15,30 +15,26 @@
 #include <hidapi.h>
 #include "RGBController.h"
 
-/*-----------------------------------------------------*\
-| Mountain vendor ID                                    |
-\*-----------------------------------------------------*/
-#define MOUNTAIN60_VID                        0x3282
+/*---------------------------------------------------------------*\
+| Mountain vendor ID                                              |
+\*---------------------------------------------------------------*/
+#define MOUNTAIN60_VID                                      0x3282
 
-/*-----------------------------------------------------*\
-| Everest keyboard product IDs                          |
-\*-----------------------------------------------------*/
-#define MOUNTAIN60_EVEREST_60_PID             0x0005
+/*----------------------------------------------------------------*\
+| Everest keyboard Connection IDs                                  |
+\*----------------------------------------------------------------*/
+#define MOUNTAIN60_EVEREST_60_PID                           0x0005
+#define MOUNTAIN60_EVEREST_60_INTERFACE                     2
+#define MOUNTAIN60_EVEREST_60_U                             0x01
+#define MOUNTAIN60_EVEREST_60_UP                            0xffff
 
-/*-----------------------------------------------------*\
-| Everest 60 keyboard Interface - Usage - Usage Page    |
-\*-----------------------------------------------------*/
-#define MOUNTAIN60_EVEREST_60_INTERFACE       2
-#define MOUNTAIN60_EVEREST_60_U               0x01
-#define MOUNTAIN60_EVEREST_60_UP              0xffff
+#define MOUNTAIN60_KEYBOARD_MAX_TRANSFER_COLORS             191
+#define MOUNTAIN60_KEYBOARD_TRANSFER_BUFFER_SIZE            (4*MOUNTAIN60_KEYBOARD_MAX_TRANSFER_COLORS)
 
-
-#define MOUNTAIN60_KEYBOARD_MAX_TRANSFER_COLORS           191
-#define MOUNTAIN60_KEYBOARD_TRANSFER_BUFFER_SIZE          (4*MOUNTAIN60_KEYBOARD_MAX_TRANSFER_COLORS)
-
-#define MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE                65
+#define MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE                 65
 #define MOUNTAIN60_KEYBOARD_USB_BUFFER_HEADER_SIZE          9
-#define MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE    \
+
+#define MOUNTAIN60_KEYBOARD_USB_MAX_DIRECT_PAYLOAD_SIZE     \
 (MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE-MOUNTAIN60_KEYBOARD_USB_BUFFER_HEADER_SIZE)
 
     enum
@@ -90,34 +86,7 @@ enum
     MOUNTAIN60_KEYBOARD_NUMPAD_LEFT           = 0x01
 };
 
-#define  MOUNTAIN60_KEYBOARD_SAVE_MAGIC1  0x55
-
-typedef struct
-{
-    unsigned char color_mode;
-    unsigned char brightness;
-    unsigned char speed;
-    unsigned char direction;
-
-    union
-    {
-        struct
-        {
-            unsigned char r;
-            unsigned char g;
-            unsigned char b;
-        } one_color;
-        struct
-        {
-            unsigned char r1;
-            unsigned char g1;
-            unsigned char b1;
-            unsigned char r2;
-            unsigned char g2;
-            unsigned char b2;
-        } two_colors;
-    } mode;
-} M60_color_setup;
+static const unsigned char mountain60_static_values     [5] = { 0x00,  0x19,  0x32,  0x4b,  0x64};
 
 
 class Mountain60KeyboardController
@@ -126,37 +95,24 @@ public:
     Mountain60KeyboardController(hid_device* dev_handle, const char* path);
     ~Mountain60KeyboardController();
 
-    std::string     GetDeviceLocation();
+    const char*     GetPath();
     std::string     GetSerialString();
+    std::string     GetDeviceLocation();
 
-
-    unsigned char CheckNumpad();
-    void SendOffCmd();
-    void SendColorStaticCmd(M60_color_setup setup);
-    void SendColorWaveCmd(M60_color_setup setup);
-    void SendColorTornadoCmd(M60_color_setup setup);
-    void SendColorBreathingCmd(M60_color_setup setup);
-    void SendColorMatrixCmd(M60_color_setup setup);
-    void SendColorReactiveCmd(M60_color_setup setup);
-    void SendColorYetiCmd(M60_color_setup setup);
-
-    unsigned char NormalizeBrightness(unsigned char brightness);
-
-    void SendDirect(bool quick_mode, unsigned char brightness,unsigned char* color_data, unsigned int color_count);
-
-    void UnlockUpdates();
-    void LockUpdates();
-
-    void SaveData(unsigned char mode_idx);
-    void SelectMode(unsigned char mode_idx);
+    void            UpdateData();
+    void            SaveData(unsigned char mode_idx);
+    void            SelectMode(unsigned char mode_idx);
+    void            SetDevice(hid_device * new_device);
+    void            SendModeDetails(const mode* current_mode);
+    void            SendDirect(bool quick_mode, unsigned int brightness,unsigned char* color_data, unsigned int color_count);
 
 private:
-    void SendDirectStartPacketCmd(unsigned char brightness);
-    void SendDirectPacketCmd(unsigned char stream_control, unsigned char *data, unsigned int data_size);
-    void SendDirectPacketFinishCmd();
+    unsigned char ConvertDirection(unsigned int direction, bool rotation);
 
-    unsigned char           current_numpad_mode;
-    hid_device*             dev;
-    std::string             location;
-    std::atomic<bool>       update_keyboard;
+    void            SendDirectStartPacketCmd(unsigned int brightness);
+    void            SendDirectPacketCmd(unsigned char stream_control, unsigned char *data, unsigned int data_size);
+    void            SendDirectPacketFinishCmd();
+
+    hid_device*     dev;
+    std::string     location;
 };
