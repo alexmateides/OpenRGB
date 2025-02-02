@@ -147,78 +147,53 @@ keyboard_keymap_overlay_values  mountain60_keyboard_overlay_no_numpad =
         {   0,      5,      16,          146,       "Edge 21",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
         {   0,      6,      16,          147,       "Edge 22",                  KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,     },
         {   0,      6,      16,          147,       "Edge 22",                  KEYBOARD_OPCODE_SWAP_ONLY,              },
+        //numpad left edge
+        {   0,      0,      17,         191,        "Numpad Edge 22",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      1,      17,         190,        "Numpad Edge 21",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      2,      17,         189,        "Numpad Edge 20",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      3,      17,         188,        "Numpad Edge 19",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      4,      17,         187,        "Numpad Edge 18",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      5,      17,         186,        "Numpad Edge 17",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        //numpad upper edge
+        {   0,      0,      18,         170,        "Numpad Edge 1",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      0,      19,         171,        "Numpad Edge 2",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      0,      20,         172,        "Numpad Edge 3",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      0,      21,         173,        "Numpad Edge 4",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      0,      22,         174,        "Numpad Edge 5",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        //numpad down edge
+        {   0,      6,      17,         185,        "Numpad Edge 12",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT     },
+        {   0,      6,      18,         184,        "Numpad Edge 13",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      6,      19,         183,        "Numpad Edge 14",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      6,      20,         182,        "Numpad Edge 15",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      6,      21,         181,        "Numpad Edge 16",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        //numpad right edge
+        {   0,      1,      22,         175,        "Numpad Edge 6",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      2,      22,         176,        "Numpad Edge 7",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      3,      22,         177,        "Numpad Edge 8",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      4,      22,         178,        "Numpad Edge 9",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      5,      22,         179,        "Numpad Edge 10",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      6,      22,         180,        "Numpad Edge 11",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
+        {   0,      6,      22,         180,        "Numpad Edge 11",           KEYBOARD_OPCODE_SWAP_ONLY,             },
+        //numpad keys
+        {   0,      1,      18,          38,        KEY_EN_NUMPAD_LOCK,         KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      1,      19,          39,        KEY_EN_NUMPAD_DIVIDE,       KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      1,      20,          40,        KEY_EN_NUMPAD_TIMES,        KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      1,      21,          41,        KEY_EN_NUMPAD_MINUS,        KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      2,      18,          59,        KEY_EN_NUMPAD_7,            KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      2,      19,          60,        KEY_EN_NUMPAD_8,            KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      2,      20,          61,        KEY_EN_NUMPAD_9,            KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      2,      21,          62,        KEY_EN_NUMPAD_PLUS,         KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      3,      18,          80,        KEY_EN_NUMPAD_4,            KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      3,      19,          81,        KEY_EN_NUMPAD_5,            KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      3,      20,          82,        KEY_EN_NUMPAD_6,            KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      4,      18,         101,        KEY_EN_NUMPAD_1,            KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      4,      19,         102,        KEY_EN_NUMPAD_2,            KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      4,      20,         103,        KEY_EN_NUMPAD_3,            KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      5,      18,         122,        KEY_EN_NUMPAD_0,            KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      5,      20,         124,        KEY_EN_NUMPAD_PERIOD,       KEYBOARD_OPCODE_SWAP_ONLY,             },
+        {   0,      5,      21,         125,        KEY_EN_NUMPAD_ENTER,        KEYBOARD_OPCODE_SWAP_ONLY,             },
     }
 };
-
-key_set mountain60_add_numpad_right =
-{
-    /*-------------------------------------------------------------------------------------------------------------*\
-    | Edit Keys                                                                                                     |
-    |   Zone,   Row,    Column,     Value,      Key,                        OpCode,                                 |
-    \*-------------------------------------------------------------------------------------------------------------*/
-    //left edge
-    {   0,      0,      17,         191,        "Numpad Edge 22",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      1,      17,         190,        "Numpad Edge 21",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      2,      17,         189,        "Numpad Edge 20",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      3,      17,         188,        "Numpad Edge 19",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      4,      17,         187,        "Numpad Edge 18",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      5,      17,         186,        "Numpad Edge 17",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    //upper edge
-    {   0,      0,      18,         170,        "Numpad Edge 1",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      0,      19,         171,        "Numpad Edge 2",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      0,      20,         172,        "Numpad Edge 3",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      0,      21,         173,        "Numpad Edge 4",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      0,      22,         174,        "Numpad Edge 5",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    //down edge
-    {   0,      6,      17,         185,        "Numpad Edge 12",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT     },
-    {   0,      6,      18,         184,        "Numpad Edge 13",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      6,      19,         183,        "Numpad Edge 14",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      6,      20,         182,        "Numpad Edge 15",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      6,      21,         181,        "Numpad Edge 16",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    //right edge
-    {   0,      1,      22,         175,        "Numpad Edge 6",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      2,      22,         176,        "Numpad Edge 7",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      3,      22,         177,        "Numpad Edge 8",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      4,      22,         178,        "Numpad Edge 9",            KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      5,      22,         179,        "Numpad Edge 10",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      6,      22,         180,        "Numpad Edge 11",           KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT,    },
-    {   0,      6,      22,         180,        "Numpad Edge 11",           KEYBOARD_OPCODE_SWAP_ONLY,             },
-    //NUMPAD
-    {   0,      1,      18,          38,        KEY_EN_NUMPAD_LOCK,         KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      1,      19,          39,        KEY_EN_NUMPAD_DIVIDE,       KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      1,      20,          40,        KEY_EN_NUMPAD_TIMES,        KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      1,      21,          41,        KEY_EN_NUMPAD_MINUS,        KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      2,      18,          59,        KEY_EN_NUMPAD_7,            KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      2,      19,          60,        KEY_EN_NUMPAD_8,            KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      2,      20,          61,        KEY_EN_NUMPAD_9,            KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      2,      21,          62,        KEY_EN_NUMPAD_PLUS,         KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      3,      18,          80,        KEY_EN_NUMPAD_4,            KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      3,      19,          81,        KEY_EN_NUMPAD_5,            KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      3,      20,          82,        KEY_EN_NUMPAD_6,            KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      4,      18,         101,        KEY_EN_NUMPAD_1,            KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      4,      19,         102,        KEY_EN_NUMPAD_2,            KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      4,      20,         103,        KEY_EN_NUMPAD_3,            KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      5,      18,         122,        KEY_EN_NUMPAD_0,            KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      5,      20,         124,        KEY_EN_NUMPAD_PERIOD,       KEYBOARD_OPCODE_SWAP_ONLY,             },
-    {   0,      5,      21,         125,        KEY_EN_NUMPAD_ENTER,        KEYBOARD_OPCODE_SWAP_ONLY,             },
-
-};
-
-/*---------------------------------------------------*\
-| TODO: Figure out how to read RGB state              |
-| TODO: separatee display brughness from backlight    |
-\*---------------------------------------------------*/
-
-typedef struct
-{
-    const char*     name;
-    zone_type       type;
-    unsigned int*   ptr;
-    unsigned int*   ptr_lut;
-    unsigned int    size;
-    unsigned int    height;
-    unsigned int    width;
-} MOUNTAIN60_zone_t;
 
 /**------------------------------------------------------------------*\
     @name Mountain Keyboard
@@ -381,25 +356,21 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
     Yeti.colors.resize(2);
     modes.push_back(Yeti);
 
-    current_numpad_mode = 5;
-    while (current_numpad_mode == 5)
-    {
-        current_numpad_mode = controller->CheckNumpad();
-    }
-
     SetupZones();
 
     /*-----------------------------------------------------*\
     |   The Mountain Everest 60 keyboard need to send a     |
     |   specific packet frequently so that leds get updated |
     \*-----------------------------------------------------*/
-    update_device                      = true;
     mountain_thread                    = new std::thread(&RGBController_Mountain60Keyboard::UpdateMountain, this);
+    mountaint_thread_running           = true;
+    update_device                      = true;
+    found_device                       = true;
 }
 
 RGBController_Mountain60Keyboard::~RGBController_Mountain60Keyboard()
 {
-    update_device = true;
+    update_device = false;
     mountaint_thread_running = false;
     mountain_thread->join();
     delete mountain_thread;
@@ -427,21 +398,6 @@ void RGBController_Mountain60Keyboard::SetupZones()
     KeyboardLayoutManager new_kb(KEYBOARD_LAYOUT_ANSI_QWERTY, KEYBOARD_SIZE_SIXTY, mountain60_layout);
     matrix_map_type * new_map   = new matrix_map_type;
     new_kb.ChangeKeys(mountain60_keyboard_overlay_no_numpad);
-    switch (current_numpad_mode)
-    {
-    case MOUNTAIN60_KEYBOARD_NUMPAD_RIGHT:
-    {
-        new_kb.ChangeKeys(mountain60_add_numpad_right);
-    }
-    break;
-    case MOUNTAIN60_KEYBOARD_NUMPAD_LEFT:
-    {
-
-    }
-    break;
-    default:
-    break;
-    }
 
     new_zone.matrix_map         = new_map;
     new_zone.matrix_map->height = new_kb.GetRowCount();
@@ -454,9 +410,6 @@ void RGBController_Mountain60Keyboard::SetupZones()
     new_zone.leds_min           = new_zone.leds_count;
     new_zone.leds_max           = new_zone.leds_count;
 
-    zones.clear();
-    leds.clear();
-    colors.clear();
     new_kb.GetKeyMap(new_map->map, KEYBOARD_MAP_FILL_TYPE_COUNT, new_map->height, new_map->width);
 
     for(unsigned int led_idx = 0; led_idx < new_zone.leds_count; led_idx++)
@@ -476,7 +429,6 @@ void RGBController_Mountain60Keyboard::SetupZones()
 
 
     update_device = true;
-    mountaint_thread_running = true;
 
 }
 
@@ -516,183 +468,11 @@ void RGBController_Mountain60Keyboard::DeviceUpdate(const mode& current_mode)
 
         }
         break;
-
-        case MOUNTAIN60_KEYBOARD_MODE_OFF:
-        {
-            controller->SendOffCmd();
-        }
-        break;
-
-        case MOUNTAIN60_KEYBOARD_MODE_STATIC:
-        {
-            M60_color_setup setup;
-
-            setup.brightness        = current_mode.brightness;
-            setup.mode.one_color.r  = RGBGetRValue(current_mode.colors[0]);
-            setup.mode.one_color.g  = RGBGetGValue(current_mode.colors[0]);
-            setup.mode.one_color.b  = RGBGetBValue(current_mode.colors[0]);
-
-            controller->SendColorStaticCmd(setup);
-
-        }
-        break;
-
-        case MOUNTAIN60_KEYBOARD_MODE_COLOR_WAVE:
-        {
-            M60_color_setup setup;
-
-            setup.speed         = mountain60_speed_values[current_mode.speed];
-            setup.direction     = ConvertDirection(current_mode.direction,false);
-            setup.brightness    = current_mode.brightness;
-
-            if(current_mode.color_mode == MODE_COLORS_MODE_SPECIFIC)
-            {
-                if(current_mode.colors.size() == 2)
-                {
-                    setup.color_mode            = MOUNTAIN60_KEYBOARD_COLOR_MODE_DUAL;
-                    setup.mode.two_colors.r1    = RGBGetRValue(current_mode.colors[0]);
-                    setup.mode.two_colors.g1    = RGBGetGValue(current_mode.colors[0]);
-                    setup.mode.two_colors.b1    = RGBGetBValue(current_mode.colors[0]);
-                    setup.mode.two_colors.r2    = RGBGetRValue(current_mode.colors[1]);
-                    setup.mode.two_colors.g2    = RGBGetGValue(current_mode.colors[1]);
-                    setup.mode.two_colors.b2    = RGBGetBValue(current_mode.colors[1]);
-                }
-                else
-                {
-                    if(current_mode.colors.size() == 1)
-                    {
-                        setup.color_mode        = MOUNTAIN60_KEYBOARD_COLOR_MODE_SINGLE;
-                        setup.mode.one_color.r  = RGBGetRValue(current_mode.colors[0]);
-                        setup.mode.one_color.g  = RGBGetGValue(current_mode.colors[0]);
-                        setup.mode.one_color.b  = RGBGetBValue(current_mode.colors[0]);
-                    }
-                }
-            }
-            else
-            {
-                setup.color_mode    = MOUNTAIN60_KEYBOARD_COLOR_MODE_RAINBOW;
-            }
-
-            controller->SendColorWaveCmd(setup);
-        }
-        break;
-
-        case MOUNTAIN60_KEYBOARD_MODE_TORNADO:
-        {
-            M60_color_setup setup;
-
-            setup.speed      = mountain60_speed_values[current_mode.speed];
-            setup.direction  = ConvertDirection(current_mode.direction,true);
-            setup.brightness = current_mode.brightness;
-
-            if(current_mode.color_mode == MODE_COLORS_MODE_SPECIFIC)
-            {
-                setup.color_mode        = MOUNTAIN60_KEYBOARD_COLOR_MODE_SINGLE;
-                setup.mode.one_color.r  = RGBGetRValue(current_mode.colors[0]);
-                setup.mode.one_color.g  = RGBGetGValue(current_mode.colors[0]);
-                setup.mode.one_color.b  = RGBGetBValue(current_mode.colors[0]);
-            }
-            else
-            {
-                setup.color_mode    = MOUNTAIN60_KEYBOARD_COLOR_MODE_RAINBOW;
-            }
-
-            controller->SendColorTornadoCmd(setup);
-        }
-        break;
-
-        case MOUNTAIN60_KEYBOARD_MODE_BREATHING:
-        {
-            M60_color_setup setup;
-
-            setup.speed         = mountain60_speed_values[current_mode.speed];
-            setup.brightness    = current_mode.brightness;
-
-            if(current_mode.color_mode == MODE_COLORS_MODE_SPECIFIC)
-            {
-                if(current_mode.colors.size() == 2)
-                {
-                    setup.color_mode            = MOUNTAIN60_KEYBOARD_COLOR_MODE_DUAL;
-                    setup.mode.two_colors.r1    = RGBGetRValue(current_mode.colors[0]);
-                    setup.mode.two_colors.g1    = RGBGetGValue(current_mode.colors[0]);
-                    setup.mode.two_colors.b1    = RGBGetBValue(current_mode.colors[0]);
-                    setup.mode.two_colors.r2    = RGBGetRValue(current_mode.colors[1]);
-                    setup.mode.two_colors.g2    = RGBGetGValue(current_mode.colors[1]);
-                    setup.mode.two_colors.b2    = RGBGetBValue(current_mode.colors[1]);
-                }
-                else
-                {
-                    if(current_mode.colors.size() == 1)
-                    {
-                        setup.color_mode        = MOUNTAIN60_KEYBOARD_COLOR_MODE_SINGLE;
-                        setup.mode.one_color.r  = RGBGetRValue(current_mode.colors[0]);
-                        setup.mode.one_color.g  = RGBGetGValue(current_mode.colors[0]);
-                        setup.mode.one_color.b  = RGBGetBValue(current_mode.colors[0]);
-                    }
-                }
-            }
-            else
-            {
-                setup.color_mode        = MOUNTAIN60_KEYBOARD_COLOR_MODE_RAINBOW;
-            }
-
-            controller->SendColorBreathingCmd(setup);
-        }
-        break;
-
-        case MOUNTAIN60_KEYBOARD_MODE_MATRIX:
-        {
-            M60_color_setup setup;
-
-            setup.speed       = mountain60_speed_values[current_mode.speed];
-            setup.brightness  = current_mode.brightness;
-            setup.mode.two_colors.r1    = RGBGetRValue(current_mode.colors[0]);
-            setup.mode.two_colors.g1    = RGBGetGValue(current_mode.colors[0]);
-            setup.mode.two_colors.b1    = RGBGetBValue(current_mode.colors[0]);
-            setup.mode.two_colors.r2    = RGBGetRValue(current_mode.colors[1]);
-            setup.mode.two_colors.g2    = RGBGetGValue(current_mode.colors[1]);
-            setup.mode.two_colors.b2    = RGBGetBValue(current_mode.colors[1]);
-
-            controller->SendColorMatrixCmd(setup);
-        }
-        break;
-        case MOUNTAIN60_KEYBOARD_MODE_YETI:
-        {
-            M60_color_setup setup;
-
-            setup.speed       = mountain60_speed_values[current_mode.speed];
-            setup.brightness  = current_mode.brightness;
-            setup.mode.two_colors.r1    = RGBGetRValue(current_mode.colors[0]);
-            setup.mode.two_colors.g1    = RGBGetGValue(current_mode.colors[0]);
-            setup.mode.two_colors.b1    = RGBGetBValue(current_mode.colors[0]);
-            setup.mode.two_colors.r2    = RGBGetRValue(current_mode.colors[1]);
-            setup.mode.two_colors.g2    = RGBGetGValue(current_mode.colors[1]);
-            setup.mode.two_colors.b2    = RGBGetBValue(current_mode.colors[1]);
-
-            controller->SendColorYetiCmd(setup);
-        }
-        break;
-
-        case MOUNTAIN60_KEYBOARD_MODE_REACTIVE:
-        {
-            M60_color_setup setup;
-
-            setup.speed         = mountain60_speed_values[current_mode.speed];
-            setup.brightness    = current_mode.brightness;
-            setup.mode.two_colors.r1    = RGBGetRValue(current_mode.colors[0]);
-            setup.mode.two_colors.g1    = RGBGetGValue(current_mode.colors[0]);
-            setup.mode.two_colors.b1    = RGBGetBValue(current_mode.colors[0]);
-            setup.mode.two_colors.r2    = RGBGetRValue(current_mode.colors[1]);
-            setup.mode.two_colors.g2    = RGBGetGValue(current_mode.colors[1]);
-            setup.mode.two_colors.b2    = RGBGetBValue(current_mode.colors[1]);
-
-            controller->SendColorReactiveCmd(setup);
-        }
-        break;
-
         default:
+            controller->SendModeDetails(&current_mode);
             break;
         }
+        mountaint_thread_running = true;
     }
 }
 
@@ -718,53 +498,13 @@ void RGBController_Mountain60Keyboard::UpdateSingleLED(int /*led*/)
 void RGBController_Mountain60Keyboard::DeviceUpdateMode()
 {
     static int prv_mode =-1;
-
     mode current_mode = modes[active_mode];
     if(prv_mode != current_mode.value)
     {
         controller->SelectMode(current_mode.value);
         prv_mode = current_mode.value;
     }
-
     DeviceUpdate(current_mode);
-}
-
-unsigned char RGBController_Mountain60Keyboard::ConvertDirection(unsigned int direction, bool rotation)
-{
-    unsigned char ret;
-    switch(direction)
-    {
-    case MODE_DIRECTION_LEFT:
-    {
-        ret = rotation?MOUNTAIN60_KEYBOARD_DIRECTION_ANTICLK:MOUNTAIN60_KEYBOARD_DIRECTION_LEFT;
-    }
-    break;
-
-    case MODE_DIRECTION_RIGHT:
-    {
-        ret = rotation?MOUNTAIN60_KEYBOARD_DIRECTION_CLK:MOUNTAIN60_KEYBOARD_DIRECTION_RIGHT;
-    }
-    break;
-
-    case MODE_DIRECTION_UP:
-    {
-        ret = MOUNTAIN60_KEYBOARD_DIRECTION_UP;
-    }
-    break;
-
-    case MODE_DIRECTION_DOWN:
-    {
-        ret = MOUNTAIN60_KEYBOARD_DIRECTION_DOWN;
-    }
-    break;
-
-    default:
-    {
-        ret = MOUNTAIN60_KEYBOARD_DIRECTION_LEFT;
-    }
-    break;
-    }
-    return ret;
 }
 
 void RGBController_Mountain60Keyboard::DeviceSaveMode()
@@ -776,14 +516,26 @@ void RGBController_Mountain60Keyboard::UpdateMountain()
 {
     while (mountaint_thread_running.load())
     {
-        unsigned char extracted_numpad_mode;
-        extracted_numpad_mode = controller->CheckNumpad();
-        if (extracted_numpad_mode != current_numpad_mode && extracted_numpad_mode != 5)
+        std::this_thread::sleep_for(MOUNTAIN60_KEEP_LIVE_PERIOD);
+        controller->UpdateData();
+        const char* Path = controller->GetPath();
+        hid_device * rescan_device = hid_open_path(Path);
+        if (rescan_device)
         {
-            update_device = false;
-            current_numpad_mode = extracted_numpad_mode;
-            std::this_thread::sleep_for(MOUNTAIN60_KEEP_LIVE_PERIOD);
-            SetupZones();
+            if (!found_device.load())
+            {
+                controller->SetDevice(rescan_device);
+                found_device = true;
+                update_device = true;
+            }
+        }
+        else
+        {
+            if (found_device.load())
+            {
+                update_device = false;
+                found_device = false;
+            }
         }
     }
 }
