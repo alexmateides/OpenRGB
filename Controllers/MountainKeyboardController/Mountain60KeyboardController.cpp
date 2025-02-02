@@ -75,6 +75,7 @@ void Mountain60KeyboardController::UpdateData()
 void Mountain60KeyboardController::SendModeDetails(const mode* current_mode)
 {
     unsigned char usb_buf[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];
+    unsigned char color_mode [] = {MOUNTAIN60_KEYBOARD_COLOR_MODE_SINGLE,MOUNTAIN60_KEYBOARD_COLOR_MODE_DUAL};
     memset(usb_buf, 0x00, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
 
     usb_buf[0x01] = MOUNTAIN60_KEYBOARD_SEND_CMD;
@@ -83,179 +84,23 @@ void Mountain60KeyboardController::SendModeDetails(const mode* current_mode)
     usb_buf[0x03] = 0x23; //constant data
     usb_buf[0x04] = 0xEA; //constant data
 
-    switch (current_mode->value)
-    {
-        case MOUNTAIN60_KEYBOARD_IDX_STATIC:
-        {
-            usb_buf[0x05] = MOUNTAIN60_KEYBOARD_IDX_STATIC;
+    usb_buf[0x05] = current_mode->value;
 
-            usb_buf[0x07] = 0x32; // constant data
+    usb_buf[0x07] = current_mode->value != MOUNTAIN60_KEYBOARD_IDX_STATIC ? mountain60_static_values[current_mode->speed] : 0x32;
+    usb_buf[0x08] = mountain60_static_values[current_mode->brightness];
+    usb_buf[0x09] = current_mode->color_mode != MODE_COLORS_RANDOM ? color_mode[current_mode->colors.size() - 1] : MOUNTAIN60_KEYBOARD_COLOR_MODE_RAINBOW;
 
-            usb_buf[0x08] = mountain60_static_values[current_mode->brightness];
+    usb_buf[0x0A] = ConvertDirection(current_mode->direction,current_mode->value == MOUNTAIN60_KEYBOARD_IDX_TORNADO);
 
-            usb_buf[0x0C] = RGBGetRValue(current_mode->colors[0]);
-            usb_buf[0x0D] = RGBGetGValue(current_mode->colors[0]);
-            usb_buf[0x0E] = RGBGetBValue(current_mode->colors[0]);
+    for (int idx = 0; idx < current_mode->colors.size(); ++idx) {
+        unsigned int offset = 12 + (idx * 3);
 
-            break;
-        }
-        case MOUNTAIN60_KEYBOARD_IDX_COLOR_WAVE:
-        {
-            usb_buf[0x05] = MOUNTAIN60_KEYBOARD_IDX_COLOR_WAVE;
-
-            usb_buf[0x07] = mountain60_static_values[current_mode->speed];
-            usb_buf[0x08] = mountain60_static_values[current_mode->brightness];
-            usb_buf[0x0A] = ConvertDirection(current_mode->direction,false);
-
-            switch(current_mode->color_mode)
-            {
-                case MODE_COLORS_MODE_SPECIFIC:
-                {
-                    if(current_mode->colors.size() == 2)
-                    {
-                        usb_buf[0x09] = MOUNTAIN60_KEYBOARD_COLOR_MODE_DUAL;
-
-                        usb_buf[0x0C] = RGBGetRValue(current_mode->colors[0]);
-                        usb_buf[0x0D] = RGBGetGValue(current_mode->colors[0]);
-                        usb_buf[0x0E] = RGBGetBValue(current_mode->colors[0]);
-                        usb_buf[0x0F] = RGBGetRValue(current_mode->colors[1]);
-                        usb_buf[0x10] = RGBGetGValue(current_mode->colors[1]);
-                        usb_buf[0x11] = RGBGetBValue(current_mode->colors[1]);
-                    }
-                    else if(current_mode->colors.size() == 1)
-                    {
-                        usb_buf[0x09] = MOUNTAIN60_KEYBOARD_COLOR_MODE_SINGLE;
-
-                        usb_buf[0x0C] = RGBGetRValue(current_mode->colors[0]);
-                        usb_buf[0x0D] = RGBGetGValue(current_mode->colors[0]);
-                        usb_buf[0x0E] = RGBGetBValue(current_mode->colors[0]);
-                    }
-                    break;
-                }
-                case MODE_COLORS_RANDOM:
-                {
-                    usb_buf[0x09] = MOUNTAIN60_KEYBOARD_COLOR_MODE_RAINBOW;
-                    break;
-                }
-            }
-            break;
-        }
-        case MOUNTAIN60_KEYBOARD_IDX_TORNADO:
-        {
-            usb_buf[0x05] = MOUNTAIN60_KEYBOARD_IDX_TORNADO;
-
-            usb_buf[0x07] = mountain60_static_values[current_mode->speed];
-            usb_buf[0x08] = mountain60_static_values[current_mode->brightness];
-            usb_buf[0x0A] = ConvertDirection(current_mode->direction,true);
-
-            switch(current_mode->color_mode)
-            {
-                case MODE_COLORS_MODE_SPECIFIC:
-                {
-                    usb_buf[0x09] = MOUNTAIN60_KEYBOARD_COLOR_MODE_SINGLE;
-
-                    usb_buf[0x0C] = RGBGetRValue(current_mode->colors[0]);
-                    usb_buf[0x0D] = RGBGetGValue(current_mode->colors[0]);
-                    usb_buf[0x0E] = RGBGetBValue(current_mode->colors[0]);
-                    break;
-                }
-                case MODE_COLORS_RANDOM:
-                {
-                    usb_buf[0x09] = MOUNTAIN60_KEYBOARD_COLOR_MODE_RAINBOW;
-                    break;
-                }
-            }
-            break;
-        }
-        case MOUNTAIN60_KEYBOARD_IDX_BREATHING:
-        {
-            usb_buf[0x05] = MOUNTAIN60_KEYBOARD_IDX_BREATHING;
-
-            usb_buf[0x07] = mountain60_static_values[current_mode->speed];
-            usb_buf[0x08] = mountain60_static_values[current_mode->brightness];
-
-            switch(current_mode->color_mode)
-            {
-                case MODE_COLORS_MODE_SPECIFIC:
-                {
-                    if(current_mode->colors.size() == 2)
-                    {
-                        usb_buf[0x09] = MOUNTAIN60_KEYBOARD_COLOR_MODE_DUAL;
-
-                        usb_buf[0x0C] = RGBGetRValue(current_mode->colors[0]);
-                        usb_buf[0x0D] = RGBGetGValue(current_mode->colors[0]);
-                        usb_buf[0x0E] = RGBGetBValue(current_mode->colors[0]);
-                        usb_buf[0x0F] = RGBGetRValue(current_mode->colors[1]);
-                        usb_buf[0x10] = RGBGetGValue(current_mode->colors[1]);
-                        usb_buf[0x11] = RGBGetBValue(current_mode->colors[1]);
-                    }
-                    else if(current_mode->colors.size() == 1)
-                    {
-                        usb_buf[0x09] = MOUNTAIN60_KEYBOARD_COLOR_MODE_SINGLE;
-
-                        usb_buf[0x0C] = RGBGetRValue(current_mode->colors[0]);
-                        usb_buf[0x0D] = RGBGetGValue(current_mode->colors[0]);
-                        usb_buf[0x0E] = RGBGetBValue(current_mode->colors[0]);
-                    }
-                    break;
-                }
-                case MODE_COLORS_RANDOM:
-                {
-                    usb_buf[0x09] = MOUNTAIN60_KEYBOARD_COLOR_MODE_RAINBOW;
-                    break;
-                }
-            }
-            break;
-        }
-        case MOUNTAIN60_KEYBOARD_IDX_MATRIX:
-        {
-            usb_buf[0x05] = MOUNTAIN60_KEYBOARD_IDX_MATRIX;
-
-            usb_buf[0x07] = mountain60_static_values[current_mode->speed];
-            usb_buf[0x08] = mountain60_static_values[current_mode->brightness];
-            usb_buf[0x09] = MOUNTAIN60_KEYBOARD_COLOR_MODE_DUAL;
-
-            usb_buf[0x0C] = RGBGetRValue(current_mode->colors[0]);
-            usb_buf[0x0D] = RGBGetGValue(current_mode->colors[0]);
-            usb_buf[0x0E] = RGBGetBValue(current_mode->colors[0]);
-            usb_buf[0x0F] = RGBGetRValue(current_mode->colors[1]);
-            usb_buf[0x10] = RGBGetGValue(current_mode->colors[1]);
-            usb_buf[0x11] = RGBGetBValue(current_mode->colors[1]);
-            break;
-        }
-        case MOUNTAIN60_KEYBOARD_IDX_YETI:
-        {
-            usb_buf[0x05] = MOUNTAIN60_KEYBOARD_IDX_YETI;
-
-            usb_buf[0x07] = mountain60_static_values[current_mode->speed];
-            usb_buf[0x08] = mountain60_static_values[current_mode->brightness];
-            usb_buf[0x09] = MOUNTAIN60_KEYBOARD_COLOR_MODE_DUAL;
-
-            usb_buf[0x0C] = RGBGetRValue(current_mode->colors[0]);
-            usb_buf[0x0D] = RGBGetGValue(current_mode->colors[0]);
-            usb_buf[0x0E] = RGBGetBValue(current_mode->colors[0]);
-            usb_buf[0x0F] = RGBGetRValue(current_mode->colors[1]);
-            usb_buf[0x10] = RGBGetGValue(current_mode->colors[1]);
-            usb_buf[0x11] = RGBGetBValue(current_mode->colors[1]);
-            break;
-        }
-        case MOUNTAIN60_KEYBOARD_IDX_REACTIVE:
-        {
-            usb_buf[0x05] = MOUNTAIN60_KEYBOARD_IDX_REACTIVE;
-
-            usb_buf[0x07] = mountain60_static_values[current_mode->speed];
-            usb_buf[0x08] = mountain60_static_values[current_mode->brightness];
-            usb_buf[0x09] = MOUNTAIN60_KEYBOARD_COLOR_MODE_DUAL;
-
-            usb_buf[0x0C] = RGBGetRValue(current_mode->colors[0]);
-            usb_buf[0x0D] = RGBGetGValue(current_mode->colors[0]);
-            usb_buf[0x0E] = RGBGetBValue(current_mode->colors[0]);
-            usb_buf[0x0F] = RGBGetRValue(current_mode->colors[1]);
-            usb_buf[0x10] = RGBGetGValue(current_mode->colors[1]);
-            usb_buf[0x11] = RGBGetBValue(current_mode->colors[1]);
-            break;
-        }
+        usb_buf[offset] = RGBGetRValue(current_mode->colors[idx]);
+        usb_buf[offset+1] = RGBGetGValue(current_mode->colors[idx]);
+        usb_buf[offset+2] = RGBGetBValue(current_mode->colors[idx]);
     }
+
+
     hid_send_feature_report(dev, usb_buf, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
     std::this_thread::sleep_for(10ms);
     SaveData(current_mode->value);
