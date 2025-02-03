@@ -273,4 +273,3 @@ unsigned char Mountain60KeyboardController::ConvertDirection(unsigned int direct
     }
     return ret;
 }
-s
