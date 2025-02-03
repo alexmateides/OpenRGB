@@ -417,11 +417,11 @@ void RGBController_Mountain60Keyboard::ResizeZone(int /*zone*/, int /*new_size*/
     \*---------------------------------------------------------*/
 }
 
-void RGBController_Mountain60Keyboard::DeviceUpdate(const mode& current_mode)
+void RGBController_Mountain60Keyboard::DeviceUpdateLEDs()
 {
     if (update_device.load())
     {
-        switch(current_mode.value)
+        switch(modes[active_mode].value)
         {
         case MOUNTAIN60_KEYBOARD_MODE_CUSTOM:
         {
@@ -442,23 +442,16 @@ void RGBController_Mountain60Keyboard::DeviceUpdate(const mode& current_mode)
                 color_data[idx + 2] = RGBGetGValue(colors[led_idx]);
                 color_data[idx + 3] = RGBGetBValue(colors[led_idx]);
             }
-            controller->SendDirect(false, current_mode.brightness, color_data, (leds.size()*4));
+            controller->SendDirect(false, modes[active_mode].brightness, color_data, (leds.size()*4));
             delete[] color_data;
         }
         break;
         default:
-            controller->SendModeDetails(&current_mode);
+            controller->SendModeDetails(&modes[active_mode]);
             break;
         }
         mountaint_thread_running = true;
     }
-}
-
-
-void RGBController_Mountain60Keyboard::DeviceUpdateLEDs()
-{
-    mode current_mode = modes[active_mode];
-    DeviceUpdate(current_mode);
 }
 
 
@@ -481,7 +474,7 @@ void RGBController_Mountain60Keyboard::DeviceUpdateMode()
         current_mode = modes[active_mode];
         controller->SelectMode(modes[active_mode].value);
     }
-    DeviceUpdate(modes[active_mode]);
+    DeviceUpdateLEDs();
 }
 
 void RGBController_Mountain60Keyboard::DeviceSaveMode()

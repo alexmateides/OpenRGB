@@ -79,9 +79,6 @@ enum
     MOUNTAIN60_KEYBOARD_DIRECTION_CLK         = 0x09,
 };
 
-static const unsigned char mountain60_static_values     [5] = { 0x00,  0x19,  0x32,  0x4b,  0x64};
-
-
 class Mountain60KeyboardController
 {
 public:
