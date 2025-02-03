@@ -415,6 +415,7 @@ void RGBController_Mountain60Keyboard::DeviceUpdateLEDs()
         \*---------------------------------------------------------*/
         for(unsigned int led_idx = 0; led_idx < leds.size(); led_idx++)
         {
+<<<<<<< HEAD
             const unsigned int idx  = led_idx * 4;
             color_data[idx]         = leds[led_idx].value;
             color_data[idx + 1]     = RGBGetRValue(colors[led_idx]);
@@ -423,6 +424,16 @@ void RGBController_Mountain60Keyboard::DeviceUpdateLEDs()
         }
 
         controller->SendDirect(modes[active_mode].brightness, color_data, (leds.size()*4));
+=======
+            const unsigned int idx = led_idx * 4;
+
+            color_data[idx] = leds[led_idx].value;
+            color_data[idx + 1] = RGBGetRValue(colors[led_idx]);
+            color_data[idx + 2] = RGBGetGValue(colors[led_idx]);
+            color_data[idx + 3] = RGBGetBValue(colors[led_idx]);
+        }
+        controller->SendDirect(false, modes[active_mode].brightness, color_data, (leds.size()*4));
+>>>>>>> 349c53eb (Performance improvment and redundant removal on the RGB controller)
         delete[] color_data;
     }
 }
@@ -440,13 +451,19 @@ void RGBController_Mountain60Keyboard::UpdateSingleLED(int /*led*/)
 void RGBController_Mountain60Keyboard::DeviceUpdateMode()
 {
     static mode current_mode;
+<<<<<<< HEAD
 
+=======
+>>>>>>> 349c53eb (Performance improvment and redundant removal on the RGB controller)
     if(modes[active_mode].value != current_mode.value && found_device.load())
     {
         current_mode = modes[active_mode];
         controller->SelectMode(modes[active_mode].value);
     }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 349c53eb (Performance improvment and redundant removal on the RGB controller)
     if(current_mode.color_mode != MODE_FLAG_HAS_PER_LED_COLOR && update_device.load())
     {
         controller->SendModeDetails(&modes[active_mode]);
