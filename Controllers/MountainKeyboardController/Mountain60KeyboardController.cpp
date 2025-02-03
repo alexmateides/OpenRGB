@@ -86,8 +86,8 @@ void Mountain60KeyboardController::SendModeDetails(const mode* current_mode)
 
     usb_buf[0x05] = current_mode->value;
 
-    usb_buf[0x07] = current_mode->value == MOUNTAIN60_KEYBOARD_MODE_STATIC ? 0x32 : mountain60_static_values[current_mode->speed];
-    usb_buf[0x08] = mountain60_static_values[current_mode->brightness];
+    usb_buf[0x07] = current_mode->value == MOUNTAIN60_KEYBOARD_MODE_STATIC ? 0x32 : current_mode->speed * 25;
+    usb_buf[0x08] = current_mode->brightness * 25;
     usb_buf[0x09] = current_mode->color_mode != MODE_COLORS_RANDOM ? color_mode[current_mode->colors.size() - 1] : MOUNTAIN60_KEYBOARD_COLOR_MODE_RAINBOW;
 
     usb_buf[0x0A] = ConvertDirection(current_mode->direction,current_mode->value == MOUNTAIN60_KEYBOARD_MODE_TORNADO);
@@ -145,7 +145,7 @@ void Mountain60KeyboardController::SendDirectStartPacketCmd(unsigned int brightn
     usb_buf[0x02] = 0x46; //constant data
     usb_buf[0x03] = 0x23; //constant data
     usb_buf[0x04] = 0xEA; //constant data
-    usb_buf[0x05] = mountain60_static_values[brightness];
+    usb_buf[0x05] = brightness * 25;
     usb_buf[0x06] = 0xC0; //constant data
     hid_send_feature_report(dev, usb_buf, MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE);
     unsigned char read[MOUNTAIN60_KEYBOARD_USB_BUFFER_SIZE];

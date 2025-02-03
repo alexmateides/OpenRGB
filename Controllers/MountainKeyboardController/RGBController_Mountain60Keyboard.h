@@ -43,8 +43,8 @@ public:
     void        UpdateMountain();
 
 private:
-    Mountain60KeyboardController* controller;
-    void          DeviceUpdate(const mode& current_mode);
+    Mountain60KeyboardController*           controller;
+
     std::thread*                            mountain_thread;
     std::atomic<bool>                       mountaint_thread_running;
     std::atomic<bool>                       update_device;
