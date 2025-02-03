@@ -421,36 +421,23 @@ void RGBController_Mountain60Keyboard::DeviceUpdateLEDs()
 {
     if (update_device.load())
     {
-        switch(modes[active_mode].value)
+        unsigned char* color_data = new unsigned char[(leds.size()*4)];
+
+        /*---------------------------------------------------------*\
+        |   Filling the color_data vector with progressive index    |
+        |   leaving space for RGB data                              |
+        \*---------------------------------------------------------*/
+        for(unsigned int led_idx = 0; led_idx < leds.size(); led_idx++)
         {
-        case MOUNTAIN60_KEYBOARD_MODE_CUSTOM:
-        {
-            unsigned char* color_data = new unsigned char[(leds.size()*4)];
+            const unsigned int idx = led_idx * 4;
 
-            memset(color_data, 0xFF, (leds.size()*4));
-
-            /*---------------------------------------------------------*\
-            |   Filling the color_data vector with progressive index    |
-            |   leaving space for RGB data                              |
-            \*---------------------------------------------------------*/
-            for(unsigned int led_idx = 0; led_idx < leds.size(); led_idx++)
-            {
-                const unsigned int idx = led_idx * 4;
-
-                color_data[idx] = leds[led_idx].value;
-                color_data[idx + 1] = RGBGetRValue(colors[led_idx]);
-                color_data[idx + 2] = RGBGetGValue(colors[led_idx]);
-                color_data[idx + 3] = RGBGetBValue(colors[led_idx]);
-            }
-            controller->SendDirect(false, modes[active_mode].brightness, color_data, (leds.size()*4));
-            delete[] color_data;
+            color_data[idx] = leds[led_idx].value;
+            color_data[idx + 1] = RGBGetRValue(colors[led_idx]);
+            color_data[idx + 2] = RGBGetGValue(colors[led_idx]);
+            color_data[idx + 3] = RGBGetBValue(colors[led_idx]);
         }
-        break;
-        default:
-            controller->SendModeDetails(&modes[active_mode]);
-            break;
-        }
-        mountaint_thread_running = true;
+        controller->SendDirect(false, modes[active_mode].brightness, color_data, (leds.size()*4));
+        delete[] color_data;
     }
 }
 
@@ -469,12 +456,15 @@ void RGBController_Mountain60Keyboard::UpdateSingleLED(int /*led*/)
 void RGBController_Mountain60Keyboard::DeviceUpdateMode()
 {
     static mode current_mode;
-    if(modes[active_mode].value != current_mode.value)
+    if(modes[active_mode].value != current_mode.value && found_device.load())
     {
         current_mode = modes[active_mode];
         controller->SelectMode(modes[active_mode].value);
     }
-    DeviceUpdateLEDs();
+    if(current_mode.color_mode != MODE_FLAG_HAS_PER_LED_COLOR && update_device.load())
+    {
+        controller->SendModeDetails(&modes[active_mode]);
+    }
 }
 
 void RGBController_Mountain60Keyboard::DeviceSaveMode()
