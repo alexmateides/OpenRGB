@@ -15,19 +15,6 @@
 #include <hidapi.h>
 #include "RGBController.h"
 
-/*---------------------------------------------------------------*\
-| Mountain vendor ID                                              |
-\*---------------------------------------------------------------*/
-#define MOUNTAIN60_VID                                      0x3282
-
-/*----------------------------------------------------------------*\
-| Everest keyboard Connection IDs                                  |
-\*----------------------------------------------------------------*/
-#define MOUNTAIN60_EVEREST_60_PID                           0x0005
-#define MOUNTAIN60_EVEREST_60_INTERFACE                     2
-#define MOUNTAIN60_EVEREST_60_U                             0x01
-#define MOUNTAIN60_EVEREST_60_UP                            0xffff
-
 #define MOUNTAIN60_KEYBOARD_MAX_TRANSFER_COLORS             191
 #define MOUNTAIN60_KEYBOARD_TRANSFER_BUFFER_SIZE            (4*MOUNTAIN60_KEYBOARD_MAX_TRANSFER_COLORS)
 
@@ -39,13 +26,13 @@
 
     enum
 {
-    MOUNTAIN60_KEYBOARD_CHECK_NUMPAD          = 0x08,
-    MOUNTAIN60_KEYBOARD_SELECT_MODE_CMD       = 0x16,
-    MOUNTAIN60_KEYBOARD_SEND_CMD              = 0x17,
-    MOUNTAIN60_KEYBOARD_START_DIRECT_CMD      = 0x34,
-    MOUNTAIN60_KEYBOARD_MAP_DIRECT_CMD        = 0x35,
-    MOUNTAIN60_KEYBOARD_END_DIRECT_CMD        = 0x36,
-    MOUNTAIN60_KEYBOARD_SAVE_CMD              = 0x1A,
+    MOUNTAIN60_KEYBOARD_CHECK_NUMPAD           = 0x08,
+    MOUNTAIN60_KEYBOARD_SELECT_MODE_CMD        = 0x16,
+    MOUNTAIN60_KEYBOARD_SEND_CMD               = 0x17,
+    MOUNTAIN60_KEYBOARD_START_DIRECT_CMD       = 0x34,
+    MOUNTAIN60_KEYBOARD_MAP_DIRECT_CMD         = 0x35,
+    MOUNTAIN60_KEYBOARD_END_DIRECT_CMD         = 0x36,
+    MOUNTAIN60_KEYBOARD_SAVE_CMD               = 0x1A,
 };
 
 enum
@@ -64,19 +51,19 @@ enum
 
 enum
 {
-    MOUNTAIN60_KEYBOARD_COLOR_MODE_RAINBOW    = 0x02,
-    MOUNTAIN60_KEYBOARD_COLOR_MODE_SINGLE     = 0x00,
-    MOUNTAIN60_KEYBOARD_COLOR_MODE_DUAL       = 0x10
+    MOUNTAIN60_KEYBOARD_COLOR_MODE_RAINBOW     = 0x02,
+    MOUNTAIN60_KEYBOARD_COLOR_MODE_SINGLE      = 0x00,
+    MOUNTAIN60_KEYBOARD_COLOR_MODE_DUAL        = 0x10
 };
 
 enum
 {
-    MOUNTAIN60_KEYBOARD_DIRECTION_UP          = 0x06,
-    MOUNTAIN60_KEYBOARD_DIRECTION_DOWN        = 0x02,
-    MOUNTAIN60_KEYBOARD_DIRECTION_LEFT        = 0x04,
-    MOUNTAIN60_KEYBOARD_DIRECTION_RIGHT       = 0x00,
-    MOUNTAIN60_KEYBOARD_DIRECTION_ANTICLK     = 0x0A,
-    MOUNTAIN60_KEYBOARD_DIRECTION_CLK         = 0x09,
+    MOUNTAIN60_KEYBOARD_DIRECTION_UP           = 0x06,
+    MOUNTAIN60_KEYBOARD_DIRECTION_DOWN         = 0x02,
+    MOUNTAIN60_KEYBOARD_DIRECTION_LEFT         = 0x04,
+    MOUNTAIN60_KEYBOARD_DIRECTION_RIGHT        = 0x00,
+    MOUNTAIN60_KEYBOARD_DIRECTION_ANTICLK      = 0x0A,
+    MOUNTAIN60_KEYBOARD_DIRECTION_CLK          = 0x09,
 };
 
 class Mountain60KeyboardController
@@ -94,10 +81,10 @@ public:
     void            SelectMode(unsigned char mode_idx);
     void            SetDevice(hid_device * new_device);
     void            SendModeDetails(const mode* current_mode);
-    void            SendDirect(bool quick_mode, unsigned int brightness,unsigned char* color_data, unsigned int color_count);
+    void            SendDirect(unsigned int brightness,unsigned char* color_data, unsigned int color_count);
 
 private:
-    unsigned char ConvertDirection(unsigned int direction, bool rotation);
+    unsigned char   ConvertDirection(unsigned int direction, bool rotation);
 
     void            SendDirectStartPacketCmd(unsigned int brightness);
     void            SendDirectPacketCmd(unsigned char stream_control, unsigned char *data, unsigned int data_size);

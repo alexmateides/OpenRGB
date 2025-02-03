@@ -44,7 +44,6 @@ public:
 
 private:
     Mountain60KeyboardController*           controller;
-
     std::thread*                            mountain_thread;
     std::atomic<bool>                       mountaint_thread_running;
     std::atomic<bool>                       update_device;

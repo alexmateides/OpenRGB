@@ -9,43 +9,38 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include "RGBControllerKeyNames.h"
 #include "RGBController_Mountain60Keyboard.h"
-#include "KeyboardLayoutManager.h"
 #include "RGBControllerKeyNames.h"
+#include "KeyboardLayoutManager.h"
 
 using namespace std::chrono_literals;
-
-static const unsigned char mountain60_speed_values   [MOUNTAIN60_KEYBOARD_SPEED_MAX+1] = { 0x00,  0x19,  0x32,  0x4b,  0x64};
-
-#define KEYBOARD_KEY_INDEX_MAX_VALUE        191
 
 /*-------------------------------*\
 | TODO: Detect detached keypad    |
 \*-------------------------------*/
 
 std::vector<unsigned int> mountain60_keyboard_key_id_values =
-    {
-        /*  ESC    1     2     3     4     5     6     7     8     9     0     -    =   BSPC    */
-        0,    22,   23,   24,   25,   26,   27,   28,   29,   30,   31,   32,   33,   34,
-        /*  TAB    Q     W     E     R     T     Y     U     I     O     P     [     ]     \    */
-        42,   43,   44,   45,   46,   47,   48,   49,   50,   51,   52,   53,   54,   55,
-        /* CPLK    A     S     D     F     G     H     J     K     L     ;     "         ENTR   */
-        63,   64,   65,   66,   67,   68,   69,   70,   71,   72,   73,   74,         76,
-        /* LSFT    Z     X     C     V     B     N     M     ,     .     /   RSFT  ARWU   DEL   */
-        84,   85,   86,   87,   88,   89,   90,   91,   92,   93,   94,   97,   94,   56,
-        /* LCTL  LWIN  LALT               SPC              RALT  RFNC  FNC   ARWL  ARWD  ARWR   */
-        105,  106,  107,                110,                  113,  115,  119,  120,  121,
+{
+    /*  ESC    1     2     3     4     5     6     7     8     9     0     -    =   BSPC    */
+    0,    22,   23,   24,   25,   26,   27,   28,   29,   30,   31,   32,   33,   34,
+    /*  TAB    Q     W     E     R     T     Y     U     I     O     P     [     ]     \    */
+    42,   43,   44,   45,   46,   47,   48,   49,   50,   51,   52,   53,   54,   55,
+    /* CPLK    A     S     D     F     G     H     J     K     L     ;     "         ENTR   */
+    63,   64,   65,   66,   67,   68,   69,   70,   71,   72,   73,   74,         76,
+    /* LSFT    Z     X     C     V     B     N     M     ,     .     /   RSFT  ARWU   DEL   */
+    84,   85,   86,   87,   88,   89,   90,   91,   92,   93,   94,   97,   94,   56,
+    /* LCTL  LWIN  LALT               SPC              RALT  RFNC  FNC   ARWL  ARWD  ARWR   */
+    105,  106,  107,                110,                  113,  115,  119,  120,  121,
 };
 
 layout_values mountain60_layout =
+{
+    mountain60_keyboard_key_id_values,
     {
-        mountain60_keyboard_key_id_values,
-        {
-            /*------------------------------------------*\
-        |   No regional layout fix for the moment   |
-        \*------------------------------------------*/
-        },
+    /*------------------------------------------*\
+    |   No regional layout fix for the moment    |
+    \*------------------------------------------*/
+    },
 };
 
 keyboard_keymap_overlay_values  mountain60_keyboard_overlay_no_numpad =
@@ -178,7 +173,7 @@ keyboard_keymap_overlay_values  mountain60_keyboard_overlay_no_numpad =
     @category Keyboard
     @type USB
     @save :white_check_mark:
-    @direct :rotating_light:
+    @direct :white_check_mark:
     @effects :white_check_mark:
     @detectors DetectMountainKeyboardControllers
     @comment
@@ -186,14 +181,13 @@ keyboard_keymap_overlay_values  mountain60_keyboard_overlay_no_numpad =
 
 RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60KeyboardController* controller_ptr)
 {
-    controller  = controller_ptr;
-
-    name        = "Mountain Everest 60 Keyboard";
-    vendor      = "Mountain";
-    type        = DEVICE_TYPE_KEYBOARD;
-    description = "Mountain Everest Keyboard 60%";
-    location    = controller->GetDeviceLocation();
-    serial      = controller->GetSerialString();
+    controller                          = controller_ptr;
+    name                                = "Mountain Everest 60 Keyboard";
+    vendor                              = "Mountain";
+    type                                = DEVICE_TYPE_KEYBOARD;
+    description                         = "Mountain Everest Keyboard 60%";
+    location                            = controller->GetDeviceLocation();
+    serial                              = controller->GetSerialString();
 
     mode Direct;
     Direct.name                         = "Direct";
@@ -235,7 +229,7 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
     ColorWaveRainbow.speed_min          = MOUNTAIN60_KEYBOARD_SPEED_MIN;
     ColorWaveRainbow.speed              = MOUNTAIN60_KEYBOARD_SPEED_DEFAULT;
     ColorWaveRainbow.speed_max          = MOUNTAIN60_KEYBOARD_SPEED_MAX;
-    ColorWaveRainbow.color_mode         = MODE_COLORS_NONE;
+    ColorWaveRainbow.color_mode         = MODE_COLORS_RANDOM;
     modes.push_back(ColorWaveRainbow);
 
     mode ColorWave;
@@ -319,37 +313,37 @@ RGBController_Mountain60Keyboard::RGBController_Mountain60Keyboard(Mountain60Key
     modes.push_back(Matrix);
 
     mode Yeti;
-    Yeti.name                         = "Yeti";
-    Yeti.value                        = MOUNTAIN60_KEYBOARD_MODE_YETI;
-    Yeti.flags                        = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_MANUAL_SAVE;
-    Yeti.brightness_min               = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN;
-    Yeti.brightness                   = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
-    Yeti.brightness_max               = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
-    Yeti.speed_min                    = MOUNTAIN60_KEYBOARD_SPEED_MIN;
-    Yeti.speed                        = MOUNTAIN60_KEYBOARD_SPEED_DEFAULT;
-    Yeti.speed_max                    = MOUNTAIN60_KEYBOARD_SPEED_MAX;
-    Yeti.color_mode                   = MODE_COLORS_MODE_SPECIFIC;
-    Yeti.colors_min                   = 1;
-    Yeti.colors_max                   = 2;
+    Yeti.name                           = "Yeti";
+    Yeti.value                          = MOUNTAIN60_KEYBOARD_MODE_YETI;
+    Yeti.flags                          = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_MANUAL_SAVE;
+    Yeti.brightness_min                 = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MIN;
+    Yeti.brightness                     = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
+    Yeti.brightness_max                 = MOUNTAIN60_KEYBOARD_BRIGHTNESS_MAX;
+    Yeti.speed_min                      = MOUNTAIN60_KEYBOARD_SPEED_MIN;
+    Yeti.speed                          = MOUNTAIN60_KEYBOARD_SPEED_DEFAULT;
+    Yeti.speed_max                      = MOUNTAIN60_KEYBOARD_SPEED_MAX;
+    Yeti.color_mode                     = MODE_COLORS_MODE_SPECIFIC;
+    Yeti.colors_min                     = 1;
+    Yeti.colors_max                     = 2;
     Yeti.colors.resize(2);
     modes.push_back(Yeti);
 
     SetupZones();
 
     /*-----------------------------------------------------*\
-    |   The Mountain Everest 60 keyboard need to send a     |
-    |   specific packet frequently so that leds get updated |
+    | The Mountain Everest 60 keyboard need to send a       |
+    | specific packet frequently so that leds get updated   |
     \*-----------------------------------------------------*/
-    mountain_thread                    = new std::thread(&RGBController_Mountain60Keyboard::UpdateMountain, this);
-    mountaint_thread_running           = true;
-    update_device                      = true;
-    found_device                       = true;
+    mountain_thread                     = new std::thread(&RGBController_Mountain60Keyboard::UpdateMountain, this);
+    mountaint_thread_running            = true;
+    update_device                       = true;
+    found_device                        = true;
 }
 
 RGBController_Mountain60Keyboard::~RGBController_Mountain60Keyboard()
 {
-    update_device = false;
-    mountaint_thread_running = false;
+    update_device               = false;
+    mountaint_thread_running    = false;
     mountain_thread->join();
     delete mountain_thread;
 
@@ -363,51 +357,42 @@ RGBController_Mountain60Keyboard::~RGBController_Mountain60Keyboard()
             delete zones[zone_index].matrix_map;
         }
     }
+
     delete controller;
 }
 
 void RGBController_Mountain60Keyboard::SetupZones()
 {
-    zone new_zone;
-
-    new_zone.name               = "Mountain Everest 60";
-    new_zone.type               = ZONE_TYPE_MATRIX;
-
     KeyboardLayoutManager new_kb(KEYBOARD_LAYOUT_ANSI_QWERTY, KEYBOARD_SIZE_SIXTY, mountain60_layout);
-    matrix_map_type * new_map   = new matrix_map_type;
     new_kb.ChangeKeys(mountain60_keyboard_overlay_no_numpad);
 
-    new_zone.matrix_map         = new_map;
-    new_zone.matrix_map->height = new_kb.GetRowCount();
-    new_zone.matrix_map->width  = new_kb.GetColumnCount();
-    new_zone.matrix_map->map    = new unsigned int[new_map->height * new_map->width];
+    zone new_zone;
+    matrix_map_type * new_map       = new matrix_map_type;
 
-
-
-    new_zone.leds_count         = new_kb.GetKeyCount();
-    new_zone.leds_min           = new_zone.leds_count;
-    new_zone.leds_max           = new_zone.leds_count;
+    new_zone.name                   = "Mountain Everest 60";
+    new_zone.type                   = ZONE_TYPE_MATRIX;
+    new_zone.matrix_map             = new_map;
+    new_zone.matrix_map->height     = new_kb.GetRowCount();
+    new_zone.matrix_map->width      = new_kb.GetColumnCount();
+    new_zone.matrix_map->map        = new unsigned int[new_map->height * new_map->width];
+    new_zone.leds_count             = new_kb.GetKeyCount();
+    new_zone.leds_min               = new_zone.leds_count;
+    new_zone.leds_max               = new_zone.leds_count;
 
     new_kb.GetKeyMap(new_map->map, KEYBOARD_MAP_FILL_TYPE_COUNT);
 
     for(unsigned int led_idx = 0; led_idx < new_zone.leds_count; led_idx++)
     {
         led new_led;
-
         new_led.name                = new_kb.GetKeyNameAt(led_idx);
         new_led.value               = new_kb.GetKeyValueAt(led_idx);
         leds.push_back(new_led);
     }
 
     zones.push_back(new_zone);
-
-
     SetupColors();
     DeviceUpdateMode();
-
-
-    update_device = true;
-
+    update_device                   = true;
 }
 
 void RGBController_Mountain60Keyboard::ResizeZone(int /*zone*/, int /*new_size*/)
@@ -429,19 +414,17 @@ void RGBController_Mountain60Keyboard::DeviceUpdateLEDs()
         \*---------------------------------------------------------*/
         for(unsigned int led_idx = 0; led_idx < leds.size(); led_idx++)
         {
-            const unsigned int idx = led_idx * 4;
-
-            color_data[idx] = leds[led_idx].value;
-            color_data[idx + 1] = RGBGetRValue(colors[led_idx]);
-            color_data[idx + 2] = RGBGetGValue(colors[led_idx]);
-            color_data[idx + 3] = RGBGetBValue(colors[led_idx]);
+            const unsigned int idx  = led_idx * 4;
+            color_data[idx]         = leds[led_idx].value;
+            color_data[idx + 1]     = RGBGetRValue(colors[led_idx]);
+            color_data[idx + 2]     = RGBGetGValue(colors[led_idx]);
+            color_data[idx + 3]     = RGBGetBValue(colors[led_idx]);
         }
-        controller->SendDirect(false, modes[active_mode].brightness, color_data, (leds.size()*4));
+
+        controller->SendDirect(modes[active_mode].brightness, color_data, (leds.size()*4));
         delete[] color_data;
     }
 }
-
-
 
 void RGBController_Mountain60Keyboard::UpdateZoneLEDs(int /*zone*/)
 {
@@ -456,11 +439,13 @@ void RGBController_Mountain60Keyboard::UpdateSingleLED(int /*led*/)
 void RGBController_Mountain60Keyboard::DeviceUpdateMode()
 {
     static mode current_mode;
+
     if(modes[active_mode].value != current_mode.value && found_device.load())
     {
         current_mode = modes[active_mode];
         controller->SelectMode(modes[active_mode].value);
     }
+
     if(current_mode.color_mode != MODE_FLAG_HAS_PER_LED_COLOR && update_device.load())
     {
         controller->SendModeDetails(&modes[active_mode]);
@@ -477,24 +462,27 @@ void RGBController_Mountain60Keyboard::UpdateMountain()
     while (mountaint_thread_running.load())
     {
         std::this_thread::sleep_for(MOUNTAIN60_KEEP_LIVE_PERIOD);
+
         controller->UpdateData();
-        const char* Path = controller->GetPath();
-        hid_device * rescan_device = hid_open_path(Path);
+
+        const char* Path            = controller->GetPath();
+        hid_device * rescan_device  = hid_open_path(Path);
+
         if (rescan_device)
         {
             if (!found_device.load())
             {
                 controller->SetDevice(rescan_device);
-                found_device = true;
-                update_device = true;
+                found_device        = true;
+                update_device       = true;
             }
         }
         else
         {
             if (found_device.load())
             {
-                update_device = false;
-                found_device = false;
+                update_device       = false;
+                found_device        = false;
             }
         }
     }
