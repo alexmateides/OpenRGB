@@ -24,7 +24,7 @@
     </message>
     <message>
         <source>IP:</source>
-        <translation></translation>
+        <translation>IP:</translation>
     </message>
     <message>
         <source>Connected Clients</source>
@@ -66,7 +66,7 @@
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">名前:</translation>
+        <translation>名前:</translation>
     </message>
     <message>
         <source>Green Channel:</source>
@@ -82,7 +82,7 @@
     </message>
     <message>
         <source>Port:</source>
-        <translation type="unfinished">ポート:</translation>
+        <translation>ポート:</translation>
     </message>
 </context>
 <context>
@@ -219,11 +219,11 @@
     </message>
     <message>
         <source>Hex:</source>
-        <translation type="unfinished"></translation>
+        <translation>Hex:</translation>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>編集</translation>
     </message>
 </context>
 <context>
@@ -373,7 +373,7 @@
     <name>OpenRGBElgatoLightStripSettingsEntryUi</name>
     <message>
         <source>IP:</source>
-        <translation type="unfinished"></translation>
+        <translation>IP:</translation>
     </message>
 </context>
 <context>
@@ -395,7 +395,7 @@
     <name>OpenRGBHardwareIDsDialogUi</name>
     <message>
         <source>Hardware IDs</source>
-        <translation type="unfinished"></translation>
+        <translation>ハードウェアID</translation>
     </message>
     <message>
         <source>Copy to clipboard</source>
@@ -407,22 +407,22 @@
     </message>
     <message>
         <source>Device</source>
-        <translation type="unfinished">デバイス</translation>
+        <translation>デバイス</translation>
     </message>
     <message>
         <source>Vendor</source>
-        <translation type="unfinished"></translation>
+        <translation>ベンダー</translation>
     </message>
 </context>
 <context>
     <name>OpenRGBKasaSmartSettingsEntryUi</name>
     <message>
         <source>IP:</source>
-        <translation type="unfinished"></translation>
+        <translation>IP:</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">名前</translation>
+        <translation>名前</translation>
     </message>
 </context>
 <context>
@@ -478,7 +478,7 @@
     </message>
     <message>
         <source>Port:</source>
-        <translation type="unfinished">ポート:</translation>
+        <translation>ポート:</translation>
     </message>
 </context>
 <context>
@@ -639,7 +639,7 @@
     </message>
     <message>
         <source>API Version:</source>
-        <translation type="unfinished"></translation>
+        <translation>APIバージョン:</translation>
     </message>
     <message>
         <source>API Version Value</source>
@@ -772,7 +772,7 @@
     </message>
     <message>
         <source>Server Host:</source>
-        <translation type="unfinished">サーバーホスト:</translation>
+        <translation>サーバーホスト:</translation>
     </message>
     <message>
         <source>Server Status:</source>
@@ -827,7 +827,7 @@
     </message>
     <message>
         <source>Start At Login Settings:</source>
-        <translation>Start At Login Settings:</translation>
+        <translation>ログイン時に起動設定:</translation>
     </message>
     <message>
         <source>Log Manager Settings:</source>
@@ -899,23 +899,23 @@
     </message>
     <message>
         <source>Disable key expansion in device view</source>
-        <translation type="unfinished"></translation>
+        <translation>デバイスビューでキー拡張を無効にする</translation>
     </message>
     <message>
         <source>Hex Format</source>
-        <translation type="unfinished"></translation>
+        <translation>Hex フォーマット</translation>
     </message>
     <message>
         <source>Show LED view by default</source>
-        <translation type="unfinished"></translation>
+        <translation>デフォルトでLEDビューを表示する</translation>
     </message>
     <message>
         <source>Set Profile on Suspend</source>
-        <translation type="unfinished"></translation>
+        <translation>スリープ時にプロファイルをセット</translation>
     </message>
     <message>
         <source>Set Profile on Resume</source>
-        <translation type="unfinished"></translation>
+        <translation>復帰時にプロファイルをセット</translation>
     </message>
 </context>
 <context>
@@ -958,11 +958,11 @@
     </message>
     <message>
         <source>SDK Version:</source>
-        <translation type="unfinished"></translation>
+        <translation>SDKバージョン:</translation>
     </message>
     <message>
         <source>Plugin API Version:</source>
-        <translation type="unfinished"></translation>
+        <translation>Plugin APIバージョン:</translation>
     </message>
 </context>
 <context>
@@ -981,7 +981,7 @@
     </message>
     <message>
         <source>Get hardware IDs</source>
-        <translation type="unfinished"></translation>
+        <translation>ハードウェアIDを取得"</translation>
     </message>
 </context>
 <context>
@@ -1043,11 +1043,11 @@
     <name>OpenRGBYeelightSettingsEntryUi</name>
     <message>
         <source>IP:</source>
-        <translation></translation>
+        <translation>IP:</translation>
     </message>
     <message>
         <source>?</source>
-        <translation></translation>
+        <translation>?</translation>
     </message>
     <message>
         <source>Music Mode:</source>
@@ -1291,7 +1291,7 @@
     </message>
     <message>
         <source>Exit</source>
-        <translation>Exit</translation>
+        <translation>終了</translation>
     </message>
     <message>
         <source>Plugins</source>
