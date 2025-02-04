@@ -155,7 +155,7 @@
     </message>
     <message>
         <source>LED:</source>
-        <translation></translation>
+        <translation>LED:</translation>
     </message>
     <message>
         <source>Mode-Specific</source>
@@ -167,7 +167,7 @@
     </message>
     <message>
         <source>Dir:</source>
-        <translation></translation>
+        <translation>Dir:</translation>
     </message>
     <message>
         <source>S:</source>
@@ -351,7 +351,7 @@
     <name>OpenRGBElgatoKeyLightSettingsEntryUi</name>
     <message>
         <source>IP:</source>
-        <translation type="unfinished"></translation>
+        <translation>IP:</translation>
     </message>
 </context>
 <context>
@@ -399,11 +399,11 @@
     </message>
     <message>
         <source>Copy to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>クリップボードにコピー</translation>
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>位置</translation>
     </message>
     <message>
         <source>Device</source>
@@ -444,7 +444,7 @@
     <name>OpenRGBLIFXSettingsEntryUi</name>
     <message>
         <source>IP:</source>
-        <translation></translation>
+        <translation>IP:</translation>
     </message>
     <message>
         <source>Name</source>
@@ -485,7 +485,7 @@
     <name>OpenRGBNanoleafSettingsEntryUi</name>
     <message>
         <source>IP:</source>
-        <translation></translation>
+        <translation>IP:</translation>
     </message>
     <message>
         <source>Port:</source>
@@ -535,7 +535,7 @@
     </message>
     <message>
         <source>IP:</source>
-        <translation></translation>
+        <translation>IP:</translation>
     </message>
     <message>
         <source>Client Key:</source>
@@ -547,7 +547,7 @@
     </message>
     <message>
         <source>MAC:</source>
-        <translation></translation>
+        <translation>MAC:</translation>
     </message>
     <message>
         <source>Unpair Bridge</source>
@@ -577,7 +577,7 @@
     <name>OpenRGBPhilipsWizSettingsEntryUi</name>
     <message>
         <source>IP:</source>
-        <translation></translation>
+        <translation>IP:</translation>
     </message>
     <message>
         <source>Use Cool White</source>
@@ -623,7 +623,7 @@
     </message>
     <message>
         <source>URL:</source>
-        <translation></translation>
+        <translation>URL:</translation>
     </message>
     <message>
         <source>Path:</source>
@@ -684,11 +684,11 @@
     </message>
     <message>
         <source>USB PID:</source>
-        <translation></translation>
+        <translation>USB PID:</translation>
     </message>
     <message>
         <source>USB VID:</source>
-        <translation></translation>
+        <translation>USB VID:</translation>
     </message>
 </context>
 <context>
@@ -807,7 +807,7 @@
     </message>
     <message>
         <source>90000</source>
-        <translation></translation>
+        <translation>90000</translation>
     </message>
     <message>
         <source>Start Server</source>
@@ -1000,11 +1000,11 @@
     </message>
     <message>
         <source>SMBus Dumper:</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>0x</source>
-        <translation></translation>
+        <translation>0x</translation>
     </message>
     <message>
         <source>SMBus Detector:</source>
@@ -1468,11 +1468,11 @@
     </message>
     <message>
         <source>Restart Needed</source>
-        <translation type="unfinished"></translation>
+        <translation>再起動が必要</translation>
     </message>
     <message>
         <source>The plugin will be fully removed after restarting OpenRGB.</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenRGB を再起動すると、プラグインは完全に削除されます。</translation>
     </message>
 </context>
 <context>
