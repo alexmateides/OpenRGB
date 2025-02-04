@@ -207,12 +207,9 @@ void DetectENESMBusDRAMControllers(std::vector<i2c_smbus_interface*> &busses)
 
             for (unsigned int slot = 0; slot < 8; slot++)
             {
-                int res;
+                int res = busses[bus]->i2c_smbus_write_quick(0x77, I2C_SMBUS_WRITE);
 
-                /*----------------------------------------------------*\
-                | Full test to avoid conflicts with DDR4 Patriot Viper |
-                \*----------------------------------------------------*/
-                if (!TestForENESMBusController(busses[bus], 0x77))
+                if(res < 0)
                 {
                     LOG_DEBUG("[ENE SMBus DRAM] No device detected at 0x77, aborting remap");
 
