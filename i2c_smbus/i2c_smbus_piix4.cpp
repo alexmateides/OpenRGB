@@ -19,6 +19,7 @@
 #elif _MACOSX_X86_X64
 #include <unistd.h>
 #include "macUSPCIOAccess.h"
+#include "pci_ids.h"
 #endif
 #include "ResourceManager.h"
 #include "SettingsManager.h"
@@ -263,17 +264,21 @@ s32 i2c_smbus_piix4::piix4_access(u16 addr, char read_write, u8 command, int siz
 
 s32 i2c_smbus_piix4::i2c_smbus_xfer(u8 addr, char read_write, u8 command, int size, i2c_smbus_data* data)
 {
+#ifdef _WIN32
     if(global_smbus_access_handle != NULL)
     {
         WaitForSingleObject(global_smbus_access_handle, INFINITE);
     }
+#endif
 
     s32 result = piix4_access(addr, read_write, command, size, data);
 
+#ifdef _WIN32
     if(global_smbus_access_handle != NULL)
     {
         ReleaseMutex(global_smbus_access_handle);
     }
+#endif
 
     return result;
 }
@@ -371,7 +376,7 @@ bool i2c_smbus_piix4_detect()
 
     if(vendor_id != AMD_VEN || !device_id || !subsystem_vendor_id || !subsystem_device_id)
     {
-        return(true);
+        return(false);
     }
 
     i2c_smbus_interface * bus;

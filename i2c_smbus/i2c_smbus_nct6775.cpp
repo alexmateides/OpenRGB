@@ -223,17 +223,21 @@ s32 i2c_smbus_nct6775::nct6775_access(u16 addr, char read_write, u8 command, int
 
 s32 i2c_smbus_nct6775::i2c_smbus_xfer(u8 addr, char read_write, u8 command, int size, i2c_smbus_data* data)
 {
+#ifdef _WIN32
     if(global_smbus_access_handle != NULL)
     {
         WaitForSingleObject(global_smbus_access_handle, INFINITE);
     }
+#endif
 
     s32 result = nct6775_access(addr, read_write, command, size, data);
 
+#ifdef _WIN32
     if(global_smbus_access_handle != NULL)
     {
         ReleaseMutex(global_smbus_access_handle);
     }
+#endif
 
     return result;
 }
