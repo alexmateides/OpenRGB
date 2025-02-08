@@ -94,7 +94,7 @@ bool TestForTForceXtreemController(i2c_smbus_interface* bus, unsigned char addre
 
         LOG_DEBUG("[%s] Detected an I2C device at address %02X, testing register range", DETECTOR_NAME, address);
 
-        for (int i = 0x90; i < 0xA0; i++)
+        for (int i = 0x90; i < 0xA1; i++)
         {
             res = bus->i2c_smbus_read_byte_data(address, i);
 
