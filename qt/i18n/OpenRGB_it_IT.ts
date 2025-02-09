@@ -977,11 +977,11 @@
     </message>
     <message>
         <source>Apply Changes</source>
-        <translation>Applica modifiche</translation>
+        <translation>Applica Modifiche</translation>
     </message>
     <message>
         <source>Get Hardware IDs</source>
-        <translation>Ottieni ID hardware</translation>
+        <translation>Ottieni ID Hardware</translation>
     </message>
 </context>
 <context>
