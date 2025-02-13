@@ -790,7 +790,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Minimize On Close</source>
+        <source>Minimize on close</source>
         <translation>關閉窗口時最小化</translation>
     </message>
     <message>
@@ -798,27 +798,27 @@
         <translation></translation>
     </message>
     <message>
-        <source>Start Server</source>
+        <source>Start server</source>
         <translation>啟動伺服器</translation>
     </message>
     <message>
-        <source>Enable Log Console (restart required)</source>
+        <source>Enable log console (restart required)</source>
         <translation>啟用日誌控制台（需要重新啟動）</translation>
     </message>
     <message>
-        <source>Custom Arguments</source>
+        <source>Custom arguments</source>
         <translation>自訂參數</translation>
     </message>
     <message>
-        <source>Save Geometry On Close</source>
+        <source>Save geometry on close</source>
         <translation>關閉時保存幾何圖形</translation>
     </message>
     <message>
-        <source>Load Window Geometry</source>
+        <source>Load window geometry</source>
         <translation>載入窗口幾何圖形</translation>
     </message>
     <message>
-        <source>Start Client</source>
+        <source>Start client</source>
         <translation>啟動用戶端</translation>
     </message>
     <message>
@@ -838,19 +838,19 @@
         <translation>從登錄狀態開始</translation>
     </message>
     <message>
-        <source>Set Profile on Exit</source>
+        <source>Set profile on exit</source>
         <translation>退出配置文件</translation>
     </message>
     <message>
-        <source>Shared SMBus Access (restart required)</source>
+        <source>Shared SMBus access (restart required)</source>
         <translation>共享 SMBus 存取（需要重新啟動）</translation>
     </message>
     <message>
-        <source>Set Server Host</source>
+        <source>Set server host</source>
         <translation>設定伺服器主機</translation>
     </message>
     <message>
-        <source>Set Server Port</source>
+        <source>Set server port</source>
         <translation>設置伺服器埠</translation>
     </message>
     <message>
@@ -858,7 +858,7 @@
         <translation>語言</translation>
     </message>
     <message>
-        <source>Load Profile</source>
+        <source>Load profile</source>
         <translation>載入配置文件</translation>
     </message>
     <message>
@@ -874,19 +874,19 @@
         <translation>用戶界面設置：</translation>
     </message>
     <message>
-        <source>Start At Login</source>
+        <source>Start at login</source>
         <translation>登錄時開啟</translation>
     </message>
     <message>
-        <source>Start Minimized</source>
+        <source>Start minimized</source>
         <translation>開啟時最小化</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
         <translation>AMD SMBus：降低 CPU 使用率（需要重新啟動）</translation>
     </message>
     <message>
-        <source>Greyscale Tray Icon</source>
+        <source>Greyscale tray icon</source>
         <translation>灰度托盤圖示</translation>
     </message>
     <message>
@@ -906,15 +906,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set Profile on Suspend</source>
+        <source>Set profile on suspend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set Profile on Resume</source>
+        <source>Set profile on resume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Enable Log File (restart required)</source>
+        <source>Enable log file (restart required)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

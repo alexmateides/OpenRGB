@@ -792,8 +792,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load Window Geometry</source>
-        <translatorcomment>What is this for?</translatorcomment>
+        <source>Load window geometry</source>
         <translation>Загружать геометрию окна</translation>
     </message>
     <message>
@@ -805,7 +804,7 @@
         <translation>Проверять области при повторном сканировании</translation>
     </message>
     <message>
-        <source>Start Server</source>
+        <source>Start server</source>
         <translation>Запускать сервер</translation>
     </message>
     <message>
@@ -813,11 +812,11 @@
         <translation>Показывать LED View при запуске</translation>
     </message>
     <message>
-        <source>Set Profile on Suspend</source>
+        <source>Set profile on suspend</source>
         <translation>Установить профиль при входе в спящий режим</translation>
     </message>
     <message>
-        <source>Start Minimized</source>
+        <source>Start minimized</source>
         <translation>Запускать в свёрнутом виде</translation>
     </message>
     <message>
@@ -825,35 +824,35 @@
         <translation>Настройка параметров интерфейса:</translation>
     </message>
     <message>
-        <source>Set Profile on Resume</source>
+        <source>Set profile on resume</source>
         <translation>Установить профиль при пробуждении</translation>
     </message>
     <message>
-        <source>Start At Login</source>
+        <source>Start at login</source>
         <translation>Запускать при входе в систему</translation>
     </message>
     <message>
-        <source>Enable Log File (restart required)</source>
+        <source>Enable log file (restart required)</source>
         <translation>Включить ведение лога (потребуется перезапуск)</translation>
     </message>
     <message>
-        <source>Minimize On Close</source>
+        <source>Minimize on close</source>
         <translation>Сворачивать вместо закрытия</translation>
     </message>
     <message>
-        <source>Save Geometry On Close</source>
+        <source>Save geometry on close</source>
         <translation>Сохранять размеры окна при закрытии</translation>
     </message>
     <message>
-        <source>Start Client</source>
+        <source>Start client</source>
         <translation>Запускать клиент</translation>
     </message>
     <message>
-        <source>Load Profile</source>
+        <source>Load profile</source>
         <translation>Установить профиль при запуске</translation>
     </message>
     <message>
-        <source>Set Server Port</source>
+        <source>Set server port</source>
         <translation>Задать порт для сервера</translation>
     </message>
     <message>
@@ -861,11 +860,11 @@
         <translation>Тема (потребуется перезапуск)</translation>
     </message>
     <message>
-        <source>Enable Log Console (restart required)</source>
+        <source>Enable log console (restart required)</source>
         <translation>Включить консоль журналирования (потребуется перезапуск)</translation>
     </message>
     <message>
-        <source>Custom Arguments</source>
+        <source>Custom arguments</source>
         <translation>Параметры командной строки при автоматическом запуске</translation>
     </message>
     <message>
@@ -889,11 +888,11 @@
         <translation>Параметры драйверов</translation>
     </message>
     <message>
-        <source>Greyscale Tray Icon</source>
+        <source>Greyscale tray icon</source>
         <translation>Отображение значка в системном лотке в оттенках серого</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
         <translation>AMD SMBus: уменьшить загрузку ЦП (потребуется перезапуск)</translation>
     </message>
     <message>
@@ -905,15 +904,15 @@
         <translation>Формат шестнадцатеричных чисел (HEX)</translation>
     </message>
     <message>
-        <source>Set Profile on Exit</source>
+        <source>Set profile on exit</source>
         <translation>Установить профиль при закрытии программы</translation>
     </message>
     <message>
-        <source>Shared SMBus Access (restart required)</source>
+        <source>Shared SMBus access (restart required)</source>
         <translation>Общий доступ к SMBus (потребуется перезапуск)</translation>
     </message>
     <message>
-        <source>Set Server Host</source>
+        <source>Set server host</source>
         <translatorcomment>The server will only accept connections that are targeting this one specific IP - the machine may have more than one, but all others will be rejected	</translatorcomment>
         <translation>Принимать подключения к серверу только на заданном IP</translation>
     </message>

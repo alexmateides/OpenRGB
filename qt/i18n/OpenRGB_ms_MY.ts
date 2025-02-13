@@ -802,15 +802,15 @@
         <translation>Seting Antara Muka Pengguna:</translation>
     </message>
     <message>
-        <source>Enable Log Console (restart required)</source>
+        <source>Enable log console (restart required)</source>
         <translation>Dayakan Log Konsol (Restart diperlukan)</translation>
     </message>
     <message>
-        <source>Start Server</source>
+        <source>Start server</source>
         <translation>Mulakan Pelayan</translation>
     </message>
     <message>
-        <source>Start At Login</source>
+        <source>Start at login</source>
         <translation>Mulakan Pada Log Masuk</translation>
     </message>
     <message>
@@ -826,19 +826,19 @@
         <translation>Seting Pemacu</translation>
     </message>
     <message>
-        <source>Save Geometry On Close</source>
+        <source>Save geometry on close</source>
         <translation>Simpan Geometri Pada Tutup</translation>
     </message>
     <message>
-        <source>Start Client</source>
+        <source>Start client</source>
         <translation>Mulakan Klient</translation>
     </message>
     <message>
-        <source>Load Profile</source>
+        <source>Load profile</source>
         <translation>Muat Profil</translation>
     </message>
     <message>
-        <source>Greyscale Tray Icon</source>
+        <source>Greyscale tray icon</source>
         <translation>Ikon Dulang Skala Kelabu</translation>
     </message>
     <message>
@@ -846,15 +846,15 @@
         <translation>Mulakan pada Status Log Masuk</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
         <translation>AMD SMBus: Kurangkan Penggunaan CPU (Restart diperlukan)</translation>
     </message>
     <message>
-        <source>Start Minimized</source>
+        <source>Start minimized</source>
         <translation>Diminimumkan pada Permulaan</translation>
     </message>
     <message>
-        <source>Load Window Geometry</source>
+        <source>Load window geometry</source>
         <translation>Geometri Tetingkap Muatan</translation>
     </message>
     <message>
@@ -862,27 +862,27 @@
         <translation>90000</translation>
     </message>
     <message>
-        <source>Set Profile on Exit</source>
+        <source>Set profile on exit</source>
         <translation>Tetapkan Profil semasa Keluar</translation>
     </message>
     <message>
-        <source>Custom Arguments</source>
+        <source>Custom arguments</source>
         <translation>Argumen Tersuai</translation>
     </message>
     <message>
-        <source>Minimize On Close</source>
+        <source>Minimize on close</source>
         <translation>Minimumkan Pada Tutup</translation>
     </message>
     <message>
-        <source>Shared SMBus Access (restart required)</source>
+        <source>Shared SMBus access (restart required)</source>
         <translation>Akses SMBus Dikongsi (Restart diperlukan)</translation>
     </message>
     <message>
-        <source>Set Server Host</source>
+        <source>Set server host</source>
         <translation>Tetapkan Hos Pelayan</translation>
     </message>
     <message>
-        <source>Set Server Port</source>
+        <source>Set server port</source>
         <translation>Tetapkan Port Pelayan</translation>
     </message>
     <message>
@@ -906,15 +906,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set Profile on Suspend</source>
+        <source>Set profile on suspend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set Profile on Resume</source>
+        <source>Set profile on resume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Enable Log File (restart required)</source>
+        <source>Enable log file (restart required)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

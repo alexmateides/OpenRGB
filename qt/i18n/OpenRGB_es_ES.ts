@@ -792,7 +792,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load Window Geometry</source>
+        <source>Load window geometry</source>
         <translation>Cargar forma de la ventana</translation>
     </message>
     <message>
@@ -804,11 +804,11 @@
         <translation>Comprobar el tamaño de las zonas al escanear</translation>
     </message>
     <message>
-        <source>Start Server</source>
+        <source>Start server</source>
         <translation>Iniciar servidor</translation>
     </message>
     <message>
-        <source>Start Minimized</source>
+        <source>Start minimized</source>
         <translation>Iniciar minimizado</translation>
     </message>
     <message>
@@ -816,27 +816,27 @@
         <translation>Configuración de la interfaz de usuario:</translation>
     </message>
     <message>
-        <source>Start At Login</source>
+        <source>Start at login</source>
         <translation>Iniciar OpenRGB al iniciar sesión</translation>
     </message>
     <message>
-        <source>Minimize On Close</source>
+        <source>Minimize on close</source>
         <translation>Minimizar al salir</translation>
     </message>
     <message>
-        <source>Save Geometry On Close</source>
+        <source>Save geometry on close</source>
         <translation>Guardar la forma de la ventana al cerrar</translation>
     </message>
     <message>
-        <source>Start Client</source>
+        <source>Start client</source>
         <translation>Iniciar cliente</translation>
     </message>
     <message>
-        <source>Load Profile</source>
+        <source>Load profile</source>
         <translation>Cargar perfil</translation>
     </message>
     <message>
-        <source>Set Server Port</source>
+        <source>Set server port</source>
         <translation>Configurar puerto de red</translation>
     </message>
     <message>
@@ -844,11 +844,11 @@
         <translation>Tema de colores (requiere reiniciar)</translation>
     </message>
     <message>
-        <source>Enable Log Console (restart required)</source>
+        <source>Enable log console (restart required)</source>
         <translation>Activar la consola de registros (requiere reiniciar)</translation>
     </message>
     <message>
-        <source>Custom Arguments</source>
+        <source>Custom arguments</source>
         <translation>Argumentos personalizados</translation>
     </message>
     <message>
@@ -872,23 +872,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Greyscale Tray Icon</source>
+        <source>Greyscale tray icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set Profile on Exit</source>
+        <source>Set profile on exit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Shared SMBus Access (restart required)</source>
+        <source>Shared SMBus access (restart required)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set Server Host</source>
+        <source>Set server host</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -908,15 +908,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set Profile on Suspend</source>
+        <source>Set profile on suspend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set Profile on Resume</source>
+        <source>Set profile on resume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Enable Log File (restart required)</source>
+        <source>Enable log file (restart required)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -791,7 +791,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load Window Geometry</source>
+        <source>Load window geometry</source>
         <translation>Φόρτωση γεωμετρίας παραθύρου</translation>
     </message>
     <message>
@@ -803,11 +803,11 @@
         <translation>Εκτέλεση ελέγχων ζώνης κατά την εκ νέου σάρωση</translation>
     </message>
     <message>
-        <source>Start Server</source>
+        <source>Start server</source>
         <translation>Εκκίνηση διακομιστή</translation>
     </message>
     <message>
-        <source>Start Minimized</source>
+        <source>Start minimized</source>
         <translation>Ελαχιστοποιημένη εκκίνηση</translation>
     </message>
     <message>
@@ -815,27 +815,27 @@
         <translation>Ρυθμίσεις διεπαφής χρήστη:</translation>
     </message>
     <message>
-        <source>Start At Login</source>
+        <source>Start at login</source>
         <translation>Εκκίνηση κατά την είσοδο</translation>
     </message>
     <message>
-        <source>Minimize On Close</source>
+        <source>Minimize on close</source>
         <translation>Ελαχιστοποίηση στο κλείσιμο</translation>
     </message>
     <message>
-        <source>Save Geometry On Close</source>
+        <source>Save geometry on close</source>
         <translation>Αποθήκευση γεωμετρίας στο κλείσιμο</translation>
     </message>
     <message>
-        <source>Start Client</source>
+        <source>Start client</source>
         <translation>Έναρξη πελάτη</translation>
     </message>
     <message>
-        <source>Load Profile</source>
+        <source>Load profile</source>
         <translation>Φόρτωση Προφίλ</translation>
     </message>
     <message>
-        <source>Set Server Port</source>
+        <source>Set server port</source>
         <translation>Ορισμός θύρας διακομιστή</translation>
     </message>
     <message>
@@ -843,11 +843,11 @@
         <translation>Θέμα (απαιτείται επανεκκίνηση)</translation>
     </message>
     <message>
-        <source>Enable Log Console (restart required)</source>
+        <source>Enable log console (restart required)</source>
         <translation>Ενεργοποίηση της κονσόλας καταγραφής (απαιτείται επανεκκίνηση)</translation>
     </message>
     <message>
-        <source>Custom Arguments</source>
+        <source>Custom arguments</source>
         <translation>Προσαρμοσμένα κριτήρια</translation>
     </message>
     <message>
@@ -871,23 +871,23 @@
         <translation>Ρυθμίσεις οδηγών</translation>
     </message>
     <message>
-        <source>Greyscale Tray Icon</source>
+        <source>Greyscale tray icon</source>
         <translation>Εικονίδιο γράμμης εργάσιων σε κλίμακα του γκρι</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
         <translation>AMD SMBus: Μείωση της χρήσης CPU (απαιτείται επανεκκίνηση)</translation>
     </message>
     <message>
-        <source>Set Profile on Exit</source>
+        <source>Set profile on exit</source>
         <translation>Ορισμός προφίλ κατά την έξοδο</translation>
     </message>
     <message>
-        <source>Shared SMBus Access (restart required)</source>
+        <source>Shared SMBus access (restart required)</source>
         <translation>Κοινή πρόσβαση SMBus (απαιτείται επανεκκίνηση)</translation>
     </message>
     <message>
-        <source>Set Server Host</source>
+        <source>Set server host</source>
         <translation>Ορισμός υποδοχής διακομιστή</translation>
     </message>
     <message>
@@ -907,15 +907,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set Profile on Suspend</source>
+        <source>Set profile on suspend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set Profile on Resume</source>
+        <source>Set profile on resume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Enable Log File (restart required)</source>
+        <source>Enable log file (restart required)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

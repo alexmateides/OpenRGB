@@ -790,7 +790,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load Window Geometry</source>
+        <source>Load window geometry</source>
         <translation>Carica Geometria Finestra</translation>
     </message>
     <message>
@@ -802,11 +802,11 @@
         <translation>Esegui controlli sulle zone alla riscansione</translation>
     </message>
     <message>
-        <source>Start Server</source>
+        <source>Start server</source>
         <translation>Avvia Server</translation>
     </message>
     <message>
-        <source>Start Minimized</source>
+        <source>Start minimized</source>
         <translation>Avvia Ridotto a Icona</translation>
     </message>
     <message>
@@ -814,27 +814,27 @@
         <translation>Impostazioni Interfaccia Utente:</translation>
     </message>
     <message>
-        <source>Start At Login</source>
+        <source>Start at login</source>
         <translation>Avvia All&apos;Accesso</translation>
     </message>
     <message>
-        <source>Minimize On Close</source>
+        <source>Minimize on close</source>
         <translation>Riduci a Icona alla Chiusura</translation>
     </message>
     <message>
-        <source>Save Geometry On Close</source>
+        <source>Save geometry on close</source>
         <translation>Salva Geometria Alla Chiusura</translation>
     </message>
     <message>
-        <source>Start Client</source>
+        <source>Start client</source>
         <translation>Avvia Client</translation>
     </message>
     <message>
-        <source>Load Profile</source>
+        <source>Load profile</source>
         <translation>Carica Profilo</translation>
     </message>
     <message>
-        <source>Set Server Port</source>
+        <source>Set server port</source>
         <translation>Imposta Porta Server</translation>
     </message>
     <message>
@@ -842,11 +842,11 @@
         <translation>Tema (riavvio richiesto)</translation>
     </message>
     <message>
-        <source>Enable Log Console (restart required)</source>
+        <source>Enable log console (restart required)</source>
         <translation>Attiva Console Registri (riavvio richiesto)</translation>
     </message>
     <message>
-        <source>Custom Arguments</source>
+        <source>Custom arguments</source>
         <translation>Parametri Personalizzati</translation>
     </message>
     <message>
@@ -870,23 +870,23 @@
         <translation>Impostazioni Driver</translation>
     </message>
     <message>
-        <source>Greyscale Tray Icon</source>
+        <source>Greyscale tray icon</source>
         <translation>Icona in Scala di Grigi nell&apos;Area di Notifica</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
         <translation>SMBus AMD: Riduci  Utilizzo CPU (riavvio richiesto)</translation>
     </message>
     <message>
-        <source>Set Profile on Exit</source>
+        <source>Set profile on exit</source>
         <translation>Imposta Profilo all&apos;Uscita</translation>
     </message>
     <message>
-        <source>Shared SMBus Access (restart required)</source>
+        <source>Shared SMBus access (restart required)</source>
         <translation>Accesso SMBus Condiviso (riavvio richiesto)</translation>
     </message>
     <message>
-        <source>Set Server Host</source>
+        <source>Set server host</source>
         <translation>Imposta Host Server</translation>
     </message>
     <message>
@@ -906,15 +906,15 @@
         <translation>Mostra visuale LED come predefinita</translation>
     </message>
     <message>
-        <source>Set Profile on Suspend</source>
+        <source>Set profile on suspend</source>
         <translation>Imposta Profilo alla Sospensione</translation>
     </message>
     <message>
-        <source>Set Profile on Resume</source>
+        <source>Set profile on resume</source>
         <translation>Imposta Profilo alla Ripresa</translation>
     </message>
     <message>
-        <source>Enable Log File (restart required)</source>
+        <source>Enable log file (restart required)</source>
         <translation>Abilita File di Registro (riavvio richiesto)</translation>
     </message>
 </context>

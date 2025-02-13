@@ -790,19 +790,15 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load Window Geometry</source>
+        <source>Load window geometry</source>
         <translation>ウィンドウジオメトリをロード</translation>
     </message>
     <message>
-        <source>Enable Log File (restart required)</source>
-        <translation>ログファイルを有効にする(再起動が必要)</translation>
-    </message>
-    <message>
-        <source>Minimize On Close</source>
+        <source>Minimize on close</source>
         <translation>閉じる時は最小化させる</translation>
     </message>
     <message>
-        <source>Save Geometry On Close</source>
+        <source>Save geometry on close</source>
         <translation>ウィンドウジオメトリを閉じるときに保存</translation>
     </message>
     <message>
@@ -810,19 +806,19 @@
         <translation>90000</translation>
     </message>
     <message>
-        <source>Start Server</source>
+        <source>Start server</source>
         <translation>サーバースタート</translation>
     </message>
     <message>
-        <source>Enable Log Console (restart required)</source>
+        <source>Enable log console (restart required)</source>
         <translation>ログコンソールを有効にする(再起動が必要)</translation>
     </message>
     <message>
-        <source>Custom Arguments</source>
+        <source>Custom arguments</source>
         <translation>カスタム引数</translation>
     </message>
     <message>
-        <source>Start Client</source>
+        <source>Start client</source>
         <translation>クライアントスタート</translation>
     </message>
     <message>
@@ -842,19 +838,19 @@
         <translation>Start at Login Status</translation>
     </message>
     <message>
-        <source>Set Profile on Exit</source>
+        <source>Set profile on exit</source>
         <translation>終了時にプロファイルをセット</translation>
     </message>
     <message>
-        <source>Shared SMBus Access (restart required)</source>
-        <translation>SMBus Accessを共有 (再起動が必要)</translation>
+        <source>Shared SMBus access (restart required)</source>
+        <translation>SMBus accessを共有 (再起動が必要)</translation>
     </message>
     <message>
-        <source>Set Server Host</source>
+        <source>Set server host</source>
         <translation>サーバーホストを設定</translation>
     </message>
     <message>
-        <source>Set Server Port</source>
+        <source>Set server port</source>
         <translation>サーバーポートをセット</translation>
     </message>
     <message>
@@ -862,7 +858,7 @@
         <translation>言語</translation>
     </message>
     <message>
-        <source>Load Profile</source>
+        <source>Load profile</source>
         <translation>プロファイルをロード</translation>
     </message>
     <message>
@@ -878,19 +874,19 @@
         <translation>ユーザーインターフェイス設定:</translation>
     </message>
     <message>
-        <source>Start At Login</source>
+        <source>Start at login</source>
         <translation>ログイン時に起動</translation>
     </message>
     <message>
-        <source>Start Minimized</source>
+        <source>Start minimized</source>
         <translation>最小化で起動させる</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
         <translation>AMD SMBus: CPU使用率低減 (再起動が必要)</translation>
     </message>
     <message>
-        <source>Greyscale Tray Icon</source>
+        <source>Greyscale tray icon</source>
         <translation>トレイアイコンをグレースケールで表示させる</translation>
     </message>
     <message>
@@ -910,12 +906,16 @@
         <translation>デフォルトでLEDビューを表示する</translation>
     </message>
     <message>
-        <source>Set Profile on Suspend</source>
+        <source>Set profile on suspend</source>
         <translation>スリープ時にプロファイルをセット</translation>
     </message>
     <message>
-        <source>Set Profile on Resume</source>
+        <source>Set profile on resume</source>
         <translation>復帰時にプロファイルをセット</translation>
+    </message>
+    <message>
+        <source>Enable log file (restart required)</source>
+        <translation>ログファイルを有効にする(再起動が必要)</translation>
     </message>
 </context>
 <context>

@@ -790,7 +790,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load Window Geometry</source>
+        <source>Load window geometry</source>
         <translation>Charger la géométrie de la fenêtre</translation>
     </message>
     <message>
@@ -802,39 +802,39 @@
         <translation>Vérifier les zones après un scan</translation>
     </message>
     <message>
-        <source>Start Server</source>
+        <source>Start server</source>
         <translation>Démarrer le serveur</translation>
     </message>
     <message>
-        <source>Start Minimized</source>
+        <source>Start minimized</source>
         <translation>Démarrer minimisé</translation>
     </message>
     <message>
         <source>User Interface Settings:</source>
-        <translation>Paramètres d&apos;interface :</translation>
+        <translation>Paramètres d&apos;interface:</translation>
     </message>
     <message>
-        <source>Start At Login</source>
+        <source>Start at login</source>
         <translation>Démarrer à la connexion</translation>
     </message>
     <message>
-        <source>Minimize On Close</source>
+        <source>Minimize on close</source>
         <translation>Minimiser lors de la fermeture</translation>
     </message>
     <message>
-        <source>Save Geometry On Close</source>
+        <source>Save geometry on close</source>
         <translation>Sauvegarder la géométrie de la fenêtre lors de la fermeture</translation>
     </message>
     <message>
-        <source>Start Client</source>
+        <source>Start client</source>
         <translation>Démarrer le client</translation>
     </message>
     <message>
-        <source>Load Profile</source>
+        <source>Load profile</source>
         <translation>Charger un profil</translation>
     </message>
     <message>
-        <source>Set Server Port</source>
+        <source>Set server port</source>
         <translation>Définir le port du serveur</translation>
     </message>
     <message>
@@ -842,11 +842,11 @@
         <translation>Thème (nécessite un redémarrage)</translation>
     </message>
     <message>
-        <source>Enable Log Console (restart required)</source>
+        <source>Enable log console (restart required)</source>
         <translation>Activer la console de logs (nécessite un redémarrage)</translation>
     </message>
     <message>
-        <source>Custom Arguments</source>
+        <source>Custom arguments</source>
         <translation>Arguments personnalisés</translation>
     </message>
     <message>
@@ -870,23 +870,23 @@
         <translation>Paramètre de pilotes</translation>
     </message>
     <message>
-        <source>Greyscale Tray Icon</source>
+        <source>Greyscale tray icon</source>
         <translation>Icône de la barre des tâches grise</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
         <translation>AMD SMBus : Réduire l&apos;utilisation CPU (Redemarrage requis)</translation>
     </message>
     <message>
-        <source>Set Profile on Exit</source>
+        <source>Set profile on exit</source>
         <translation>Appliquer le profile a la fermeture</translation>
     </message>
     <message>
-        <source>Shared SMBus Access (restart required)</source>
+        <source>Shared SMBus access (restart required)</source>
         <translation>Accès SMBus partagé (Redemarrage requis)</translation>
     </message>
     <message>
-        <source>Set Server Host</source>
+        <source>Set server host</source>
         <translation>Définir l&apos;hôte du serveur</translation>
     </message>
     <message>
@@ -906,15 +906,15 @@
         <translation>Afficher les LEDs par défaut</translation>
     </message>
     <message>
-        <source>Set Profile on Suspend</source>
+        <source>Set profile on suspend</source>
         <translation>Définir le profil lors du passage en veille</translation>
     </message>
     <message>
-        <source>Set Profile on Resume</source>
+        <source>Set profile on resume</source>
         <translation>Définir le profil en sortie de veille</translation>
     </message>
     <message>
-        <source>Enable Log File (restart required)</source>
+        <source>Enable log file (restart required)</source>
         <translation>Activer la console des journaux</translation>
     </message>
 </context>

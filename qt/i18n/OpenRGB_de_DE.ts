@@ -790,7 +790,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load Window Geometry</source>
+        <source>Load window geometry</source>
         <translation>Fenster Geometrie laden</translation>
     </message>
     <message>
@@ -806,7 +806,7 @@
         <translation>Deaktiviere Schlüsselerweiterung in der Geräteansicht</translation>
     </message>
     <message>
-        <source>Start Server</source>
+        <source>Start server</source>
         <translation>Server starten</translation>
     </message>
     <message>
@@ -814,15 +814,15 @@
         <translation>LED anzeige standardmäßig zeigen</translation>
     </message>
     <message>
-        <source>Set Profile on Suspend</source>
+        <source>Set profile on Suspend</source>
         <translation>Profil beim Schlafen anwenden</translation>
     </message>
     <message>
-        <source>Start Minimized</source>
+        <source>Start minimized</source>
         <translation>Minimiert Starten</translation>
     </message>
     <message>
-        <source>Greyscale Tray Icon</source>
+        <source>Greyscale tray icon</source>
         <translation>Graues Icon</translation>
     </message>
     <message>
@@ -830,39 +830,39 @@
         <translation>Einstellungen der Benutzeroberfläche:</translation>
     </message>
     <message>
-        <source>Set Profile on Resume</source>
+        <source>Set profile on resume</source>
         <translation>Profil beim Aufwachen anwenden</translation>
     </message>
     <message>
-        <source>Start At Login</source>
+        <source>Start at login</source>
         <translation>Bei der Anmeldung starten</translation>
     </message>
     <message>
-        <source>Set Profile on Exit</source>
+        <source>Set profile on exit</source>
         <translation>Profil beim Schließen anwenden</translation>
     </message>
     <message>
-        <source>Enable Log File (restart required)</source>
+        <source>Enable log file (restart required)</source>
         <translation>Log Datei aktivieren (Programmneustart erforderlich)</translation>
     </message>
     <message>
-        <source>Minimize On Close</source>
+        <source>Minimize on close</source>
         <translation>Beim Schließen in die Taskleiste minimieren</translation>
     </message>
     <message>
-        <source>Save Geometry On Close</source>
+        <source>Save geometry on close</source>
         <translation>Geometrie beim Schließen beibehalten</translation>
     </message>
     <message>
-        <source>Start Client</source>
+        <source>Start client</source>
         <translation>Client starten</translation>
     </message>
     <message>
-        <source>Load Profile</source>
+        <source>Load profile</source>
         <translation>Profil laden</translation>
     </message>
     <message>
-        <source>Set Server Port</source>
+        <source>Set server port</source>
         <translation>Server Port setzen</translation>
     </message>
     <message>
@@ -870,7 +870,7 @@
         <translation>Stil (Programmneustart erforderlich)</translation>
     </message>
     <message>
-        <source>Enable Log Console (restart required)</source>
+        <source>Enable log console (restart required)</source>
         <translation>Log Konsole aktivieren (Programmneustart erforderlich)</translation>
     </message>
     <message>
@@ -878,11 +878,11 @@
         <translation>Treibereinstellungen</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
         <translation>AMD SMBus: CPU-Auslastung reduzieren</translation>
     </message>
     <message>
-        <source>Custom Arguments</source>
+        <source>Custom arguments</source>
         <translation>Eigene Argumente</translation>
     </message>
     <message>
@@ -902,7 +902,7 @@
         <translation>Einstellungsordner öffnen</translation>
     </message>
     <message>
-        <source>Shared SMBus Access (restart required)</source>
+        <source>Shared SMBus access (restart required)</source>
         <translation>Gemeinsamer SMBus-Zugriff (Programmneustart erforderlich)</translation>
     </message>
     <message>
