@@ -792,7 +792,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load window geometry</source>
+        <source>Load Window Geometry</source>
         <translation>Загружать геометрию окна</translation>
     </message>
     <message>
@@ -800,23 +800,23 @@
         <translation></translation>
     </message>
     <message>
-        <source>Run zone checks on rescan</source>
+        <source>Run Zone Checks on Rescan</source>
         <translation>Проверять области при повторном сканировании</translation>
     </message>
     <message>
-        <source>Start server</source>
+        <source>Start Server</source>
         <translation>Запускать сервер</translation>
     </message>
     <message>
-        <source>Show LED view by default</source>
+        <source>Show LED View by Default</source>
         <translation>Показывать LED View при запуске</translation>
     </message>
     <message>
-        <source>Set profile on suspend</source>
+        <source>Set Profile on Suspend</source>
         <translation>Установить профиль при входе в спящий режим</translation>
     </message>
     <message>
-        <source>Start minimized</source>
+        <source>Start Minimized</source>
         <translation>Запускать в свёрнутом виде</translation>
     </message>
     <message>
@@ -824,35 +824,35 @@
         <translation>Настройка параметров интерфейса:</translation>
     </message>
     <message>
-        <source>Set profile on resume</source>
+        <source>Set Profile on Resume</source>
         <translation>Установить профиль при пробуждении</translation>
     </message>
     <message>
-        <source>Start at login</source>
+        <source>Start at Login</source>
         <translation>Запускать при входе в систему</translation>
     </message>
     <message>
-        <source>Enable log file (restart required)</source>
+        <source>Enable Log File (restart required)</source>
         <translation>Включить ведение лога (потребуется перезапуск)</translation>
     </message>
     <message>
-        <source>Minimize on close</source>
+        <source>Minimize on Close</source>
         <translation>Сворачивать вместо закрытия</translation>
     </message>
     <message>
-        <source>Save geometry on close</source>
+        <source>Save Geometry on Close</source>
         <translation>Сохранять размеры окна при закрытии</translation>
     </message>
     <message>
-        <source>Start client</source>
+        <source>Start Client</source>
         <translation>Запускать клиент</translation>
     </message>
     <message>
-        <source>Load profile</source>
+        <source>Load Profile</source>
         <translation>Установить профиль при запуске</translation>
     </message>
     <message>
-        <source>Set server port</source>
+        <source>Set Server Port</source>
         <translation>Задать порт для сервера</translation>
     </message>
     <message>
@@ -860,11 +860,11 @@
         <translation>Тема (потребуется перезапуск)</translation>
     </message>
     <message>
-        <source>Enable log console (restart required)</source>
+        <source>Enable Log Console (restart required)</source>
         <translation>Включить консоль журналирования (потребуется перезапуск)</translation>
     </message>
     <message>
-        <source>Custom arguments</source>
+        <source>Custom Arguments</source>
         <translation>Параметры командной строки при автоматическом запуске</translation>
     </message>
     <message>
@@ -876,7 +876,7 @@
         <translation>Состояние автоматического запуска при входе в систему</translation>
     </message>
     <message>
-        <source>Start At Login Settings:</source>
+        <source>Start at Login Settings:</source>
         <translation>Настройки запуска при входе в систему:</translation>
     </message>
     <message>
@@ -888,15 +888,15 @@
         <translation>Параметры драйверов</translation>
     </message>
     <message>
-        <source>Greyscale tray icon</source>
+        <source>Greyscale Tray Icon</source>
         <translation>Отображение значка в системном лотке в оттенках серого</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
         <translation>AMD SMBus: уменьшить загрузку ЦП (потребуется перезапуск)</translation>
     </message>
     <message>
-        <source>Disable key expansion in device view</source>
+        <source>Disable Key Expansion in Device View</source>
         <translation>Отключить расширение клавиш в LED View</translation>
     </message>
     <message>
@@ -904,15 +904,15 @@
         <translation>Формат шестнадцатеричных чисел (HEX)</translation>
     </message>
     <message>
-        <source>Set profile on exit</source>
+        <source>Set Profile on Exit</source>
         <translation>Установить профиль при закрытии программы</translation>
     </message>
     <message>
-        <source>Shared SMBus access (restart required)</source>
+        <source>Shared SMBus Access (restart required)</source>
         <translation>Общий доступ к SMBus (потребуется перезапуск)</translation>
     </message>
     <message>
-        <source>Set server host</source>
+        <source>Set Server Host</source>
         <translatorcomment>The server will only accept connections that are targeting this one specific IP - the machine may have more than one, but all others will be rejected	</translatorcomment>
         <translation>Принимать подключения к серверу только на заданном IP</translation>
     </message>
@@ -1498,7 +1498,7 @@
 <context>
     <name>Ui::OpenRGBSettingsPage</name>
     <message>
-        <source>A problem occurred enabling Start At Login.</source>
+        <source>A problem occurred enabling Start at Login.</source>
         <translation>Проблема при включении автозапуска.</translation>
     </message>
     <message>

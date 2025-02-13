@@ -790,7 +790,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load window geometry</source>
+        <source>Load Window Geometry</source>
         <translation>Charger la géométrie de la fenêtre</translation>
     </message>
     <message>
@@ -798,43 +798,43 @@
         <translation>90000</translation>
     </message>
     <message>
-        <source>Run zone checks on rescan</source>
+        <source>Run Zone Checks on Rescan</source>
         <translation>Vérifier les zones après un scan</translation>
     </message>
     <message>
-        <source>Start server</source>
+        <source>Start Server</source>
         <translation>Démarrer le serveur</translation>
     </message>
     <message>
-        <source>Start minimized</source>
+        <source>Start Minimized</source>
         <translation>Démarrer minimisé</translation>
     </message>
     <message>
         <source>User Interface Settings:</source>
-        <translation>Paramètres d&apos;interface:</translation>
+        <translation>Paramètres d&apos;interface :</translation>
     </message>
     <message>
-        <source>Start at login</source>
+        <source>Start at Login</source>
         <translation>Démarrer à la connexion</translation>
     </message>
     <message>
-        <source>Minimize on close</source>
+        <source>Minimize on Close</source>
         <translation>Minimiser lors de la fermeture</translation>
     </message>
     <message>
-        <source>Save geometry on close</source>
+        <source>Save Geometry on Close</source>
         <translation>Sauvegarder la géométrie de la fenêtre lors de la fermeture</translation>
     </message>
     <message>
-        <source>Start client</source>
+        <source>Start Client</source>
         <translation>Démarrer le client</translation>
     </message>
     <message>
-        <source>Load profile</source>
+        <source>Load Profile</source>
         <translation>Charger un profil</translation>
     </message>
     <message>
-        <source>Set server port</source>
+        <source>Set Server Port</source>
         <translation>Définir le port du serveur</translation>
     </message>
     <message>
@@ -842,11 +842,11 @@
         <translation>Thème (nécessite un redémarrage)</translation>
     </message>
     <message>
-        <source>Enable log console (restart required)</source>
+        <source>Enable Log Console (restart required)</source>
         <translation>Activer la console de logs (nécessite un redémarrage)</translation>
     </message>
     <message>
-        <source>Custom arguments</source>
+        <source>Custom Arguments</source>
         <translation>Arguments personnalisés</translation>
     </message>
     <message>
@@ -858,7 +858,7 @@
         <translation>Statut du démmarrage à la connexion</translation>
     </message>
     <message>
-        <source>Start At Login Settings:</source>
+        <source>Start at Login Settings:</source>
         <translation>Paramètres de démarrage à la connexion :</translation>
     </message>
     <message>
@@ -870,23 +870,23 @@
         <translation>Paramètre de pilotes</translation>
     </message>
     <message>
-        <source>Greyscale tray icon</source>
+        <source>Greyscale Tray Icon</source>
         <translation>Icône de la barre des tâches grise</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
         <translation>AMD SMBus : Réduire l&apos;utilisation CPU (Redemarrage requis)</translation>
     </message>
     <message>
-        <source>Set profile on exit</source>
+        <source>Set Profile on Exit</source>
         <translation>Appliquer le profile a la fermeture</translation>
     </message>
     <message>
-        <source>Shared SMBus access (restart required)</source>
+        <source>Shared SMBus Access (restart required)</source>
         <translation>Accès SMBus partagé (Redemarrage requis)</translation>
     </message>
     <message>
-        <source>Set server host</source>
+        <source>Set Server Host</source>
         <translation>Définir l&apos;hôte du serveur</translation>
     </message>
     <message>
@@ -894,7 +894,7 @@
         <translation>Langue</translation>
     </message>
     <message>
-        <source>Disable key expansion in device view</source>
+        <source>Disable Key Expansion in Device View</source>
         <translation>Désactiver le remplissage des touches du clavier dans la vue périphériques</translation>
     </message>
     <message>
@@ -902,19 +902,19 @@
         <translation>Format hexadécimal</translation>
     </message>
     <message>
-        <source>Show LED view by default</source>
+        <source>Show LED View by Default</source>
         <translation>Afficher les LEDs par défaut</translation>
     </message>
     <message>
-        <source>Set profile on suspend</source>
+        <source>Set Profile on Suspend</source>
         <translation>Définir le profil lors du passage en veille</translation>
     </message>
     <message>
-        <source>Set profile on resume</source>
+        <source>Set Profile on Resume</source>
         <translation>Définir le profil en sortie de veille</translation>
     </message>
     <message>
-        <source>Enable log file (restart required)</source>
+        <source>Enable Log File (restart required)</source>
         <translation>Activer la console des journaux</translation>
     </message>
 </context>
@@ -942,11 +942,11 @@
     </message>
     <message>
         <source>GitLab:</source>
-        <translation>Page GitLab:</translation>
+        <translation>GitLab :</translation>
     </message>
     <message>
         <source>Website:</source>
-        <translation>Site Web:</translation>
+        <translation>Site Web :</translation>
     </message>
     <message>
         <source>&lt;a href=&quot;https://openrgb.org&quot;&gt;https://openrgb.org&lt;/a&gt;</source>
@@ -1493,7 +1493,7 @@
 <context>
     <name>Ui::OpenRGBSettingsPage</name>
     <message>
-        <source>A problem occurred enabling Start At Login.</source>
+        <source>A problem occurred enabling Start at Login.</source>
         <translation>Un problème est survenu à l&apos;activation du démarrage à la connexion.</translation>
     </message>
     <message>

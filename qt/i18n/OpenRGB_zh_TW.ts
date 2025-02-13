@@ -790,7 +790,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Minimize on close</source>
+        <source>Minimize on Close</source>
         <translation>關閉窗口時最小化</translation>
     </message>
     <message>
@@ -798,31 +798,31 @@
         <translation></translation>
     </message>
     <message>
-        <source>Start server</source>
+        <source>Start Server</source>
         <translation>啟動伺服器</translation>
     </message>
     <message>
-        <source>Enable log console (restart required)</source>
+        <source>Enable Log Console (restart required)</source>
         <translation>啟用日誌控制台（需要重新啟動）</translation>
     </message>
     <message>
-        <source>Custom arguments</source>
+        <source>Custom Arguments</source>
         <translation>自訂參數</translation>
     </message>
     <message>
-        <source>Save geometry on close</source>
+        <source>Save Geometry on Close</source>
         <translation>關閉時保存幾何圖形</translation>
     </message>
     <message>
-        <source>Load window geometry</source>
+        <source>Load Window Geometry</source>
         <translation>載入窗口幾何圖形</translation>
     </message>
     <message>
-        <source>Start client</source>
+        <source>Start Client</source>
         <translation>啟動用戶端</translation>
     </message>
     <message>
-        <source>Start At Login Settings:</source>
+        <source>Start at Login Settings:</source>
         <translation>從登錄設置開始：</translation>
     </message>
     <message>
@@ -838,19 +838,19 @@
         <translation>從登錄狀態開始</translation>
     </message>
     <message>
-        <source>Set profile on exit</source>
+        <source>Set Profile on Exit</source>
         <translation>退出配置文件</translation>
     </message>
     <message>
-        <source>Shared SMBus access (restart required)</source>
+        <source>Shared SMBus Access (restart required)</source>
         <translation>共享 SMBus 存取（需要重新啟動）</translation>
     </message>
     <message>
-        <source>Set server host</source>
+        <source>Set Server Host</source>
         <translation>設定伺服器主機</translation>
     </message>
     <message>
-        <source>Set server port</source>
+        <source>Set Server Port</source>
         <translation>設置伺服器埠</translation>
     </message>
     <message>
@@ -858,7 +858,7 @@
         <translation>語言</translation>
     </message>
     <message>
-        <source>Load profile</source>
+        <source>Load Profile</source>
         <translation>載入配置文件</translation>
     </message>
     <message>
@@ -866,7 +866,7 @@
         <translation>驅動程序設定</translation>
     </message>
     <message>
-        <source>Run zone checks on rescan</source>
+        <source>Run Zone Checks on Rescan</source>
         <translation>重新掃描時運行區域檢查</translation>
     </message>
     <message>
@@ -874,19 +874,19 @@
         <translation>用戶界面設置：</translation>
     </message>
     <message>
-        <source>Start at login</source>
+        <source>Start at Login</source>
         <translation>登錄時開啟</translation>
     </message>
     <message>
-        <source>Start minimized</source>
+        <source>Start Minimized</source>
         <translation>開啟時最小化</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
         <translation>AMD SMBus：降低 CPU 使用率（需要重新啟動）</translation>
     </message>
     <message>
-        <source>Greyscale tray icon</source>
+        <source>Greyscale Tray Icon</source>
         <translation>灰度托盤圖示</translation>
     </message>
     <message>
@@ -894,7 +894,7 @@
         <translation>打開設置文件夾</translation>
     </message>
     <message>
-        <source>Disable key expansion in device view</source>
+        <source>Disable Key Expansion in Device View</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -902,19 +902,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Show LED view by default</source>
+        <source>Show LED View by Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set profile on suspend</source>
+        <source>Set Profile on Suspend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set profile on resume</source>
+        <source>Set Profile on Resume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Enable log file (restart required)</source>
+        <source>Enable Log File (restart required)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

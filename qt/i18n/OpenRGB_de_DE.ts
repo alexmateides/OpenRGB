@@ -790,7 +790,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load window geometry</source>
+        <source>Load Window Geometry</source>
         <translation>Fenster Geometrie laden</translation>
     </message>
     <message>
@@ -798,31 +798,31 @@
         <translation>90000</translation>
     </message>
     <message>
-        <source>Run zone checks on rescan</source>
+        <source>Run Zone Checks on Rescan</source>
         <translation>Zonen beim erneuten Scannen überprüfen</translation>
     </message>
     <message>
-        <source>Disable key expansion in device view</source>
+        <source>Disable Key Expansion in Device View</source>
         <translation>Deaktiviere Schlüsselerweiterung in der Geräteansicht</translation>
     </message>
     <message>
-        <source>Start server</source>
+        <source>Start Server</source>
         <translation>Server starten</translation>
     </message>
     <message>
-        <source>Show LED view by default</source>
+        <source>Show LED View by Default</source>
         <translation>LED anzeige standardmäßig zeigen</translation>
     </message>
     <message>
-        <source>Set profile on Suspend</source>
+        <source>Set Profile on Suspend</source>
         <translation>Profil beim Schlafen anwenden</translation>
     </message>
     <message>
-        <source>Start minimized</source>
+        <source>Start Minimized</source>
         <translation>Minimiert Starten</translation>
     </message>
     <message>
-        <source>Greyscale tray icon</source>
+        <source>Greyscale Tray Icon</source>
         <translation>Graues Icon</translation>
     </message>
     <message>
@@ -830,39 +830,39 @@
         <translation>Einstellungen der Benutzeroberfläche:</translation>
     </message>
     <message>
-        <source>Set profile on resume</source>
+        <source>Set Profile on Resume</source>
         <translation>Profil beim Aufwachen anwenden</translation>
     </message>
     <message>
-        <source>Start at login</source>
+        <source>Start at Login</source>
         <translation>Bei der Anmeldung starten</translation>
     </message>
     <message>
-        <source>Set profile on exit</source>
+        <source>Set Profile on Exit</source>
         <translation>Profil beim Schließen anwenden</translation>
     </message>
     <message>
-        <source>Enable log file (restart required)</source>
+        <source>Enable Log File (restart required)</source>
         <translation>Log Datei aktivieren (Programmneustart erforderlich)</translation>
     </message>
     <message>
-        <source>Minimize on close</source>
+        <source>Minimize on Close</source>
         <translation>Beim Schließen in die Taskleiste minimieren</translation>
     </message>
     <message>
-        <source>Save geometry on close</source>
+        <source>Save Geometry on Close</source>
         <translation>Geometrie beim Schließen beibehalten</translation>
     </message>
     <message>
-        <source>Start client</source>
+        <source>Start Client</source>
         <translation>Client starten</translation>
     </message>
     <message>
-        <source>Load profile</source>
+        <source>Load Profile</source>
         <translation>Profil laden</translation>
     </message>
     <message>
-        <source>Set server port</source>
+        <source>Set Server Port</source>
         <translation>Server Port setzen</translation>
     </message>
     <message>
@@ -870,7 +870,7 @@
         <translation>Stil (Programmneustart erforderlich)</translation>
     </message>
     <message>
-        <source>Enable log console (restart required)</source>
+        <source>Enable Log Console (restart required)</source>
         <translation>Log Konsole aktivieren (Programmneustart erforderlich)</translation>
     </message>
     <message>
@@ -878,11 +878,11 @@
         <translation>Treibereinstellungen</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
         <translation>AMD SMBus: CPU-Auslastung reduzieren</translation>
     </message>
     <message>
-        <source>Custom arguments</source>
+        <source>Custom Arguments</source>
         <translation>Eigene Argumente</translation>
     </message>
     <message>
@@ -894,7 +894,7 @@
         <translation>Start bei der Anmeldung Schalter</translation>
     </message>
     <message>
-        <source>Start At Login Settings:</source>
+        <source>Start at Login Settings:</source>
         <translation>Start Einstellungen:</translation>
     </message>
     <message>
@@ -902,7 +902,7 @@
         <translation>Einstellungsordner öffnen</translation>
     </message>
     <message>
-        <source>Shared SMBus access (restart required)</source>
+        <source>Shared SMBus Access (restart required)</source>
         <translation>Gemeinsamer SMBus-Zugriff (Programmneustart erforderlich)</translation>
     </message>
     <message>
@@ -1494,7 +1494,7 @@
 <context>
     <name>Ui::OpenRGBSettingsPage</name>
     <message>
-        <source>A problem occurred enabling Start At Login.</source>
+        <source>A problem occurred enabling Start at Login.</source>
         <translation>Bei der Aktivierung von &quot;Start bei Anmeldung&quot; ist ein Problem aufgetreten.</translation>
     </message>
     <message>

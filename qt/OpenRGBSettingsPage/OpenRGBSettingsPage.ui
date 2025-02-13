@@ -39,56 +39,56 @@
        <item row="5" column="0">
         <widget class="QCheckBox" name="CheckboxMinimizeOnClose">
          <property name="text">
-          <string>Minimize on close</string>
+          <string>Minimize on Close</string>
          </property>
         </widget>
        </item>
        <item row="19" column="0">
         <widget class="QLabel" name="AutoStartLabel">
          <property name="text">
-          <string>Start At Login Settings:</string>
+          <string>Start at Login Settings:</string>
          </property>
         </widget>
        </item>
        <item row="17" column="0">
         <widget class="QCheckBox" name="CheckboxAMDSMBusReduceCPU">
          <property name="text">
-          <string>AMD SMBus: Reduce CPU usage (restart required)</string>
+          <string>AMD SMBus: Reduce CPU Usage (restart required)</string>
          </property>
         </widget>
        </item>
        <item row="25" column="0">
         <widget class="QCheckBox" name="CheckboxAutoStartServer">
          <property name="text">
-          <string>Start server</string>
+          <string>Start Server</string>
          </property>
         </widget>
        </item>
        <item row="6" column="0">
         <widget class="QCheckBox" name="CheckboxTrayIconGreyscale">
          <property name="text">
-          <string>Greyscale tray icon</string>
+          <string>Greyscale Tray Icon</string>
          </property>
         </widget>
        </item>
        <item row="10" column="0">
         <widget class="QCheckBox" name="CheckboxDisableKeyExpansion">
          <property name="text">
-          <string>Disable key expansion in device view</string>
+          <string>Disable Key Expansion in Device View</string>
          </property>
         </widget>
        </item>
        <item row="15" column="0">
         <widget class="QCheckBox" name="CheckboxLogConsole">
          <property name="text">
-          <string>Enable log console (restart required)</string>
+          <string>Enable Log Console (restart required)</string>
          </property>
         </widget>
        </item>
        <item row="8" column="0">
         <widget class="QCheckBox" name="CheckboxSaveGeometry">
          <property name="text">
-          <string>Save geometry on close</string>
+          <string>Save Geometry on Close</string>
          </property>
         </widget>
        </item>
@@ -107,7 +107,7 @@
        <item row="9" column="0">
         <widget class="QCheckBox" name="CheckboxRunZoneChecks">
          <property name="text">
-          <string>Run zone checks on rescan</string>
+          <string>Run Zone Checks on Rescan</string>
          </property>
         </widget>
        </item>
@@ -147,7 +147,7 @@
        <item row="18" column="0">
         <widget class="QCheckBox" name="CheckboxSharedSMBusAccess">
          <property name="text">
-          <string>Shared SMBus access (restart required)</string>
+          <string>Shared SMBus Access (restart required)</string>
          </property>
         </widget>
        </item>
@@ -164,14 +164,14 @@
        <item row="30" column="0">
         <widget class="QCheckBox" name="CheckboxAutoStartProfile">
          <property name="text">
-          <string>Load profile</string>
+          <string>Load Profile</string>
          </property>
         </widget>
        </item>
        <item row="33" column="0">
         <widget class="QCheckBox" name="CheckboxSetOnExit">
          <property name="text">
-          <string>Set profile on exit</string>
+          <string>Set Profile on Exit</string>
          </property>
         </widget>
        </item>
@@ -208,21 +208,21 @@
        <item row="11" column="0">
         <widget class="QCheckBox" name="CheckboxShowLEDView">
          <property name="text">
-          <string>Show LED view by default</string>
+          <string>Show LED View by Default</string>
          </property>
         </widget>
        </item>
        <item row="31" column="0">
         <widget class="QCheckBox" name="CheckboxSetOnSuspend">
          <property name="text">
-          <string>Set profile on suspend</string>
+          <string>Set Profile on Suspend</string>
          </property>
         </widget>
        </item>
        <item row="26" column="0">
         <widget class="QCheckBox" name="CheckboxAutoStartSetServerHost">
          <property name="text">
-          <string>Set server host</string>
+          <string>Set Server Host</string>
          </property>
         </widget>
        </item>
@@ -232,7 +232,7 @@
        <item row="24" column="0">
         <widget class="QCheckBox" name="CheckboxAutoStartMinimized">
          <property name="text">
-          <string>Start minimized</string>
+          <string>Start Minimized</string>
          </property>
         </widget>
        </item>
@@ -277,7 +277,7 @@
        <item row="29" column="0">
         <widget class="QCheckBox" name="CheckboxAutoStartCustom">
          <property name="text">
-          <string>Custom arguments</string>
+          <string>Custom Arguments</string>
          </property>
         </widget>
        </item>
@@ -287,21 +287,21 @@
        <item row="7" column="0">
         <widget class="QCheckBox" name="CheckboxLoadGeometry">
          <property name="text">
-          <string>Load window geometry</string>
+          <string>Load Window Geometry</string>
          </property>
         </widget>
        </item>
        <item row="20" column="0">
         <widget class="QCheckBox" name="CheckboxAutoStart">
          <property name="text">
-          <string>Start at login</string>
+          <string>Start at Login</string>
          </property>
         </widget>
        </item>
        <item row="14" column="0">
         <widget class="QCheckBox" name="CheckboxLogFile">
          <property name="text">
-          <string>Enable log file (restart required)</string>
+          <string>Enable Log File (restart required)</string>
          </property>
         </widget>
        </item>

@@ -790,7 +790,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load window geometry</source>
+        <source>Load Window Geometry</source>
         <translation>윈도우 지오메트리 불러오기</translation>
     </message>
     <message>
@@ -798,15 +798,15 @@
         <translation>90000</translation>
     </message>
     <message>
-        <source>Run zone checks on rescan</source>
+        <source>Run Zone Checks on Rescan</source>
         <translation>다시 스캔할 때 구역 검사 진행</translation>
     </message>
     <message>
-        <source>Start server</source>
+        <source>Start Server</source>
         <translation>서버 시작</translation>
     </message>
     <message>
-        <source>Start minimized</source>
+        <source>Start Minimized</source>
         <translation>최소화 상태로 시작</translation>
     </message>
     <message>
@@ -814,27 +814,27 @@
         <translation>UI 설정:</translation>
     </message>
     <message>
-        <source>Start at login</source>
+        <source>Start at Login</source>
         <translation>로그인 시에 시작</translation>
     </message>
     <message>
-        <source>Minimize on close</source>
+        <source>Minimize on Close</source>
         <translation>종료되지 않고 최소화</translation>
     </message>
     <message>
-        <source>Save geometry on close</source>
+        <source>Save Geometry on Close</source>
         <translation>닫을 때 지오메트리 저장</translation>
     </message>
     <message>
-        <source>Start client</source>
+        <source>Start Client</source>
         <translation>클라이언트 시작</translation>
     </message>
     <message>
-        <source>Load profile</source>
+        <source>Load Profile</source>
         <translation>프로파일 불러오기</translation>
     </message>
     <message>
-        <source>Set server port</source>
+        <source>Set Server Port</source>
         <translation>서버 포트 설정</translation>
     </message>
     <message>
@@ -842,11 +842,11 @@
         <translation>테마 (재시작 필요)</translation>
     </message>
     <message>
-        <source>Enable log console (restart required)</source>
+        <source>Enable Log Console (restart required)</source>
         <translation>콘솔 로그 활성화 (재시작 필요)</translation>
     </message>
     <message>
-        <source>Custom arguments</source>
+        <source>Custom Arguments</source>
         <translation>사용자 인자</translation>
     </message>
     <message>
@@ -858,7 +858,7 @@
         <translation>로그인 상태에서 시작</translation>
     </message>
     <message>
-        <source>Start At Login Settings:</source>
+        <source>Start at Login Settings:</source>
         <translation>로그인 시에 시작 설정:</translation>
     </message>
     <message>
@@ -870,23 +870,23 @@
         <translation>드라이버 설정</translation>
     </message>
     <message>
-        <source>Greyscale tray icon</source>
+        <source>Greyscale Tray Icon</source>
         <translation>흑백 트레이 아이콘</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
         <translation>AMD SMBus : CPU 사용량 감소 (재시작 필요)</translation>
     </message>
     <message>
-        <source>Set profile on exit</source>
+        <source>Set Profile on Exit</source>
         <translation>종료 시 프로파일 설정</translation>
     </message>
     <message>
-        <source>Shared SMBus access (restart required)</source>
+        <source>Shared SMBus Access (restart required)</source>
         <translation>공유된 SMBus 접근 (재시작 필요)</translation>
     </message>
     <message>
-        <source>Set server host</source>
+        <source>Set Server Host</source>
         <translation>서버 호스트 설정</translation>
     </message>
     <message>
@@ -894,7 +894,7 @@
         <translation>언어 (Language)</translation>
     </message>
     <message>
-        <source>Disable key expansion in device view</source>
+        <source>Disable Key Expansion in Device View</source>
         <translation>장치 화면에서 키 확장 비활성화</translation>
     </message>
     <message>
@@ -902,19 +902,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Show LED view by default</source>
+        <source>Show LED View by Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set profile on suspend</source>
+        <source>Set Profile on Suspend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set profile on resume</source>
+        <source>Set Profile on Resume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Enable log file (restart required)</source>
+        <source>Enable Log File (restart required)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1493,7 +1493,7 @@
 <context>
     <name>Ui::OpenRGBSettingsPage</name>
     <message>
-        <source>A problem occurred enabling Start At Login.</source>
+        <source>A problem occurred enabling Start at Login.</source>
         <translation>로그인 시에 시작을 활성화 하는 도중에 문제가 발생했습니다.</translation>
     </message>
     <message>

@@ -802,19 +802,19 @@
         <translation>Seting Antara Muka Pengguna:</translation>
     </message>
     <message>
-        <source>Enable log console (restart required)</source>
+        <source>Enable Log Console (restart required)</source>
         <translation>Dayakan Log Konsol (Restart diperlukan)</translation>
     </message>
     <message>
-        <source>Start server</source>
+        <source>Start Server</source>
         <translation>Mulakan Pelayan</translation>
     </message>
     <message>
-        <source>Start at login</source>
+        <source>Start at Login</source>
         <translation>Mulakan Pada Log Masuk</translation>
     </message>
     <message>
-        <source>Start At Login Settings:</source>
+        <source>Start at Login Settings:</source>
         <translation>Seting Mulakan Pada Log Masuk:</translation>
     </message>
     <message>
@@ -826,19 +826,19 @@
         <translation>Seting Pemacu</translation>
     </message>
     <message>
-        <source>Save geometry on close</source>
+        <source>Save Geometry on Close</source>
         <translation>Simpan Geometri Pada Tutup</translation>
     </message>
     <message>
-        <source>Start client</source>
+        <source>Start Client</source>
         <translation>Mulakan Klient</translation>
     </message>
     <message>
-        <source>Load profile</source>
+        <source>Load Profile</source>
         <translation>Muat Profil</translation>
     </message>
     <message>
-        <source>Greyscale tray icon</source>
+        <source>Greyscale Tray Icon</source>
         <translation>Ikon Dulang Skala Kelabu</translation>
     </message>
     <message>
@@ -846,15 +846,15 @@
         <translation>Mulakan pada Status Log Masuk</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
         <translation>AMD SMBus: Kurangkan Penggunaan CPU (Restart diperlukan)</translation>
     </message>
     <message>
-        <source>Start minimized</source>
+        <source>Start Minimized</source>
         <translation>Diminimumkan pada Permulaan</translation>
     </message>
     <message>
-        <source>Load window geometry</source>
+        <source>Load Window Geometry</source>
         <translation>Geometri Tetingkap Muatan</translation>
     </message>
     <message>
@@ -862,31 +862,31 @@
         <translation>90000</translation>
     </message>
     <message>
-        <source>Set profile on exit</source>
+        <source>Set Profile on Exit</source>
         <translation>Tetapkan Profil semasa Keluar</translation>
     </message>
     <message>
-        <source>Custom arguments</source>
+        <source>Custom Arguments</source>
         <translation>Argumen Tersuai</translation>
     </message>
     <message>
-        <source>Minimize on close</source>
+        <source>Minimize on Close</source>
         <translation>Minimumkan Pada Tutup</translation>
     </message>
     <message>
-        <source>Shared SMBus access (restart required)</source>
+        <source>Shared SMBus Access (restart required)</source>
         <translation>Akses SMBus Dikongsi (Restart diperlukan)</translation>
     </message>
     <message>
-        <source>Set server host</source>
+        <source>Set Server Host</source>
         <translation>Tetapkan Hos Pelayan</translation>
     </message>
     <message>
-        <source>Set server port</source>
+        <source>Set Server Port</source>
         <translation>Tetapkan Port Pelayan</translation>
     </message>
     <message>
-        <source>Run zone checks on rescan</source>
+        <source>Run Zone Checks on Rescan</source>
         <translation>Jalankan pemeriksaan zon pada pengimbasan semula</translation>
     </message>
     <message>
@@ -894,7 +894,7 @@
         <translation>Bahasa</translation>
     </message>
     <message>
-        <source>Disable key expansion in device view</source>
+        <source>Disable Key Expansion in Device View</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -902,19 +902,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Show LED view by default</source>
+        <source>Show LED View by Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set profile on suspend</source>
+        <source>Set Profile on Suspend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set profile on resume</source>
+        <source>Set Profile on Resume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Enable log file (restart required)</source>
+        <source>Enable Log File (restart required)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1501,7 +1501,7 @@
         <translation>Lalai Sistem</translation>
     </message>
     <message>
-        <source>A problem occurred enabling Start At Login.</source>
+        <source>A problem occurred enabling Start at Login.</source>
         <translation>Masalah telah berlaku mendayakan Mula Pada Log Masuk.</translation>
     </message>
 </context>

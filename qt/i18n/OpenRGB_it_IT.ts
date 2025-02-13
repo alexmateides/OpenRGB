@@ -790,7 +790,7 @@
 <context>
     <name>OpenRGBSettingsPageUi</name>
     <message>
-        <source>Load window geometry</source>
+        <source>Load Window Geometry</source>
         <translation>Carica Geometria Finestra</translation>
     </message>
     <message>
@@ -798,15 +798,15 @@
         <translation>90000</translation>
     </message>
     <message>
-        <source>Run zone checks on rescan</source>
+        <source>Run Zone Checks on Rescan</source>
         <translation>Esegui controlli sulle zone alla riscansione</translation>
     </message>
     <message>
-        <source>Start server</source>
+        <source>Start Server</source>
         <translation>Avvia Server</translation>
     </message>
     <message>
-        <source>Start minimized</source>
+        <source>Start Minimized</source>
         <translation>Avvia Ridotto a Icona</translation>
     </message>
     <message>
@@ -814,27 +814,27 @@
         <translation>Impostazioni Interfaccia Utente:</translation>
     </message>
     <message>
-        <source>Start at login</source>
+        <source>Start at Login</source>
         <translation>Avvia All&apos;Accesso</translation>
     </message>
     <message>
-        <source>Minimize on close</source>
+        <source>Minimize on Close</source>
         <translation>Riduci a Icona alla Chiusura</translation>
     </message>
     <message>
-        <source>Save geometry on close</source>
+        <source>Save Geometry on Close</source>
         <translation>Salva Geometria Alla Chiusura</translation>
     </message>
     <message>
-        <source>Start client</source>
+        <source>Start Client</source>
         <translation>Avvia Client</translation>
     </message>
     <message>
-        <source>Load profile</source>
+        <source>Load Profile</source>
         <translation>Carica Profilo</translation>
     </message>
     <message>
-        <source>Set server port</source>
+        <source>Set Server Port</source>
         <translation>Imposta Porta Server</translation>
     </message>
     <message>
@@ -842,11 +842,11 @@
         <translation>Tema (riavvio richiesto)</translation>
     </message>
     <message>
-        <source>Enable log console (restart required)</source>
+        <source>Enable Log Console (restart required)</source>
         <translation>Attiva Console Registri (riavvio richiesto)</translation>
     </message>
     <message>
-        <source>Custom arguments</source>
+        <source>Custom Arguments</source>
         <translation>Parametri Personalizzati</translation>
     </message>
     <message>
@@ -858,7 +858,7 @@
         <translation>Stato Avvio all&apos;Accesso</translation>
     </message>
     <message>
-        <source>Start At Login Settings:</source>
+        <source>Start at Login Settings:</source>
         <translation>Impostazioni Avvio All&apos;Accesso:</translation>
     </message>
     <message>
@@ -870,23 +870,23 @@
         <translation>Impostazioni Driver</translation>
     </message>
     <message>
-        <source>Greyscale tray icon</source>
+        <source>Greyscale Tray Icon</source>
         <translation>Icona in Scala di Grigi nell&apos;Area di Notifica</translation>
     </message>
     <message>
-        <source>AMD SMBus: Reduce CPU usage (restart required)</source>
+        <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
         <translation>SMBus AMD: Riduci  Utilizzo CPU (riavvio richiesto)</translation>
     </message>
     <message>
-        <source>Set profile on exit</source>
+        <source>Set Profile on Exit</source>
         <translation>Imposta Profilo all&apos;Uscita</translation>
     </message>
     <message>
-        <source>Shared SMBus access (restart required)</source>
+        <source>Shared SMBus Access (restart required)</source>
         <translation>Accesso SMBus Condiviso (riavvio richiesto)</translation>
     </message>
     <message>
-        <source>Set server host</source>
+        <source>Set Server Host</source>
         <translation>Imposta Host Server</translation>
     </message>
     <message>
@@ -894,7 +894,7 @@
         <translation>Lingua</translation>
     </message>
     <message>
-        <source>Disable key expansion in device view</source>
+        <source>Disable Key Expansion in Device View</source>
         <translation>Disabilita espansione chiavi in visuale dispositivi</translation>
     </message>
     <message>
@@ -902,19 +902,19 @@
         <translation>Formato Esadecimale</translation>
     </message>
     <message>
-        <source>Show LED view by default</source>
+        <source>Show LED View by Default</source>
         <translation>Mostra visuale LED come predefinita</translation>
     </message>
     <message>
-        <source>Set profile on suspend</source>
+        <source>Set Profile on Suspend</source>
         <translation>Imposta Profilo alla Sospensione</translation>
     </message>
     <message>
-        <source>Set profile on resume</source>
+        <source>Set Profile on Resume</source>
         <translation>Imposta Profilo alla Ripresa</translation>
     </message>
     <message>
-        <source>Enable log file (restart required)</source>
+        <source>Enable Log File (restart required)</source>
         <translation>Abilita File di Registro (riavvio richiesto)</translation>
     </message>
 </context>
@@ -1493,7 +1493,7 @@
 <context>
     <name>Ui::OpenRGBSettingsPage</name>
     <message>
-        <source>A problem occurred enabling Start At Login.</source>
+        <source>A problem occurred enabling Start at Login.</source>
         <translation>Si è verificato un problema nell&apos;attivazione dell&apos;Avvio all&apos;Accesso.</translation>
     </message>
     <message>
