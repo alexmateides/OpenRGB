@@ -1500,7 +1500,7 @@
     </message>
     <message>
         <source>English - US</source>
-        <translation>Ingles - US</translation>
+        <translation>Español</translation>
     </message>
     <message>
         <source>System Default</source>
