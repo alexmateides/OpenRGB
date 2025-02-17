@@ -516,7 +516,7 @@
 #define GALAX_RTX_2070S_EX_GAMER_BLACK_SUB_DEV          0x139F
 #define KFA2_RTX_2080_EX_OC_SUB_DEV                     0x12B0
 #define KFA2_RTX_2080_SUPER_EX_OC_SUB_DEV               0x13A1
-#define KFA2_RTX_2080_TI_EX_OC_SUB_DEV                  0x1323
+#define KFA2_RTX_2080TI_EX_OC_SUB_DEV                   0x1323
 
 /*-----------------------------------------------------*\
 | Gigabyte (Aorus) Sub-Device IDs                       |
@@ -568,7 +568,7 @@
 #define GIGABYTE_RTX2070S_GAMING_OC_3X_SUB_DEV          0x4008
 #define GIGABYTE_RTX2070S_GAMING_OC_3X_WHITE_SUB_DEV    0x400D
 #define GIGABYTE_RTX2080_A_GAMING_OC_SUB_DEV            0x37A7
-#define GIGABYTE_RTX2080_TI_GAMING_OC_SUB_DEV           0x37A9
+#define GIGABYTE_RTX2080TI_GAMING_OC_SUB_DEV            0x37A9
 #define GIGABYTE_RTX2080_GAMING_OC_SUB_DEV              0x37D6
 #define GIGABYTE_AORUS_RTX2080_SUB_DEV_H                0x37B2
 #define GIGABYTE_AORUS_RTX2080_SUB_DEV_P                0x37B3
