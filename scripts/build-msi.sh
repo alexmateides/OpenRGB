@@ -116,7 +116,7 @@ XML_FILE+="            <Custom Action='LaunchOpenRGB' After='InstallFinalize'>NO
 XML_FILE+="        </InstallExecuteSequence>\r\n"
 XML_FILE+="        <Property Id='WIXUI_INSTALLDIR' Value='INSTALLDIR'/>\r\n"
 XML_FILE+="        <UIRef Id='WixUI_InstallDir'/>\r\n"
-XML_FILE+="        <UIRef Id="WixUI_FeatureTree"/>"
+XML_FILE+="        <UIRef Id='WixUI_FeatureTree'/>"
 XML_FILE+="        <UIRef Id='WixUI_ErrorProgressText'/>\r\n"
 XML_FILE+="        <UI>\r\n"
 XML_FILE+="            <Dialog Id='CustomizeDlg' Width='370' Height='270' Title='Setup'>\r\n"
