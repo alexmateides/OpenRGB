@@ -27,7 +27,7 @@ RGBController_SonyDS4::RGBController_SonyDS4(SonyDS4Controller* controller_ptr)
 {
     controller  = controller_ptr;
 
-    name        = "Sony PlayStation DualShock 4";
+    name        = "Sony DualShock 4";
     vendor      = "Sony";
     type        = DEVICE_TYPE_GAMEPAD;
     description = "Sony DualShock 4 Device";

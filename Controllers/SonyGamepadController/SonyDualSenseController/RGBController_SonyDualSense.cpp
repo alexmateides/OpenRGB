@@ -27,7 +27,7 @@ RGBController_SonyDualSense::RGBController_SonyDualSense(SonyDualSenseController
 {
     controller  = controller_ptr;
 
-    name        = "Sony PlayStation DualSense";
+    name        = "Sony DualSense";
 
     if(controller->IsBluetooth())
     {
