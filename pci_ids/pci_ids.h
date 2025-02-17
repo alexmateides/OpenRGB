@@ -390,7 +390,7 @@
 #define COLORFUL_IGAME_RTX_3080_ULTRAW_OC_10G           0x1501
 #define COLORFUL_IGAME_RTX_3080_ULTRAW_OC_10G_2         0x150A
 #define COLORFUL_IGAME_RTX_4070_VULCAN_OCV              0x1200
-#define COLORFUL_IGAME_RTX_4070_SUPER_ULTRA_W_OC_12GB   0x1500
+#define COLORFUL_IGAME_RTX_4070_SUPER_ULTRA_W_OC        0x1500
 #define COLORFUL_IGAME_RTX_4070S_ULTRAW_OCV             0x1500
 #define COLORFUL_IGAME_RTX_4070_TI_ADVANCED_OCV         0x1400
 #define COLORFUL_IGAME_RTX_4070_TI_SUPER_ADVANCED_OCV2  0x1400
@@ -503,7 +503,7 @@
 | Gainward Sub-Device IDs                               |
 \*-----------------------------------------------------*/
 #define GAINWARD_GTX_1080_PHOENIX                       0x1B80
-#define GAINWARD_GTX_1080_TI_PHOENIX                    0x1B06
+#define GAINWARD_GTX_1080TI_PHOENIX                     0x1B06
 #define GAINWARD_RTX3050_SUB_DEV                        0x2507
 #define GAINWARD_RTX_3070_PHANTOM                       0xF279
 #define GAINWARD_RTX_4070_GHOST_SUB_DEV                 0xF303
