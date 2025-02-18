@@ -121,7 +121,7 @@ XML_FILE+="        <WixVariable Id='WixUILicenseRtf' Value='${LICENSEFILE}'/>\r\
 XML_FILE+="        <WixVariable Id='WixUIBannerBmp' Value='${BANNERIMAGE}'/>\r\n"
 XML_FILE+="        <WixVariable Id='WixUIDialogBmp' Value='${DIALOGBACKGROUND}'/>\r\n"
 XML_FILE+="        <UI>\r\n"
-XML_FILE+="            <Dialog Id='InstallDirDlg' Width='370' Height='270' Title='Choose Install Location'>\r\n"
+XML_FILE+="            <Dialog Id='CustomInstallDirDlg' Width='370' Height='270' Title='Choose Install Location'>\r\n"
 XML_FILE+="                <Control Id='DesktopShortcutCheckBox' Type='CheckBox' X='20' Y='150' Width='300' Height='17' Property='INSTALLDESKTOPSHORTCUT' CheckBoxValue='1' Text='Create a desktop shortcut'/>\r\n"
 XML_FILE+="            </Dialog>\r\n"
 XML_FILE+="        </UI>\r\n"
