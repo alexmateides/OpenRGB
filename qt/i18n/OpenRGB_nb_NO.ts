@@ -520,7 +520,7 @@
     </message>
     <message>
         <source>To pair, hold the on-off button down for 5-7 seconds until the LED starts flashing in a pattern, then click the &quot;Pair&quot; button within 30 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>For å pare, hold på-av-knappen nede i 5-7 sekunder til LED-lampen begynner å blinke i et mønster, og klikk deretter på "Koble til" knappen innen 30 sekunder.</translation>
     </message>
 </context>
 <context>
@@ -570,7 +570,7 @@
     </message>
     <message>
         <source>After adding a Hue entry and saving, restart OpenRGB and press the Sync button on your Hue bridge to pair it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Etter å ha lagt til en Hue-oppføring og lagret, start OpenRGB på nytt og trykk på Sync-knappen på Hue-broen for å pare den.</translation>
     </message>
 </context>
 <context>
@@ -1059,7 +1059,7 @@
     </message>
     <message>
         <source>Left blank for auto discovering host ip</source>
-        <translation type="unfinished"></translation>
+        <translation>Las tomt for automatisk oppdagelse av host IPen</translation>
     </message>
 </context>
 <context>
@@ -1156,35 +1156,35 @@
     <name>Ui::OpenRGBDevicePage</name>
     <message>
         <source>Set individual LEDs to static colors.  Safe for use with software-driven effects.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sett individuelle LEDer til statiske farger.  Trygt for bruk med programvaredrevne effekter.</translation>
     </message>
     <message>
         <source>Set individual LEDs to static colors.  Not safe for use with software-driven effects.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sett individuelle LEDer til statiske farger.  Ikke trygt for bruk med programvaredrevne effekter.</translation>
     </message>
     <message>
         <source>Sets the entire device or a zone to a single color.</source>
-        <translation type="unfinished"></translation>
+        <translation>Setter hele enheten eller en sone til en enkelt farge.</translation>
     </message>
     <message>
         <source>Gradually fades between fully off and fully on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tones gradvis mellom helt av og helt på.</translation>
     </message>
     <message>
         <source>Abruptly changes between fully off and fully on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skifter brått mellom helt av og helt på.</translation>
     </message>
     <message>
         <source>Gradually cycles through the entire color spectrum.  All lights on the device are the same color.</source>
-        <translation type="unfinished"></translation>
+        <translation>Går gradvis gjennom hele fargespekteret.  Alle lysene på enheten er samme farge.</translation>
     </message>
     <message>
         <source>Gradually cycles through the entire color spectrum.  Produces a rainbow pattern that moves.</source>
-        <translation type="unfinished"></translation>
+        <translation>Går gradvis gjennom hele fargespekteret.  Gir et regnbuemønster som beveger seg.</translation>
     </message>
     <message>
         <source>Flashes lights when keys or buttons are pressed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Blinker lyser når taster eller knapper trykkes.</translation>
     </message>
     <message>
         <source>Entire Device</source>
@@ -1307,7 +1307,7 @@
     </message>
     <message>
         <source>General Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Generelle innstillinger</translation>
     </message>
     <message>
         <source>DMX Devices</source>
@@ -1456,7 +1456,7 @@
     </message>
     <message>
         <source>A plugin with this filename is already installed.  Are you sure you want to replace this plugin?</source>
-        <translation type="unfinished"></translation>
+        <translation>Et plugin med dette filnavnet er allerede installert.  Er du sikker på at du vil erstatte dette pluginet?</translation>
     </message>
     <message>
         <source>Remove Plugin</source>
@@ -1494,7 +1494,7 @@
     <name>Ui::OpenRGBSettingsPage</name>
     <message>
         <source>A problem occurred enabling Start at Login.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det oppstod et problem ved aktivering av Start ved pålogging.</translation>
     </message>
     <message>
         <source>English - US</source>
@@ -1513,7 +1513,7 @@
     </message>
     <message>
         <source>Choose the correct IP for the host</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg riktig IP for hosten</translation>
     </message>
 </context>
 <context>
