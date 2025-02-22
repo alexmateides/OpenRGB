@@ -254,7 +254,7 @@
     </message>
     <message>
         <source>Save Profile</source>
-        <translation>Lagre profil/translation>
+        <translation>Lagre profil</translation>
     </message>
     <message>
         <source>Delete Profile</source>
@@ -756,7 +756,7 @@
     </message>
     <message>
         <source>Start Server</source>
-        <translation>Start server/translation>
+        <translation>Start server</translation>
     </message>
     <message>
         <source>Server Status:</source>
@@ -879,7 +879,7 @@
     </message>
     <message>
         <source>AMD SMBus: Reduce CPU Usage (restart required)</source>
-        <translation>AMD SMBus: CPU-Auslastung reduzieren</translation>
+        <translation>AMD SMBus: reduser CPU bruk (omstart kreves)</translation>
     </message>
     <message>
         <source>Custom Arguments</source>
@@ -903,7 +903,7 @@
     </message>
     <message>
         <source>Shared SMBus Access (restart required)</source>
-        <translation>Delt SMBus tilgang (omstart kreves</translation>
+        <translation>Delt SMBus tilgang (omstart kreves)</translation>
     </message>
     <message>
         <source>Set Server Host</source>
@@ -1112,7 +1112,7 @@
     </message>
     <message>
         <source>Zones Resizer</source>
-        <translation>Zonen Resizer</translation>
+        <translation>Sone resizer</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One or more resizable zones have not been configured.  Resizable zones are most commonly used for addressable RGB headers where the size of the connected device cannot be detected automatically.&lt;/p&gt;&lt;p&gt;Please enter the number of LEDs in each zone below.&lt;/p&gt;&lt;p&gt;For more information about calcuating the correct size, please check &lt;a href=&quot;https://openrgb.org/resize.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;this link.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -1196,7 +1196,7 @@
     </message>
     <message>
         <source>Left</source>
-        <translation>Venste</translation>
+        <translation>Venstre</translation>
     </message>
     <message>
         <source>Right</source>
@@ -1255,7 +1255,7 @@
     </message>
     <message>
         <source>Quick Colors</source>
-        <translation>Raske farger/translation>
+        <translation>Raske farger</translation>
     </message>
     <message>
         <source>Red</source>
