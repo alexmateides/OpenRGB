@@ -658,7 +658,7 @@
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;Looking for plugins? See the official list at &lt;a href=&quot;https://openrgb.org/plugins.html&quot;&gt;OpenRGB.org&lt;/a&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;Ser etter plugins? Finn den  offisielle listen her &lt;a href=&quot;https://openrgb.org/plugins.html&quot;&gt;OpenRGB.org&lt;/a&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -752,7 +752,7 @@
     </message>
     <message>
         <source>Server Port:</source>
-        <translation>Server Port:</translation>
+        <translation>Server port:</translation>
     </message>
     <message>
         <source>Start Server</source>
@@ -760,7 +760,7 @@
     </message>
     <message>
         <source>Server Status:</source>
-        <translation>Server Status:</translation>
+        <translation>Server status:</translation>
     </message>
     <message>
         <source>Offline</source>
@@ -780,7 +780,7 @@
     </message>
     <message>
         <source>Client Name</source>
-        <translation>Klient navn</translation>
+        <translation>Klientnavn</translation>
     </message>
     <message>
         <source>Server Host:</source>
@@ -815,7 +815,7 @@
     </message>
     <message>
         <source>Set Profile on Suspend</source>
-        <translation>Sett profil i hvilemodus</translation>
+        <translation>Sett profil ved hvilemodus</translation>
     </message>
     <message>
         <source>Start Minimized</source>
@@ -843,7 +843,7 @@
     </message>
     <message>
         <source>Enable Log File (restart required)</source>
-        <translation>Aktiver loggfil (Omstart krever)</translation>
+        <translation>Aktiver loggfil (Omstart kreves)</translation>
     </message>
     <message>
         <source>Minimize on Close</source>
