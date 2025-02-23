@@ -191,7 +191,7 @@
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;justify&quot;&gt;Sets all devices to&lt;br/&gt;&lt;b&gt;Static&lt;/b&gt; mode and&lt;br/&gt;applies the selected color.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;justify&quot;&gt;Setter alle enheter til&lt;br/&gt;&lt;b&gt;statisk&lt;/b&gt; modus og&lt;br/&gt;bruker den valgte fargen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Apply All Devices</source>
@@ -1116,26 +1116,26 @@
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One or more resizable zones have not been configured.  Resizable zones are most commonly used for addressable RGB headers where the size of the connected device cannot be detected automatically.&lt;/p&gt;&lt;p&gt;Please enter the number of LEDs in each zone below.&lt;/p&gt;&lt;p&gt;For more information about calcuating the correct size, please check &lt;a href=&quot;https://openrgb.org/resize.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;this link.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;En eller flere soner som kan endre størrelse er ikke konfigurert.  Soner som kan endres er oftest brukt for adresserbare RGB headere der størrelsen på den tilkoblede enheten ikke kan oppdages automatisk.&lt;/p&gt;&lt;p&gt;Vennligst oppgi antall LEDer i hver sone nedenfor.&lt;/p&gt;&lt;p&gt;For mer informasjon om beregning av riktig størrelse, vennligst sjekk &lt;a href=&quot;https://openrgb.org/resize.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;this link.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
     <name>ResourceManager</name>
     <message>
         <source>&lt;h2&gt;Some internal devices may not be detected:&lt;/h2&gt;&lt;p&gt;One or more I2C or SMBus interfaces failed to initialize.&lt;/p&gt;&lt;p&gt;&lt;b&gt;RGB DRAM modules, some motherboards&apos; onboard RGB lighting, and RGB Graphics Cards, will not be available in OpenRGB&lt;/b&gt; without I2C or SMBus.&lt;/p&gt;&lt;h4&gt;How to fix this:&lt;/h4&gt;&lt;p&gt;On Windows, this is usually caused by a failure to load the WinRing0 driver.&lt;/p&gt;&lt;p&gt;You must run OpenRGB as administrator at least once to allow WinRing0 to set up.&lt;/p&gt;&lt;p&gt;See &lt;a href=&apos;https://help.openrgb.org/&apos;&gt;help.openrgb.org&lt;/a&gt; for additional troubleshooting steps if you keep seeing this message.&lt;br&gt;&lt;/p&gt;&lt;h3&gt;If you are not using internal RGB on a desktop this message is not important to you.&lt;/h3&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;h2&gt;Noen interne enheter blir muligens ikke oppdaget:&lt;/h2&gt;&lt;p&gt;Ett eller flere I2C eller SMBus grensesnitt kunne ikke initialiseres.&lt;/p&gt;&lt;p&gt;&lt;b&gt;RGB DRAM moduler, noen hovedkorts&apos; interne RGB lys, og RGB grafikkkort vil ikke være tilgjengelig i OpenRGB&lt;/b&gt; uten I2C eller SMBus.&lt;/p&gt;&lt;h4&gt;Hvordan fikse dette:&lt;/h4&gt;&lt;p&gt;På Windows er dette vanligvis forårsaket av en feil med å laste WinRing0 driveren.&lt;/p&gt;&lt;p&gt;Du må kjøre OpenRGB som administrator minst én gang for å tillate at WinRing0 konfigureres.&lt;/p&gt;&lt;p&gt;Se &lt;a href=&apos;https://help.openrgb.org/&apos;&gt;help.openrgb.org&lt;/a&gt; for flere feilsøkingstrinn hvis du fortsatt ser denne meldingen.&lt;br&gt;&lt;/p&gt;&lt;h3&gt;Hvis du ikke bruker internt RGB er ikke denne meldingen viktig for deg.&lt;/h3&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Some internal devices may not be detected:&lt;/h2&gt;&lt;p&gt;One or more I2C or SMBus interfaces failed to initialize.&lt;/p&gt;&lt;p&gt;&lt;b&gt;RGB DRAM modules, some motherboards&apos; onboard RGB lighting, and RGB Graphics Cards, will not be available in OpenRGB&lt;/b&gt; without I2C or SMBus.&lt;/p&gt;&lt;h4&gt;How to fix this:&lt;/h4&gt;&lt;p&gt;On Linux, this is usually because the i2c-dev module is not loaded.&lt;/p&gt;&lt;p&gt;You must load the i2c-dev module along with the correct i2c driver for your motherboard. This is usually i2c-piix4 for AMD systems and i2c-i801 for Intel systems.&lt;/p&gt;&lt;p&gt;See &lt;a href=&apos;https://help.openrgb.org/&apos;&gt;help.openrgb.org&lt;/a&gt; for additional troubleshooting steps if you keep seeing this message.&lt;br&gt;&lt;/p&gt;&lt;h3&gt;If you are not using internal RGB on a desktop this message is not important to you.&lt;/h3&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;h2&gt;Noen interne enheter blir muligens ikke oppdaget:&lt;/h2&gt;&lt;p&gt;Ett eller flere I2C eller SMBus grensesnitt kunne ikke initialiseres.&lt;/p&gt;&lt;p&gt;&lt;b&gt;RGB DRAM moduler, noen hovedkorts&apos; interne RGB lys, og RGB grafikkkort vil ikke være tilgjengelig i OpenRGB&lt;/b&gt; uten I2C eller SMBus.&lt;/p&gt;&lt;h4&gt;Hvordan fikse dette:&lt;/h4&gt;&lt;p&gt;På Linux er dette vanligvis fordi i2c-dev modulen ikke er lastet.&lt;/p&gt;&lt;p&gt;Du må laste i2c-dev modulen sammen med riktig i2c driver for hovedkortet. Dette er vanligvis i2c-piix4 for AMD systemer og i2c-i801 for Intel systemer.&lt;/p&gt;&lt;p&gt;Se &lt;a href=&apos;https://help.openrgb.org/&apos;&gt;help.openrgb.org&lt;/a&gt; for flere feilsøkingstrinn hvis du fortsatt ser denne meldingen.&lt;br&gt;&lt;/p&gt;&lt;h3&gt;Hvis du ikke bruker internt RGB er ikke denne meldingen viktig for deg.&lt;/h3&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;WARNING:&lt;/h2&gt;&lt;p&gt;The OpenRGB udev rules are not installed.&lt;/p&gt;&lt;p&gt;Most devices will not be available unless running OpenRGB as root.&lt;/p&gt;&lt;p&gt;If using AppImage, Flatpak, or self-compiled versions of OpenRGB you must install the udev rules manually&lt;/p&gt;&lt;p&gt;See &lt;a href=&apos;https://openrgb.org/udev&apos;&gt;https://openrgb.org/udev&lt;/a&gt; to install the udev rules manually&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;h2&gt;WARNING:&lt;/h2&gt;&lt;p&gt;OpenRGB udev reglene er ikke installert.&lt;/p&gt;&lt;p&gt;De fleste enhetene vil ikke være tilgjengelige med mindre du kjører OpenRGB som root.&lt;/p&gt;&lt;p&gt;Hvis du bruker AppImage, Flatpak eller egenkompilerte versjoner av OpenRGB, må du installere udev reglene manuelt&lt;/p&gt;&lt;p&gt;Se &lt;a href=&apos;https://openrgb.org/udev&apos;&gt;https://openrgb.org/udev&lt;/a&gt; for å installere udev reglene manuelt&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;WARNING:&lt;/h2&gt;&lt;p&gt;Multiple OpenRGB udev rules are installed.&lt;/p&gt;&lt;p&gt;The udev rules file 60-openrgb.rules is installed in both /etc/udev/rules.d and /usr/lib/udev/rules.d.&lt;/p&gt;&lt;p&gt;Multiple udev rules files can conflict, it is recommended to remove one of them.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;h2&gt;ADVARSEL:&lt;/h2&gt;&lt;p&gt;Flere OpenRGB udev regler er installert.&lt;/p&gt;&lt;p&gt;Udev regelfilen 60-openrgb.rules er installert i både /etc/udev/rules.d og /usr/lib/udev/rules.d.&lt;/p&gt;&lt;p&gt;Flere udev-regelfiler kan komme i konflikt, det anbefales å fjerne en av dem.&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
