@@ -104,7 +104,6 @@ static layout_values winbond_gaming_keyboard_full_layouts =
             },
         }
       },
-      { KEYBOARD_LAYOUT_ANSI_QWERTY, {} },
       { KEYBOARD_LAYOUT_JIS,
         {
             /*------------------------------------------------*\
@@ -157,7 +156,6 @@ static layout_values winbond_gaming_keyboard_tkl_layouts =
             },
         }
       },
-      { KEYBOARD_LAYOUT_ANSI_QWERTY, {} },
       { KEYBOARD_LAYOUT_JIS,
         {
             /*------------------------------------------------*\
