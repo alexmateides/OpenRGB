@@ -82,10 +82,6 @@ void WinbondGamingKeyboardController::SetNameVendorDescription(const hid_device_
         {
             kb_size = KEYBOARD_SIZE_TKL;
         }
-        else
-        {
-            kb_size = KEYBOARD_SIZE_FULL;
-        }
     }
     else
     {
