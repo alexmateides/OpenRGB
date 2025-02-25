@@ -349,7 +349,14 @@ static void InitLayouts(layout_values& keyboard_layouts, KEYBOARD_SIZE kb_size, 
             kvs.push_back( KV(3,i) );
         }
         // Backslash
-        (vendor != "Hator") ? kvs.push_back( KV(3,3) ) : kvs.push_back( KV(3,4) );
+        if(vendor != "Hator")
+        {
+            kvs.push_back( KV(3,3) );
+        }
+        else
+        {
+            kvs.push_back( KV(3,4) );
+        }
     }
 
     // Del, End, PgDown
