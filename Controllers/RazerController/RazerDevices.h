@@ -114,6 +114,8 @@
 #define RAZER_HUNTSMAN_V2_ANALOG_PID                    0x0266
 #define RAZER_HUNTSMAN_V2_TKL_PID                       0x026B
 #define RAZER_HUNTSMAN_V2_PID                           0x026C
+#define RAZER_HUNTSMAN_V3_PRO_PID                       0x02A6
+#define RAZER_HUNTSMAN_V3_PRO_TKL_WHITE_PID             0x02A7
 #define RAZER_ORBWEAVER_CHROMA_PID                      0x0207
 #define RAZER_ORNATA_CHROMA_PID                         0x021E
 #define RAZER_ORNATA_CHROMA_V2_PID                      0x025D
@@ -144,8 +146,11 @@
 #define RAZER_BASILISK_X_HYPERSPEED_PID                 0x0083
 #define RAZER_BASILISK_V2_PID                           0x0085
 #define RAZER_BASILISK_V3_PID                           0x0099
+#define RAZER_BASILISK_V3_35K_PID                       0x00CB
 #define RAZER_BASILISK_V3_PRO_WIRED_PID                 0x00AA
 #define RAZER_BASILISK_V3_PRO_WIRELESS_PID              0x00AB
+#define RAZER_BASILISK_V3_PRO_35K_WIRED_PID             0x00CC
+#define RAZER_BASILISK_V3_PRO_35K_WIRELESS_PID          0x00CD
 #define RAZER_BASILISK_V3_PRO_BLUETOOTH_PID             0x00AC
 #define RAZER_BASILISK_V3_X_HYPERSPEED_PID              0x00B9
 #define RAZER_COBRA_PID                                 0x00A3
@@ -236,6 +241,7 @@
 #define RAZER_FIREFLY_HYPERFLUX_PID                     0x0068
 #define RAZER_FIREFLY_PID                               0x0C00
 #define RAZER_FIREFLY_V2_PID                            0x0C04
+#define RAZER_FIREFLY_V2_PRO_PID                        0x0C08
 #define RAZER_GOLIATHUS_CHROMA_EXTENDED_PID             0x0C02
 #define RAZER_GOLIATHUS_CHROMA_PID                      0x0C01
 #define RAZER_GOLIATHUS_CHROMA_3XL_PID                  0x0C06

@@ -25,7 +25,7 @@
 io_connect_t macUSPCIO_driver_connection;
 #endif
 
-#include "OpenRGBDialog2.h"
+#include "OpenRGBDialog.h"
 
 #ifdef __APPLE__
 #include "macutils.h"
@@ -224,7 +224,7 @@ int main(int argc, char* argv[])
         /*---------------------------------------------------------*\
         | Main UI widget                                            |
         \*---------------------------------------------------------*/
-        Ui::OpenRGBDialog2 dlg;
+        Ui::OpenRGBDialog dlg;
         LOG_TRACE("[main] Dialog created");
 
         if(ret_flags & RET_FLAG_I2C_TOOLS)
@@ -236,6 +236,15 @@ int main(int argc, char* argv[])
 
         if(ret_flags & RET_FLAG_START_MINIMIZED)
         {
+#ifdef _WIN32
+            /*---------------------------------------------------------*\
+            | Show the window always, even if it will immediately be    |
+            | hidden.  On Windows, events are not delivered to          |
+            | nativeEventFilter (for SuspendResume) until the window    |
+            | has been shown once.                                      |
+            \*---------------------------------------------------------*/
+            dlg.showMinimized();
+#endif
 #ifdef __APPLE__
             MacUtils::ToggleApplicationDocklessState(false);
 #endif

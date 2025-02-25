@@ -20,6 +20,7 @@
 #include <string>
 #include <hidapi.h>
 #include "cli.h"
+#include "pci_ids/pci_ids.h"
 #include "ResourceManager.h"
 #include "ProfileManager.h"
 #include "LogManager.h"
@@ -28,6 +29,42 @@
 #include "NetworkServer.h"
 #include "filesystem.h"
 #include "StringUtils.h"
+
+/*-------------------------------------------------------------------------*\
+| Translation Strings                                                       |
+\*-------------------------------------------------------------------------*/
+const char* I2C_ERR_WIN =   QT_TRANSLATE_NOOP("ResourceManager",
+                                              "<h2>Some internal devices may not be detected:</h2>"
+                                              "<p>One or more I2C or SMBus interfaces failed to initialize.</p>"
+                                              "<p><b>RGB DRAM modules, some motherboards' onboard RGB lighting, and RGB Graphics Cards, will not be available in OpenRGB</b> without I2C or SMBus.</p>"
+                                              "<h4>How to fix this:</h4>"
+                                              "<p>On Windows, this is usually caused by a failure to load the WinRing0 driver.</p>"
+                                              "<p>You must run OpenRGB as administrator at least once to allow WinRing0 to set up.</p>"
+                                              "<p>See <a href='https://help.openrgb.org/'>help.openrgb.org</a> for additional troubleshooting steps if you keep seeing this message.<br></p>"
+                                              "<h3>If you are not using internal RGB on a desktop this message is not important to you.</h3>");
+const char* I2C_ERR_LINUX = QT_TRANSLATE_NOOP("ResourceManager",
+                                              "<h2>Some internal devices may not be detected:</h2>"
+                                              "<p>One or more I2C or SMBus interfaces failed to initialize.</p>"
+                                              "<p><b>RGB DRAM modules, some motherboards' onboard RGB lighting, and RGB Graphics Cards, will not be available in OpenRGB</b> without I2C or SMBus.</p>"
+                                              "<h4>How to fix this:</h4>"
+                                              "<p>On Linux, this is usually because the i2c-dev module is not loaded.</p>"
+                                              "<p>You must load the i2c-dev module along with the correct i2c driver for your motherboard. "
+                                              "This is usually i2c-piix4 for AMD systems and i2c-i801 for Intel systems.</p>"
+                                              "<p>See <a href='https://help.openrgb.org/'>help.openrgb.org</a> for additional troubleshooting steps if you keep seeing this message.<br></p>"
+                                              "<h3>If you are not using internal RGB on a desktop this message is not important to you.</h3>");
+
+const char* UDEV_MISSING =  QT_TRANSLATE_NOOP("ResourceManager",
+                                              "<h2>WARNING:</h2>"
+                                              "<p>The OpenRGB udev rules are not installed.</p>"
+                                              "<p>Most devices will not be available unless running OpenRGB as root.</p>"
+                                              "<p>If using AppImage, Flatpak, or self-compiled versions of OpenRGB you must install the udev rules manually</p>"
+                                              "<p>See <a href='https://openrgb.org/udev'>https://openrgb.org/udev</a> to install the udev rules manually</p>");
+const char* UDEV_MUTLI =    QT_TRANSLATE_NOOP("ResourceManager",
+                                              "<h2>WARNING:</h2>"
+                                              "<p>Multiple OpenRGB udev rules are installed.</p>"
+                                              "<p>The udev rules file 60-openrgb.rules is installed in both /etc/udev/rules.d and /usr/lib/udev/rules.d.</p>"
+                                              "<p>Multiple udev rules files can conflict, it is recommended to remove one of them.</p>");
+
 
 const hidapi_wrapper default_wrapper =
 {
@@ -83,10 +120,15 @@ ResourceManager::ResourceManager()
     detection_percent           = 100;
     detection_string            = "";
     detection_is_required       = false;
-    InitThread                  = nullptr;
-    DetectDevicesThread         = nullptr;
     dynamic_detectors_processed = false;
     init_finished               = false;
+    background_thread_running    = true;
+
+    /*-------------------------------------------------------------------------*\
+    | Start the background detection thread in advance; it will be suspended    |
+    | until necessary                                                           |
+    \*-------------------------------------------------------------------------*/
+    DetectDevicesThread         = new std::thread(&ResourceManager::BackgroundThreadFunction, this);
 
     SetupConfigurationDirectory();
 
@@ -109,6 +151,7 @@ ResourceManager::ResourceManager()
     \*-------------------------------------------------------------------------*/
     json server_settings    = settings_manager->GetSettings("Server");
     bool all_controllers    = false;
+    bool legacy_workaround  = false;
 
     if(server_settings.contains("all_controllers"))
     {
@@ -122,6 +165,19 @@ ResourceManager::ResourceManager()
     else
     {
         server              = new NetworkServer(rgb_controllers_hw);
+    }
+
+    /*-------------------------------------------------------------------------*\
+    | Enable legacy SDK workaround in server if configured                      |
+    \*-------------------------------------------------------------------------*/
+    if(server_settings.contains("legacy_workaround"))
+    {
+        legacy_workaround   = server_settings["legacy_workaround"];
+    }
+
+    if(legacy_workaround)
+    {
+        server->SetLegacyWorkaroundEnable(true);
     }
 
     /*-------------------------------------------------------------------------*\
@@ -172,7 +228,13 @@ ResourceManager::~ResourceManager()
 {
     Cleanup();
 
-    if(InitThread)
+    // Mark the background detection thread as not running
+    // And then wake it up so it knows that it has to stop
+    background_thread_running = false;
+    BackgroundFunctionStartTrigger.notify_one();
+
+    // Stop the background thread
+    if(DetectDevicesThread)
     {
         DetectDevicesThread->join();
         delete DetectDevicesThread;
@@ -182,7 +244,7 @@ ResourceManager::~ResourceManager()
 
 void ResourceManager::RegisterI2CBus(i2c_smbus_interface *bus)
 {
-    LOG_INFO("Registering I2C interface: %s Device %04X:%04X Subsystem: %04X:%04X", bus->device_name, bus->pci_vendor, bus->pci_device,bus->pci_subsystem_vendor,bus->pci_subsystem_device);
+    LOG_INFO("[ResourceManager] Registering I2C interface: %s Device %04X:%04X Subsystem: %04X:%04X", bus->device_name, bus->pci_vendor, bus->pci_device,bus->pci_subsystem_vendor,bus->pci_subsystem_device);
     busses.push_back(bus);
 }
 
@@ -193,6 +255,12 @@ std::vector<i2c_smbus_interface*> & ResourceManager::GetI2CBusses()
 
 void ResourceManager::RegisterRGBController(RGBController *rgb_controller)
 {
+    /*-------------------------------------------------*\
+    | Mark this controller as locally owned             |
+    \*-------------------------------------------------*/
+    rgb_controller->flags &= ~CONTROLLER_FLAG_REMOTE;
+    rgb_controller->flags |= CONTROLLER_FLAG_LOCAL;
+
     LOG_INFO("[%s] Registering RGB controller", rgb_controller->name.c_str());
     rgb_controllers_hw.push_back(rgb_controller);
 
@@ -217,7 +285,8 @@ void ResourceManager::RegisterRGBController(RGBController *rgb_controller)
 
         UpdateDeviceList();
     }
-    detection_prev_size = rgb_controllers_hw.size();
+
+    detection_prev_size = (unsigned int)rgb_controllers_hw.size();
 
     UpdateDeviceList();
 }
@@ -268,6 +337,18 @@ void ResourceManager::RegisterI2CDeviceDetector(std::string name, I2CDeviceDetec
 {
     i2c_device_detector_strings.push_back(name);
     i2c_device_detectors.push_back(detector);
+}
+
+void ResourceManager::RegisterI2CDIMMDeviceDetector(std::string name, I2CDIMMDeviceDetectorFunction detector, uint16_t jedec_id, uint8_t dimm_type)
+{
+    I2CDIMMDeviceDetectorBlock block;
+
+    block.name          = name;
+    block.function      = detector;
+    block.jedec_id      = jedec_id;
+    block.dimm_type     = dimm_type;
+
+    i2c_dimm_device_detectors.push_back(block);
 }
 
 void ResourceManager::RegisterI2CPCIDeviceDetector(std::string name, I2CPCIDeviceDetectorFunction detector, uint16_t ven_id, uint16_t dev_id, uint16_t subven_id, uint16_t subdev_id, uint8_t i2c_addr)
@@ -504,7 +585,7 @@ void ResourceManager::DeviceListChanged()
     \*-------------------------------------------------*/
     LOG_TRACE("[ResourceManager] Calling device list change callbacks.");
 
-    for(unsigned int callback_idx = 0; callback_idx < DeviceListChangeCallbacks.size(); callback_idx++)
+    for(std::size_t callback_idx = 0; callback_idx < (unsigned int)DeviceListChangeCallbacks.size(); callback_idx++)
     {
         ResourceManager::DeviceListChangeCallbacks[callback_idx](DeviceListChangeCallbackArgs[callback_idx]);
     }
@@ -519,7 +600,7 @@ void ResourceManager::DetectionProgressChanged()
     \*-------------------------------------------------*/
     LOG_TRACE("[ResourceManager] Calling detection progress callbacks.");
 
-    for(unsigned int callback_idx = 0; callback_idx < DetectionProgressCallbacks.size(); callback_idx++)
+    for(std::size_t callback_idx = 0; callback_idx < (unsigned int)DetectionProgressCallbacks.size(); callback_idx++)
     {
         DetectionProgressCallbacks[callback_idx](DetectionProgressCallbackArgs[callback_idx]);
     }
@@ -534,7 +615,7 @@ void ResourceManager::I2CBusListChanged()
     /*-------------------------------------------------*\
     | Detection progress has changed, call the callbacks|
     \*-------------------------------------------------*/
-    for(unsigned int callback_idx = 0; callback_idx < I2CBusListChangeCallbacks.size(); callback_idx++)
+    for(std::size_t callback_idx = 0; callback_idx < (unsigned int)I2CBusListChangeCallbacks.size(); callback_idx++)
     {
         I2CBusListChangeCallbacks[callback_idx](I2CBusListChangeCallbackArgs[callback_idx]);
     }
@@ -690,9 +771,9 @@ bool ResourceManager::AttemptLocalConnection()
 
     if(!client->GetConnected())
     {
-        LOG_TRACE("[main] Client failed to connect");
+        LOG_TRACE("[ResourceManager] Client failed to connect");
         client->StopClient();
-        LOG_TRACE("[main] Client stopped");
+        LOG_TRACE("[ResourceManager] Client stopped");
 
         delete client;
 
@@ -701,7 +782,7 @@ bool ResourceManager::AttemptLocalConnection()
     else
     {
         ResourceManager::get()->RegisterNetworkClient(client);
-        LOG_TRACE("[main] Registered network client");
+        LOG_TRACE("[ResourceManager] Registered network client");
 
         success = true;
 
@@ -758,9 +839,9 @@ void ResourceManager::Cleanup()
 
     std::vector<RGBController *> rgb_controllers_hw_copy = rgb_controllers_hw;
 
-    for(unsigned int hw_controller_idx = 0; hw_controller_idx < rgb_controllers_hw.size(); hw_controller_idx++)
+    for(std::size_t hw_controller_idx = 0; hw_controller_idx < rgb_controllers_hw.size(); hw_controller_idx++)
     {
-        for(unsigned int controller_idx = 0; controller_idx < rgb_controllers.size(); controller_idx++)
+        for(std::size_t controller_idx = 0; controller_idx < rgb_controllers.size(); controller_idx++)
         {
             if(rgb_controllers[controller_idx] == rgb_controllers_hw[hw_controller_idx])
             {
@@ -791,24 +872,12 @@ void ResourceManager::Cleanup()
         delete bus;
     }
 
-    /*-------------------------------------------------*\
-    | Cleanup HID interface                             |
-    \*-------------------------------------------------*/
-    int hid_status = hid_exit();
-
-    LOG_DEBUG("Closing HID interfaces: %s", ((hid_status == 0) ? "Success" : "Failed"));
-
-    if(DetectDevicesThread)
-    {
-        DetectDevicesThread->join();
-        delete DetectDevicesThread;
-        DetectDevicesThread = nullptr;
-    }
+    RunInBackgroundThread(std::bind(&ResourceManager::HidExitCoroutine, this));
 }
 
 void ResourceManager::ProcessPreDetectionHooks()
 {
-    for(unsigned int hook_idx = 0; hook_idx < pre_detection_hooks.size(); hook_idx++)
+    for(std::size_t hook_idx = 0; hook_idx < pre_detection_hooks.size(); hook_idx++)
     {
         pre_detection_hooks[hook_idx]();
     }
@@ -816,7 +885,7 @@ void ResourceManager::ProcessPreDetectionHooks()
 
 void ResourceManager::ProcessDynamicDetectors()
 {
-    for(unsigned int detector_idx = 0; detector_idx < dynamic_detectors.size(); detector_idx++)
+    for(std::size_t detector_idx = 0; detector_idx < dynamic_detectors.size(); detector_idx++)
     {
         dynamic_detectors[detector_idx]();
     }
@@ -849,7 +918,7 @@ bool ResourceManager::ProcessPreDetection()
     \*-----------------------------------------------------*/
     LOG_TRACE("[ResourceManager] Calling detection start callbacks.");
 
-    for(unsigned int callback_idx = 0; callback_idx < DetectionStartCallbacks.size(); callback_idx++)
+    for(std::size_t callback_idx = 0; callback_idx < DetectionStartCallbacks.size(); callback_idx++)
     {
         DetectionStartCallbacks[callback_idx](DetectionStartCallbackArgs[callback_idx]);
     }
@@ -886,10 +955,11 @@ bool ResourceManager::ProcessPreDetection()
         \*-------------------------------------------------*/
         int hid_status = hid_init();
 
-        LOG_INFO("Initializing HID interfaces: %s", ((hid_status == 0) ? "Success" : "Failed"));
+        LOG_INFO("[ResourceManager] Initializing HID interfaces: %s", ((hid_status == 0) ? "Success" : "Failed"));
 
         /*-------------------------------------------------*\
-        | Start the device detection thread                 |
+        | Mark the detection as ongoing                     |
+        | So the detection thread may proceed               |
         \*-------------------------------------------------*/
         detection_is_required = true;
 
@@ -902,13 +972,8 @@ void ResourceManager::DetectDevices()
 {
     if(ProcessPreDetection())
     {
-        DetectDevicesThread = new std::thread(&ResourceManager::DetectDevicesThreadFunction, this);
-
-        /*-------------------------------------------------*\
-        | Release the current thread to allow detection     |
-        | thread to start                                   |
-        \*-------------------------------------------------*/
-        std::this_thread::sleep_for(1ms);
+        // Run the detection coroutine
+        RunInBackgroundThread(std::bind(&ResourceManager::DetectDevicesCoroutine, this));
     }
 
     if(!detection_enabled)
@@ -929,7 +994,7 @@ void ResourceManager::ProcessPostDetection()
     /*-----------------------------------------------------*\
     | Call detection end callbacks                          |
     \*-----------------------------------------------------*/
-    for(unsigned int callback_idx = 0; callback_idx < DetectionEndCallbacks.size(); callback_idx++)
+    for(std::size_t callback_idx = 0; callback_idx < DetectionEndCallbacks.size(); callback_idx++)
     {
         DetectionEndCallbacks[callback_idx](DetectionEndCallbackArgs[callback_idx]);
     }
@@ -946,7 +1011,7 @@ void ResourceManager::DisableDetection()
     detection_enabled = false;
 }
 
-void ResourceManager::DetectDevicesThreadFunction()
+void ResourceManager::DetectDevicesCoroutine()
 {
     DetectDeviceMutex.lock();
 
@@ -967,7 +1032,7 @@ void ResourceManager::DetectDevicesThreadFunction()
     \*-------------------------------------------------*/
     detection_size_entry_used.resize(rgb_controllers_sizes.size());
 
-    for(unsigned int size_idx = 0; size_idx < detection_size_entry_used.size(); size_idx++)
+    for(std::size_t size_idx = 0; size_idx < (unsigned int)detection_size_entry_used.size(); size_idx++)
     {
         detection_size_entry_used[size_idx] = false;
     }
@@ -1008,7 +1073,7 @@ void ResourceManager::DetectDevicesThreadFunction()
         current_hid_device = current_hid_device->next;
     }
 
-    percent_denominator = (float)(i2c_device_detectors.size() + i2c_pci_device_detectors.size() + device_detectors.size()) + (float)hid_device_count;
+    percent_denominator = (float)(i2c_device_detectors.size() + i2c_dimm_device_detectors.size() + i2c_pci_device_detectors.size() + device_detectors.size()) + (float)hid_device_count;
 
     /*-------------------------------------------------*\
     | Start at 0% detection progress                    |
@@ -1047,7 +1112,7 @@ void ResourceManager::DetectDevicesThreadFunction()
 
     bool i2c_interface_fail = false;
 
-    for(unsigned int i2c_bus_detector_idx = 0; i2c_bus_detector_idx < i2c_bus_detectors.size() && detection_is_required.load(); i2c_bus_detector_idx++)
+    for(unsigned int i2c_bus_detector_idx = 0; i2c_bus_detector_idx < (unsigned int)i2c_bus_detectors.size() && detection_is_required.load(); i2c_bus_detector_idx++)
     {
         if(i2c_bus_detectors[i2c_bus_detector_idx]() == false)
         {
@@ -1063,8 +1128,9 @@ void ResourceManager::DetectDevicesThreadFunction()
     LOG_INFO("------------------------------------------------------");
     LOG_INFO("|               Detecting I2C devices                |");
     LOG_INFO("------------------------------------------------------");
-    for(unsigned int i2c_detector_idx = 0; i2c_detector_idx < i2c_device_detectors.size() && detection_is_required.load(); i2c_detector_idx++)
+    for(unsigned int i2c_detector_idx = 0; i2c_detector_idx < (unsigned int)i2c_device_detectors.size() && detection_is_required.load(); i2c_detector_idx++)
     {
+        std::size_t controller_size = rgb_controllers_hw.size();
         detection_string = i2c_device_detector_strings[i2c_detector_idx].c_str();
 
         /*-------------------------------------------------*\
@@ -1088,23 +1154,10 @@ void ResourceManager::DetectDevicesThreadFunction()
         | If the device list size has changed, call the     |
         | device list changed callbacks                     |
         \*-------------------------------------------------*/
-        if(rgb_controllers_hw.size() != detection_prev_size)
-        {
-            /*-------------------------------------------------*\
-            | First, load sizes for the new controllers         |
-            \*-------------------------------------------------*/
-            for(unsigned int controller_size_idx = detection_prev_size; controller_size_idx < rgb_controllers_hw.size(); controller_size_idx++)
-            {
-                profile_manager->LoadDeviceFromListWithOptions(rgb_controllers_sizes, detection_size_entry_used, rgb_controllers_hw[controller_size_idx], true, false);
-            }
-
-            UpdateDeviceList();
-        }
-        else
+        if(rgb_controllers_hw.size() == controller_size)
         {
             LOG_DEBUG("[%s] no devices found", detection_string);
         }
-        detection_prev_size = rgb_controllers_hw.size();
 
         LOG_TRACE("[%s] detection end", detection_string);
 
@@ -1117,12 +1170,76 @@ void ResourceManager::DetectDevicesThreadFunction()
     }
 
     /*-------------------------------------------------*\
+    | Detect i2c DIMM modules                           |
+    \*-------------------------------------------------*/
+    LOG_INFO("------------------------------------------------------");
+    LOG_INFO("|            Detecting I2C DIMM modules              |");
+    LOG_INFO("------------------------------------------------------");
+    for(unsigned int bus = 0; bus < busses.size() && IsAnyDimmDetectorEnabled(detector_settings); bus++)
+    {
+        IF_DRAM_SMBUS(busses[bus]->pci_vendor, busses[bus]->pci_device)
+        {
+            std::vector<SPDWrapper> slots;
+            SPDMemoryType dimm_type = SPD_RESERVED;
+
+            for(uint8_t spd_addr = 0x50; spd_addr < 0x58; spd_addr++)
+            {
+                SPDDetector spd(busses[bus], spd_addr, dimm_type);
+                if(spd.is_valid())
+                {
+                    SPDWrapper accessor(spd);
+                    dimm_type = spd.memory_type();
+                    LOG_INFO("[ResourceManager] Detected occupied slot %d, bus %d, type %s", spd_addr - 0x50 + 1, bus, spd_memory_type_name[dimm_type]);
+                    LOG_DEBUG("[ResourceManager] Jedec ID: 0x%04x", accessor.jedec_id());
+                    slots.push_back(accessor);
+                }
+            }
+
+            for(unsigned int i2c_detector_idx = 0; i2c_detector_idx < i2c_dimm_device_detectors.size() && detection_is_required.load(); i2c_detector_idx++)
+            {
+                if(i2c_dimm_device_detectors[i2c_detector_idx].dimm_type == dimm_type &&
+                   is_jedec_in_slots(slots, i2c_dimm_device_detectors[i2c_detector_idx].jedec_id))
+                {
+                    detection_string = i2c_dimm_device_detectors[i2c_detector_idx].name.c_str();
+
+                    /*-------------------------------------------------*\
+                    | Check if this detector is enabled                 |
+                    \*-------------------------------------------------*/
+                    bool this_device_enabled = true;
+                    if(detector_settings.contains("detectors") && detector_settings["detectors"].contains(detection_string))
+                    {
+                        this_device_enabled = detector_settings["detectors"][detection_string];
+                    }
+
+                    LOG_DEBUG("[%s] is %s", detection_string, ((this_device_enabled == true) ? "enabled" : "disabled"));
+                    if(this_device_enabled)
+                    {
+                        DetectionProgressChanged();
+
+                        std::vector<SPDWrapper*> matching_slots = slots_with_jedec(slots, i2c_dimm_device_detectors[i2c_detector_idx].jedec_id);
+                        i2c_dimm_device_detectors[i2c_detector_idx].function(busses[bus], matching_slots);
+                    }
+
+                    LOG_TRACE("[%s] detection end", detection_string);
+                }
+
+                /*-------------------------------------------------*\
+                | Update detection percent                          |
+                \*-------------------------------------------------*/
+                percent = (i2c_device_detectors.size() + i2c_detector_idx + 1.0f) / percent_denominator;
+
+                detection_percent = (unsigned int)(percent * 100.0f);
+            }
+        }
+    }
+
+    /*-------------------------------------------------*\
     | Detect i2c PCI devices                            |
     \*-------------------------------------------------*/
     LOG_INFO("------------------------------------------------------");
     LOG_INFO("|               Detecting I2C PCI devices            |");
     LOG_INFO("------------------------------------------------------");
-    for(unsigned int i2c_detector_idx = 0; i2c_detector_idx < i2c_pci_device_detectors.size() && detection_is_required.load(); i2c_detector_idx++)
+    for(unsigned int i2c_detector_idx = 0; i2c_detector_idx < (unsigned int)i2c_pci_device_detectors.size() && detection_is_required.load(); i2c_detector_idx++)
     {
         detection_string = i2c_pci_device_detectors[i2c_detector_idx].name.c_str();
 
@@ -1157,7 +1274,7 @@ void ResourceManager::DetectDevicesThreadFunction()
         /*-------------------------------------------------*\
         | Update detection percent                          |
         \*-------------------------------------------------*/
-        percent = (i2c_device_detectors.size() + i2c_detector_idx + 1.0f) / percent_denominator;
+        percent = (i2c_device_detectors.size() + i2c_dimm_device_detectors.size() + i2c_detector_idx + 1.0f) / percent_denominator;
 
         detection_percent = (unsigned int)(percent * 100.0f);
     }
@@ -1180,12 +1297,12 @@ void ResourceManager::DetectDevicesThreadFunction()
         | Loop through all available detectors.  If all required information matches,   |
         | run the detector                                                              |
         \*-----------------------------------------------------------------------------*/
-        for(unsigned int hid_detector_idx = 0; hid_detector_idx < hid_device_detectors.size() && detection_is_required.load(); hid_detector_idx++)
+        for(unsigned int hid_detector_idx = 0; hid_detector_idx < (unsigned int)hid_device_detectors.size() && detection_is_required.load(); hid_detector_idx++)
         {
             HIDDeviceDetectorBlock & detector = hid_device_detectors[hid_detector_idx];
             hid_devices = hid_enumerate(detector.vid, detector.pid);
 
-            LOG_VERBOSE("Trying to run detector for [%s] (for %04x:%04x)", detector.name.c_str(), detector.vid, detector.pid);
+            LOG_VERBOSE("[ResourceManager] Trying to run detector for [%s] (for %04x:%04x)", detector.name.c_str(), detector.vid, detector.pid);
 
             current_hid_device = hid_devices;
 
@@ -1247,7 +1364,7 @@ void ResourceManager::DetectDevicesThreadFunction()
             | Loop through all available detectors.  If all required information matches,   |
             | run the detector                                                              |
             \*-----------------------------------------------------------------------------*/
-            for(unsigned int hid_detector_idx = 0; hid_detector_idx < hid_device_detectors.size() && detection_is_required.load(); hid_detector_idx++)
+            for(unsigned int hid_detector_idx = 0; hid_detector_idx < (unsigned int)hid_device_detectors.size() && detection_is_required.load(); hid_detector_idx++)
             {
                 HIDDeviceDetectorBlock & detector = hid_device_detectors[hid_detector_idx];
                 if(detector.compare(current_hid_device))
@@ -1279,7 +1396,7 @@ void ResourceManager::DetectDevicesThreadFunction()
             | Loop through all available wrapped HID detectors.  If all required            |
             | information matches, run the detector                                         |
             \*-----------------------------------------------------------------------------*/
-            for(unsigned int hid_detector_idx = 0; hid_detector_idx < hid_wrapped_device_detectors.size() && detection_is_required.load(); hid_detector_idx++)
+            for(unsigned int hid_detector_idx = 0; hid_detector_idx < (unsigned int)hid_wrapped_device_detectors.size() && detection_is_required.load(); hid_detector_idx++)
             {
                 HIDWrappedDeviceDetectorBlock & detector = hid_wrapped_device_detectors[hid_detector_idx];
                 if(detector.compare(current_hid_device))
@@ -1312,7 +1429,7 @@ void ResourceManager::DetectDevicesThreadFunction()
             \*-------------------------------------------------*/
             hid_device_count++;
 
-            percent = (i2c_device_detectors.size() + i2c_pci_device_detectors.size() + hid_device_count) / percent_denominator;
+            percent = (i2c_device_detectors.size() + i2c_dimm_device_detectors.size() + i2c_pci_device_detectors.size() + hid_device_count) / percent_denominator;
 
             detection_percent = (unsigned int)(percent * 100.0f);
 
@@ -1392,7 +1509,7 @@ void ResourceManager::DetectDevicesThreadFunction()
             | Loop through all available wrapped HID detectors.  If all required            |
             | information matches, run the detector                                         |
             \*-----------------------------------------------------------------------------*/
-            for(unsigned int hid_detector_idx = 0; hid_detector_idx < hid_wrapped_device_detectors.size() && detection_is_required.load(); hid_detector_idx++)
+            for(unsigned int hid_detector_idx = 0; hid_detector_idx < (unsigned int)hid_wrapped_device_detectors.size() && detection_is_required.load(); hid_detector_idx++)
             {
                 HIDWrappedDeviceDetectorBlock & detector = hid_wrapped_device_detectors[hid_detector_idx];
                 if(detector.compare(current_hid_device))
@@ -1425,7 +1542,7 @@ void ResourceManager::DetectDevicesThreadFunction()
             \*-------------------------------------------------*/
             hid_device_count++;
 
-            percent = (i2c_device_detectors.size() + i2c_pci_device_detectors.size() + hid_device_count) / percent_denominator;
+            percent = (i2c_device_detectors.size() + i2c_dimm_device_detectors.size() + i2c_pci_device_detectors.size() + hid_device_count) / percent_denominator;
 
             detection_percent = percent * 100.0f;
 
@@ -1450,7 +1567,7 @@ void ResourceManager::DetectDevicesThreadFunction()
     LOG_INFO("|              Detecting other devices               |");
     LOG_INFO("------------------------------------------------------");
 
-    for(unsigned int detector_idx = 0; detector_idx < device_detectors.size() && detection_is_required.load(); detector_idx++)
+    for(unsigned int detector_idx = 0; detector_idx < (unsigned int)device_detectors.size() && detection_is_required.load(); detector_idx++)
     {
         detection_string = device_detector_strings[detector_idx].c_str();
 
@@ -1497,13 +1614,7 @@ void ResourceManager::DetectDevicesThreadFunction()
     \*-------------------------------------------------*/
     if(udev_not_exist)
     {
-        const char* message =  "<h2>WARNING:</h2>"
-                                "<p>The OpenRGB udev rules are not installed.</p>"
-                                "<p>Most devices will not be available unless running OpenRGB as root.</p>"
-                                "<p>If using AppImage, Flatpak, or self-compiled versions of OpenRGB you must install the udev rules manually</p>"
-                                "<p>See <a href='https://openrgb.org/udev'>https://openrgb.org/udev</a> to install the udev rules manually</p>";
-
-        LOG_DIALOG("%s", message);
+        LOG_DIALOG("%s", UDEV_MISSING);
 
         udev_multiple       = false;
         i2c_interface_fail  = false;
@@ -1515,12 +1626,7 @@ void ResourceManager::DetectDevicesThreadFunction()
     \*-------------------------------------------------*/
     if(udev_multiple)
     {
-        const char* message =  "<h2>WARNING:</h2>"
-                                "<p>Multiple OpenRGB udev rules are installed.</p>"
-                                "<p>The udev rules file 60-openrgb.rules is installed in both /etc/udev/rules.d and /usr/lib/udev/rules.d.</p>"
-                                "<p>Multiple udev rules files can conflict, it is recommended to remove one of them.</p>";
-
-        LOG_DIALOG("%s", message);
+        LOG_DIALOG("%s", UDEV_MUTLI);
 
         i2c_interface_fail  = false;
     }
@@ -1533,30 +1639,18 @@ void ResourceManager::DetectDevicesThreadFunction()
     \*-------------------------------------------------*/
     if(i2c_interface_fail)
     {
-        const char* message =   "<h2>Some internal devices may not be detected:</h2>"
-                                "<p>One or more I2C or SMBus interfaces failed to initialize.</p>"
-                                "<p><b>RGB DRAM modules, some motherboards' onboard RGB lighting, and RGB Graphics Cards, will not be available in OpenRGB</b> without I2C or SMBus.</p>"
-
-                                "<h4>How to fix this:</h4>"
 #ifdef _WIN32
-                                "<p>On Windows, this is usually caused by a failure to load the WinRing0 driver.</p>"
-                                "<p>You must run OpenRGB as administrator at least once to allow WinRing0 to set up.</p>"
+        LOG_DIALOG("%s", I2C_ERR_WIN);
 #endif
 #ifdef __linux__
-                                "<p>On Linux, this is usually because the i2c-dev module is not loaded.</p>"
-                                "<p>You must load the i2c-dev module along with the correct i2c driver for your motherboard. "
-                                "This is usually i2c-piix4 for AMD systems and i2c-i801 for Intel systems.</p>"
+        LOG_DIALOG("%s", I2C_ERR_LINUX);
 #endif
-                                "<p>See <a href='https://help.openrgb.org/'>help.openrgb.org</a> for additional troubleshooting steps if you keep seeing this message.<br></p>"
-                                "<h3>If you are not using internal RGB on a desktop this message is not important to you.</h3>";
-
-        LOG_DIALOG("%s", message);
     }
 }
 
 void ResourceManager::StopDeviceDetection()
 {
-    LOG_INFO("Detection abort requested");
+    LOG_INFO("[ResourceManager] Detection abort requested");
     detection_is_required = false;
     detection_percent = 100;
     detection_string = "Stopping";
@@ -1571,10 +1665,10 @@ void ResourceManager::Initialize(bool tryConnect, bool detectDevices, bool start
     start_server       = startServer;
     apply_post_options = applyPostOptions;
 
-    InitThread = new std::thread(&ResourceManager::InitThreadFunction, this);
+    RunInBackgroundThread(std::bind(&ResourceManager::InitCoroutine, this));
 }
 
-void ResourceManager::InitThreadFunction()
+void ResourceManager::InitCoroutine()
 {
     if(tryAutoConnect)
     {
@@ -1604,7 +1698,8 @@ void ResourceManager::InitThreadFunction()
         LOG_DEBUG("[ResourceManager] Running standalone");
         if(ProcessPreDetection())
         {
-            DetectDevicesThreadFunction();
+            // We are currently in a coroutine, so run detection directly with no scheduling
+            DetectDevicesCoroutine();
         }
     }
     else
@@ -1637,6 +1732,74 @@ void ResourceManager::InitThreadFunction()
     init_finished = true;
 }
 
+void ResourceManager::HidExitCoroutine()
+{
+    /*-------------------------------------------------*\
+    | Cleanup HID interface                             |
+    | WARNING: may not be ran from any other thread!!!  |
+    \*-------------------------------------------------*/
+    int hid_status = hid_exit();
+
+    LOG_DEBUG("[ResourceManager] Closing HID interfaces: %s", ((hid_status == 0) ? "Success" : "Failed"));
+}
+
+void ResourceManager::RunInBackgroundThread(std::function<void()> coroutine)
+{
+    if(std::this_thread::get_id() == DetectDevicesThread->get_id())
+    {
+        // We are already in the background thread - don't schedule the call, run it immediately
+        coroutine();
+    }
+    else
+    {
+        BackgroundThreadStateMutex.lock();
+        if(ScheduledBackgroundFunction != nullptr)
+        {
+            LOG_WARNING("[ResourceManager] Detection coroutine: assigned a new coroutine when one was already scheduled - probably two rescan events sent at once");
+        }
+        ScheduledBackgroundFunction = coroutine;
+        BackgroundThreadStateMutex.unlock();
+        BackgroundFunctionStartTrigger.notify_one();
+    }
+}
+
+void ResourceManager::BackgroundThreadFunction()
+{
+    // The background thread that runs scheduled coroutines when applicable
+    // Stays asleep if nothing is scheduled
+    // NOTE: this thread owns the HIDAPI library internal objects on MacOS
+    // hid_init and hid_exit may not be called outside of this thread
+    // calling hid_exit outside of this thread WILL cause an immediate CRASH on MacOS
+    // BackgroundThreadStateMutex will be UNLOCKED as long as the thread is suspended
+    // It locks automatically when any coroutine is running
+    // However, it seems to be necessary to be separate from the DeviceDetectionMutex, even though their states are nearly identical
+
+    std::unique_lock lock(BackgroundThreadStateMutex);
+    while(background_thread_running)
+    {
+        if(ScheduledBackgroundFunction)
+        {
+            std::function<void()> coroutine = nullptr;
+            std::swap(ScheduledBackgroundFunction, coroutine);
+            try
+            {
+                coroutine();
+            }
+            catch(std::exception& e)
+            {
+                LOG_ERROR("[ResourceManager] Unhandled exception in coroutine; e.what(): %s", e.what());
+            }
+            catch(...)
+            {
+                LOG_ERROR("[ResourceManager] Unhandled exception in coroutine");
+            }
+        }
+        // This line will cause the thread to suspend until the condition variable is triggered
+        // NOTE: it may be subject to "spurious wakeups"
+        BackgroundFunctionStartTrigger.wait(lock);
+    }
+}
+
 void ResourceManager::UpdateDetectorSettings()
 {
     json                detector_settings;
@@ -1652,9 +1815,24 @@ void ResourceManager::UpdateDetectorSettings()
     | Loop through all I2C detectors and see if any     |
     | need to be saved to the settings                  |
     \*-------------------------------------------------*/
-    for(unsigned int i2c_detector_idx = 0; i2c_detector_idx < i2c_device_detectors.size(); i2c_detector_idx++)
+    for(unsigned int i2c_detector_idx = 0; i2c_detector_idx < (unsigned int)i2c_device_detectors.size(); i2c_detector_idx++)
     {
         detection_string = i2c_device_detector_strings[i2c_detector_idx].c_str();
+
+        if(!(detector_settings.contains("detectors") && detector_settings["detectors"].contains(detection_string)))
+        {
+            detector_settings["detectors"][detection_string] = true;
+            save_settings = true;
+        }
+    }
+
+    /*-------------------------------------------------*\
+    | Loop through all I2C DIMM detectors and see       |
+    | if any need to be saved to the settings           |
+    \*-------------------------------------------------*/
+    for(unsigned int i2c_detector_idx = 0; i2c_detector_idx < (unsigned int)i2c_dimm_device_detectors.size(); i2c_detector_idx++)
+    {
+        detection_string = i2c_dimm_device_detectors[i2c_detector_idx].name.c_str();
 
         if(!(detector_settings.contains("detectors") && detector_settings["detectors"].contains(detection_string)))
         {
@@ -1667,7 +1845,7 @@ void ResourceManager::UpdateDetectorSettings()
     | Loop through all I2C PCI detectors and see if any |
     | need to be saved to the settings                  |
     \*-------------------------------------------------*/
-    for(unsigned int i2c_pci_detector_idx = 0; i2c_pci_detector_idx < i2c_pci_device_detectors.size(); i2c_pci_detector_idx++)
+    for(unsigned int i2c_pci_detector_idx = 0; i2c_pci_detector_idx < (unsigned int)i2c_pci_device_detectors.size(); i2c_pci_detector_idx++)
     {
         detection_string = i2c_pci_device_detectors[i2c_pci_detector_idx].name.c_str();
 
@@ -1682,7 +1860,7 @@ void ResourceManager::UpdateDetectorSettings()
     | Loop through all HID detectors and see if any     |
     | need to be saved to the settings                  |
     \*-------------------------------------------------*/
-    for(unsigned int hid_detector_idx = 0; hid_detector_idx < hid_device_detectors.size(); hid_detector_idx++)
+    for(unsigned int hid_detector_idx = 0; hid_detector_idx < (unsigned int)hid_device_detectors.size(); hid_detector_idx++)
     {
         detection_string = hid_device_detectors[hid_detector_idx].name.c_str();
 
@@ -1697,7 +1875,7 @@ void ResourceManager::UpdateDetectorSettings()
     | Loop through all HID wrapped detectors and see if |
     | any need to be saved to the settings              |
     \*-------------------------------------------------*/
-    for(unsigned int hid_wrapped_detector_idx = 0; hid_wrapped_detector_idx < hid_wrapped_device_detectors.size(); hid_wrapped_detector_idx++)
+    for(unsigned int hid_wrapped_detector_idx = 0; hid_wrapped_detector_idx < (unsigned int)hid_wrapped_device_detectors.size(); hid_wrapped_detector_idx++)
     {
         detection_string = hid_wrapped_device_detectors[hid_wrapped_detector_idx].name.c_str();
 
@@ -1712,7 +1890,7 @@ void ResourceManager::UpdateDetectorSettings()
     | Loop through remaining detectors and see if any   |
     | need to be saved to the settings                  |
     \*-------------------------------------------------*/
-    for(unsigned int detector_idx = 0; detector_idx < device_detectors.size(); detector_idx++)
+    for(unsigned int detector_idx = 0; detector_idx < (unsigned int)device_detectors.size(); detector_idx++)
     {
         detection_string = device_detector_strings[detector_idx].c_str();
 
@@ -1730,7 +1908,7 @@ void ResourceManager::UpdateDetectorSettings()
     \*-------------------------------------------------*/
     if(save_settings)
     {
-        LOG_INFO("Saving detector settings");
+        LOG_INFO("[ResourceManager] Saving detector settings");
 
         settings_manager->SetSettings("Detectors", detector_settings);
 
@@ -1755,4 +1933,21 @@ void ResourceManager::WaitForDeviceDetection()
 {
     DetectDeviceMutex.lock();
     DetectDeviceMutex.unlock();
+}
+
+bool ResourceManager::IsAnyDimmDetectorEnabled(json &detector_settings)
+{
+    for(unsigned int i2c_detector_idx = 0; i2c_detector_idx < i2c_dimm_device_detectors.size() && detection_is_required.load(); i2c_detector_idx++)
+    {
+        detection_string = i2c_dimm_device_detectors[i2c_detector_idx].name.c_str();
+        /*-------------------------------------------------*\
+        | Check if this detector is enabled                 |
+        \*-------------------------------------------------*/
+        if(detector_settings.contains("detectors") && detector_settings["detectors"].contains(detection_string) &&
+           detector_settings["detectors"][detection_string] == true)
+        {
+            return true;
+        }
+    }
+    return false;
 }

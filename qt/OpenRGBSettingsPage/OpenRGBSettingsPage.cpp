@@ -63,9 +63,17 @@ OpenRGBSettingsPage::OpenRGBSettingsPage(QWidget *parent) :
     ui->ComboBoxLanguage->blockSignals(false);
 
     /*---------------------------------------------------------*\
+    | Populate hex format combo box                             |
+    \*---------------------------------------------------------*/
+    ui->ComboBoxHexFormat->addItem("RGB");
+    ui->ComboBoxHexFormat->addItem("BGR");
+
+    hex_format_initialized = true;
+
+    /*---------------------------------------------------------*\
     | Load theme settings                                       |
     \*---------------------------------------------------------*/
-    ui->ComboBoxTheme->addItems({"auto", "light", "dark"});
+    ui->ComboBoxTheme->addItems({"Auto", "Light", "Dark"});
 
     json theme_settings = ResourceManager::get()->GetSettingsManager()->GetSettings("Theme");
 
@@ -76,7 +84,7 @@ OpenRGBSettingsPage::OpenRGBSettingsPage(QWidget *parent) :
     }
     else
     {
-        ui->ComboBoxTheme->setCurrentText(QString::fromStdString(("light")));
+        ui->ComboBoxTheme->setCurrentText(QString::fromStdString(("Light")));
     }
 
     theme_initialized = true;
@@ -149,6 +157,27 @@ OpenRGBSettingsPage::OpenRGBSettingsPage(QWidget *parent) :
         ui->CheckboxDisableKeyExpansion->setChecked(false);
     }
 
+    if(ui_settings.contains("show_led_view"))
+    {
+        ui->CheckboxShowLEDView->setChecked(ui_settings["show_led_view"]);
+    }
+    else
+    {
+        ui->CheckboxShowLEDView->setChecked(false);
+    }
+
+    if(ui_settings.contains("hex_format"))
+    {
+        if(ui_settings["hex_format"] == "RGB")
+        {
+            ui->ComboBoxHexFormat->setCurrentIndex(0);
+        }
+        else if(ui_settings["hex_format"] == "BGR")
+        {
+            ui->ComboBoxHexFormat->setCurrentIndex(1);
+        }
+    }
+
     /*---------------------------------------------------------*\
     | Load LogManager settings                                  |
     \*---------------------------------------------------------*/
@@ -157,22 +186,42 @@ OpenRGBSettingsPage::OpenRGBSettingsPage(QWidget *parent) :
     /*---------------------------------------------------------*\
     | Checkboxes                                                |
     \*---------------------------------------------------------*/
+    if(log_manager_settings.contains("log_file"))
+    {
+        ui->CheckboxLogFile->setChecked(log_manager_settings["log_file"]);
+    }
+    else
+    {
+        ui->CheckboxLogFile->setChecked(true);
+    }
+
     if(log_manager_settings.contains("log_console"))
     {
         ui->CheckboxLogConsole->setChecked(log_manager_settings["log_console"]);
     }
+    else
+    {
+        ui->CheckboxLogConsole->setChecked(false);
+    }
 
     /*---------------------------------------------------------*\
-    | Load drivers settings (Windows only)                      |
+    | Load drivers settings (Windows only or Mac)               |
     \*---------------------------------------------------------*/
-#ifdef _WIN32
+#if defined(WIN32) || defined(_MACOSX_X86_X64)
     json drivers_settings = ResourceManager::get()->GetSettingsManager()->GetSettings("Drivers");
 
     if(drivers_settings.contains("amd_smbus_reduce_cpu"))
     {
         ui->CheckboxAMDSMBusReduceCPU->setChecked(drivers_settings["amd_smbus_reduce_cpu"]);
     }
-
+#else
+    ui->DriversSettingsLabel->hide();
+    ui->CheckboxAMDSMBusReduceCPU->hide();
+#endif
+    /*---------------------------------------------------------*\
+    | Load drivers settings (Windows only)                      |
+    \*---------------------------------------------------------*/
+#ifdef _WIN32
     if(drivers_settings.contains("shared_smbus_access"))
     {
         ui->CheckboxSharedSMBusAccess->setChecked(drivers_settings["shared_smbus_access"]);
@@ -182,8 +231,6 @@ OpenRGBSettingsPage::OpenRGBSettingsPage(QWidget *parent) :
         ui->CheckboxSharedSMBusAccess->setChecked(true);
     }
 #else
-    ui->DriversSettingsLabel->hide();
-    ui->CheckboxAMDSMBusReduceCPU->hide();
     ui->CheckboxSharedSMBusAccess->hide();
 #endif
 
@@ -259,9 +306,13 @@ void OpenRGBSettingsPage::UpdateProfiles()
     if(profile_manager != NULL)
     {
         ui->ComboBoxAutoStartProfile->blockSignals(true);
+        ui->ComboBoxSuspendProfile->blockSignals(true);
+        ui->ComboBoxResumeProfile->blockSignals(true);
         ui->ComboBoxExitProfile->blockSignals(true);
 
         ui->ComboBoxAutoStartProfile->clear();
+        ui->ComboBoxSuspendProfile->clear();
+        ui->ComboBoxResumeProfile->clear();
         ui->ComboBoxExitProfile->clear();
 
         for(std::size_t profile_index = 0; profile_index < profile_manager->profile_list.size(); profile_index++)
@@ -269,10 +320,14 @@ void OpenRGBSettingsPage::UpdateProfiles()
             QString new_profile = QString(profile_manager->profile_list[profile_index].c_str());
 
             ui->ComboBoxAutoStartProfile->addItem(new_profile);
+            ui->ComboBoxSuspendProfile->addItem(new_profile);
+            ui->ComboBoxResumeProfile->addItem(new_profile);
             ui->ComboBoxExitProfile->addItem(new_profile);
         }
 
         ui->ComboBoxAutoStartProfile->blockSignals(false);
+        ui->ComboBoxSuspendProfile->blockSignals(false);
+        ui->ComboBoxResumeProfile->blockSignals(false);
         ui->ComboBoxExitProfile->blockSignals(false);
     }
 
@@ -301,28 +356,88 @@ void OpenRGBSettingsPage::UpdateProfiles()
     \*---------------------------------------------------------*/
     json ui_settings = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
 
-    if(ui_settings.contains("exit_profile"))
+    if(ui_settings.contains("autoload_profiles"))
     {
-        if(ui_settings["exit_profile"].contains("set_on_exit"))
-        {
-            bool is_set_on_exit = ui_settings["exit_profile"]["set_on_exit"];
+        json autoload_profiles = ui_settings["autoload_profiles"];
 
-            ui->CheckboxSetOnExit->setChecked(is_set_on_exit);
-            ui->ComboBoxExitProfile->setEnabled(is_set_on_exit);
+        if(autoload_profiles.contains("exit_profile"))
+        {
+            json profile = autoload_profiles["exit_profile"];
+
+            if(profile.contains("enabled"))
+            {
+                bool is_enabled = profile["enabled"].get<bool>();
+                ui->CheckboxSetOnExit->setChecked(is_enabled);
+                ui->ComboBoxExitProfile->setEnabled(is_enabled);
+            }
+
+            if(profile.contains("name"))
+            {
+                /*-----------------------------------------------------*\
+                | Set the profile name from settings and check the      |
+                |   profile combobox for a match                        |
+                \*-----------------------------------------------------*/
+                std::string profile_name = profile["name"].get<std::string>();
+                int profile_index        = ui->ComboBoxExitProfile->findText(QString::fromStdString(profile_name));
+
+                if(profile_index > -1)
+                {
+                    ui->ComboBoxExitProfile->setCurrentIndex(profile_index);
+                }
+            }
         }
 
-        if(ui_settings["exit_profile"].contains("profile_name"))
+        if(autoload_profiles.contains("resume_profile"))
         {
-            /*-----------------------------------------------------*\
-            | Set the profile name from settings and check the      |
-            |   profile combobox for a match                        |
-            \*-----------------------------------------------------*/
-            std::string profile_name    = ui_settings["exit_profile"]["profile_name"].get<std::string>();
-            int profile_index           = ui->ComboBoxExitProfile->findText(QString::fromStdString(profile_name));
+            json profile = autoload_profiles["resume_profile"];
 
-            if(profile_index > -1)
+            if(profile.contains("enabled"))
             {
-                ui->ComboBoxExitProfile->setCurrentIndex(profile_index);
+                bool is_enabled = profile["enabled"].get<bool>();
+                ui->CheckboxSetOnResume->setChecked(is_enabled);
+                ui->ComboBoxResumeProfile->setEnabled(is_enabled);
+            }
+
+            if(profile.contains("name"))
+            {
+                /*-----------------------------------------------------*\
+                | Set the profile name from settings and check the      |
+                |   profile combobox for a match                        |
+                \*-----------------------------------------------------*/
+                std::string profile_name = profile["name"].get<std::string>();
+                int profile_index        = ui->ComboBoxResumeProfile->findText(QString::fromStdString(profile_name));
+
+                if(profile_index > -1)
+                {
+                    ui->ComboBoxResumeProfile->setCurrentIndex(profile_index);
+                }
+            }
+        }
+
+        if(autoload_profiles.contains("suspend_profile"))
+        {
+            json profile = autoload_profiles["suspend_profile"];
+
+            if(profile.contains("enabled"))
+            {
+                bool is_enabled = profile["enabled"].get<bool>();
+                ui->CheckboxSetOnSuspend->setChecked(is_enabled);
+                ui->ComboBoxSuspendProfile->setEnabled(is_enabled);
+            }
+
+            if(profile.contains("name"))
+            {
+                /*-----------------------------------------------------*\
+                | Set the profile name from settings and check the      |
+                |   profile combobox for a match                        |
+                \*-----------------------------------------------------*/
+                std::string profile_name = profile["name"].get<std::string>();
+                int profile_index        = ui->ComboBoxSuspendProfile->findText(QString::fromStdString(profile_name));
+
+                if(profile_index > -1)
+                {
+                    ui->ComboBoxSuspendProfile->setCurrentIndex(profile_index);
+                }
             }
         }
     }
@@ -377,6 +492,17 @@ void OpenRGBSettingsPage::on_ComboBoxTheme_currentTextChanged(const QString them
     }
 }
 
+void OpenRGBSettingsPage::on_ComboBoxHexFormat_currentTextChanged(const QString hex_format)
+{
+    if(hex_format_initialized)
+    {
+        json ui_settings    = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
+        ui_settings["hex_format"] = hex_format.toStdString();
+        ResourceManager::get()->GetSettingsManager()->SetSettings("UserInterface",ui_settings);
+        SaveSettings();
+    }
+}
+
 void OpenRGBSettingsPage::on_CheckboxTrayIconGreyscale_clicked()
 {
     json ui_settings    = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
@@ -423,9 +549,9 @@ void Ui::OpenRGBSettingsPage::on_CheckboxRunZoneChecks_clicked()
 
 void Ui::OpenRGBSettingsPage::on_CheckboxSetOnExit_clicked(bool checked)
 {
-    json ui_settings                            = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
-    ui_settings["exit_profile"]["set_on_exit"]  = checked;
-    ui_settings["exit_profile"]["profile_name"] = ui->ComboBoxExitProfile->currentText().toStdString();
+    json ui_settings                                             = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
+    ui_settings["autoload_profiles"]["exit_profile"]["enabled"]  = checked;
+    ui_settings["autoload_profiles"]["exit_profile"]["name"]     = ui->ComboBoxExitProfile->currentText().toStdString();
     ResourceManager::get()->GetSettingsManager()->SetSettings("UserInterface", ui_settings);
     SaveSettings();
 
@@ -434,8 +560,46 @@ void Ui::OpenRGBSettingsPage::on_CheckboxSetOnExit_clicked(bool checked)
 
 void Ui::OpenRGBSettingsPage::on_ComboBoxExitProfile_currentTextChanged(const QString exit_profile_name)
 {
-    json ui_settings                            = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
-    ui_settings["exit_profile"]["profile_name"] = exit_profile_name.toStdString();
+    json ui_settings                                         = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
+    ui_settings["autoload_profiles"]["exit_profile"]["name"] = exit_profile_name.toStdString();
+    ResourceManager::get()->GetSettingsManager()->SetSettings("UserInterface", ui_settings);
+    SaveSettings();
+}
+
+void Ui::OpenRGBSettingsPage::on_CheckboxSetOnResume_clicked(bool checked)
+{
+    json ui_settings                                              = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
+    ui_settings["autoload_profiles"]["resume_profile"]["enabled"] = checked;
+    ui_settings["autoload_profiles"]["resume_profile"]["name"]    = ui->ComboBoxResumeProfile->currentText().toStdString();
+    ResourceManager::get()->GetSettingsManager()->SetSettings("UserInterface", ui_settings);
+    SaveSettings();
+
+    ui->ComboBoxResumeProfile->setEnabled(checked);
+}
+
+void Ui::OpenRGBSettingsPage::on_ComboBoxResumeProfile_currentTextChanged(const QString resume_profile_name)
+{
+    json ui_settings                                           = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
+    ui_settings["autoload_profiles"]["resume_profile"]["name"] = resume_profile_name.toStdString();
+    ResourceManager::get()->GetSettingsManager()->SetSettings("UserInterface", ui_settings);
+    SaveSettings();
+}
+
+void Ui::OpenRGBSettingsPage::on_CheckboxSetOnSuspend_clicked(bool checked)
+{
+    json ui_settings                                               = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
+    ui_settings["autoload_profiles"]["suspend_profile"]["enabled"] = checked;
+    ui_settings["autoload_profiles"]["suspend_profile"]["name"]    = ui->ComboBoxSuspendProfile->currentText().toStdString();
+    ResourceManager::get()->GetSettingsManager()->SetSettings("UserInterface", ui_settings);
+    SaveSettings();
+
+    ui->ComboBoxSuspendProfile->setEnabled(checked);
+}
+
+void Ui::OpenRGBSettingsPage::on_ComboBoxSuspendProfile_currentTextChanged(const QString suspend_profile_name)
+{
+    json ui_settings                                            = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
+    ui_settings["autoload_profiles"]["suspend_profile"]["name"] = suspend_profile_name.toStdString();
     ResourceManager::get()->GetSettingsManager()->SetSettings("UserInterface", ui_settings);
     SaveSettings();
 }
@@ -674,7 +838,7 @@ void OpenRGBSettingsPage::ConfigureAutoStart()
 
         if (!auto_start.EnableAutoStart(auto_start_info))
         {
-            ui->AutoStartStatusLabel->setText(tr("A problem occurred enabling Start At Login."));
+            ui->AutoStartStatusLabel->setText(tr("A problem occurred enabling Start at Login."));
             ui->AutoStartStatusLabel->show();
             SetAutoStartVisibility(true);
         }
@@ -800,6 +964,14 @@ void Ui::OpenRGBSettingsPage::on_CheckboxLogConsole_clicked()
     SaveSettings();
 }
 
+void Ui::OpenRGBSettingsPage::on_CheckboxLogFile_clicked()
+{
+    json log_manager_settings = ResourceManager::get()->GetSettingsManager()->GetSettings("LogManager");
+    log_manager_settings["log_file"] = ui->CheckboxLogFile->isChecked();
+    ResourceManager::get()->GetSettingsManager()->SetSettings("LogManager", log_manager_settings);
+    SaveSettings();
+}
+
 void Ui::OpenRGBSettingsPage::on_CheckboxAMDSMBusReduceCPU_clicked()
 {
     json drivers_settings = ResourceManager::get()->GetSettingsManager()->GetSettings("Drivers");
@@ -820,6 +992,14 @@ void Ui::OpenRGBSettingsPage::on_CheckboxDisableKeyExpansion_clicked()
 {
     json ui_settings                            = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
     ui_settings["disable_key_expansion"]        = ui->CheckboxDisableKeyExpansion->isChecked();
+    ResourceManager::get()->GetSettingsManager()->SetSettings("UserInterface", ui_settings);
+    SaveSettings();
+}
+
+void  Ui::OpenRGBSettingsPage::on_CheckboxShowLEDView_clicked()
+{
+    json ui_settings                = ResourceManager::get()->GetSettingsManager()->GetSettings("UserInterface");
+    ui_settings["show_led_view"]    = ui->CheckboxShowLEDView->isChecked();
     ResourceManager::get()->GetSettingsManager()->SetSettings("UserInterface", ui_settings);
     SaveSettings();
 }
