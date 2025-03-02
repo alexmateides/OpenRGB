@@ -1,10 +1,9 @@
 /*---------------------------------------------------------*\
 | RGBController_ValkyrieCrate.cpp                           |
 |                                                           |
-|   Driver for Valkyrie keyboard                            |
+|   Driver for Valkyrie case                                |
 |                                                           |
-|   Nollie (Nuonuo)                             06 Dec 2023 |
-|   Bartholomew Ho (imnotmental)                01 Feb 2024 |
+|   KunKun                                      02 Mar 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
