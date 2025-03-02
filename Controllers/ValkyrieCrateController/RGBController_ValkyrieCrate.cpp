@@ -16,6 +16,16 @@
 #include "LogManager.h"
 #include "ResourceManager.h"
 
+/**------------------------------------------------------------------*\
+    @name Valkyrie Case Ambient Light Device
+    @category Accessory                 
+    @type USB                           
+    @save :robot:                          
+    @direct :x:                    
+    @effects :white_check_mark:         
+    @detectors DetectValkyrieCrateControllers       
+    @comment                            
+\*-------------------------------------------------------------------*/
 RGBController_ValkyrieCrate::RGBController_ValkyrieCrate(ValkyrieCrateController* controller_ptr)
 {
     controller  = controller_ptr;
@@ -163,25 +173,16 @@ void RGBController_ValkyrieCrate::DeviceUpdateMode()
     unsigned char mode_speed = modes[active_mode].speed;
     unsigned char brightness = modes[active_mode].brightness;
     
-    LOG_DEBUG("[YKRGB] DeviceUpdateMode called - Mode: %02X, Speed: %02X, Brightness: %02X", 
-              mode_value, mode_speed, brightness);
-    
     controller->SetMode(mode_value, mode_speed);
     controller->SetBrightness(brightness);
     
     if(modes[active_mode].flags & MODE_FLAG_HAS_DIRECTION_LR)
     {
-        LOG_DEBUG("[YKRGB] Setting direction: %02X", modes[active_mode].direction);
         controller->SetDirection(modes[active_mode].direction);
     }
     
     if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
     {
-        LOG_DEBUG("[YKRGB] Setting color: R:%02X G:%02X B:%02X",
-                  RGBGetRValue(modes[active_mode].colors[0]),
-                  RGBGetGValue(modes[active_mode].colors[0]),
-                  RGBGetBValue(modes[active_mode].colors[0]));
-                  
         controller->SetModeColor(
             RGBGetRValue(modes[active_mode].colors[0]),
             RGBGetGValue(modes[active_mode].colors[0]),
@@ -200,20 +201,7 @@ void RGBController_ValkyrieCrate::UpdateLEDs()
     DeviceUpdateLEDs();
 }
 
-void RGBController_ValkyrieCrate::DeviceUpdateBrightness()
-{
-    LOG_DEBUG("[YKRGB] DeviceUpdateBrightness called - Brightness: %02X", modes[active_mode].brightness);
-    controller->SetBrightness(modes[active_mode].brightness);
-}
-
-void RGBController_ValkyrieCrate::DeviceUpdateDirection()
-{
-    LOG_DEBUG("[YKRGB] DeviceUpdateDirection called - Direction: %02X", modes[active_mode].direction);
-    controller->SetDirection(modes[active_mode].direction);
-}
-
 void RGBController_ValkyrieCrate::DeviceSaveMode()
 {
-    LOG_DEBUG("[YKRGB] DeviceSaveMode called - Saving current settings");
     controller->SaveSettings();
 } 

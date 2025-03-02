@@ -1,10 +1,9 @@
 /*---------------------------------------------------------*\
-| ValkyrieCrateController.cpp                               |
+| RGBController_ValkyrieCrate.cpp                           |
 |                                                           |
-|   Driver for Valkyrie keyboard                            |
+|   Driver for Valkyrie case                                |
 |                                                           |
-|   Nollie (Nuonuo)                             06 Dec 2023 |
-|   Bartholomew Ho (imnotmental)                01 Feb 2024 |
+|   KunKun                                      02 Mar 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
@@ -137,13 +136,11 @@ void ValkyrieCrateController::SetBrightness(unsigned char brightness_value)
 
     usb_buf[0] = 0x00;    // Report ID
     usb_buf[1] = 0x5A;    // Start byte
-    usb_buf[2] = 0x05;    // 尝试使用不同的命令字节
+    usb_buf[2] = 0x05;    // Command byte
     usb_buf[3] = brightness_value;  // Brightness value
     usb_buf[64] = 0xA5;   // End byte
 
-    LOG_DEBUG("[YKRGB] Setting brightness: %02X", brightness_value);
     int result = hid_write(dev, usb_buf, 65);
-    LOG_DEBUG("[YKRGB] HID write result: %d", result);
 
     if(result == 65)
     {
@@ -158,13 +155,11 @@ void ValkyrieCrateController::SetDirection(unsigned char direction_value)
 
     usb_buf[0] = 0x00;    // Report ID
     usb_buf[1] = 0x5A;    // Start byte
-    usb_buf[2] = 0x06;    // 尝试使用不同的命令字节
+    usb_buf[2] = 0x06;    // Command byte
     usb_buf[3] = direction_value;  // Direction value
     usb_buf[64] = 0xA5;   // End byte
 
-    LOG_DEBUG("[YKRGB] Setting direction: %02X", direction_value);
     int result = hid_write(dev, usb_buf, 65);
-    LOG_DEBUG("[YKRGB] HID write result: %d", result);
 
     if(result == 65)
     {

@@ -1,10 +1,9 @@
 /*---------------------------------------------------------*\
-| ValkyrieCrateControllerDetect.cpp                         |
+| RGBController_ValkyrieCrate.cpp                           |
 |                                                           |
-|   Detector for ValkyrieCrate RGB device                   |
+|   Driver for Valkyrie case                                |
 |                                                           |
-|   Nollie (Nuonuo)                             06 Dec 2023 |
-|   Bartholomew Ho (imnotmental)                01 Feb 2024 |
+|   KunKun                                      02 Mar 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
@@ -37,10 +36,4 @@ void DetectValkyrieCrateControllers(hid_device_info* info, const std::string& na
     }
 }
 
-REGISTER_HID_DETECTOR_IPU("Valkyrie G-Series RGB Device", DetectValkyrieCrateControllers, VALKYRIE_CRATE_VID, VALKYRIE_CRATE_PID, 0, 0xFF00, 1);
-
-// 如果上面的方法不起作用，可以尝试不指定使用情况页面
-// REGISTER_HID_DETECTOR_I("ValkyrieCrate RGB Device", DetectValkyrieCrateControllers, VALKYRIE_CRATE_VID, VALKYRIE_CRATE_PID, 0);
-
-// 或者尝试最简单的检测方法
-// REGISTER_HID_DETECTOR("ValkyrieCrate RGB Device", DetectValkyrieCrateControllers, VALKYRIE_CRATE_VID, VALKYRIE_CRATE_PID); 
+REGISTER_HID_DETECTOR_IPU("Valkyrie G-Series RGB Device", DetectValkyrieCrateControllers, VALKYRIE_CRATE_VID, VALKYRIE_CRATE_PID, 0, 0xFF00, 1); 
