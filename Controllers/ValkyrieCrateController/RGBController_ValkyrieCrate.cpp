@@ -191,15 +191,6 @@ void RGBController_ValkyrieCrate::DeviceUpdateMode()
     }
 }
 
-void RGBController_ValkyrieCrate::UpdateMode()
-{
-    DeviceUpdateMode();
-}
-
-void RGBController_ValkyrieCrate::UpdateLEDs()
-{
-    DeviceUpdateLEDs();
-}
 
 void RGBController_ValkyrieCrate::DeviceSaveMode()
 {

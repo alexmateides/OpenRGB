@@ -30,9 +30,6 @@ public:
     void        DeviceUpdateMode();
     void        DeviceSaveMode();
 
-    void        UpdateMode();
-    void        UpdateLEDs();
-
 private:
     ValkyrieCrateController* controller;
 }; 
