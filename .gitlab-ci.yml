@@ -124,7 +124,8 @@ before_script:
   rules:
   - !reference [.fork_local_runner_rules, rules]
   tags:
-  - "saas-linux-small-amd64"
+  -  Linux
+  -  amd64
 
 "Linux amd64 AppImage (gitlab.com runner)":
   extends: "Linux amd64 AppImage Base"
