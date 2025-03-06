@@ -5,7 +5,7 @@
 |                                                           |
 |   Pol Rius (alpemwarrior)                     24 Sep 2020 |
 |   Flora Aubry                                 01 Jul 2022 |
-|   Yoan Berthelot             					06 Mar 2025	|
+|   Yoan Berthelot                              06 Mar 2025 |
 |                                           				|
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
