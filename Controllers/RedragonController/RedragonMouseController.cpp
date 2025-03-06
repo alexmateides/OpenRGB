@@ -1,6 +1,17 @@
-#include "RedragonMouseController.h"
+/*---------------------------------------------------------*\
+| RedragonMouseController.cpp                               |
+|                                                           |
+|   Driver for Redragon mouse                               |
+|                                                           |
+|   Adam Honse (CalcProgrammer1)                15 Mar 2020 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #include <cstring>
+#include "RedragonMouseController.h"
+#include "StringUtils.h"
 
 RedragonMouseController::RedragonMouseController(hid_device* dev_handle, const char* path)
 {
@@ -33,10 +44,7 @@ std::string RedragonMouseController::GetSerialString()
         return("");
     }
 
-    std::wstring return_wstring = serial_string;
-    std::string return_string(return_wstring.begin(), return_wstring.end());
-
-    return(return_string);
+    return(StringUtils::wstring_to_string(serial_string));
 }
 
 void RedragonMouseController::SendMouseColor
@@ -97,7 +105,7 @@ void RedragonMouseController::SendMouseMode
 
 void RedragonMouseController::SendMouseApply()
 {
-    char usb_buf[REDRAGON_MOUSE_REPORT_SIZE];
+    unsigned char usb_buf[REDRAGON_MOUSE_REPORT_SIZE];
 
     /*-----------------------------------------------------*\
     | Zero out buffer                                       |
@@ -111,11 +119,11 @@ void RedragonMouseController::SendMouseApply()
     usb_buf[0x01]           = 0xF1;
     usb_buf[0x02]           = 0x02;
     usb_buf[0x03]           = 0x04;
-    
+
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_send_feature_report(dev, (unsigned char *)usb_buf, REDRAGON_MOUSE_REPORT_SIZE);
+    hid_send_feature_report(dev, usb_buf, REDRAGON_MOUSE_REPORT_SIZE);
 }
 
 void RedragonMouseController::SendWritePacket
@@ -125,7 +133,7 @@ void RedragonMouseController::SendWritePacket
     unsigned char *     data
     )
 {
-    char usb_buf[REDRAGON_MOUSE_REPORT_SIZE];
+    unsigned char usb_buf[REDRAGON_MOUSE_REPORT_SIZE];
 
     /*-----------------------------------------------------*\
     | Zero out buffer                                       |
@@ -145,9 +153,9 @@ void RedragonMouseController::SendWritePacket
     | Copy in data bytes                                    |
     \*-----------------------------------------------------*/
     memcpy(&usb_buf[0x08], data, data_size);
-    
+
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_send_feature_report(dev, (unsigned char *)usb_buf, REDRAGON_MOUSE_REPORT_SIZE);
+    hid_send_feature_report(dev, usb_buf, REDRAGON_MOUSE_REPORT_SIZE);
 }

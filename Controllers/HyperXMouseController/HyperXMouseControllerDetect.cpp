@@ -7,13 +7,12 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <hidapi/hidapi.h>
+#include <hidapi.h>
 #include "Detector.h"
 #include "HyperXPulsefireFPSProController.h"
 #include "HyperXPulsefireSurgeController.h"
 #include "HyperXPulsefireDartController.h"
 #include "HyperXPulsefireRaidController.h"
-#include "RGBController.h"
 #include "RGBController_HyperXPulsefireFPSPro.h"
 #include "RGBController_HyperXPulsefireHaste.h"
 #include "RGBController_HyperXPulsefireSurge.h"

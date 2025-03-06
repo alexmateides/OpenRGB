@@ -1,17 +1,20 @@
-/*-----------------------------------------*\
-|  RazerController.h                        |
-|                                           |
-|  Definitions and types for Razer devices  |
-|                                           |
-|  Adam Honse (CalcProgrammer1) 1/22/2021   |
-\*-----------------------------------------*/
-
-#include "RGBController.h"
-
-#include <string>
-#include <hidapi/hidapi.h>
+/*---------------------------------------------------------*\
+| RazerController.h                                         |
+|                                                           |
+|   Driver for Razer devices                                |
+|                                                           |
+|   Adam Honse (CalcProgrammer1)                22 Jan 2021 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #pragma once
+
+#include <string>
+#include <hidapi.h>
+#include "RGBController.h"
+#include "DeviceGuardManager.h"
 
 /*---------------------------------------------------------*\
 | Struct packing macro for GCC and MSVC                     |
@@ -226,7 +229,7 @@ public:
     unsigned char           GetMaxBrightness();
 
     unsigned char           GetKeyboardLayoutType();
-    std::string             GetKeyboardLayoutName();
+    std::string             GetKeyboardLayoutString();
     std::string             GetVariantName();
 
     void                    SetBrightness(unsigned char brightness);
@@ -263,7 +266,6 @@ private:
     std::string             firmware_version;
     std::string             location;
     std::string             name;
-    device_type             type;
 
     /*---------------------------------------------------------*\
     | Index of device in Razer device list                      |
@@ -280,6 +282,11 @@ private:
     | Matrix type                                               |
     \*---------------------------------------------------------*/
     unsigned char           matrix_type;
+
+    /*---------------------------------------------------------*\
+    | Mutex lock to sync with other softwares                   |
+    \*---------------------------------------------------------*/
+    DeviceGuardManager*     guard_manager_ptr;
 
     /*---------------------------------------------------------*\
     | Private functions based on OpenRazer                      |

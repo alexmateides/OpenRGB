@@ -1,14 +1,17 @@
-/*-----------------------------------------*\
-|  OKSKeyboardController.cpp                |
-|                                           |
-|  Driver for OKS RGB keyboardlighting      |
-|  controller                               |
-|                                           |
-|  Merafour (OKS) 2/24/2023                 |
-\*-----------------------------------------*/
+/*---------------------------------------------------------*\
+| OKSKeyboardController.cpp                                 |
+|                                                           |
+|   Driver for OKS keyboard                                 |
+|                                                           |
+|   Merafour (OKS)                              24 Feb 2023 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #include <cstring>
 #include "OKSKeyboardController.h"
+#include "StringUtils.h"
 
 OKSKeyboardController::OKSKeyboardController(hid_device* dev_handle, const char* path, const unsigned short pid)
 {
@@ -39,10 +42,7 @@ std::string OKSKeyboardController::GetSerialString()
         return("");
     }
 
-    std::wstring return_wstring = serial_string;
-    std::string return_string(return_wstring.begin(), return_wstring.end());
-
-    return(return_string);
+    return(StringUtils::wstring_to_string(serial_string));
 }
 
 unsigned short OKSKeyboardController::GetUSBPID()

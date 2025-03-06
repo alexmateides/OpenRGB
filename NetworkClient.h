@@ -13,6 +13,7 @@
 
 #include <mutex>
 #include <thread>
+#include <condition_variable>
 #include "RGBController.h"
 #include "NetworkProtocol.h"
 #include "net_port.h"
@@ -47,7 +48,7 @@ public:
     void            ListenThreadFunction();
 
     void            WaitOnControllerData();
-    
+
     void        ProcessReply_ControllerCount(unsigned int data_size, char * data);
     void        ProcessReply_ControllerData(unsigned int data_size, char * data, unsigned int dev_idx);
     void        ProcessReply_ProtocolVersion(unsigned int data_size, char * data);
@@ -60,6 +61,8 @@ public:
     void        SendRequest_ControllerData(unsigned int dev_idx);
     void        SendRequest_ProtocolVersion();
 
+    void        SendRequest_RGBController_ClearSegments(unsigned int dev_idx, int zone);
+    void        SendRequest_RGBController_AddSegment(unsigned int dev_idx, unsigned char * data, unsigned int size);
     void        SendRequest_RGBController_ResizeZone(unsigned int dev_idx, int zone, int new_size);
 
     void        SendRequest_RGBController_UpdateLEDs(unsigned int dev_idx, unsigned char * data, unsigned int size);
@@ -93,7 +96,7 @@ private:
     net_port        port;
     std::string     port_ip;
     unsigned short  port_num;
-    bool            client_active;
+    std::atomic<bool> client_active;
     bool            controller_data_received;
     bool            server_connected;
     bool            server_initialized;
@@ -102,6 +105,10 @@ private:
     unsigned int    server_protocol_version;
     bool            server_protocol_version_received;
     bool            change_in_progress;
+    std::mutex      send_in_progress;
+
+    std::mutex      connection_mutex;
+    std::condition_variable connection_cv;
 
     std::thread *   ConnectionThread;
     std::thread *   ListenThread;

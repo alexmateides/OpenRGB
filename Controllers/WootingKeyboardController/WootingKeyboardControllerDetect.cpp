@@ -1,11 +1,20 @@
+/*---------------------------------------------------------*\
+| WootingKeyboardControllerDetect.cpp                       |
+|                                                           |
+|   Detector for Wooting keyboard                           |
+|                                                           |
+|   Diogo Trindade (diogotr7)                   04 Mar 2021 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
+
+#include <hidapi.h>
 #include "Detector.h"
 #include "WootingOneKeyboardController.h"
 #include "WootingTwoKeyboardController.h"
-#include "RGBController.h"
 #include "RGBController_WootingKeyboard.h"
 #include "LogManager.h"
-#include <vector>
-#include <hidapi/hidapi.h>
 
 /*-----------------------------------------------------*\
 | Wooting vendor ID                                     |
@@ -40,6 +49,9 @@
 #define WOOTING_TWO_60_HE_ARM_X_PID           0x1310
 #define WOOTING_TWO_60_HE_ARM_C_PID           0x1311
 #define WOOTING_TWO_60_HE_ARM_N_PID           0x1312
+#define WOOTING_TWO_UWU_RGB_X_PID             0x1510
+#define WOOTING_TWO_UWU_RGB_C_PID             0x1511
+#define WOOTING_TWO_UWU_RGB_N_PID             0x1512
 
 void DetectWootingOneKeyboardControllers(hid_device_info* info, const std::string& name)
 {
@@ -109,3 +121,6 @@ REGISTER_HID_DETECTOR_PU("Wooting Two 60HE (None)",          DetectWootingTwoKey
 REGISTER_HID_DETECTOR_PU("Wooting Two 60HE (ARM) (Xbox)",    DetectWootingTwoKeyboardControllers,  WOOTING_NEW_VID,  WOOTING_TWO_60_HE_ARM_X_PID,     0x1337, 1);
 REGISTER_HID_DETECTOR_PU("Wooting Two 60HE (ARM) (Classic)", DetectWootingTwoKeyboardControllers,  WOOTING_NEW_VID,  WOOTING_TWO_60_HE_ARM_C_PID,     0x1337, 1);
 REGISTER_HID_DETECTOR_PU("Wooting Two 60HE (ARM) (None)",    DetectWootingTwoKeyboardControllers,  WOOTING_NEW_VID,  WOOTING_TWO_60_HE_ARM_N_PID,     0x1337, 1);
+REGISTER_HID_DETECTOR_PU("Wooting Two UwU RGB (Xbox)",       DetectWootingTwoKeyboardControllers,  WOOTING_NEW_VID,  WOOTING_TWO_UWU_RGB_X_PID,       0x1337, 1);
+REGISTER_HID_DETECTOR_PU("Wooting Two UwU RGB (Classic)",    DetectWootingTwoKeyboardControllers,  WOOTING_NEW_VID,  WOOTING_TWO_UWU_RGB_C_PID,       0x1337, 1);
+REGISTER_HID_DETECTOR_PU("Wooting Two UwU RGB (None)",       DetectWootingTwoKeyboardControllers,  WOOTING_NEW_VID,  WOOTING_TWO_UWU_RGB_N_PID,       0x1337, 1);

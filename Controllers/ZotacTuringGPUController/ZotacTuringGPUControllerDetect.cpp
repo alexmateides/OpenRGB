@@ -1,6 +1,16 @@
+/*---------------------------------------------------------*\
+| ZotacTuringGPUControllerDetect.cpp                        |
+|                                                           |
+|   Detector for Zotac Turing GPU                           |
+|                                                           |
+|   David Henry                                 07 Jan 2023 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
+
 #include "Detector.h"
 #include "ZotacTuringGPUController.h"
-#include "RGBController.h"
 #include "RGBController_ZotacTuringGPU.h"
 #include "i2c_smbus.h"
 #include "pci_ids.h"

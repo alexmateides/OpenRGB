@@ -38,6 +38,9 @@ static std::string                 profile_save_filename = "";
 const unsigned int                 brightness_percentage = 100;
 const unsigned int                 speed_percentage      = 100;
 
+static int preserve_argc = 0;
+static char** preserve_argv = nullptr;
+
 enum
 {
     RET_FLAG_PRINT_HELP         = 1,
@@ -861,12 +864,12 @@ bool OptionProfile(std::string argument, std::vector<RGBController *>& rgb_contr
             RGBController* device = rgb_controllers[controller_idx];
 
             device->DeviceUpdateMode();
-            LOG_DEBUG("Updating mode for %s to %i", device->name.c_str(), device->active_mode);
+            LOG_DEBUG("[CLI] Updating mode for %s to %i", device->name.c_str(), device->active_mode);
 
             if(device->modes[device->active_mode].color_mode == MODE_COLORS_PER_LED)
             {
                 device->DeviceUpdateLEDs();
-                LOG_DEBUG("Mode uses per-LED color, also updating LEDs");
+                LOG_DEBUG("[CLI] Mode uses per-LED color, also updating LEDs");
             }
         }
 
@@ -889,7 +892,7 @@ bool OptionSaveProfile(std::string argument)
     return(true);
 }
 
-int ProcessOptions(int argc, char* argv[], Options* options, std::vector<RGBController *>& rgb_controllers)
+int ProcessOptions(Options* options, std::vector<RGBController *>& rgb_controllers)
 {
     unsigned int ret_flags  = 0;
     int arg_index           = 1;
@@ -903,18 +906,18 @@ int ProcessOptions(int argc, char* argv[], Options* options, std::vector<RGBCont
     wchar_t** argvw = CommandLineToArgvW(GetCommandLineW(), &fake_argc);
 #endif
 
-    while(arg_index < argc)
+    while(arg_index < preserve_argc)
     {
-        std::string option   = argv[arg_index];
+        std::string option   = preserve_argv[arg_index];
         std::string argument = "";
         filesystem::path arg_path;
 
         /*---------------------------------------------------------*\
         | Handle options that take an argument                      |
         \*---------------------------------------------------------*/
-        if(arg_index + 1 < argc)
+        if(arg_index + 1 < preserve_argc)
         {
-            argument = argv[arg_index + 1];
+            argument = preserve_argv[arg_index + 1];
 #ifdef _WIN32
             arg_path = argvw[arg_index + 1];
 #else
@@ -1193,7 +1196,7 @@ void ApplyOptions(DeviceOptions& options, std::vector<RGBController *>& rgb_cont
                 if(options.zone < 0)
                 {
                     start_from  = &device->colors[0];
-                    led_count   = device->leds.size();
+                    led_count   = (unsigned int)device->leds.size();
                 }
                 else
                 {
@@ -1266,6 +1269,9 @@ unsigned int cli_pre_detection(int argc, char* argv[])
     bool            server_start = false;
     bool            print_help   = false;
 
+    preserve_argc = argc;
+    preserve_argv = argv;
+
 #ifdef _WIN32
     int fake_argc;
     wchar_t** argvw = CommandLineToArgvW(GetCommandLineW(), &fake_argc);
@@ -1276,7 +1282,7 @@ unsigned int cli_pre_detection(int argc, char* argv[])
         std::string option   = argv[arg_index];
         std::string argument = "";
 
-        LOG_DEBUG("Parsing CLI option: %s", option.c_str());
+        LOG_DEBUG("[CLI] Parsing CLI option: %s", option.c_str());
 
         /*---------------------------------------------------------*\
         | Handle options that take an argument                      |
@@ -1311,11 +1317,11 @@ unsigned int cli_pre_detection(int argc, char* argv[])
             if(filesystem::is_directory(config_path))
             {
                 ResourceManager::get()->SetConfigurationDirectory(config_path);
-                LOG_INFO("Setting config directory to %s",argument.c_str()); // TODO: Use config_path in logs somehow
+                LOG_INFO("[CLI] Setting config directory to %s",argument.c_str()); // TODO: Use config_path in logs somehow
             }
             else
             {
-                LOG_ERROR("'%s' is not a valid directory",argument.c_str()); // TODO: Use config_path in logs somehow
+                LOG_ERROR("[CLI] '%s' is not a valid directory",argument.c_str()); // TODO: Use config_path in logs somehow
                 print_help = true;
                 break;
             }
@@ -1468,7 +1474,7 @@ unsigned int cli_pre_detection(int argc, char* argv[])
                     }
                     else
                     {
-                        LOG_ERROR("Loglevel out of range: %d (0-6)", level);
+                        LOG_ERROR("[CLI] Loglevel out of range: %d (0-6)", level);
                         print_help = true;
                         break;
                     }
@@ -1505,7 +1511,7 @@ unsigned int cli_pre_detection(int argc, char* argv[])
                     }
                     else
                     {
-                        LOG_ERROR("Invalid loglevel");
+                        LOG_ERROR("[CLI] Invalid loglevel");
                         print_help = true;
                         break;
                     }
@@ -1513,7 +1519,7 @@ unsigned int cli_pre_detection(int argc, char* argv[])
             }
             else
             {
-                LOG_ERROR("Missing argument for --loglevel");
+                LOG_ERROR("[CLI] Missing argument for --loglevel");
                 print_help = true;
                 break;
             }
@@ -1697,7 +1703,7 @@ unsigned int cli_pre_detection(int argc, char* argv[])
     return(ret_flags);
 }
 
-unsigned int cli_post_detection(int argc, char *argv[])
+unsigned int cli_post_detection()
 {
     /*---------------------------------------------------------*\
     | Wait for device detection                                 |
@@ -1713,7 +1719,7 @@ unsigned int cli_post_detection(int argc, char *argv[])
     | Process the argument options                              |
     \*---------------------------------------------------------*/
     Options options;
-    unsigned int ret_flags = ProcessOptions(argc, argv, &options, rgb_controllers);
+    unsigned int ret_flags = ProcessOptions(&options, rgb_controllers);
 
     /*---------------------------------------------------------*\
     | If the return flags are set, exit CLI mode without        |
@@ -1762,11 +1768,11 @@ unsigned int cli_post_detection(int argc, char *argv[])
     {
         if(ResourceManager::get()->GetProfileManager()->SaveProfile(profile_save_filename))
         {
-            LOG_INFO("Profile saved successfully");
+            LOG_INFO("[CLI] Profile saved successfully");
         }
         else
         {
-            LOG_ERROR("Profile saving failed");
+            LOG_ERROR("[CLI] Profile saving failed");
         }
     }
 

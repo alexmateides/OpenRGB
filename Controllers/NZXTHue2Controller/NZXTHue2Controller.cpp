@@ -1,16 +1,21 @@
 /*---------------------------------------------------------*\
-|  Processing Code for NZXT Hue 2                           |
+| NZXTHue2Controller.cpp                                    |
 |                                                           |
-|  Adam Honse (calcprogrammer1@gmail.com), 12/29/2016       |
+|   Driver for NZXT Hue 2                                   |
+|                                                           |
+|   Adam Honse (calcprogrammer1@gmail.com)      29 Dec 2019 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include "NZXTHue2Controller.h"
-#include "LogManager.h"
-
+#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <string>
-#include <cstring>
+#include "LogManager.h"
+#include "NZXTHue2Controller.h"
+#include "StringUtils.h"
 
 NZXTHue2Controller::NZXTHue2Controller(hid_device* dev_handle, unsigned int rgb_channels, unsigned int fan_channels, const char* path)
 {
@@ -79,10 +84,7 @@ std::string NZXTHue2Controller::GetSerialString()
         return("");
     }
 
-    std::wstring return_wstring = serial_string;
-    std::string return_string(return_wstring.begin(), return_wstring.end());
-
-    return(return_string);
+    return(StringUtils::wstring_to_string(serial_string));
 }
 
 void NZXTHue2Controller::SendFan
@@ -226,6 +228,14 @@ void NZXTHue2Controller::UpdateDeviceList()
                 num_leds_in_device = 8;
                 break;
 
+            case 0x1D: //F360 RGB Core Fan Case Version (360mm)
+                num_leds_in_device = 24;
+                break;
+
+            case 0x1E: //Kraken Elite Ring
+                num_leds_in_device = 24;
+                break;
+
             default:
                 break;
             }
@@ -296,7 +306,7 @@ void NZXTHue2Controller::SetChannelEffect
     \*-----------------------------------------------------*/
     for (std::size_t idx = 0; idx < num_colors; idx++)
     {
-        int pixel_idx = idx * 3;
+        int pixel_idx = (int)idx * 3;
         RGBColor color = colors[idx];
         color_data[pixel_idx + 0x00] = RGBGetGValue(color);
         color_data[pixel_idx + 0x01] = RGBGetRValue(color);
@@ -323,7 +333,7 @@ void NZXTHue2Controller::SetChannelLEDs
     \*-----------------------------------------------------*/
     for (std::size_t idx = 0; idx < num_colors; idx++)
     {
-        int pixel_idx = idx * 3;
+        int pixel_idx = (int)idx * 3;
         RGBColor color = colors[idx];
         color_data[pixel_idx + 0x00] = RGBGetGValue(color);
         color_data[pixel_idx + 0x01] = RGBGetRValue(color);

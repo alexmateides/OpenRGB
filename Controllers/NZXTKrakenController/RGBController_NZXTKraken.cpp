@@ -1,14 +1,16 @@
-/*-----------------------------------------*\
-|  RGBController_NZXTKraken.cpp             |
-|                                           |
-|  Generic RGB Interface for NZXT Kraken    |
-|                                           |
-|  Martin Hartl (inlart) 04/04/2020         |
-\*-----------------------------------------*/
-
-#include "RGBController_NZXTKraken.h"
+/*---------------------------------------------------------*\
+| RGBController_NZXTKraken.cpp                              |
+|                                                           |
+|   RGBController for NZXT Kraken                           |
+|                                                           |
+|   Martin Hartl (inlart)                       04 Apr 2020 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #include <iostream>
+#include "RGBController_NZXTKraken.h"
 
 /**------------------------------------------------------------------*\
     @name NZXT Kraken
@@ -254,7 +256,7 @@ void RGBController_NZXTKraken::ResizeZone(int /*zone*/, int /*new_size*/)
 std::vector<std::vector<RGBColor>> RGBController_NZXTKraken::GetColors(int zone, const mode& channel_mode)
 {
     std::vector<std::vector<RGBColor>> result;
-    int length = zone < 0 ? leds.size() : zones[zone].leds_count;
+    int length = zone < 0 ? (int)leds.size() : (int)zones[zone].leds_count;
 
     if(channel_mode.color_mode == MODE_COLORS_NONE)
     {
@@ -311,7 +313,7 @@ void RGBController_NZXTKraken::UpdateChannel(NZXTKrakenChannel_t channel, int zo
             channel_mode.value,
             direction,
             speed,
-            idx,
+            (int)idx,
             update_colors[idx]
         );
     }

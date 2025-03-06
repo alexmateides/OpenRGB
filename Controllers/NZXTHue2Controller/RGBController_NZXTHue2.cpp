@@ -1,10 +1,13 @@
-/*-----------------------------------------*\
-|  RGBController_NZXTHue2.cpp               |
-|                                           |
-|  Generic RGB Interface for NZXT Hue 2     |
-|                                           |
-|  Adam Honse (CalcProgrammer1) 12/29/2019  |
-\*-----------------------------------------*/
+/*---------------------------------------------------------*\
+| RGBController_NZXTHue2.cpp                                |
+|                                                           |
+|   RGBController for NZXT Hue 2                            |
+|                                                           |
+|   Adam Honse (calcprogrammer1@gmail.com)      29 Dec 2019 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #include "RGBController_NZXTHue2.h"
 
@@ -329,6 +332,14 @@ void RGBController_NZXTHue2::SetupZones()
                 device_name = "F120 Core fan case version (120mm)";
                 break;
 
+            case 0x1D: //F360 Core fan case version (360mm)
+                device_name = "F360 Core fan case version (360mm)";
+                break;
+
+            case 0x1E: //Kraken Elite Ring
+                device_name = "Kraken Elite Ring";
+                break;
+
             default:
                 break;
             }
@@ -360,7 +371,7 @@ void RGBController_NZXTHue2::DeviceUpdateLEDs()
 {
     for(std::size_t zone_idx = 0; zone_idx < zones.size(); zone_idx++)
     {
-        controller->SetChannelLEDs(zone_idx, zones[zone_idx].colors, zones[zone_idx].leds_count);
+        controller->SetChannelLEDs((unsigned char)zone_idx, zones[zone_idx].colors, zones[zone_idx].leds_count);
     }
 }
 
@@ -401,12 +412,12 @@ void RGBController_NZXTHue2::DeviceUpdateMode()
 
             controller->SetChannelEffect
                     (
-                    zone_idx,
+                    (unsigned char)zone_idx,
                     modes[active_mode].value,
                     modes[active_mode].speed,
                     direction,
                     colors,
-                    modes[active_mode].colors.size()
+                    (unsigned int)modes[active_mode].colors.size()
                     );
         }
     }

@@ -1,19 +1,22 @@
-/*-----------------------------------------*\
-|  RGBController_ZotacV2GPU.cpp             |
-|                                           |
-|  Generic RGB Interface for OpenRGB        |
-|  ZOTAC RTX 30/40 series GPU Driver        |
-|                                           |
-|  Krzysztof Haładyn (krzys_h)  3/16/2023   |
-\*-----------------------------------------*/
+/*---------------------------------------------------------*\
+| RGBController_ZotacV2GPU.cpp                              |
+|                                                           |
+|   RGBController for Zotac V2 GPU                          |
+|                                                           |
+|   Krzysztof Haładyn (krzys_h)                 16 Mar 2023 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
+#include <map>
 #include "RGBController_ZotacV2GPU.h"
 #include "LogManager.h"
-#include <map>
 
 std::map<std::string, ZotacV2GPUConfig> ZOTAC_V2_GPU_CONFIG =
 {
     { "N653E-1013", { 2, false } },  // ZOTAC GAMING GeForce RTX 3070 Ti Trinity OC
+    { "N653A-1013", { 1, false } },  // ZOTAC GAMING GeForce RTX 3070 Ti AMP Holo
     { "N612E-1011", { 2, false } },  // ZOTAC GAMING GeForce RTX 3080 Trinity OC LHR 12GB & 3090 Trinity & 3070 Ti
     { "N612A-1012", { 2, false } },  // ZOTAC GAMING GeForce RTX 3080 Ti AMP Holo
     { "N617E-1011", { 3, false } },  // ZOTAC GAMING GeForce RTX 3070 AMP Holo LHR
@@ -21,7 +24,8 @@ std::map<std::string, ZotacV2GPUConfig> ZOTAC_V2_GPU_CONFIG =
     { "N696E-1040", { 1, false } },  // ZOTAC GAMING GeForce RTX 4070 Ti Trinity OC
     { "N675E-1019", { 1, true  } },  // ZOTAC GAMING GeForce RTX 4090 Trinity OC
     { "N675E-1062", { 1, true  } },  // ZOTAC GAMING GeForce RTX 4090 Trinity OC Alternate Controller Version
-    { "N675A-1019", { 5, true  } },  // ZOTAC GAMING GeForce RTX 4090 AMP Extreme AIRO & 4080 16GB AMP Extreme AIRO
+    { "N675A-1019", { 5, true  } },  // ZOTAC GAMING GeForce RTX 4080 16GB AMP Extreme AIRO
+    { "N675A-1062", { 5, true  } },  // ZOTAC GAMING GeForce RTX 4090 AMP Extreme AIRO
 };
 
 std::vector<std::pair<RGBColor, RGBColor>> ZOTAC_V2_GPU_DUET_PRESETS =
@@ -447,13 +451,13 @@ void RGBController_ZotacV2GPU::DeviceUpdateMode()
     zoneConfig.colorPreset = 0;
     if(zoneConfig.mode == ZOTAC_V2_GPU_MODE_DUET)
     {
-        zoneConfig.colorPreset = ZOTAC_V2_GPU_DUET_PRESETS.size();  // custom
+        zoneConfig.colorPreset = (unsigned int)ZOTAC_V2_GPU_DUET_PRESETS.size();  // custom
         for(size_t i = 0; i < ZOTAC_V2_GPU_DUET_PRESETS.size(); ++i)
         {
             if(zoneConfig.color1 == ZOTAC_V2_GPU_DUET_PRESETS[i].first &&
                 zoneConfig.color2 == ZOTAC_V2_GPU_DUET_PRESETS[i].second)
             {
-                zoneConfig.colorPreset = i;
+                zoneConfig.colorPreset = (unsigned int)i;
             }
         }
     }

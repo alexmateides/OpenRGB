@@ -1,34 +1,23 @@
-/*-------------------------------------------------------------------*\
-|  RoccatBurstController.cpp                                          |
-|                                                                     |
-|  Driver for Roccat Burst Core and Pro Mouse                         |
-|                                                                     |
-|  Morgan Guimard (morg)          2/24/2022                           |
-|                                                                     |
-\*-------------------------------------------------------------------*/
-
-#include "RoccatBurstController.h"
+/*---------------------------------------------------------*\
+| RoccatBurstController.cpp                                 |
+|                                                           |
+|   Driver for Roccat Burst                                 |
+|                                                           |
+|   Morgan Guimard (morg)                       24 Feb 2022 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #include <cstring>
+#include "RoccatBurstController.h"
+#include "StringUtils.h"
 
 RoccatBurstController::RoccatBurstController(hid_device* dev_handle, const hid_device_info& info)
 {
     dev                 = dev_handle;
     version             = "";
     location            = info.path;
-
-    wchar_t serial_string[128];
-    int ret = hid_get_serial_number_string(dev, serial_string, 128);
-
-    if(ret != 0)
-    {
-        serial_number = "";
-    }
-    else
-    {
-        std::wstring return_wstring = serial_string;
-        serial_number = std::string(return_wstring.begin(), return_wstring.end());
-    }
 
     SetupDirectMode();
 }
@@ -45,7 +34,15 @@ std::string RoccatBurstController::GetFirmwareVersion()
 
 std::string RoccatBurstController::GetSerialString()
 {
-    return serial_number;
+    wchar_t serial_string[128];
+    int ret = hid_get_serial_number_string(dev, serial_string, 128);
+
+    if(ret != 0)
+    {
+        return("");
+    }
+
+    return(StringUtils::wstring_to_string(serial_string));
 }
 
 std::string RoccatBurstController::GetDeviceLocation()

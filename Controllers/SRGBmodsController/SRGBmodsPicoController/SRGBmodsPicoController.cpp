@@ -1,14 +1,17 @@
-/*-----------------------------------------*\
-|  SRGBmodsPicoController.cpp               |
-|                                           |
-|  Driver for SRGBmods Raspberry Pi Pico    |
-|  LED Controller                           |
-|                                           |
-|  Adam Honse (CalcProgrammer1) 7/21/2022   |
-\*-----------------------------------------*/
+/*---------------------------------------------------------*\
+| SRGBmodsPicoController.cpp                                |
+|                                                           |
+|   Driver for SRGBmods Raspberry Pi Pico LED Controller    |
+|                                                           |
+|   Adam Honse (CalcProgrammer1)                21 Jul 2022 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
-#include "SRGBmodsPicoController.h"
 #include <cstring>
+#include "SRGBmodsPicoController.h"
+#include "StringUtils.h"
 
 using namespace std::chrono_literals;
 
@@ -63,10 +66,7 @@ std::string SRGBmodsPicoController::GetSerialString()
         return("");
     }
 
-    std::wstring return_wstring = serial_string;
-    std::string return_string(return_wstring.begin(), return_wstring.end());
-
-    return(return_string);
+    return(StringUtils::wstring_to_string(serial_string));
 }
 
 void SRGBmodsPicoController::SetChannelLEDs(unsigned char channel, RGBColor* colors, unsigned int num_colors)

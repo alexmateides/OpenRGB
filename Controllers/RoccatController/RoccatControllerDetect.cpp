@@ -1,26 +1,39 @@
+/*---------------------------------------------------------*\
+| RoccatControllerDetect.cpp                                |
+|                                                           |
+|   Detector for Roccat devices                             |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
+
 #include "Detector.h"
 #include "RoccatBurstController.h"
 #include "RoccatBurstProAirController.h"
 #include "RoccatKoneAimoController.h"
 #include "RoccatKoneProController.h"
+#include "RoccatKoneProAirController.h"
+#include "RoccatKoneXPController.h"
 #include "RoccatSenseAimoController.h"
 #include "RoccatVulcanKeyboardController.h"
 #include "RoccatKovaController.h"
 #include "RoccatEloController.h"
-#include "RGBController.h"
 #include "RGBController_RoccatBurst.h"
 #include "RGBController_RoccatBurstProAir.h"
 #include "RGBController_RoccatHordeAimo.h"
 #include "RGBController_RoccatKoneAimo.h"
 #include "RGBController_RoccatKonePro.h"
+#include "RGBController_RoccatKoneProAir.h"
+#include "RGBController_RoccatKoneXP.h"
 #include "RGBController_RoccatSenseAimo.h"
 #include "RGBController_RoccatVulcanKeyboard.h"
 #include "RGBController_RoccatKova.h"
 #include "RGBController_RoccatElo.h"
-#include <hidapi/hidapi.h>
+#include <hidapi.h>
 #include <unordered_set>
 
 #define ROCCAT_VID                  0x1E7D
+#define TURTLE_BEACH_VID            0x10F5
 
 /*--------------------------------------------------------------------------------*\
 |  KEYBOARDS                                                                       |
@@ -31,13 +44,16 @@
 /*-----------------------------------------------------------------*\
 |  MICE                                                             |
 \*-----------------------------------------------------------------*/
-#define ROCCAT_BURST_CORE_PID       0x2DE6
-#define ROCCAT_BURST_PRO_PID        0x2DE1
-#define ROCCAT_BURST_PRO_AIR_PID    0x2CA6
-#define ROCCAT_KONE_AIMO_PID        0x2E27
-#define ROCCAT_KONE_AIMO_16K_PID    0x2E2C
-#define ROCCAT_KONE_PRO_PID         0x2C88
-#define ROCCAT_KOVA_PID             0x2CEE
+#define ROCCAT_BURST_CORE_PID           0x2DE6
+#define ROCCAT_BURST_PRO_PID            0x2DE1
+#define ROCCAT_BURST_PRO_AIR_PID        0x2CA6
+#define ROCCAT_KONE_AIMO_PID            0x2E27
+#define ROCCAT_KONE_AIMO_16K_PID        0x2E2C
+#define ROCCAT_KONE_PRO_PID             0x2C88
+#define ROCCAT_KONE_PRO_AIR_PID         0x2C8E
+#define ROCCAT_KONE_PRO_AIR_WIRED_PID   0x2C92
+#define ROCCAT_KONE_XP_PID              0x2C8B
+#define ROCCAT_KOVA_PID                 0x2CEE
 
 /*-----------------------------------------------------------------*\
 | MOUSEMATS                                                         |
@@ -103,6 +119,8 @@ void DetectRoccatVulcanKeyboardControllers(hid_device_info* info, const std::str
         case ROCCAT_PYRO_PID:
         case ROCCAT_MAGMA_PID:
         case ROCCAT_MAGMA_MINI_PID:
+        case ROCCAT_VULCAN_II_PID:
+        case TURTLE_BEACH_VULCAN_II_PID:
             dev_led_page   = 0xFF00;
             dev_ctrl_page  = 0xFF01;
             break;
@@ -224,6 +242,32 @@ void DetectRoccatKoneProControllers(hid_device_info* info, const std::string& na
     }
 }
 
+void DetectRoccatKoneProAirControllers(hid_device_info* info, const std::string& name)
+{
+    hid_device* dev = hid_open_path(info->path);
+
+    if(dev)
+    {
+        RoccatKoneProAirController *     controller       = new RoccatKoneProAirController(dev, *info);
+        RGBController_RoccatKoneProAir * rgb_controller   = new RGBController_RoccatKoneProAir(controller);
+        rgb_controller->name                              = name;
+        ResourceManager::get()->RegisterRGBController(rgb_controller);
+    }
+}
+
+void DetectRoccatKoneXPControllers(hid_device_info* info, const std::string& name)
+{
+    hid_device* dev = hid_open_path(info->path);
+
+    if(dev)
+    {
+        RoccatKoneXPController *     controller          = new RoccatKoneXPController(dev, info->path);
+        RGBController_RoccatKoneXP * rgb_controller      = new RGBController_RoccatKoneXP(controller);
+        rgb_controller->name                              = name;
+        ResourceManager::get()->RegisterRGBController(rgb_controller);
+    }
+}
+
 void DetectRoccatKovaControllers(hid_device_info* info, const std::string& name)
 {
     hid_device* dev = hid_open_path(info->path);
@@ -268,15 +312,18 @@ REGISTER_PRE_DETECTION_HOOK(ResetRoccatVulcanKeyboardControllersPaths);
 /*-----------------------------------------------------------------*\
 |  KEYBOARDS                                                        |
 \*-----------------------------------------------------------------*/
-REGISTER_HID_DETECTOR_IPU("Roccat Horde Aimo",              DetectRoccatHordeAimoKeyboardControllers,   ROCCAT_VID, ROCCAT_HORDE_AIMO_PID,         1, 0x0B,    0 );
+REGISTER_HID_DETECTOR_IPU("Roccat Horde Aimo",              DetectRoccatHordeAimoKeyboardControllers,   ROCCAT_VID, ROCCAT_HORDE_AIMO_PID,                  1, 0x0B,    0 );
 
-REGISTER_HID_DETECTOR_IP ("Roccat Magma",                   DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_MAGMA_PID,              1,          0xFF01);
-REGISTER_HID_DETECTOR_IP ("Roccat Magma Mini",              DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_MAGMA_MINI_PID,         1,          0xFF01);
-REGISTER_HID_DETECTOR_IP ("Roccat Pyro",                    DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_PYRO_PID,               1,          0xFF01);
-REGISTER_HID_DETECTOR_IP ("Roccat Vulcan 100 Aimo",         DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_VULCAN_100_AIMO_PID,    1,          11);
-REGISTER_HID_DETECTOR_IP ("Roccat Vulcan 120-Series Aimo",  DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_VULCAN_120_AIMO_PID,    1,          11);
-REGISTER_HID_DETECTOR_IP ("Roccat Vulcan TKL",              DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_VULCAN_TKL_PID,         1,          11);
-REGISTER_HID_DETECTOR_IP ("Roccat Vulcan Pro",              DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_VULCAN_PRO_PID,         1,          0xFF01);
+REGISTER_HID_DETECTOR_IP ("Roccat Magma",                   DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_MAGMA_PID,                       1,          0xFF01);
+REGISTER_HID_DETECTOR_IP ("Roccat Magma Mini",              DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_MAGMA_MINI_PID,                  1,          0xFF01);
+REGISTER_HID_DETECTOR_IP ("Roccat Pyro",                    DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_PYRO_PID,                        1,          0xFF01);
+REGISTER_HID_DETECTOR_IP ("Roccat Vulcan 100 Aimo",         DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_VULCAN_100_AIMO_PID,             1,          11);
+REGISTER_HID_DETECTOR_IP ("Roccat Vulcan 120-Series Aimo",  DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_VULCAN_120_AIMO_PID,             1,          11);
+REGISTER_HID_DETECTOR_IP ("Roccat Vulcan TKL",              DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_VULCAN_TKL_PID,                  1,          11);
+REGISTER_HID_DETECTOR_IP ("Roccat Vulcan Pro",              DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_VULCAN_PRO_PID,                  1,          0xFF01);
+REGISTER_HID_DETECTOR_IP ("Roccat Vulcan II",               DetectRoccatVulcanKeyboardControllers,      ROCCAT_VID, ROCCAT_VULCAN_II_PID,                   1,          0xFF01);
+REGISTER_HID_DETECTOR_IP ("Turtle Beach Vulcan II",         DetectRoccatVulcanKeyboardControllers,      TURTLE_BEACH_VID, TURTLE_BEACH_VULCAN_II_PID,       1,          0xFF01);
+REGISTER_HID_DETECTOR_IP ("Turtle Beach Vulcan II TKL",     DetectRoccatVulcanKeyboardControllers,      TURTLE_BEACH_VID, TURTLE_BEACH_VULCAN_II_TKL_PID,   1,          11);
 
 /*-----------------------------------------------------------------*\
 |  MICE                                                             |
@@ -289,6 +336,10 @@ REGISTER_HID_DETECTOR_IPU("Roccat Kone Aimo",               DetectRoccatMouseCon
 REGISTER_HID_DETECTOR_IPU("Roccat Kone Aimo 16K",           DetectRoccatMouseControllers,               ROCCAT_VID, ROCCAT_KONE_AIMO_16K_PID,      0, 0x0B,    0 );
 
 REGISTER_HID_DETECTOR_IPU("Roccat Kone Pro",                DetectRoccatKoneProControllers,             ROCCAT_VID, ROCCAT_KONE_PRO_PID,           3, 0xFF01,  1 );
+REGISTER_HID_DETECTOR_IPU("Roccat Kone Pro Air",            DetectRoccatKoneProAirControllers,          ROCCAT_VID, ROCCAT_KONE_PRO_AIR_PID,       2, 0xFF00,  1 );
+REGISTER_HID_DETECTOR_IPU("Roccat Kone Pro Air (Wired)",    DetectRoccatKoneProAirControllers,          ROCCAT_VID, ROCCAT_KONE_PRO_AIR_WIRED_PID, 1, 0xFF13,  1 );
+
+REGISTER_HID_DETECTOR_IPU("Roccat Kone XP",                 DetectRoccatKoneXPControllers,              ROCCAT_VID, ROCCAT_KONE_XP_PID,            3, 0xFF01,  1 );
 
 REGISTER_HID_DETECTOR_IPU("Roccat Kova",                    DetectRoccatKovaControllers,                ROCCAT_VID, ROCCAT_KOVA_PID,               0, 0x0B,    0 );
 

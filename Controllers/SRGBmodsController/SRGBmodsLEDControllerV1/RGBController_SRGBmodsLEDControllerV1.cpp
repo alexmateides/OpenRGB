@@ -1,11 +1,13 @@
-/*-----------------------------------------*\
-|  RGBController_SRGBmodsLEDControllerV1.cpp|
-|                                           |
-|  Generic RGB Interface for SRGBmods       |
-|  LED Controller V1                        |
-|                                           |
-|  Adam Honse (CalcProgrammer1) 6/30/2023   |
-\*-----------------------------------------*/
+/*---------------------------------------------------------*\
+| RGBController_SRGBmodsLEDControllerV1.cpp                 |
+|                                                           |
+|   RGBController for SRGBmods LED Controller V1            |
+|                                                           |
+|   Adam Honse (CalcProgrammer1)                30 Jun 2023 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #include "RGBController_SRGBmodsLEDControllerV1.h"
 
@@ -152,7 +154,7 @@ void RGBController_SRGBmodsLEDControllerV1::SetupZones()
 
 void RGBController_SRGBmodsLEDControllerV1::ResizeZone(int zone, int new_size)
 {
-    if((size_t) zone >= zones.size())
+    if((size_t)zone >= zones.size())
     {
         return;
     }
@@ -173,7 +175,7 @@ void RGBController_SRGBmodsLEDControllerV1::DeviceUpdateLEDs()
         {
             if(zones[zone_idx].leds_count > 0)
             {
-                controller->SetChannelLEDs(zone_idx, zones[zone_idx].colors, zones[zone_idx].leds_count);
+                controller->SetChannelLEDs((unsigned char)zone_idx, zones[zone_idx].colors, zones[zone_idx].leds_count);
             }
         }
     }

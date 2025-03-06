@@ -1,11 +1,13 @@
-/*-----------------------------------------*\
-|  RGBController_WootingKeyboard.cpp        |
-|                                           |
-|  Generic RGB Interface for Wooting RGB    |
-|  keyboard devices                         |
-|                                           |
-|  Diogo Trindade (diogotr7)    3/4/2021    |
-\*-----------------------------------------*/
+/*---------------------------------------------------------*\
+| RGBController_WootingKeyboard.cpp                         |
+|                                                           |
+|   RGBController for Wooting keyboard                      |
+|                                                           |
+|   Diogo Trindade (diogotr7)                   04 Mar 2021 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #include "RGBControllerKeyNames.h"
 #include "RGBController_WootingKeyboard.h"
@@ -278,7 +280,7 @@ void RGBController_WootingKeyboard::ResizeZone(int /*zone*/, int /*new_size*/)
 
 void RGBController_WootingKeyboard::DeviceUpdateLEDs()
 {
-    controller->SendDirect(&colors[0], colors.size());
+    controller->SendDirect(&colors[0], (uint8_t)colors.size());
 }
 
 void RGBController_WootingKeyboard::UpdateZoneLEDs(int /*zone*/)

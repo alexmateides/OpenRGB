@@ -1,15 +1,17 @@
-/*-----------------------------------------*\
-|  RGBController_RoccatVulcanKeyboard.cpp   |
-|                                           |
-|  Generic RGB Interface for OpenRGB        |
-|                                           |
-|                                           |
-|  Mola19 17/12/2021                        |
-\*-----------------------------------------*/
+/*---------------------------------------------------------*\
+| RGBController_RoccatVulcanKeyboard.cpp                    |
+|                                                           |
+|   RGBController for Roccat Vulcan keyboard                |
+|                                                           |
+|   Mola19                                      17 Dec 2021 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
+#include <vector>
 #include "RGBControllerKeyNames.h"
 #include "RGBController_RoccatVulcanKeyboard.h"
-#include <vector>
 
 #define NA  0xFFFFFFFF
 
@@ -21,7 +23,7 @@
     @direct :white_check_mark:
     @effects :white_check_mark:
     @detectors DetectRoccatVulcanKeyboardControllers
-    @comment The mode "Default" differs from device to device and 
+    @comment The mode "Default" differs from device to device and
     and sometimes also based on which profile you are on.
     Often it is very close to the rainbow mode.
 \*-------------------------------------------------------------------*/
@@ -55,7 +57,7 @@ RGBController_RoccatVulcanKeyboard::RGBController_RoccatVulcanKeyboard(RoccatVul
         Direct.brightness_max = ROCCAT_VULCAN_BRIGHTNESS_MAX;
         Direct.brightness     = ROCCAT_VULCAN_BRIGHTNESS_DEFAULT;
     }
-    
+
     modes.push_back(Direct);
 
     mode Static;
@@ -110,11 +112,16 @@ void RGBController_RoccatVulcanKeyboard::SetupZones()
             keyboard_ptr = &RoccatVulcan120AimoLayouts;
             break;
         case ROCCAT_VULCAN_TKL_PID:
+        case TURTLE_BEACH_VULCAN_II_TKL_PID:
             keyboard_ptr = &RoccatVulcanTKLLayouts;
             break;
         case ROCCAT_VULCAN_PRO_PID:
         case ROCCAT_PYRO_PID:
             keyboard_ptr = &RoccatPyroLayouts;
+            break;
+        case ROCCAT_VULCAN_II_PID:
+        case TURTLE_BEACH_VULCAN_II_PID:
+            keyboard_ptr = &RoccatVulcanIILayouts;
             break;
         case ROCCAT_MAGMA_PID:
         case ROCCAT_MAGMA_MINI_PID:
@@ -153,7 +160,7 @@ void RGBController_RoccatVulcanKeyboard::SetupZones()
     keyboard_zone.matrix_map->map    = keyboard[layout].matrix_map;
     zones.push_back(keyboard_zone);
 
-    for(unsigned int led_id = 0; led_id < keyboard[layout].size; led_id++)
+    for(int led_id = 0; led_id < keyboard[layout].size; led_id++)
     {
         led new_led;
         new_led.name  = keyboard[layout].led_names[led_id].name;

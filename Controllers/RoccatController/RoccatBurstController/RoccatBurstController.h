@@ -1,15 +1,18 @@
-/*-------------------------------------------------------------------*\
-|  RoccatBurstController.h                                            |
-|                                                                     |
-|  Driver for Roccat Burst Core and Pro Mouse                         |
-|                                                                     |
-|  Morgan Guimard (morg)   6/01/2022                                  |
-\*-------------------------------------------------------------------*/
+/*---------------------------------------------------------*\
+| RoccatBurstController.h                                   |
+|                                                           |
+|   Driver for Roccat Burst                                 |
+|                                                           |
+|   Morgan Guimard (morg)                       01 Jun 2022 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #pragma once
 
 #include "RGBController.h"
-#include <hidapi/hidapi.h>
+#include <hidapi.h>
 
 #define ROCCAT_BURST_CONTROL_MODE_PACKET_LENGTH    6
 #define ROCCAT_BURST_DIRECT_MODE_PACKET_LENGTH     11
@@ -19,6 +22,7 @@
 #define ROCCAT_BURST_DIRECT_MODE_BYTE              0x0B
 #define ROCCAT_BURST_CORE_NUMBER_OF_LEDS           1
 #define ROCCAT_BURST_PRO_NUMBER_OF_LEDS            2
+
 enum
 {
     ROCCAT_BURST_DIRECT_MODE_VALUE     = 0x00,
@@ -59,7 +63,6 @@ public:
 private:
     hid_device*     dev;
     std::string     location;
-    std::string     serial_number;
     std::string     version;
 
     unsigned int    CalculateCRC(unsigned char* bytes);

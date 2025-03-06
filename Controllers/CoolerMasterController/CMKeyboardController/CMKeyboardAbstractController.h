@@ -17,7 +17,7 @@
 #include <sstream>
 #include <map>
 #include <vector>
-#include <hidapi/hidapi.h>
+#include <hidapi.h>
 #include "CMKeyboardDevices.h"
 #include "KeyboardLayoutManager.h"
 #include "RGBController.h"
@@ -57,7 +57,7 @@ class CMKeyboardAbstractController
 {
 public:
     CMKeyboardAbstractController(hid_device* dev_handle, hid_device_info* dev_info);
-    ~CMKeyboardAbstractController();
+    virtual ~CMKeyboardAbstractController();
 
     /*---------------------------------------------------------*\
     | Common USB controller fuctions                            |

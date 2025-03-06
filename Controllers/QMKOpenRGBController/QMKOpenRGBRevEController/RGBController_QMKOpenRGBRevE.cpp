@@ -1,12 +1,15 @@
-/*-------------------------------------------------------------------*\
-|  RGBController_QMKOpenRGBRevE.cpp                                   |
-|                                                                     |
-|  Driver for QMK keyboards using OpenRGB Protocol (Revision E)       |
-|                                                                     |
-|  Kasper       10th Octobber 2020                                    |
-|  Jath03       28th May 2021                                         |
-|  HorrorTroll  11th July 2022                                        |
-\*-------------------------------------------------------------------*/
+/*---------------------------------------------------------*\
+| RGBController_QMKOpenRGBRevE.cpp                          |
+|                                                           |
+|   RGBController for OpenRGB QMK Keyboard Protocol         |
+|   Revision E                                              |
+|                                                           |
+|   Neneya                                      26 Dec 2021 |
+|   HorrorTroll                                 11 Jul 2022 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #include "hsv.h"
 #include "LogManager.h"
@@ -338,7 +341,7 @@ void RGBController_QMKOpenRGBRevE::SetupZones()
     VectorMatrix underglow_map;
 
     PlaceLEDsInMaps(rows, columns, divisor, led_points, led_flags, matrix_map, underglow_map);
-    CleanMatrixMaps(matrix_map, underglow_map, rows.size(), has_underglow);
+    CleanMatrixMaps(matrix_map, underglow_map, (unsigned int)rows.size(), has_underglow);
 
     /*---------------------------------------------------------*\
     | These vectors are class members because if they go out of |
@@ -358,8 +361,8 @@ void RGBController_QMKOpenRGBRevE::SetupZones()
     keys_zone.leds_max                      = keys_zone.leds_min;
     keys_zone.leds_count                    = keys_zone.leds_min;
     keys_zone.matrix_map                    = new matrix_map_type;
-    keys_zone.matrix_map->width             = matrix_map[0].size();
-    keys_zone.matrix_map->height            = matrix_map.size();
+    keys_zone.matrix_map->width             = (unsigned int)matrix_map[0].size();
+    keys_zone.matrix_map->height            = (unsigned int)matrix_map.size();
     keys_zone.matrix_map->map               = flat_matrix_map.data();
     zones.push_back(keys_zone);
 
@@ -375,8 +378,8 @@ void RGBController_QMKOpenRGBRevE::SetupZones()
         underglow_zone.leds_max             = underglow_zone.leds_min;
         underglow_zone.leds_count           = underglow_zone.leds_min;
         underglow_zone.matrix_map           = new matrix_map_type;
-        underglow_zone.matrix_map->width    = underglow_map[0].size();
-        underglow_zone.matrix_map->height   = underglow_map.size();
+        underglow_zone.matrix_map->width    = (unsigned int)underglow_map[0].size();
+        underglow_zone.matrix_map->height   = (unsigned int)underglow_map.size();
         underglow_zone.matrix_map->map      = flat_underglow_map.data();
         zones.push_back(underglow_zone);
     }
@@ -626,8 +629,8 @@ void RGBController_QMKOpenRGBRevE::PlaceLEDsInMaps
         VectorMatrix&               underglow_map_xl
      )
 {
-    matrix_map_xl                   = MakeEmptyMatrixMap(unique_rows.size(), std::round(255/divisor) + 10);
-    underglow_map_xl                = MakeEmptyMatrixMap(unique_rows.size(), std::round(255/divisor) + 10);
+    matrix_map_xl                   = MakeEmptyMatrixMap(unique_rows.size(), (std::size_t)(std::round(255 / divisor) + 10));
+    underglow_map_xl                = MakeEmptyMatrixMap(unique_rows.size(), (std::size_t)(std::round(255 / divisor) + 10));
 
     unsigned int x                  = 0;
     unsigned int y                  = 0;
@@ -639,8 +642,8 @@ void RGBController_QMKOpenRGBRevE::PlaceLEDsInMaps
         {
             bool underglow          = led_flags[i] & 2;
 
-            x                       = std::round(led_points[i].x/divisor);
-            y                       = std::distance(unique_rows.begin(), unique_rows.find(led_points[i].y));
+            x                       = (unsigned int)(std::round(led_points[i].x / divisor));
+            y                       = (unsigned int)(std::distance(unique_rows.begin(), unique_rows.find(led_points[i].y)));
 
             if(!underglow)
             {
@@ -667,14 +670,14 @@ void RGBController_QMKOpenRGBRevE::PlaceLEDsInMaps
 
 VectorMatrix RGBController_QMKOpenRGBRevE::MakeEmptyMatrixMap
     (
-        unsigned int height,
-        unsigned int width
+        std::size_t height,
+        std::size_t width
     )
 {
     std::vector<std::vector<unsigned int> > matrix_map(height);
-    for (unsigned int i = 0; i < height; i++)
+    for(std::size_t i = 0; i < height; i++)
     {
-        for (unsigned int j = 0; j < width; j++)
+        for(std::size_t j = 0; j < width; j++)
         {
             matrix_map[i].push_back(NO_LED);
         }
@@ -707,7 +710,7 @@ void RGBController_QMKOpenRGBRevE::CleanMatrixMaps
         can_break               = false;
         can_break_udg           = false;
 
-        for(int j = matrix_map[i].size() - 1; j --> 0; )
+        for(int j = (int)matrix_map[i].size() - 1; j --> 0; )
         {
             if(matrix_map[i][j] != NO_LED && width < (j + 1) && !can_break)
             {
@@ -743,13 +746,13 @@ void RGBController_QMKOpenRGBRevE::CleanMatrixMaps
         }
     }
 
-    unsigned int new_height     = height - empty_rows.size();
+    unsigned int new_height     = height - (unsigned int)empty_rows.size();
     width                       = empty_col ? width - 1 : width;
     width_udg                   = empty_col_udg && empty_col ? width_udg - 1 : width_udg;
     LOG_DEBUG("[%s] Key LED Matrix: %ux%u", name.c_str(), width, new_height);
     LOG_DEBUG("[%s] Underglow LED Matrix: %ux%u", name.c_str(), width_udg, new_height);
 
-    for(unsigned int i = empty_rows.size(); i --> 0; )
+    for(unsigned int i = (unsigned int)empty_rows.size(); i --> 0; )
     {
         matrix_map.erase(matrix_map.begin()+empty_rows[i]);
     }

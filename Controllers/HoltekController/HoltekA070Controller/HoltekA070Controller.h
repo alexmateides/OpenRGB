@@ -12,8 +12,7 @@
 #pragma once
 
 #include <string>
-#include <hidapi/hidapi.h>
-#include "RGBController.h"
+#include <hidapi.h>
 
 enum
 {
