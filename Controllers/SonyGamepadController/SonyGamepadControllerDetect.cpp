@@ -37,7 +37,7 @@ void DetectSonyDS4Controllers(hid_device_info* info, const std::string&)
     }
 }
 
-void DetectSonyDualSenseControllers(hid_device_info* info, const std::string&)
+void DetectSonyDualSenseControllers(hid_device_info* info, const std::string& name)
 {
     hid_device* dev = hid_open_path(info->path);
     if(dev)
@@ -45,7 +45,7 @@ void DetectSonyDualSenseControllers(hid_device_info* info, const std::string&)
         bool is_bluetooth = info->interface_number    == -1;
         SonyDualSenseController*      controller      = new SonyDualSenseController(dev, info->path, is_bluetooth);
         RGBController_SonyDualSense*  rgb_controller  = new RGBController_SonyDualSense(controller);
-        // Constructor sets the name
+        rgb_controller->name                          = name;
         ResourceManager::get()->RegisterRGBController(rgb_controller);
     }
 }
@@ -54,4 +54,4 @@ REGISTER_HID_DETECTOR("Sony DualShock 4", DetectSonyDS4Controllers,       SONY_V
 REGISTER_HID_DETECTOR("Sony DualShock 4", DetectSonyDS4Controllers,       SONY_VID, SONY_DS4_V2_PID);
 REGISTER_HID_DETECTOR("Sony DualShock 4", DetectSonyDS4Controllers,       SONY_VID, SONY_DS4_RECEIVER_PID);
 REGISTER_HID_DETECTOR("Sony DualSense",   DetectSonyDualSenseControllers, SONY_VID, SONY_DUALSENSE_PID);
-REGISTER_HID_DETECTOR("Sony DualSense",   DetectSonyDualSenseControllers, SONY_VID, SONY_DUALSENSE_EDGE_PID);
+REGISTER_HID_DETECTOR("Sony DualSense Edge",   DetectSonyDualSenseControllers, SONY_VID, SONY_DUALSENSE_EDGE_PID);
