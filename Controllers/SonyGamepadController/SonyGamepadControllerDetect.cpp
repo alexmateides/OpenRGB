@@ -23,7 +23,7 @@
 #define SONY_DS4_V2_PID                 0x09CC
 #define SONY_DS4_RECEIVER_PID           0x0BA0
 #define SONY_DUALSENSE_PID              0x0CE6
-#define SONY_DUALSENSE_EDGE_PID			0x0DF2
+#define SONY_DUALSENSE_EDGE_PID         0x0DF2
 
 void DetectSonyDS4Controllers(hid_device_info* info, const std::string&)
 {
