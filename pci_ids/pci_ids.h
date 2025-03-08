@@ -272,6 +272,7 @@
 #define ASUS_ROG_STRIX_RTX_3080TI_O12G_GAMING           0x8807
 #define ASUS_ROG_STRIX_RTX_3080TI_O12G_GAMING_LC        0x8809
 #define ASUS_ROG_STRIX_RTX_3090_24G_GAMING              0x87AD
+#define ASUS_ROG_STRIX_RTX_3090_24G_GAMING_V2           0x87C5
 #define ASUS_ROG_STRIX_RTX_3090_O24G_GAMING             0x87AF
 #define ASUS_ROG_STRIX_RTX_3090_O24G_GAMING_WHITE       0x87D9
 #define ASUS_ROG_STRIX_RTX_3090_O24G_EVA                0x8886
@@ -641,6 +642,7 @@
 #define GIGABYTE_RTX4070TI_EAGLE_OC_V2_SUB_DEV          0x40EC
 #define GIGABYTE_RTX4070TI_GAMING_OC_12G_SUB_DEV2       0x4100
 #define GIGABYTE_RTX4070TI_MASTER_12G                   0x40BB
+#define GIGABYTE_RTX4070TI_ELITE_12G                    0x40C9
 #define GIGABYTE_RTX4070TIS_EAGLE_OC_16G_SUB_DEV        0x413E
 #define GIGABYTE_RTX4070TIS_GAMING_OC_16G_SUB_DEV       0x413C
 #define GIGABYTE_RTX4080_AERO_OC_SUB_DEV                0x40C5
@@ -733,6 +735,7 @@
 #define MSI_RTX4090_GAMING_X_TRIO_SUB_DEV               0x5103
 #define MSI_RTX4090_SUPRIM_LIQUID_X_SUB_DEV             0x5104
 #define MSI_RTX4090_SUPRIM_X_SUB_DEV                    0x5102
+#define MSI_RTX5090_GAMING_TRIO_SUB_DEV                 0x5303
 #define MSI_RX6600XT_GAMING_X_SUB_DEV                   0x5020
 #define MSI_RX6650XT_GAMING_X_SUB_DEV                   0x5026
 #define MSI_RX6700XT_GAMING_X_SUB_DEV                   0x3981
@@ -795,6 +798,7 @@
 #define PALIT_RTX4070TI_GAMEROCK_SUB_DEV                0xF294
 #define PALIT_RTX4080_GAMINGPRO_SUB_DEV                 0xF298
 #define PALIT_RTX4090_GAMEROCK_SUB_DEV                  0xF296
+#define PALIT_RTX5090_GAMEROCK_SUB_DEV                  0xF318
 
 /*-----------------------------------------------------*\
 | Sapphire Sub-Device IDs                               |
@@ -821,7 +825,8 @@
 #define SAPPHIRE_NAVI21_TOXIC_SUB_DEV1                  0xF441
 #define SAPPHIRE_NAVI31_NITRO_PLUS_SUB_DEV              0xE471
 #define SAPPHIRE_NAVI31_GRE_NITRO_PLUS_SUB_DEV          0xE475
-#define SAPPHIRE_NAVI32_NITRO_PLUS_SUB_DEV              0xD475
+#define SAPPHIRE_NAVI32_7800XT_NITRO_PLUS_SUB_DEV       0xD475
+#define SAPPHIRE_NAVI32_7700XT_NITRO_PLUS_SUB_DEV       0xF475
 
 /*-----------------------------------------------------*\
 | Zotac Sub-Device IDs                                  |
