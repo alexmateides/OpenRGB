@@ -118,6 +118,7 @@
 #define NVIDIA_RTX4080_DEV                              0x2704
 #define NVIDIA_RTX4080S_DEV                             0x2702
 #define NVIDIA_RTX4090_DEV                              0x2684
+#define NVIDIA_RTX5070TI_DEV                            0x2C05
 #define NVIDIA_RTX5080_DEV                              0x2C02
 #define NVIDIA_RTX5090_DEV                              0x2B85
 
