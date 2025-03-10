@@ -1,21 +1,21 @@
 /*---------------------------------------------------------*\
-| RGBController_ValkyrieCrate.cpp                           |
+| RGBController_ValkyrieCase.cpp                            |
 |                                                           |
 |   Driver for Valkyrie case                                |
 |                                                           |
-|   KunKun                                      02 Mar 2025 |
+|   KunKun                                      10 Mar 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
 #include <hidapi.h>
-#include "ValkyrieCrateController.h"
+#include "ValkyrieCaseController.h"
 #include <cstring>
 #include "LogManager.h"
 #include "StringUtils.h"
 
-ValkyrieCrateController::ValkyrieCrateController(hid_device* dev_handle, const char* path, const unsigned short pid, const int interface) :
+ValkyrieCaseController::ValkyrieCaseController(hid_device* dev_handle, const char* path, const unsigned short pid, const int interface) :
     dev(dev_handle),
     location(path),
     usb_pid(pid),
@@ -27,7 +27,7 @@ ValkyrieCrateController::ValkyrieCrateController(hid_device* dev_handle, const c
 {
 }
 
-ValkyrieCrateController::~ValkyrieCrateController()
+ValkyrieCaseController::~ValkyrieCaseController()
 {
     if(dev)
     {
@@ -35,12 +35,12 @@ ValkyrieCrateController::~ValkyrieCrateController()
     }
 }
 
-std::string ValkyrieCrateController::GetDeviceLocation()
+std::string ValkyrieCaseController::GetDeviceLocation()
 {
     return("HID: " + location);
 }
 
-std::string ValkyrieCrateController::GetSerialString()
+std::string ValkyrieCaseController::GetSerialString()
 {
     wchar_t serial_string[128];
     int ret = hid_get_serial_number_string(dev, serial_string, 128);
@@ -53,17 +53,17 @@ std::string ValkyrieCrateController::GetSerialString()
     return(StringUtils::wstring_to_string(serial_string));
 }
 
-unsigned short ValkyrieCrateController::GetUSBPID()
+unsigned short ValkyrieCaseController::GetUSBPID()
 {
     return(usb_pid);
 }
 
-int ValkyrieCrateController::GetInterfaceNum()
+int ValkyrieCaseController::GetInterfaceNum()
 {
     return(interface_num);
 }
 
-void ValkyrieCrateController::SetLEDs(unsigned char* colors)
+void ValkyrieCaseController::SetLEDs(unsigned char* colors)
 {
     if(dev)
     {
@@ -80,13 +80,13 @@ void ValkyrieCrateController::SetLEDs(unsigned char* colors)
     }
 }
 
-void ValkyrieCrateController::SetMode(unsigned char mode, unsigned char speed)
+void ValkyrieCaseController::SetMode(unsigned char mode, unsigned char speed)
 {
     // 保持现有的方向和亮度值
     SetMode(mode, speed, current_direction, current_brightness);
 }
 
-void ValkyrieCrateController::SetMode(unsigned char mode, unsigned char speed, unsigned char direction, unsigned char brightness)
+void ValkyrieCaseController::SetMode(unsigned char mode, unsigned char speed, unsigned char direction, unsigned char brightness)
 {
     if(dev)
     {
@@ -110,7 +110,7 @@ void ValkyrieCrateController::SetMode(unsigned char mode, unsigned char speed, u
     current_brightness = brightness;
 }
 
-void ValkyrieCrateController::SetModeColor(unsigned char red, unsigned char green, unsigned char blue)
+void ValkyrieCaseController::SetModeColor(unsigned char red, unsigned char green, unsigned char blue)
 {
     if(dev)
     {
@@ -129,7 +129,7 @@ void ValkyrieCrateController::SetModeColor(unsigned char red, unsigned char gree
     }
 }
 
-void ValkyrieCrateController::SetBrightness(unsigned char brightness_value)
+void ValkyrieCaseController::SetBrightness(unsigned char brightness_value)
 {
     unsigned char usb_buf[65];
     memset(usb_buf, 0x00, sizeof(usb_buf));
@@ -148,7 +148,7 @@ void ValkyrieCrateController::SetBrightness(unsigned char brightness_value)
     }
 }
 
-void ValkyrieCrateController::SetDirection(unsigned char direction_value)
+void ValkyrieCaseController::SetDirection(unsigned char direction_value)
 {
     unsigned char usb_buf[65];
     memset(usb_buf, 0x00, sizeof(usb_buf));
@@ -167,7 +167,7 @@ void ValkyrieCrateController::SetDirection(unsigned char direction_value)
     }
 }
 
-void ValkyrieCrateController::SaveSettings()
+void ValkyrieCaseController::SaveSettings()
 {
     if(dev)
     {

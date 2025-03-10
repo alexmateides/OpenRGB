@@ -1,9 +1,9 @@
 /*---------------------------------------------------------*\
-| RGBController_ValkyrieCrate.cpp                           |
+| RGBController_ValkyrieCase.cpp                            |
 |                                                           |
 |   Driver for Valkyrie case                                |
 |                                                           |
-|   KunKun                                      02 Mar 2025 |
+|   KunKun                                      10 Mar 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
@@ -11,8 +11,8 @@
 
 #include <cstring>
 #include "StringUtils.h"
-#include "ValkyrieCrateController.h"
-#include "RGBController_ValkyrieCrate.h"
+#include "ValkyrieCaseController.h"
+#include "RGBController_ValkyrieCase.h"
 #include "LogManager.h"
 #include "ResourceManager.h"
 
@@ -23,10 +23,10 @@
     @save :robot:                          
     @direct :x:                    
     @effects :white_check_mark:         
-    @detectors DetectValkyrieCrateControllers       
+    @detectors DetectValkyrieCaseControllers       
     @comment                            
 \*-------------------------------------------------------------------*/
-RGBController_ValkyrieCrate::RGBController_ValkyrieCrate(ValkyrieCrateController* controller_ptr)
+RGBController_ValkyrieCase::RGBController_ValkyrieCase(ValkyrieCaseController* controller_ptr)
 {
     controller  = controller_ptr;
 
@@ -111,12 +111,12 @@ RGBController_ValkyrieCrate::RGBController_ValkyrieCrate(ValkyrieCrateController
     SetupZones();
 }
 
-RGBController_ValkyrieCrate::~RGBController_ValkyrieCrate()
+RGBController_ValkyrieCase::~RGBController_ValkyrieCase()
 {
     delete controller;
 }
 
-void RGBController_ValkyrieCrate::SetupZones()
+void RGBController_ValkyrieCase::SetupZones()
 {
     zone my_zone;
     my_zone.name          = "RGB Strip";
@@ -137,14 +137,14 @@ void RGBController_ValkyrieCrate::SetupZones()
     SetupColors();
 }
 
-void RGBController_ValkyrieCrate::ResizeZone(int /*zone*/, int /*new_size*/)
+void RGBController_ValkyrieCase::ResizeZone(int /*zone*/, int /*new_size*/)
 {
     /*---------------------------------------------------------*\
     | This device does not support resizing zones               |
     \*---------------------------------------------------------*/
 }
 
-void RGBController_ValkyrieCrate::DeviceUpdateLEDs()
+void RGBController_ValkyrieCase::DeviceUpdateLEDs()
 {
     unsigned char colors[60 * 3];
     for(std::size_t led_idx = 0; led_idx < leds.size(); led_idx++)
@@ -157,17 +157,17 @@ void RGBController_ValkyrieCrate::DeviceUpdateLEDs()
     controller->SetLEDs(colors);
 }
 
-void RGBController_ValkyrieCrate::UpdateZoneLEDs(int /*zone*/)
+void RGBController_ValkyrieCase::UpdateZoneLEDs(int /*zone*/)
 {
     DeviceUpdateLEDs();
 }
 
-void RGBController_ValkyrieCrate::UpdateSingleLED(int /*led*/)
+void RGBController_ValkyrieCase::UpdateSingleLED(int /*led*/)
 {
     DeviceUpdateLEDs();
 }
 
-void RGBController_ValkyrieCrate::DeviceUpdateMode()
+void RGBController_ValkyrieCase::DeviceUpdateMode()
 {
     unsigned char mode_value = modes[active_mode].value;
     unsigned char mode_speed = modes[active_mode].speed;
@@ -192,7 +192,7 @@ void RGBController_ValkyrieCrate::DeviceUpdateMode()
 }
 
 
-void RGBController_ValkyrieCrate::DeviceSaveMode()
+void RGBController_ValkyrieCase::DeviceSaveMode()
 {
     controller->SaveSettings();
 } 

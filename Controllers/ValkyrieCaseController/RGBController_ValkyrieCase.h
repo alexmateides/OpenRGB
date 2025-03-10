@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| RGBController_ValkyrieCrate.cpp                           |
+| RGBController_ValkyrieCase.cpp                            |
 |                                                           |
 |   Driver for Valkyrie case                                |
 |                                                           |
@@ -12,13 +12,13 @@
 #pragma once
 
 #include "RGBController.h"
-#include "ValkyrieCrateController.h"
+#include "ValkyrieCaseController.h"
 
-class RGBController_ValkyrieCrate : public RGBController
+class RGBController_ValkyrieCase : public RGBController
 {
 public:
-    RGBController_ValkyrieCrate(ValkyrieCrateController* controller_ptr);
-    ~RGBController_ValkyrieCrate();
+    RGBController_ValkyrieCase(ValkyrieCaseController* controller_ptr);
+    ~RGBController_ValkyrieCase();
 
     void        SetupZones();
     void        ResizeZone(int zone, int new_size);
@@ -31,5 +31,5 @@ public:
     void        DeviceSaveMode();
 
 private:
-    ValkyrieCrateController* controller;
+    ValkyrieCaseController* controller;
 }; 

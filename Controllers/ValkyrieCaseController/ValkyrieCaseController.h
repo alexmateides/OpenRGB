@@ -1,9 +1,9 @@
 /*---------------------------------------------------------*\
-| RGBController_ValkyrieCrate.cpp                           |
+| RGBController_ValkyrieCase.cpp                            |
 |                                                           |
 |   Driver for Valkyrie case                                |
 |                                                           |
-|   KunKun                                      02 Mar 2025 |
+|   KunKun                                      10 Mar 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
@@ -17,16 +17,16 @@
 #include "hidapi.h"
 
 /*-----------------------------------------------------*\
-| ValkyrieCrate vendor ID                               |
+| ValkyrieCase vendor ID                                |
 \*-----------------------------------------------------*/
-#define VALKYRIE_CRATE_VID                  0x374A
+#define VALKYRIE_CASE_VID                   0x374A
 
 /*-----------------------------------------------------*\
 | Product IDs                                           |
 \*-----------------------------------------------------*/
-#define VALKYRIE_CRATE_PID                  0xA012
+#define VALKYRIE_CASE_PID                   0xA012
 
-class ValkyrieCrateController
+class ValkyrieCaseController
 {
 private:
     hid_device*             dev;
@@ -41,8 +41,8 @@ private:
     unsigned char           current_brightness;
 
 public:
-    ValkyrieCrateController(hid_device* dev_handle, const char* path, const unsigned short pid, const int interface);
-    ~ValkyrieCrateController();
+    ValkyrieCaseController(hid_device* dev_handle, const char* path, const unsigned short pid, const int interface);
+    ~ValkyrieCaseController();
 
     std::string     GetDeviceLocation();
     std::string     GetSerialString();
