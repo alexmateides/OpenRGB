@@ -123,7 +123,8 @@ void HyperXAlloyOriginsCoreController::SetLEDsDirect(std::vector<RGBColor> color
         packet[4] = payloadSize;
 
         memcpy(&packet[5], &buf[sentBytes], payloadSize);
-        hid_write(dev, packet, 65);
+        //hid_write(dev, packet, 65);
+        hid_write(dev, packet, payloadSize + 5);
 
         sentBytes += payloadSize;
     }

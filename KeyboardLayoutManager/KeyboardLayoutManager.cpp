@@ -20,6 +20,7 @@ const char* KEYBOARD_NAME_JIS           = "JIS";
 const char* KEYBOARD_NAME_AZERTY        = "AZERTY";
 const char* KEYBOARD_NAME_QWERTY        = "QWERTY";
 const char* KEYBOARD_NAME_QWERTZ        = "QWERTZ";
+const char* KEYBOARD_NAME_ABNT2         = "ABNT2";
 
 const char* KEYBOARD_NAME_FULL          = "Full 104 key ";
 const char* KEYBOARD_NAME_TKL           = "Tenkeyless ";
@@ -113,7 +114,7 @@ static const std::vector<keyboard_led> keyboard_zone_main =
     {   0,      4,      9,          0,          KEY_EN_COMMA,               KEY_EN_UNUSED,      KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
     {   0,      4,      10,         0,          KEY_EN_PERIOD,              KEY_EN_UNUSED,      KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
     {   0,      4,      11,         0,          KEY_EN_FORWARD_SLASH,       KEY_EN_UNUSED,      KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
-    {   0,      4,      13,         0,          KEY_EN_RIGHT_SHIFT,         KEY_EN_UNUSED,      KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+    {   0,      4,      12,         0,          KEY_EN_RIGHT_SHIFT,         KEY_EN_UNUSED,      KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
     {   0,      5,      0,          0,          KEY_EN_LEFT_CONTROL,        KEY_EN_UNUSED,      KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
     {   0,      5,      1,          0,          KEY_EN_LEFT_WINDOWS,        KEY_EN_UNUSED,      KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
     {   0,      5,      2,          0,          KEY_EN_LEFT_ALT,            KEY_EN_UNUSED,      KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
@@ -234,8 +235,10 @@ keyboard_keymap_overlay ansi_qwerty
         | Edit Keys                                                                                                                             |
         |   Zone,   Row,    Column,     Value,      Name,                       Alternate Name,             OpCode                              |
         \*-------------------------------------------------------------------------------------------------------------------------------------*/
-        {   0,      3,      12,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      12,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_REMOVE_SHIFT_LEFT,  },
         {   0,      4,      1,          0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        /* visual adjust */
+        {   0,      3,      14,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
     }
 };
 
@@ -290,6 +293,32 @@ keyboard_keymap_overlay jis
         {   0,      2,      12,         0,          KEY_EN_LEFT_BRACKET,        KEY_EN_UNUSED,              KEYBOARD_OPCODE_ADD_ALT_NAME,    },
         {   0,      3,      11,         0,          KEY_JP_COLON,               KEY_EN_UNUSED,              KEYBOARD_OPCODE_ADD_ALT_NAME,    },
         {   0,      2,      13,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_ADD_ALT_NAME,    },
+    }
+};
+
+keyboard_keymap_overlay abnt2
+{
+    KEYBOARD_SIZE_FULL,
+    {
+        /*-------------------------------------------------------------------------------------------------------------------------------------*\
+        | Edit Keys                                                                                                                             |
+        |   Zone,   Row,    Column,     Value,      Name,                       Alternate Name,             OpCode                              |
+        \*-------------------------------------------------------------------------------------------------------------------------------------*/
+        {   0,      1,       0,         0,          KEY_EN_QUOTE,               KEY_EN_QUOTE,               KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      2,      11,         0,          KEY_NORD_ACUTE_GRAVE,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      2,      12,         0,          KEY_EN_LEFT_BRACKET,        KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      2,      13,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      10,         0,          KEY_FR_CEDILLA_C,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      11,         0,          KEY_BR_TILDE,               KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      12,         0,          KEY_EN_RIGHT_BRACKET,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      13,         0,          KEY_EN_ISO_ENTER,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      4,      11,         0,          KEY_EN_SEMICOLON,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        /* visual adjust */
+        {   0,      0,      14,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      1,      14,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      2,      14,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      3,      14,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      5,      14,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
     }
 };
 
@@ -386,6 +415,11 @@ KeyboardLayoutManager::KeyboardLayoutManager(KEYBOARD_LAYOUT layout, KEYBOARD_SI
         case KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_JIS:
             ChangeKeys(jis);
             tmp_name = KEYBOARD_NAME_JIS;
+            break;
+
+        case KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_ABNT2:
+            ChangeKeys(abnt2);
+            tmp_name = KEYBOARD_NAME_ABNT2;
             break;
     }
 
@@ -938,6 +972,17 @@ unsigned int KeyboardLayoutManager::GetKeyValueAt(unsigned int row, unsigned int
     }
 
     return -1;
+}
+
+unsigned int KeyboardLayoutManager::SetKeyValueAt(unsigned int key_idx, unsigned int value)     
+{   
+    if(key_idx < keymap.size())     
+    {   
+        keymap[key_idx].value = value;          
+        return value;   
+    }   
+    
+    return -1;  
 }
 
 std::string KeyboardLayoutManager::GetKeyAltNameAt(unsigned int key_idx)

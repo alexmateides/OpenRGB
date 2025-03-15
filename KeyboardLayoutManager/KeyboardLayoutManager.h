@@ -50,6 +50,7 @@ enum KEYBOARD_LAYOUT
     KEYBOARD_LAYOUT_ISO_QWERTZ,
     KEYBOARD_LAYOUT_ISO_AZERTY,
     KEYBOARD_LAYOUT_JIS,
+    KEYBOARD_LAYOUT_ABNT2,
 };
 
 enum KEYBOARD_MAP_FILL_TYPE
@@ -127,6 +128,7 @@ public:
 
     unsigned int                GetKeyValueAt(unsigned int key_idx);
     unsigned int                GetKeyValueAt(unsigned int row, unsigned int col);
+    unsigned int                SetKeyValueAt(unsigned int key_idx, unsigned int value);
 
     unsigned int                GetRowCount();
     unsigned int                GetColumnCount();
