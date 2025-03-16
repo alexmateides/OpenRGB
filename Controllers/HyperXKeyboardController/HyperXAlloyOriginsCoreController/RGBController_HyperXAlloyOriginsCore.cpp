@@ -153,7 +153,8 @@ static led_index led_names[] =
     {KEY_EN_RIGHT_ARROW,     92},
 
     {KEY_EN_UNUSED,          93},
-    {KEY_EN_UNUSED,          94}
+    {KEY_EN_UNUSED,          94},
+    {KEY_EN_UNUSED,          95}
 };
 
 
