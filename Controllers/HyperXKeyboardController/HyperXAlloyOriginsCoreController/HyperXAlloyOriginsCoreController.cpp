@@ -5,6 +5,7 @@
 |                                                           |
 |   Volodymyr Nazarchuk (Vavooon)               28 Apr 2021 |
 |   Mike White (kamaaina)                       09 Jun 2021 |
+|   carlos jordao                               15 Mar 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
@@ -14,8 +15,6 @@
 #include "HyperXAlloyOriginsCoreController.h"
 #include "StringUtils.h"
 
-// Skip these indices in the color output
-static unsigned int skip_idx[] = {6, 7, 14, 15, 22, 23, 30, 31, 38, 39, 44, 46, 47, 54, 55, 58, 60, 61, 62, 63, 70, 71, 78, 79, 86, 87, 94, 95, 101, 102, 103, 109, 110, 111, 118, 119};
 
 HyperXAlloyOriginsCoreController::HyperXAlloyOriginsCoreController(hid_device* dev_handle, hid_device_info* dev_info)
 {
@@ -77,30 +76,41 @@ void HyperXAlloyOriginsCoreController::SetBrightness(unsigned int brightness)
 
 void HyperXAlloyOriginsCoreController::SetLEDsDirect(std::vector<RGBColor> colors)
 {
-    for(unsigned int skip_cnt = 0; skip_cnt < (sizeof(skip_idx) / sizeof(skip_idx[0])); skip_cnt++)
-    {
-        colors.insert(colors.begin() + skip_idx[skip_cnt], 0x00000000);
-    }
+    /*------------------------------------------------------------------------------*\
+    | * Always send 380 bytes to the keyboard, separated into segments of 8 bytes,   |
+    | where 6 have data from colors, 2 are zeros for padding.                        |
+    | * Each segment is for one color in this sequence: Green, Red and Blue.         |
+    | * Yet, it will have a sequence of 6 + 2 zeroes + 6 + 2 zeroes of Greens,       |
+    | followed by another equal sequence for Red, then Blue, summing up a segment of |
+    | 48 bytes and 12 colors. This is repeated until all colors are sent.            |
+    \*------------------------------------------------------------------------------*/
+    int offset = 0;
+    int rowPos = 0;
+    unsigned int color_idx = 0;
+    unsigned int colors_size = colors.size();
 
     unsigned char buf[380];
     memset(buf, 0x00, sizeof(buf));
 
-    int offset = 0;
-    int rowPos = 0;
-
-    for(unsigned int color_idx = 0; color_idx < colors.size(); color_idx++)
+    /* transfer the colors to buffer */
+    while (color_idx < colors_size)
     {
-        if (color_idx > 0 && color_idx % 16 == 0)
+        for(int seg16=0; seg16 < 2 && color_idx < colors_size; seg16++)
         {
-            offset += 48;
-            rowPos = 0;
+            for(int seg8=0; seg8 < 6 && color_idx < colors_size; seg8++)
+            {
+                buf[rowPos + offset     ] = RGBGetGValue(colors[color_idx]);
+                buf[rowPos + offset + 16] = RGBGetRValue(colors[color_idx]);
+                buf[rowPos + offset + 32] = RGBGetBValue(colors[color_idx]);
+                rowPos++;
+                color_idx++;
+            }
+            /* skip for the 2 padding bytes */
+            rowPos += 2;
         }
-
-        buf[rowPos + offset]      = RGBGetGValue(colors[color_idx]);
-        buf[rowPos + offset + 16] = RGBGetRValue(colors[color_idx]);
-        buf[rowPos + offset + 32] = RGBGetBValue(colors[color_idx]);
-
-        rowPos++;
+        /* ended bigger segment of 12 colors, 48 bytes  */
+        offset += 48;
+        rowPos = 0;
     }
 
     unsigned int sentBytes   = 0;
@@ -123,7 +133,6 @@ void HyperXAlloyOriginsCoreController::SetLEDsDirect(std::vector<RGBColor> color
         packet[4] = payloadSize;
 
         memcpy(&packet[5], &buf[sentBytes], payloadSize);
-        //hid_write(dev, packet, 65);
         hid_write(dev, packet, payloadSize + 5);
 
         sentBytes += payloadSize;
