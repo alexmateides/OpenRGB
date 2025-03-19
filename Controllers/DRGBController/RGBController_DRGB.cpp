@@ -353,6 +353,7 @@ void RGBController_DRGB::DeviceUpdateLEDs()
                     RGBData[i * 3 +1]   = (RGBcolors >> 8) & 0xFF;
                     RGBData[i * 3 +2]   = (RGBcolors >> 16) & 0xFF;
                 }
+                
                 unsigned char   NumPackets      = LEDnum / DRGB_V2_PACKAGE_SIZE + ((LEDnum % DRGB_V2_PACKAGE_SIZE) > 0);
                 for (unsigned int CurrPacket = 1 ; CurrPacket <= NumPackets; CurrPacket++)
                 {
