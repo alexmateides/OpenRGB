@@ -9,10 +9,9 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <hidapi/hidapi.h>
+#include <hidapi.h>
 #include "Detector.h"
 #include "BlinkController.h"
-#include "RGBController.h"
 #include "RGBController_BlinkController.h"
 
 #define THINGM_VID                              0x27B8

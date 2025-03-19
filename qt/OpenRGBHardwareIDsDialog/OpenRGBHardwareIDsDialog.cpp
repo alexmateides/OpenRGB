@@ -9,14 +9,8 @@
 
 #include <QString>
 #include <QClipboard>
-#include <hidapi/hidapi.h>
-
-#ifdef __FreeBSD__
+#include <hidapi.h>
 #include <libusb.h>
-#else
-#include <libusb-1.0/libusb.h>
-#endif
-
 #include "OpenRGBHardwareIDsDialog.h"
 #include "ui_OpenRGBHardwareIDsDialog.h"
 #include "ResourceManager.h"
@@ -27,6 +21,7 @@ Ui::OpenRGBHardwareIDsDialog::OpenRGBHardwareIDsDialog(QWidget *parent) :
     ui(new Ui::OpenRGBHardwareIDsDialogUi)
 {
     ui->setupUi(this);
+    setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
     ui->HardwareIdsList->header()->resizeSection(0 /*column index*/, 300 /*width*/);
     ui->HardwareIdsList->header()->resizeSection(1 /*column index*/, 200 /*width*/);
     ui->HardwareIdsList->header()->resizeSection(2 /*column index*/, 100 /*width*/);

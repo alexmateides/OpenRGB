@@ -16,6 +16,7 @@
 #include "SettingsManager.h"
 #include "OpenRGBPluginsPage.h"
 #include "ui_OpenRGBPluginsPage.h"
+#include "ResourceManager.h"
 
 void EnableClickCallbackFunction(void* this_ptr, void* entry_ptr)
 {
@@ -96,6 +97,8 @@ void Ui::OpenRGBPluginsPage::RefreshList()
 
         entry->RegisterEnableClickCallback(EnableClickCallbackFunction, this);
 
+        entry->is_system = plugin.is_system;
+
         /*---------------------------------------------------------*\
         | Add the entry to the plugin list                          |
         \*---------------------------------------------------------*/
@@ -171,7 +174,7 @@ bool Ui::OpenRGBPluginsPage::InstallPlugin(std::string install_file)
         LOG_TRACE("[OpenRGBPluginsPage] Copying from %s to %s", from_path.c_str(), to_path.c_str());
         filesystem::copy(from_path, to_path, filesystem::copy_options::overwrite_existing);
 
-        plugin_manager->AddPlugin(to_path);
+        plugin_manager->AddPlugin(to_path, false);
 
         return true;
     }
@@ -208,6 +211,14 @@ void Ui::OpenRGBPluginsPage::on_RemovePluginButton_clicked()
     }
 
     /*-----------------------------------------------------*\
+    | Don't allow removing system plugins                   |
+    \*-----------------------------------------------------*/
+    if(entries[cur_row]->is_system)
+    {
+        return;
+    }
+
+    /*-----------------------------------------------------*\
     | Open plugin settings                                  |
     \*-----------------------------------------------------*/
     json plugin_settings = ResourceManager::get()->GetSettingsManager()->GetSettings("Plugins");
@@ -225,36 +236,24 @@ void Ui::OpenRGBPluginsPage::on_RemovePluginButton_clicked()
                 if((plugin_settings["plugins"][plugin_idx]["name"] == entries[cur_row]->ui->NameValue->text().toStdString())
                  &&(plugin_settings["plugins"][plugin_idx]["description"] == entries[cur_row]->ui->DescriptionValue->text().toStdString()))
                 {
+                    /*-------------------------------------*\
+                    | Remove plugin from settings           |
+                    \*-------------------------------------*/
                     plugin_settings["plugins"].erase(plugin_idx);
-
-                    ResourceManager::get()->GetSettingsManager()->SetSettings("Plugins", plugin_settings);
-                    ResourceManager::get()->GetSettingsManager()->SaveSettings();
-
-                    break;
                 }
             }
         }
     }
 
     /*-----------------------------------------------------*\
-    | Remove plugin entry from GUI plugin entries list      |
+    | Mark plugin to be removed on next restart             |
     \*-----------------------------------------------------*/
-    QListWidgetItem* item = ui->PluginsList->takeItem(cur_row);
+    plugin_settings["plugins_remove"][plugin_settings["plugins_remove"].size()] = entries[cur_row]->ui->PathValue->text().toStdString();
 
-    ui->PluginsList->removeItemWidget(item);
-    delete item;
+    ResourceManager::get()->GetSettingsManager()->SetSettings("Plugins", plugin_settings);
+    ResourceManager::get()->GetSettingsManager()->SaveSettings();
 
-    /*-----------------------------------------------------*\
-    | Command plugin manager to unload and remove the plugin|
-    \*-----------------------------------------------------*/
-    plugin_manager->RemovePlugin(entries[cur_row]->ui->PathValue->text().toStdString());
-
-    /*-----------------------------------------------------*\
-    | Delete the plugin file and refresh the GUI            |
-    \*-----------------------------------------------------*/
-    filesystem::remove(entries[cur_row]->ui->PathValue->text().toStdString());
-
-    RefreshList();
+    QMessageBox::information(this, tr("Restart Needed"), tr("The plugin will be fully removed after restarting OpenRGB."), QMessageBox::Ok);
 }
 
 void Ui::OpenRGBPluginsPage::on_EnableButton_clicked(OpenRGBPluginsEntry* entry)
@@ -280,9 +279,9 @@ void Ui::OpenRGBPluginsPage::on_EnableButton_clicked(OpenRGBPluginsEntry* entry)
 
     if(plugin_settings.contains("plugins"))
     {
-        plugin_ct = plugin_settings["plugins"].size();
+        plugin_ct = (unsigned int)plugin_settings["plugins"].size();
 
-        for(plugin_idx = 0; plugin_idx < plugin_settings["plugins"].size(); plugin_idx++)
+        for(plugin_idx = 0; plugin_idx < (unsigned int)plugin_settings["plugins"].size(); plugin_idx++)
         {
             if(plugin_settings["plugins"][plugin_idx].contains("name"))
             {
@@ -325,20 +324,44 @@ void Ui::OpenRGBPluginsPage::on_EnableButton_clicked(OpenRGBPluginsEntry* entry)
 
     if(enabled)
     {
-        plugin_manager->LoadPlugin(entry_path);
+        plugin_manager->EnablePlugin(entry_path);
     }
     else
     {
-        plugin_manager->UnloadPlugin(entry_path);
+        plugin_manager->DisablePlugin(entry_path);
     }
 }
 
 void Ui::OpenRGBPluginsPage::on_PluginsList_itemSelectionChanged()
 {
     /*-----------------------------------------------------*\
-    | Enable the remove button when there's a selected item |
+    | Get index of selected plugin entry                    |
     \*-----------------------------------------------------*/
-    ui->RemovePluginButton->setEnabled(!ui->PluginsList->selectedItems().empty());
+    int cur_row = ui->PluginsList->currentRow();
+
+    /*-----------------------------------------------------*\
+    | Disable the remove button if no item selected         |
+    \*-----------------------------------------------------*/
+    if(cur_row == -1)
+    {
+        ui->RemovePluginButton->setEnabled(false);
+        return;
+    }
+
+    /*-----------------------------------------------------*\
+    | Enable the remove button when there's a selected item |
+    | and the selected item is not a system plugin          |
+    \*-----------------------------------------------------*/
+    if(!entries[cur_row]->is_system)
+    {
+        ui->RemovePluginButton->setEnabled(!ui->PluginsList->selectedItems().empty());
+        ui->RemovePluginButton->setText("Remove Plugin");
+    }
+    else
+    {
+        ui->RemovePluginButton->setEnabled(false);
+        ui->RemovePluginButton->setText("System Plugin - Cannot Remove");
+    }
 }
 
 void Ui::OpenRGBPluginsPage::on_PluginsList_PluginsDropped(std::vector<std::string> path_list)

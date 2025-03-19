@@ -9,15 +9,9 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <vector>
-#ifdef __FreeBSD__
 #include <libusb.h>
-#else
-#include <libusb-1.0/libusb.h>
-#endif
 #include "Detector.h"
 #include "CorsairHydro2Controller.h"
-#include "RGBController.h"
 #include "RGBController_CorsairHydro2.h"
 
 #define CORSAIR_VID     0x1B1C

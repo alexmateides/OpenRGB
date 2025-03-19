@@ -17,6 +17,7 @@
 #include <string.h>
 #include <vector>
 #include "AsusAuraTUFKeyboardController.h"
+#include "StringUtils.h"
 
 AuraTUFKeyboardController::AuraTUFKeyboardController(hid_device* dev_handle, const char* path, uint16_t pid, unsigned short version)
 {
@@ -38,42 +39,32 @@ std::string AuraTUFKeyboardController::GetDeviceLocation()
     return("HID: " + location);
 }
 
-std::string clean_serial(const std::wstring& wstr)
-{
-    /*-------------------------------------------------------------------------*\
-    | Skip non-ASCII, trailing garbage in serial numbers. Required by the       |
-    | Scope II 96, whose original firmware outputs garbage, which even differs  |
-    | after computer reboots and therefore breaks OpenRGB profile matching.     |
-    \*-------------------------------------------------------------------------*/
-    std::string result;
-    for(wchar_t c : wstr)
-    {
-        // Forbid control chars and anything above final printable low-ASCII.
-        if(c < 32 || c > 126)
-        {
-            break;
-        }
-
-        result += (char)c;
-    }
-
-    return(result);
-}
-
 std::string AuraTUFKeyboardController::GetSerialString()
 {
-    wchar_t serial_string[128];
-    int ret = hid_get_serial_number_string(dev, serial_string, 128);
+    wchar_t serial_string[HID_MAX_STR];
+    memset(serial_string, 0, sizeof(serial_string));
 
+    int ret = hid_get_serial_number_string(dev, serial_string, HID_MAX_STR);
     if(ret != 0)
     {
         return("");
     }
 
-    std::wstring serial_wstring = serial_string;
-    std::string return_string = clean_serial(serial_wstring);
+    /*-------------------------------------------------------------------------*\
+    | Skip non-ASCII, trailing garbage in serial numbers. Required by the       |
+    | Scope II 96, whose original firmware outputs garbage, which even differs  |
+    | after computer reboots and therefore breaks OpenRGB profile matching.     |
+    \*-------------------------------------------------------------------------*/
+    switch(device_pid)
+    {
+        case AURA_ROG_STRIX_SCOPE_II_96_WIRELESS_USB_PID:
+            serial_string[12] = L'\0';
+            break;
+        default:
+            break;
+    }
 
-    return(return_string);
+    return(StringUtils::wstring_to_string(serial_string));
 }
 
 std::string AuraTUFKeyboardController::GetVersion()

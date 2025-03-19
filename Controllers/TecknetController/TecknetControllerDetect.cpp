@@ -9,10 +9,9 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <hidapi/hidapi.h>
+#include <hidapi.h>
 #include "Detector.h"
 #include "TecknetController.h"
-#include "RGBController.h"
 #include "RGBController_Tecknet.h"
 
 #define TECKNET_VID             0x04D9

@@ -27,6 +27,7 @@ typedef struct
     std::string                 path;
     bool                        enabled;
     bool                        incompatible;
+    bool                        is_system;
     int                         api_version;
 } OpenRGBPluginEntry;
 
@@ -43,18 +44,22 @@ public:
 
     void ScanAndLoadPlugins();
 
-    void AddPlugin(const filesystem::path& path);
+    void AddPlugin(const filesystem::path& path, bool is_system);
     void RemovePlugin(const filesystem::path& path);
 
-    void LoadPlugin(const filesystem::path& path);
-    void UnloadPlugin(const filesystem::path& path);
+    void EnablePlugin(const filesystem::path& path);
+    void DisablePlugin(const filesystem::path& path);
 
+    void LoadPlugins();
     void UnloadPlugins();
 
     std::vector<OpenRGBPluginEntry> ActivePlugins;
 
 private:
-    void ScanAndLoadPluginsFrom(const filesystem::path & plugins_dir);
+    void LoadPlugin(OpenRGBPluginEntry* plugin_entry);
+    void UnloadPlugin(OpenRGBPluginEntry* plugin_entry);
+
+    void ScanAndLoadPluginsFrom(const filesystem::path & plugins_dir, bool is_system);
 
     AddPluginCallback       AddPluginCallbackVal;
     void *                  AddPluginCallbackArg;

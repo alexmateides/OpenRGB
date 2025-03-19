@@ -112,11 +112,16 @@ void RGBController_RoccatVulcanKeyboard::SetupZones()
             keyboard_ptr = &RoccatVulcan120AimoLayouts;
             break;
         case ROCCAT_VULCAN_TKL_PID:
+        case TURTLE_BEACH_VULCAN_II_TKL_PID:
             keyboard_ptr = &RoccatVulcanTKLLayouts;
             break;
         case ROCCAT_VULCAN_PRO_PID:
         case ROCCAT_PYRO_PID:
             keyboard_ptr = &RoccatPyroLayouts;
+            break;
+        case ROCCAT_VULCAN_II_PID:
+        case TURTLE_BEACH_VULCAN_II_PID:
+            keyboard_ptr = &RoccatVulcanIILayouts;
             break;
         case ROCCAT_MAGMA_PID:
         case ROCCAT_MAGMA_MINI_PID:

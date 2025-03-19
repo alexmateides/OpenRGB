@@ -9,10 +9,9 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <hidapi/hidapi.h>
+#include <hidapi.h>
 #include "Detector.h"
 #include "CryorigH7QuadLumiController.h"
-#include "RGBController.h"
 #include "RGBController_CryorigH7QuadLumi.h"
 
 /*-----------------------------------------------------*\

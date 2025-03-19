@@ -10,6 +10,7 @@
 \*---------------------------------------------------------*/
 
 #include <cstring>
+#include "StringUtils.h"
 #include "ThermaltakeRiingController.h"
 
 ThermaltakeRiingController::ThermaltakeRiingController(hid_device* dev_handle, const char* path)
@@ -40,10 +41,7 @@ std::string ThermaltakeRiingController::GetSerialString()
         return("");
     }
 
-    std::wstring return_wstring = serial_string;
-    std::string return_string(return_wstring.begin(), return_wstring.end());
-
-    return(return_string);
+    return(StringUtils::wstring_to_string(serial_string));
 }
 
 std::string ThermaltakeRiingController::GetFirmwareVersion()
@@ -76,9 +74,9 @@ void ThermaltakeRiingController::SetChannelLEDs(unsigned char channel, RGBColor 
 {
     unsigned char* color_data = new unsigned char[3 * num_colors];
 
-    for(std::size_t color = 0; color < num_colors; color++)
+    for(unsigned int color = 0; color < num_colors; color++)
     {
-        int color_idx = color * 3;
+        unsigned int color_idx = color * 3;
         color_data[color_idx + 0] = RGBGetGValue(colors[color]);
         color_data[color_idx + 1] = RGBGetRValue(colors[color]);
         color_data[color_idx + 2] = RGBGetBValue(colors[color]);

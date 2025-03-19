@@ -13,10 +13,7 @@
 
 #include <cstring>
 #include <string>
-#include <stdio.h>
 #include "RGBController.h"
-#include "ResourceManager.h"
-#include "SettingsManager.h"
 #include "JGINYUEInternalUSBController.h"
 #include "dmiinfo.h"
 
@@ -39,6 +36,8 @@ JGINYUEInternalUSBController::JGINYUEInternalUSBController(hid_device* dev_handl
     dev           = dev_handle;
     location      = path;
     device_name   = "JGINYUE " + dmi.getMainboard();
+
+    memset(&device_config, 0x00, sizeof(device_config));
 
     Init_device(device_config);
 }

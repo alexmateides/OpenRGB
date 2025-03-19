@@ -332,6 +332,14 @@ void RGBController_NZXTHue2::SetupZones()
                 device_name = "F120 Core fan case version (120mm)";
                 break;
 
+            case 0x1D: //F360 Core fan case version (360mm)
+                device_name = "F360 Core fan case version (360mm)";
+                break;
+
+            case 0x1E: //Kraken Elite Ring
+                device_name = "Kraken Elite Ring";
+                break;
+
             default:
                 break;
             }
@@ -363,7 +371,7 @@ void RGBController_NZXTHue2::DeviceUpdateLEDs()
 {
     for(std::size_t zone_idx = 0; zone_idx < zones.size(); zone_idx++)
     {
-        controller->SetChannelLEDs(zone_idx, zones[zone_idx].colors, zones[zone_idx].leds_count);
+        controller->SetChannelLEDs((unsigned char)zone_idx, zones[zone_idx].colors, zones[zone_idx].leds_count);
     }
 }
 
@@ -404,12 +412,12 @@ void RGBController_NZXTHue2::DeviceUpdateMode()
 
             controller->SetChannelEffect
                     (
-                    zone_idx,
+                    (unsigned char)zone_idx,
                     modes[active_mode].value,
                     modes[active_mode].speed,
                     direction,
                     colors,
-                    modes[active_mode].colors.size()
+                    (unsigned int)modes[active_mode].colors.size()
                     );
         }
     }

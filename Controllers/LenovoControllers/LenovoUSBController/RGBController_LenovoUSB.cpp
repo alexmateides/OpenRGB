@@ -306,6 +306,7 @@ void RGBController_LenovoUSB::SetupZones()
             lenovo_zones.push_back(legion7_gen7and8_neon);
             break;
         case LEGION_7GEN8:
+        case LEGION_7GEN9:
             lenovo_zones.push_back(legion7_gen7and8_kbd_ansi);
             lenovo_zones.push_back(legion7_gen7and8_neon);
             break;
@@ -372,7 +373,7 @@ void RGBController_LenovoUSB::UpdateZoneLEDs(int zone)
     {
         int index = zones[zone].start_idx+i;
 
-        color_map.push_back({leds[index].value & 0xFF, colors[index]});
+        color_map.push_back({(uint8_t)leds[index].value & 0xFF, colors[index]});
     }
 
     color_map.shrink_to_fit();
@@ -398,15 +399,13 @@ void RGBController_LenovoUSB::DeviceUpdateLEDs()
 
         prev_zone_id = zone_id;
 
-        curr_color_map.push_back({leds[i].value & 0xFF, colors[i]});
-
+        curr_color_map.push_back({(uint8_t)(leds[i].value & 0xFF), colors[i]});
     }
 
     if(curr_color_map.size() > 0)
     {
         controller->setZoneLeds(prev_zone_id, curr_color_map);
     }
-
 }
 
 void RGBController_LenovoUSB::DeviceUpdateMode()

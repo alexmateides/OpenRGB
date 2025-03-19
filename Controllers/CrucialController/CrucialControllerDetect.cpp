@@ -10,12 +10,10 @@
 \*---------------------------------------------------------*/
 
 #include <stdio.h>
-#include <stdlib.h>
 #include <vector>
 #include "Detector.h"
 #include "CrucialController.h"
 #include "LogManager.h"
-#include "RGBController.h"
 #include "RGBController_Crucial.h"
 #include "i2c_smbus.h"
 #include "pci_ids.h"
@@ -235,4 +233,4 @@ void DetectCrucialControllers(std::vector<i2c_smbus_interface*> &busses)
 
 }   /* DetectCrucialControllers() */
 
-REGISTER_I2C_DETECTOR("Crucial", DetectCrucialControllers);
+REGISTER_I2C_DETECTOR("Crucial Ballistix", DetectCrucialControllers);
