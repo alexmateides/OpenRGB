@@ -11,6 +11,7 @@
 
 #include <cstring>
 #include "DRGBController.h"
+#include "StringUtils.h"
 
 using namespace std::chrono_literals;
 
