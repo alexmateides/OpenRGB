@@ -19,6 +19,7 @@
 #include "RGBController.h"
 #include "i2c_smbus.h"
 #include "LogManager.h"
+#include "service.h"
 
 #ifdef _MACOSX_X86_X64
 #include "macUSPCIOAccess.h"
@@ -70,11 +71,21 @@ void InitializeTimerResolutionThreadFunction()
 }
 #endif
 
+void ServiceStartupProgressWrapper(void*)
+{
+    unsigned int percent = ResourceManager::get()->GetDetectionPercent();
+    ServiceStartupProgress(percent);
+}
+
 void WaitWhileServerOnline(NetworkServer* srv)
 {
     while (srv->GetOnline())
     {
         std::this_thread::sleep_for(1s);
+        if(IsServiceStopRequested())
+        {
+            srv->StopServer();
+        }
     };
 }
 
@@ -152,15 +163,31 @@ void InstallWinRing0()
 }
 #endif
 
+#ifndef _WIN32
 /******************************************************************************************\
 *                                                                                          *
 *   main                                                                                   *
 *                                                                                          *
-*       Main function.  Detects busses and Aura controllers, then opens the main window    *
+*       Main function just calls common_main()                                             *
 *                                                                                          *
 \******************************************************************************************/
-
 int main(int argc, char* argv[])
+{
+    return common_main(argc, argv);
+}
+#endif
+
+/******************************************************************************************\
+*                                                                                          *
+*   common_main                                                                            *
+*                                                                                          *
+*       Main function.  Detects busses and Aura controllers, then opens the main window    *
+*                                                                                          *
+*       Windows main() in service.cpp checks if we are invoked as a service or not,        *
+*       then arrives here taking very different paths                                      *
+*                                                                                          *
+\******************************************************************************************/
+int common_main(int argc, char* argv[])
 {
     int exitval = EXIT_SUCCESS;
 #ifdef _WIN32
@@ -201,13 +228,28 @@ int main(int argc, char* argv[])
     /*---------------------------------------------------------*\
     | Process command line arguments before detection           |
     \*---------------------------------------------------------*/
-    unsigned int ret_flags = cli_pre_detection(argc, argv);
+    unsigned int ret_flags;
+    if(IsService())
+    {
+        ret_flags = RET_FLAG_START_SERVER | RET_FLAG_NO_AUTO_CONNECT;
+        LogManager::get()->setVerbosity(LL_FATAL);
+        LogManager::get()->setLoglevel(LL_TRACE);
+    }
+    else
+    {
+        ret_flags = cli_pre_detection(argc, argv);
+    }
 
     ResourceManager::get()->Initialize(
         !(ret_flags & RET_FLAG_NO_AUTO_CONNECT),
         !(ret_flags & RET_FLAG_NO_DETECT),
         ret_flags & RET_FLAG_START_SERVER,
         ret_flags & RET_FLAG_CLI_POST_DETECTION);
+
+    if(IsService())
+    {
+        ResourceManager::get()->RegisterDetectionProgressCallback(ServiceStartupProgressWrapper, NULL);
+    }
 
     /*---------------------------------------------------------*\
     | If the command line parser indicates that the GUI should  |
@@ -284,14 +326,21 @@ int main(int argc, char* argv[])
         if(ret_flags & RET_FLAG_START_SERVER)
         {
             NetworkServer* server = ResourceManager::get()->GetServer();
+            bool IsOnline = server->GetOnline();
 
-            if(!server->GetOnline())
+            if(IsService())
             {
-                exitval = EXIT_FAILURE;
+                ResourceManager::get()->UnregisterDetectionProgressCallback(ServiceStartupProgressWrapper, NULL);
+            }
+
+            if(IsOnline)
+            {
+                ServiceStartupFinished();
+                WaitWhileServerOnline(server);
             }
             else
             {
-                WaitWhileServerOnline(server);
+                exitval = EXIT_FAILURE;
             }
         }
     }

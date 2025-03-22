@@ -205,6 +205,7 @@ HEADERS +=                                                                      
     RGBController/RGBController_Dummy.h                                                         \
     RGBController/RGBControllerKeyNames.h                                                       \
     RGBController/RGBController_Network.h                                                       \
+    service.h                                                                                   \
 
 SOURCES +=                                                                                      \
     $$GUI_CPP                                                                                   \
@@ -346,6 +347,7 @@ win32:SOURCES +=                                                                
     SuspendResume/SuspendResume_Windows.cpp                                                     \
     wmi/wmi.cpp                                                                                 \
     AutoStart/AutoStart-Windows.cpp                                                             \
+    service.cpp                                                                                 \
 
 win32:HEADERS += $$CONTROLLER_H_WINDOWS
 
