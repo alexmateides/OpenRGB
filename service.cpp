@@ -16,9 +16,6 @@
 #include "service.h"
 #include "LogManager.h"
 
-//#define SVC_LOG(...) do { printf(__VA_ARGS__); puts(""); } while(0)
-#define SVC_LOG LOG_DEBUG
-
 void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv);
 void ReportServiceStatus(DWORD dwCurrentState, DWORD dwWin32ExitCode, DWORD dwWaitHint);
 
@@ -36,17 +33,6 @@ static volatile bool         service_stop_requested;
 static int                   detection_pass;
 static unsigned int          lastpercent = 101;
 #endif
-
-void PrintEnv()
-{
-    char* envblock, *p;
-    envblock = GetEnvironmentStrings();
-    for(p = envblock; *p; p += strlen(p) + 1)
-    {
-        SVC_LOG("%s", p);
-    }
-    FreeEnvironmentStrings(envblock);
-}
 
 bool IsService()
 {
@@ -96,7 +82,7 @@ void ServiceStartupFinished()
 
 void ReportServiceStatus(DWORD dwCurrentState, DWORD dwWin32ExitCode, DWORD dwWaitHint)
 {
-    SVC_LOG("ReportServiceStatus(%lu, %lu, %lu), PID %lu Thread %lu",
+    LOG_TRACE("ReportServiceStatus(%lu, %lu, %lu), PID %lu Thread %lu",
             dwCurrentState, dwWin32ExitCode, dwWaitHint, GetCurrentProcessId(), GetCurrentThreadId());
     service_status.dwCurrentState     = dwCurrentState;
     service_status.dwWin32ExitCode    = dwWin32ExitCode;
@@ -108,7 +94,11 @@ void ReportServiceStatus(DWORD dwCurrentState, DWORD dwWin32ExitCode, DWORD dwWa
         service_status.dwControlsAccepted = 0;
         break;
     default:
-        service_status.dwControlsAccepted = SERVICE_ACCEPT_STOP;
+        service_status.dwControlsAccepted =
+            SERVICE_ACCEPT_STOP         |
+            SERVICE_ACCEPT_PRESHUTDOWN  |
+            // SERVICE_ACCEPT_POWEREVENT   |
+            0;
         break;
     }
     switch(dwCurrentState)
@@ -125,25 +115,66 @@ void ReportServiceStatus(DWORD dwCurrentState, DWORD dwWin32ExitCode, DWORD dwWa
     SetServiceStatus(service_status_handle, &service_status);
 }
 
-void WINAPI ServiceControlHandler(DWORD ctrl)
+DWORD WINAPI ServiceControlHandler(DWORD dwControl, DWORD dwEventType, LPVOID lpEventData, LPVOID lpContext)
 {
-    SVC_LOG("ServiceControlHandler(%lu) called, PID %lu Thread %lu", ctrl, GetCurrentProcessId(), GetCurrentThreadId());
-    switch(ctrl)
+    DWORD retval = NO_ERROR;
+    LOG_TRACE("ServiceControlHandler(%lu) called, PID %lu Thread %lu", dwControl, GetCurrentProcessId(), GetCurrentThreadId());
+    switch(dwControl)
     {
+    // case SERVICE_CONTROL_POWEREVENT: // TODO
+    case SERVICE_CONTROL_INTERROGATE:
+        break;
     case SERVICE_CONTROL_STOP:
+    case SERVICE_CONTROL_PRESHUTDOWN:
         ReportServiceStatus(SERVICE_STOP_PENDING, NO_ERROR, 10000);
         service_stop_requested = true;
-        return;
+        break;
     default:
+        retval = ERROR_CALL_NOT_IMPLEMENTED;
         break;
     }
+    return retval;
+}
+
+void LogEvent(const char *fmt, ...)
+{
+    va_list args1;
+    va_start(args1, fmt);
+    va_list args2;
+    va_copy(args2, args1);
+    int len = vsnprintf(NULL, 0, fmt, args1);
+    char *buf = (char*)malloc(len + 1);
+    va_end(args1);
+    vsnprintf(buf, len + 1, fmt, args2);
+    va_end(args2);
+
+    HANDLE event_source = RegisterEventSource(NULL, service_name);
+    if(event_source)
+    {
+        LPCSTR strings[2] = { service_name, buf };
+        ReportEvent(
+            event_source,
+            EVENTLOG_ERROR_TYPE,
+            0,
+            1, // error #
+            NULL,
+            2,
+            0,
+            strings,
+            NULL);
+        DeregisterEventSource(event_source);
+    }
+    else
+    {
+        // No console, no logmanager, no eventlog, no more ideas. Sometimes it's OK to give up.
+    }
+    free(buf);
 }
 
 void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv)
 {
-    //SVC_LOG("ServiceMain() called, PID %lu Thread %lu", GetCurrentProcessId(), GetCurrentThreadId());
     started_as_service = true;
-    service_status_handle = RegisterServiceCtrlHandler(service_name, ServiceControlHandler);
+    service_status_handle = RegisterServiceCtrlHandlerEx(service_name, ServiceControlHandler, NULL);
     if(service_status_handle == 0)
     {
         //SVC_LOG("RegisterServiceCtrlHandler failed with error %lu", GetLastError());
@@ -151,29 +182,22 @@ void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv)
     }
     service_status.dwServiceType = SERVICE_WIN32_OWN_PROCESS;
     service_status.dwServiceSpecificExitCode = 0;
-    ReportServiceStatus(SERVICE_START_PENDING, NO_ERROR, 3000);
-    for(DWORD i = 0; i < dwArgc; i++)
-    {
-        //SVC_LOG("ServiceMain argv[%lu] = '%s'", i, lpszArgv[i]);
-    }
-    //PrintEnv();
+    ReportServiceStatus(SERVICE_START_PENDING, NO_ERROR, 30000);
     common_main(dwArgc, lpszArgv);
     ReportServiceStatus(SERVICE_STOPPED, NO_ERROR, 0);
 }
 
+// TODO should log any problems into eventlog
 int main(int argc, char* argv[])
 {
     // this will call ServiceMain() if we are started as a service
-    if(StartServiceCtrlDispatcher(service_dispatch_table))
+    started_as_service = false;
+    bool sscd = StartServiceCtrlDispatcher(service_dispatch_table);
+    if(sscd || started_as_service)
     {
-        SVC_LOG("StartServiceCtrlDispatcher returned 0, we were invoked as a service, PID %lu Thread %lu",
-                GetCurrentProcessId(), GetCurrentThreadId());
-        for(int i = 0; i < argc; i++)
-        {
-            SVC_LOG("main argv[%d] = '%s'", i, argv[i]);
-        }
-        PrintEnv();
-        return EXIT_SUCCESS;
+        //SVC_LOG("StartServiceCtrlDispatcher returned %s, ServiceMain has%s been reached.",
+                //sscd ? "true" : "false", started_as_service ? "" : " NOT");
+        return sscd ? EXIT_SUCCESS : EXIT_FAILURE;
     }
     DWORD lasterror = GetLastError();
     if(lasterror != ERROR_FAILED_SERVICE_CONTROLLER_CONNECT)
@@ -181,7 +205,6 @@ int main(int argc, char* argv[])
         //SVC_LOG("StartServiceCtrlDispatcher error code %lu != %lu (ERROR_FAILED_SERVICE_CONTROLLER_CONNECT), exiting", lasterror, ERROR_FAILED_SERVICE_CONTROLLER_CONNECT);
         return EXIT_FAILURE;
     }
-    //SVC_LOG("StartServiceCtrlDispatcher error code %lu == %lu (ERROR_FAILED_SERVICE_CONTROLLER_CONNECT), normal startup.\n", lasterror, ERROR_FAILED_SERVICE_CONTROLLER_CONNECT);
-    started_as_service = false;
+    // SVC_LOG("StartServiceCtrlDispatcher error code %lu == %lu (ERROR_FAILED_SERVICE_CONTROLLER_CONNECT), normal startup.\n", lasterror, ERROR_FAILED_SERVICE_CONTROLLER_CONNECT);
     return common_main(argc, argv);
 }
