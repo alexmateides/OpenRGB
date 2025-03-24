@@ -174,7 +174,9 @@ HueSaturation RGB::toHueSaturation() const
     }
     else
     {
-        s = std::round((diff / cmax) * 254);
+        // to avoid C4244: '=': conversion from 'float' to 'int', possible loss of data
+        int tempS = std::round((diff / cmax) * 254);
+        s = tempS;
     }
 
     return {h, s};
