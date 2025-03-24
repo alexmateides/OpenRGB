@@ -146,7 +146,7 @@ HueSaturation RGB::toHueSaturation() const
 {
     const uint8_t cmax = std::max(r, std::max(g, b));
     const uint8_t cmin = std::min(r, std::min(g, b));
-    const float diff = cmax - cmin;
+    const uint8_t diff = cmax - cmin;
 
     int h = -1;
     int s = -1;
