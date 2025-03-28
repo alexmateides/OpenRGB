@@ -12,9 +12,18 @@
 #include <algorithm>
 #include <stdio.h>
 #include <stdlib.h>
-#include "windows.h"
-#include "service.h"
+#include <windows.h>
+#include <thread>
+
+#include "cli.h"
+#include "startup.h"
 #include "LogManager.h"
+#include "NetworkServer.h"
+#include "ResourceManager.h"
+
+using namespace std::chrono_literals;
+
+int common_main(int argc, char* argv[], unsigned int ret_flags);
 
 void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv);
 void ReportServiceStatus(DWORD dwCurrentState, DWORD dwWin32ExitCode, DWORD dwWaitHint);
@@ -27,6 +36,7 @@ static SERVICE_STATUS        service_status;
 
 static bool                  started_as_service;
 static volatile bool         service_stop_requested;
+static bool                  service_progress_callback_registered;
 
 #define PROGRESS_HACK
 #ifdef PROGRESS_HACK
@@ -34,7 +44,7 @@ static int                   detection_pass;
 static unsigned int          lastpercent = 101;
 #endif
 
-bool IsService()
+/*bool IsService()
 {
     return started_as_service;
 }
@@ -42,11 +52,13 @@ bool IsService()
 bool IsServiceStopRequested()
 {
     return service_stop_requested;
-}
+}*/
 
-void ServiceStartupProgress(unsigned int percent)
+void ServiceStartupProgress(void*)
 {
+    unsigned int percent = ResourceManager::get()->GetDetectionPercent();
     unsigned int estimate;
+
     percent = std::clamp(percent, 0u, 100u);
     LOG_DEBUG("ServiceStartupProgress before %u, pass %d", percent, detection_pass);
 #ifdef PROGRESS_HACK
@@ -183,15 +195,20 @@ void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv)
     service_status.dwServiceType = SERVICE_WIN32_OWN_PROCESS;
     service_status.dwServiceSpecificExitCode = 0;
     ReportServiceStatus(SERVICE_START_PENDING, NO_ERROR, 30000);
-    common_main(dwArgc, lpszArgv);
+
+    /*---------------------------------------------------------------------*\
+    | Code that needs to be run at startup when we are started as a service |
+    | and not as an app goes here.                                          |
+    \*---------------------------------------------------------------------*/
+    common_main(dwArgc, lpszArgv, RET_FLAG_START_SERVER | RET_FLAG_NO_AUTO_CONNECT);
+
     ReportServiceStatus(SERVICE_STOPPED, NO_ERROR, 0);
 }
 
-// TODO should log any problems into eventlog
 int main(int argc, char* argv[])
 {
-    // this will call ServiceMain() if we are started as a service
     started_as_service = false;
+    // this will call ServiceMain() if we are started as a service
     bool sscd = StartServiceCtrlDispatcher(service_dispatch_table);
     if(sscd || started_as_service)
     {
@@ -206,5 +223,124 @@ int main(int argc, char* argv[])
         return EXIT_FAILURE;
     }
     // SVC_LOG("StartServiceCtrlDispatcher error code %lu == %lu (ERROR_FAILED_SERVICE_CONTROLLER_CONNECT), normal startup.\n", lasterror, ERROR_FAILED_SERVICE_CONTROLLER_CONNECT);
-    return common_main(argc, argv);
+
+    /*--------------------------------------------------------------------*\
+    | Code that needs to be run at startup when we are started as an app   |
+    | and not as a service goes here.                                      |
+    \*--------------------------------------------------------------------*/
+
+    /*---------------------------------------------------------*\
+    | Attach console output                                     |
+    \*---------------------------------------------------------*/
+    if(AttachConsole(ATTACH_PARENT_PROCESS))
+    {
+        /*---------------------------------------------------------*\
+        | We are running under some terminal context; otherwise     |
+        | leave the GUI and CRT alone                               |
+        \*---------------------------------------------------------*/
+        freopen("CONIN$",  "r", stdin);
+        freopen("CONOUT$", "w", stdout);
+        freopen("CONOUT$", "w", stderr);
+    }
+    return common_main(argc, argv, cli_pre_detection(argc, argv));
+}
+
+/******************************************************************************************\
+*                                                                                          *
+*   InitializeTimerResolution (Win32)                                                      *
+*                                                                                          *
+*       On Windows, the default timer resolution is 15.6ms.  For higher accuracy delays,   *
+*       the timer resolution should be set to a shorter interval.  The shortest interval   *
+*       that can be set is 0.5ms.                                                          *
+*                                                                                          *
+*   TODO this behaves differently under different Windows versions, doesn't do much good   *
+*   on Windows 11 when OpenRGB isn't running in the foreground. Investigate if it can be   *
+*   replaced by something better, maybe Multimedia Class Scheduler Service?                *
+*                                                                                          *
+\******************************************************************************************/
+
+//typedef unsigned int NTSTATUS;
+//typedef NTSTATUS (*NTSETTIMERRESOLUTION)(ULONG DesiredResolution, BOOLEAN SetResolution, PULONG CurrentResolution);
+
+void InitializeTimerResolution()
+{
+    typedef unsigned int (*NTSETTIMERRESOLUTION)(ULONG DesiredResolution, BOOLEAN SetResolution, PULONG CurrentResolution);
+    NTSETTIMERRESOLUTION NtSetTimerResolution;
+    HMODULE              NtDllHandle;
+    ULONG                CurrentResolution;
+
+    NtDllHandle = LoadLibrary("ntdll.dll");
+
+    NtSetTimerResolution = (NTSETTIMERRESOLUTION)GetProcAddress(NtDllHandle, "NtSetTimerResolution");
+
+    NtSetTimerResolution(5000, TRUE, &CurrentResolution);
+}
+
+void InitializeTimerResolutionThreadFunction()
+{
+    while(1)
+    {
+        InitializeTimerResolution();
+
+        std::this_thread::sleep_for(500ms);
+    }
+}
+
+void StartTimerResolutionThread()
+{
+    /*---------------------------------------------------------*\
+    | Windows only - Start timer resolution correction thread   |
+    \*---------------------------------------------------------*/
+    std::thread * InitializeTimerResolutionThread;
+    InitializeTimerResolutionThread = new std::thread(InitializeTimerResolutionThreadFunction);
+    InitializeTimerResolutionThread->detach();
+}
+
+void WaitWhileServerOnline(NetworkServer* srv)
+{
+    if(service_progress_callback_registered)
+    {
+        service_progress_callback_registered = false;
+        ResourceManager::get()->UnregisterDetectionProgressCallback(ServiceStartupProgress, NULL);
+    }
+    if(started_as_service)
+    {
+        ServiceStartupFinished();
+    }
+    while(srv->GetOnline())
+    {
+        std::this_thread::sleep_for(1s);
+        if(service_stop_requested)
+        {
+            srv->StopServer();
+        }
+    };
+}
+
+int common_main(int argc, char* argv[], unsigned int ret_flags)
+{
+    StartTimerResolutionThread();
+    ResourceManager::get()->Initialize(
+        !(ret_flags & RET_FLAG_NO_AUTO_CONNECT),
+        !(ret_flags & RET_FLAG_NO_DETECT),
+        ret_flags & RET_FLAG_START_SERVER,
+        ret_flags & RET_FLAG_CLI_POST_DETECTION);
+    if(started_as_service)
+    {
+        ResourceManager::get()->RegisterDetectionProgressCallback(ServiceStartupProgress, NULL);
+        service_progress_callback_registered = true;
+    }
+
+    int exitval = startup(argc, argv, ret_flags);
+
+    NetworkServer* server = ResourceManager::get()->GetServer();
+    WaitWhileServerOnline(server);
+    if(service_progress_callback_registered)
+    {
+        service_progress_callback_registered = false;
+        ResourceManager::get()->UnregisterDetectionProgressCallback(ServiceStartupProgress, NULL);
+    }
+    ResourceManager::get()->Cleanup();
+    LOG_TRACE("OpenRGB finishing with exit code %d", exitval);
+    return exitval;
 }

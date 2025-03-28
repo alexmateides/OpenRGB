@@ -205,7 +205,7 @@ HEADERS +=                                                                      
     RGBController/RGBController_Dummy.h                                                         \
     RGBController/RGBControllerKeyNames.h                                                       \
     RGBController/RGBController_Network.h                                                       \
-    service.h                                                                                   \
+    startup/startup.h                                                                           \
 
 SOURCES +=                                                                                      \
     $$GUI_CPP                                                                                   \
@@ -240,7 +240,7 @@ SOURCES +=                                                                      
     dependencies/hueplusplus-1.2.0/src/UPnP.cpp                                                 \
     dependencies/hueplusplus-1.2.0/src/Utils.cpp                                                \
     dependencies/hueplusplus-1.2.0/src/ZLLSensors.cpp                                           \
-    main.cpp                                                                                    \
+    startup/startup.cpp                                                                         \
     cli.cpp                                                                                     \
     dmiinfo/dmiinfo.cpp                                                                         \
     LogManager.cpp                                                                              \
@@ -347,7 +347,7 @@ win32:SOURCES +=                                                                
     SuspendResume/SuspendResume_Windows.cpp                                                     \
     wmi/wmi.cpp                                                                                 \
     AutoStart/AutoStart-Windows.cpp                                                             \
-    service.cpp                                                                                 \
+    startup/main_Windows.cpp                                                                    \
 
 win32:HEADERS += $$CONTROLLER_H_WINDOWS
 
