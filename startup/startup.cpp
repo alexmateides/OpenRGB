@@ -7,32 +7,18 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <vector>
-#include <stdio.h>
-#include <stdlib.h>
-#include <thread>
 #include "cli.h"
 #include "ResourceManager.h"
-#include "NetworkClient.h"
 #include "NetworkServer.h"
-#include "ProfileManager.h"
-#include "RGBController.h"
-#include "i2c_smbus.h"
-#include "LogManager.h"
 #include "startup.h"
 
 #include "OpenRGBDialog.h"
 
-using namespace std::chrono_literals;
-
 /******************************************************************************************\
 *                                                                                          *
-*   common_main                                                                            *
+*   startup                                                                                *
 *                                                                                          *
-*       Main function.  Detects busses and Aura controllers, then opens the main window    *
-*                                                                                          *
-*       Windows main() in service.cpp checks if we are invoked as a service or not,        *
-*       then arrives here taking very different paths                                      *
+*       Opens the main windows or starts the server                                        *
 *                                                                                          *
 \******************************************************************************************/
 int startup(int argc, char* argv[], unsigned int ret_flags)
@@ -101,6 +87,9 @@ int startup(int argc, char* argv[], unsigned int ret_flags)
 
         LOG_TRACE("[main] Ready to exec() the dialog");
         exitval = a.exec();
+
+        // otherwise the calling main() would wait forever for it to stop
+        ResourceManager::get()->GetServer()->StopServer();
     }
     else
     {
