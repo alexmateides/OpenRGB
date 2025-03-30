@@ -72,6 +72,9 @@ int startup(int argc, char* argv[], unsigned int ret_flags)
             | hidden.  On Windows, events are not delivered to          |
             | nativeEventFilter (for SuspendResume) until the window    |
             | has been shown once.                                      |
+            |                                                           |
+            | TODO Try using RegisterSuspendResumeNotification instead, |
+            |      that should work in headless mode too                |
             \*---------------------------------------------------------*/
             dlg.showMinimized();
 #endif
@@ -87,9 +90,6 @@ int startup(int argc, char* argv[], unsigned int ret_flags)
 
         LOG_TRACE("[main] Ready to exec() the dialog");
         exitval = a.exec();
-
-        // otherwise the calling main() would wait forever for it to stop
-        ResourceManager::get()->GetServer()->StopServer();
     }
     else
     {
@@ -103,7 +103,14 @@ int startup(int argc, char* argv[], unsigned int ret_flags)
         if(ret_flags & RET_FLAG_START_SERVER)
         {
             NetworkServer* server = ResourceManager::get()->GetServer();
-            exitval = !server->GetOnline();
+            if(server)
+            {
+                exitval = !server->GetOnline();
+            }
+            else
+            {
+                exitval = EXIT_FAILURE;
+            }
         }
     }
     return exitval;

@@ -23,10 +23,10 @@
 
 using namespace std::chrono_literals;
 
-int common_main(int argc, char* argv[], unsigned int ret_flags);
+static int common_main(int argc, char* argv[]);
 
-void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv);
-void ReportServiceStatus(DWORD dwCurrentState, DWORD dwWin32ExitCode, DWORD dwWaitHint);
+static void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv);
+static void ReportServiceStatus(DWORD dwCurrentState, DWORD dwWin32ExitCode, DWORD dwWaitHint);
 
 static char                  service_name[]           = "OpenRGB";
 static SERVICE_TABLE_ENTRY   service_dispatch_table[] = { { service_name, ServiceMain }, { NULL, NULL } };
@@ -36,31 +36,22 @@ static SERVICE_STATUS        service_status;
 
 static bool                  started_as_service;
 static volatile bool         service_stop_requested;
-static bool                  service_progress_callback_registered;
+static bool                  have_console;
 
+// detection progress goes from 0 to 100 twice, passing an estimate based on that confuses the service manager
 #define PROGRESS_HACK
 #ifdef PROGRESS_HACK
 static int                   detection_pass;
 static unsigned int          lastpercent = 101;
 #endif
 
-/*bool IsService()
-{
-    return started_as_service;
-}
-
-bool IsServiceStopRequested()
-{
-    return service_stop_requested;
-}*/
-
-void ServiceStartupProgress(void*)
+// report detection progress
+static void ServiceStartupProgress(void*)
 {
     unsigned int percent = ResourceManager::get()->GetDetectionPercent();
     unsigned int estimate;
 
     percent = std::clamp(percent, 0u, 100u);
-    LOG_DEBUG("ServiceStartupProgress before %u, pass %d", percent, detection_pass);
 #ifdef PROGRESS_HACK
     if(lastpercent > percent)
     {
@@ -83,16 +74,10 @@ void ServiceStartupProgress(void*)
     }
 #endif
     estimate = (100 - percent) / 5 + 10;
-    LOG_DEBUG("ServiceStartupProgress before %u, pass %d, estimate %u", percent, detection_pass, estimate);
     ReportServiceStatus(SERVICE_START_PENDING, NO_ERROR, estimate * 1000);
 }
 
-void ServiceStartupFinished()
-{
-    ReportServiceStatus(SERVICE_RUNNING, NO_ERROR, 0);
-}
-
-void ReportServiceStatus(DWORD dwCurrentState, DWORD dwWin32ExitCode, DWORD dwWaitHint)
+static void ReportServiceStatus(DWORD dwCurrentState, DWORD dwWin32ExitCode, DWORD dwWaitHint)
 {
     LOG_TRACE("ReportServiceStatus(%lu, %lu, %lu), PID %lu Thread %lu",
             dwCurrentState, dwWin32ExitCode, dwWaitHint, GetCurrentProcessId(), GetCurrentThreadId());
@@ -127,14 +112,17 @@ void ReportServiceStatus(DWORD dwCurrentState, DWORD dwWin32ExitCode, DWORD dwWa
     SetServiceStatus(service_status_handle, &service_status);
 }
 
-DWORD WINAPI ServiceControlHandler(DWORD dwControl, DWORD dwEventType, LPVOID lpEventData, LPVOID lpContext)
+// called asynchronously by the service manager
+static DWORD WINAPI ServiceControlHandler(DWORD dwControl, DWORD dwEventType, LPVOID lpEventData, LPVOID lpContext)
 {
     DWORD retval = NO_ERROR;
-    LOG_TRACE("ServiceControlHandler(%lu) called, PID %lu Thread %lu", dwControl, GetCurrentProcessId(), GetCurrentThreadId());
+    LOG_TRACE("ServiceControlHandler(%lu, %lu, %p, %p) called, PID %lu Thread %lu",
+              dwControl, dwEventType, lpEventData, lpContext, GetCurrentProcessId(), GetCurrentThreadId());
     switch(dwControl)
     {
-    // case SERVICE_CONTROL_POWEREVENT: // TODO
+    // case SERVICE_CONTROL_POWEREVENT: // TODO either this or RegisterSuspendResumeNotification somewhere
     case SERVICE_CONTROL_INTERROGATE:
+        // should do nothing but return NO_ERROR
         break;
     case SERVICE_CONTROL_STOP:
     case SERVICE_CONTROL_PRESHUTDOWN:
@@ -148,7 +136,8 @@ DWORD WINAPI ServiceControlHandler(DWORD dwControl, DWORD dwEventType, LPVOID lp
     return retval;
 }
 
-void LogEvent(const char *fmt, ...)
+// only for errors during service startup
+static void LogEvent(const char *fmt, ...)
 {
     va_list args1;
     va_start(args1, fmt);
@@ -159,6 +148,13 @@ void LogEvent(const char *fmt, ...)
     va_end(args1);
     vsnprintf(buf, len + 1, fmt, args2);
     va_end(args2);
+
+    // if we somehow ended up here with a working console then just print it
+    if(have_console)
+    {
+        printf("%s\n", buf);
+        return;
+    }
 
     HANDLE event_source = RegisterEventSource(NULL, service_name);
     if(event_source)
@@ -183,13 +179,19 @@ void LogEvent(const char *fmt, ...)
     free(buf);
 }
 
-void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv)
+static void LogError(const char *fn, DWORD lasterror)
+{
+    std::string message = std::system_category().message(lasterror);
+    LogEvent("%s failed with error code %lu \"%s\"", fn, lasterror, message.c_str());
+}
+
+static void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv)
 {
     started_as_service = true;
     service_status_handle = RegisterServiceCtrlHandlerEx(service_name, ServiceControlHandler, NULL);
     if(service_status_handle == 0)
     {
-        //SVC_LOG("RegisterServiceCtrlHandler failed with error %lu", GetLastError());
+        LogError("RegisterServiceCtrlHandlerEx", GetLastError());
         return;
     }
     service_status.dwServiceType = SERVICE_WIN32_OWN_PROCESS;
@@ -200,29 +202,63 @@ void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv)
     | Code that needs to be run at startup when we are started as a service |
     | and not as an app goes here.                                          |
     \*---------------------------------------------------------------------*/
-    common_main(dwArgc, lpszArgv, RET_FLAG_START_SERVER | RET_FLAG_NO_AUTO_CONNECT);
+
+    int exitval = common_main(dwArgc, lpszArgv);
+    if(exitval != EXIT_SUCCESS)
+    {
+        LogEvent("OpenRGB finishing with exit code %d", exitval);
+    }
 
     ReportServiceStatus(SERVICE_STOPPED, NO_ERROR, 0);
 }
 
+/*--------------------------------------------------------------------------------*\
+|                                                                                  |
+| main                                                                             |
+|                                                                                  |
+|     Figures out whether we are started as a service, calls common_main           |
+|     one way or another.                                                          |
+|                                                                                  |
+\*--------------------------------------------------------------------------------*/
 int main(int argc, char* argv[])
 {
     started_as_service = false;
     // this will call ServiceMain() if we are started as a service
     bool sscd = StartServiceCtrlDispatcher(service_dispatch_table);
-    if(sscd || started_as_service)
-    {
-        //SVC_LOG("StartServiceCtrlDispatcher returned %s, ServiceMain has%s been reached.",
-                //sscd ? "true" : "false", started_as_service ? "" : " NOT");
-        return sscd ? EXIT_SUCCESS : EXIT_FAILURE;
-    }
+    // ... returns a specific error code otherwise
     DWORD lasterror = GetLastError();
+    if(sscd)
+    {
+        if(started_as_service)
+        {
+            /*--------------------------------------------------------------------*\
+            |  StartServiceCtrlDispatcher reported success, ServiceMain was        |
+            |  reached. Don't log anything, it's the normal exit path when a       |
+            |  service is stopped.                                                 |
+            \*--------------------------------------------------------------------*/
+            return EXIT_SUCCESS;
+        }
+        else
+        {
+            // should not happen
+            LogEvent("StartServiceCtrlDispatcher returned true, but ServiceMain has not been reached.");
+            return EXIT_FAILURE;
+        }
+    }
+    // StartServiceCtrlDispatcher reported failure.
+    // first, check that the error isn't the one returned when it's called from an app
     if(lasterror != ERROR_FAILED_SERVICE_CONTROLLER_CONNECT)
     {
-        //SVC_LOG("StartServiceCtrlDispatcher error code %lu != %lu (ERROR_FAILED_SERVICE_CONTROLLER_CONNECT), exiting", lasterror, ERROR_FAILED_SERVICE_CONTROLLER_CONNECT);
+        LogError("StartServiceCtrlDispatcher", lasterror);
         return EXIT_FAILURE;
     }
-    // SVC_LOG("StartServiceCtrlDispatcher error code %lu == %lu (ERROR_FAILED_SERVICE_CONTROLLER_CONNECT), normal startup.\n", lasterror, ERROR_FAILED_SERVICE_CONTROLLER_CONNECT);
+    // now we are quite sure we are not started as a service
+    if(started_as_service)
+    {
+        // ... so this should not happen
+        LogEvent("StartServiceCtrlDispatcher returned false, but ServiceMain has been reached.");
+        return EXIT_FAILURE;
+    }
 
     /*--------------------------------------------------------------------*\
     | Code that needs to be run at startup when we are started as an app   |
@@ -241,8 +277,9 @@ int main(int argc, char* argv[])
         freopen("CONIN$",  "r", stdin);
         freopen("CONOUT$", "w", stdout);
         freopen("CONOUT$", "w", stderr);
+        have_console = true;
     }
-    return common_main(argc, argv, cli_pre_detection(argc, argv));
+    return common_main(argc, argv);
 }
 
 /******************************************************************************************\
@@ -259,34 +296,28 @@ int main(int argc, char* argv[])
 *                                                                                          *
 \******************************************************************************************/
 
-//typedef unsigned int NTSTATUS;
-//typedef NTSTATUS (*NTSETTIMERRESOLUTION)(ULONG DesiredResolution, BOOLEAN SetResolution, PULONG CurrentResolution);
+typedef DWORD (*NTSETTIMERRESOLUTION)(ULONG DesiredResolution, BOOLEAN SetResolution, PULONG CurrentResolution);
+static NTSETTIMERRESOLUTION NtSetTimerResolution;
+static HMODULE              NtDllHandle;
 
-void InitializeTimerResolution()
+static void InitializeTimerResolution()
 {
-    typedef unsigned int (*NTSETTIMERRESOLUTION)(ULONG DesiredResolution, BOOLEAN SetResolution, PULONG CurrentResolution);
-    NTSETTIMERRESOLUTION NtSetTimerResolution;
-    HMODULE              NtDllHandle;
     ULONG                CurrentResolution;
-
-    NtDllHandle = LoadLibrary("ntdll.dll");
-
-    NtSetTimerResolution = (NTSETTIMERRESOLUTION)GetProcAddress(NtDllHandle, "NtSetTimerResolution");
-
     NtSetTimerResolution(5000, TRUE, &CurrentResolution);
 }
 
-void InitializeTimerResolutionThreadFunction()
+static void InitializeTimerResolutionThreadFunction()
 {
+    NtDllHandle = LoadLibrary("ntdll.dll");
+    NtSetTimerResolution = (NTSETTIMERRESOLUTION)GetProcAddress(NtDllHandle, "NtSetTimerResolution");
     while(1)
     {
         InitializeTimerResolution();
-
         std::this_thread::sleep_for(500ms);
     }
 }
 
-void StartTimerResolutionThread()
+static void StartTimerResolutionThread()
 {
     /*---------------------------------------------------------*\
     | Windows only - Start timer resolution correction thread   |
@@ -296,17 +327,8 @@ void StartTimerResolutionThread()
     InitializeTimerResolutionThread->detach();
 }
 
-void WaitWhileServerOnline(NetworkServer* srv)
+static void WaitWhileServerOnline(NetworkServer* srv)
 {
-    if(service_progress_callback_registered)
-    {
-        service_progress_callback_registered = false;
-        ResourceManager::get()->UnregisterDetectionProgressCallback(ServiceStartupProgress, NULL);
-    }
-    if(started_as_service)
-    {
-        ServiceStartupFinished();
-    }
     while(srv->GetOnline())
     {
         std::this_thread::sleep_for(1s);
@@ -317,8 +339,23 @@ void WaitWhileServerOnline(NetworkServer* srv)
     };
 }
 
-int common_main(int argc, char* argv[], unsigned int ret_flags)
+static int common_main(int argc, char* argv[])
 {
+    unsigned int ret_flags;
+    if(started_as_service)
+    {
+        /*------------------------------------------------------------------------*\
+        | passing command line arguments to a service is difficult,                |
+        | can cause all kinds of trouble and doesn't have a way to warn about them |
+        \*------------------------------------------------------------------------*/
+
+        // does autoconnect make sense for a service?
+        ret_flags = RET_FLAG_START_SERVER | RET_FLAG_NO_AUTO_CONNECT;
+    }
+    else
+    {
+        ret_flags = cli_pre_detection(argc, argv);
+    }
     StartTimerResolutionThread();
     ResourceManager::get()->Initialize(
         !(ret_flags & RET_FLAG_NO_AUTO_CONNECT),
@@ -328,19 +365,28 @@ int common_main(int argc, char* argv[], unsigned int ret_flags)
     if(started_as_service)
     {
         ResourceManager::get()->RegisterDetectionProgressCallback(ServiceStartupProgress, NULL);
-        service_progress_callback_registered = true;
     }
 
     int exitval = startup(argc, argv, ret_flags);
 
-    NetworkServer* server = ResourceManager::get()->GetServer();
-    WaitWhileServerOnline(server);
-    if(service_progress_callback_registered)
+    if(started_as_service)
     {
-        service_progress_callback_registered = false;
         ResourceManager::get()->UnregisterDetectionProgressCallback(ServiceStartupProgress, NULL);
+    }
+    if((ret_flags & RET_FLAG_START_SERVER) && !(ret_flags & RET_FLAG_START_GUI))
+    {
+        NetworkServer* server = ResourceManager::get()->GetServer();
+        if(server && server->GetOnline())
+        {
+            if(started_as_service)
+            {
+                ReportServiceStatus(SERVICE_RUNNING, NO_ERROR, 0);
+            }
+            WaitWhileServerOnline(server);
+        }
     }
     ResourceManager::get()->Cleanup();
     LOG_TRACE("OpenRGB finishing with exit code %d", exitval);
+    printf("common_main end\n");
     return exitval;
 }

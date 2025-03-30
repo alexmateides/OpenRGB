@@ -57,8 +57,14 @@ int main(int argc, char* argv[])
 
     int exitval = startup(argc, argv, ret_flags);
 
-    NetworkServer* server = ResourceManager::get()->GetServer();
-    WaitWhileServerOnline(server);
+    if((ret_flags & RET_FLAG_START_SERVER) && !(ret_flags & RET_FLAG_START_GUI))
+    {
+        NetworkServer* server = ResourceManager::get()->GetServer();
+        if(server)
+        {
+            WaitWhileServerOnline(server);
+        }
+    }
     ResourceManager::get()->Cleanup();
     LOG_TRACE("OpenRGB finishing with exit code %d", exitval);
 #ifdef _MACOSX_X86_X64
