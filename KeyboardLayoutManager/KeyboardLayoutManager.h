@@ -128,7 +128,6 @@ public:
 
     unsigned int                GetKeyValueAt(unsigned int key_idx);
     unsigned int                GetKeyValueAt(unsigned int row, unsigned int col);
-    unsigned int                SetKeyValueAt(unsigned int key_idx, unsigned int value);
 
     unsigned int                GetRowCount();
     unsigned int                GetColumnCount();
