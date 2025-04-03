@@ -77,40 +77,38 @@ void HyperXAlloyOriginsCoreController::SetBrightness(unsigned int brightness)
 void HyperXAlloyOriginsCoreController::SetLEDsDirect(std::vector<RGBColor> colors)
 {
     /*------------------------------------------------------------------------------*\
-    | * Always send 380 bytes to the keyboard, separated into segments of 8 bytes,   |
-    | where 6 have data from colors, 2 are zeros for padding.                        |
-    | * Each segment is for one color in this sequence: Green, Red and Blue.         |
-    | * Yet, it will have a sequence of 6 + 2 zeroes + 6 + 2 zeroes of Greens,       |
-    | followed by another equal sequence for Red, then Blue, summing up a segment of |
-    | 48 bytes and 12 colors. This is repeated until all colors are sent.            |
+    | * Always send 380 bytes to the keyboard and a total of 94 led indexes.         |
+    | The colors are grouped into segments of 48 bytes.                              |
+    | Each one is divided into:                                                      |
+    |    6 Green + 2 zeroes +  6 Green + 2 zeroes +                                  |
+    |    6 Red   + 2 zeroes +  6 Red   + 2 zeroes +                                  |
+    |    6 Blue  + 2 zeroes +  6 Blue  + 2 zeroes                                    |
+    |    \=---> sector 0       \=--> sector 1                                        |
+    | Every 6 colors form a sector. The names are arbitrary, just to make clear how  |
+    | to set the colors into the buffer.                                             |
+    | So each segment has 2 sectors and 12 colors.                                   |
+    | The last 10 colors don't fill completely the last segment.                     |
+    | * All 94 colors can be sent even if some of them aren't used by the physical   |
+    | keyboard. This allows to lit every key, even if not mapped directly.           |
     \*------------------------------------------------------------------------------*/
-    int offset = 0;
-    int rowPos = 0;
-    unsigned int color_idx = 0;
-    unsigned int colors_size = colors.size();
+    unsigned int segment = 0, sector = 0, sequence = 0;
 
     unsigned char buf[380];
     memset(buf, 0x00, sizeof(buf));
 
-    /* transfer the colors to buffer */
-    while (color_idx < colors_size)
+    /* transfer the colors to the buffer. Max 94 colors to avoid buffer overflow. */
+    for (unsigned int color_idx = 0; color_idx < 94; color_idx++) 
     {
-        for(int seg16=0; seg16 < 2 && color_idx < colors_size; seg16++)
-        {
-            for(int seg8=0; seg8 < 6 && color_idx < colors_size; seg8++)
-            {
-                buf[rowPos + offset     ] = RGBGetGValue(colors[color_idx]);
-                buf[rowPos + offset + 16] = RGBGetRValue(colors[color_idx]);
-                buf[rowPos + offset + 32] = RGBGetBValue(colors[color_idx]);
-                rowPos++;
-                color_idx++;
-            }
-            /* skip for the 2 padding bytes */
-            rowPos += 2;
-        }
-        /* ended bigger segment of 12 colors, 48 bytes  */
-        offset += 48;
-        rowPos = 0;
+        unsigned int pos = 0;
+        segment  = (color_idx / 12) * 48;
+        sector   = ((color_idx / 6) & 1) * 8; 
+        sequence = color_idx % 6;
+
+        pos = segment + sector + sequence;
+
+        buf[pos     ] = RGBGetGValue(colors[color_idx]);
+        buf[pos + 16] = RGBGetRValue(colors[color_idx]);
+        buf[pos + 32] = RGBGetBValue(colors[color_idx]);
     }
 
     unsigned int sentBytes   = 0;

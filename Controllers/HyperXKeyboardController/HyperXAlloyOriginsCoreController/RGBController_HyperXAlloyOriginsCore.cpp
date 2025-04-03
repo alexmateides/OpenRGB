@@ -10,7 +10,7 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <bits/stdc++.h>
+//#include <bits/stdc++.h>
 #include <QApplication>
 #include <QInputMethod>
 #include <QLocale>
@@ -23,6 +23,33 @@ using namespace std::chrono_literals;
 #define HYPERX_MIN_BRIGHTNESS   0
 #define HYPERX_MAX_BRIGHTNESS 255
 
+#define NA  0xFFFFFFFF
+
+/*----------------------------------*\
+|  Maps LED position number to keys  |
+|  * based on ANSI QWERTY            |
+\*----------------------------------*/
+static unsigned int matrix_map[6][19] =
+{
+      /*    0    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16   17   18    */
+        {   0,  NA,   1,   2,   3,   4,   5,   6,   7,  48,  NA,  49,  50,  51,  52,  NA,  53,  54,  55 }, 
+        {   8,   9,  10,  11,  12,  13,  14,  15,  16,  56,  57,  58,  59,  60,  NA,  NA,  61,  62,  63 },
+        {  17,  NA,  18,  19,  20,  21,  22,  23,  24,  64,  65,  66,  67,  68,  69,  NA,  70,  71,  72 },
+        {  25,  NA,  26,  27,  28,  29,  30,  31,  32,  73,  74,  75,  76,  78,  NA,  NA,  NA,  NA,  NA },
+        {  33,  NA,  35,  36,  37,  38,  39,  40,  79,  80,  81,  NA,  83,  84,  NA,  NA,  NA,  85,  NA },
+        {  41,  42,  43,  NA,  NA,  NA,  45,  NA,  NA,  NA,  NA,  86,  87,  88,  89,  NA,  90,  91,  92 } 
+};
+
+static const char* zone_names[] =
+{   
+    ZONE_EN_KEYBOARD,
+};  
+    
+static zone_type zone_types[] =
+{   
+    ZONE_TYPE_MATRIX,
+};  
+    
 
 /*--------------------------------------------------------------------------------*\
 | This keyboard (TKL) always receives 95 leds colors.                              |
@@ -30,6 +57,7 @@ using namespace std::chrono_literals;
 | * Regional layouts have a few different enabled or disabled led indexes.         |
 | * All indexes need to be sent anyway. Declaring all of them makes it easier to   |
 |   add new layouts without creating a new matrix map.                             |
+| * led_names contains the indexes used by the HyperX keyboard                     |
 \*--------------------------------------------------------------------------------*/
 struct led_index {
    const char *name;
@@ -76,7 +104,7 @@ static led_index led_names[] =
     {KEY_EN_J,               32},
 
     {KEY_EN_LEFT_SHIFT,      33},
-    {KEY_EN_UNUSED,          34}, // * not in the ANSI
+    {KEY_EN_UNUSED,          34},
 
     {KEY_EN_Z,               35},
     {KEY_EN_X,               36},
@@ -119,8 +147,7 @@ static led_index led_names[] =
     {KEY_EN_P,               66},
     {KEY_EN_LEFT_BRACKET,    67},
     {KEY_EN_RIGHT_BRACKET,   68},
-
-    {KEY_EN_ANSI_BACK_SLASH, 69}, // * ansi layout
+    {KEY_EN_ANSI_BACK_SLASH, 69},
 
     {KEY_EN_DELETE,          70},
     {KEY_EN_END,             71},
@@ -130,22 +157,21 @@ static led_index led_names[] =
     {KEY_EN_L,               74},
     {KEY_EN_SEMICOLON,       75},
     {KEY_EN_QUOTE,           76},
-
-    {KEY_EN_POUND,           77}, // not in the ANSI layout
+    {KEY_EN_POUND,           77}, 
     {KEY_EN_ANSI_ENTER,      78},
 
     {KEY_EN_M,               79},
     {KEY_EN_COMMA,           80},
     {KEY_EN_PERIOD,          81},
-    {KEY_EN_UNUSED,          82}, // not in the ANSI layout
+    {KEY_EN_UNUSED,          82}, 
     {KEY_EN_FORWARD_SLASH,   83},
-
     {KEY_EN_RIGHT_SHIFT,     84},
+
     {KEY_EN_UP_ARROW,        85},
+
     {KEY_EN_RIGHT_ALT,       86},
     {KEY_EN_RIGHT_FUNCTION,  87},
     {KEY_EN_MENU,            88},
-
     {KEY_EN_RIGHT_CONTROL,   89},
 
     {KEY_EN_LEFT_ARROW,      90},
@@ -153,8 +179,6 @@ static led_index led_names[] =
     {KEY_EN_RIGHT_ARROW,     92},
 
     {KEY_EN_UNUSED,          93},
-    {KEY_EN_UNUSED,          94},
-    {KEY_EN_UNUSED,          95}
 };
 
 
@@ -225,91 +249,81 @@ RGBController_HyperXAlloyOriginsCore::~RGBController_HyperXAlloyOriginsCore()
 
 void RGBController_HyperXAlloyOriginsCore::SetupZones()
 {
-    /*--------------------------------------------------*\
-    | Only one zone. Removing the for loop statement.    |
-    \*--------------------------------------------------*/
-    KEYBOARD_LAYOUT keyboard_layout = KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_DEFAULT;
+    KEYBOARD_LAYOUT keyboard_layout = KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_ANSI_QWERTY;
     const unsigned int total_leds = sizeof(led_names) / sizeof(led_names[0]);
-    std::unordered_map<std::string, unsigned int> um;
     zone new_zone;
 
-    /*-------------------------------------------------------------*\
-    | Hoping for a better way to find out keyboard variants         |
-    \*-------------------------------------------------------------*/
-    QInputMethod *input_method = QGuiApplication::inputMethod();
-    QLocale input_layout = input_method->locale();
-    std::string name_layout = input_layout.name().toStdString();
-    
-    new_zone.name  = ZONE_EN_KEYBOARD;
-    new_zone.type  = ZONE_TYPE_MATRIX;
+    for(unsigned int zone_idx = 0; zone_idx < 1; zone_idx++)
+    {
+        QInputMethod *input_method = QGuiApplication::inputMethod();
+        QLocale input_layout = input_method->locale();
+        std::string layout_lang = input_layout.name().toStdString();
+        
+        new_zone.name  = zone_names[zone_idx];
+        new_zone.type  = zone_types[zone_idx];
 
-    /*-----------------------------------------------------*\
-    |   Regional configuration can be done by setting       |
-    |   the relevant keys based on the led map.             |
-    \*-----------------------------------------------------*/
-    if(name_layout == "pt_BR") 
-    {
-        keyboard_layout =  KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_ABNT2;
-        led_names[ 8].name = KEY_EN_QUOTE;
-        led_names[34].name = KEY_EN_ISO_BACK_SLASH;
-        led_names[67].name = KEY_NORD_ACUTE_GRAVE;
-        led_names[68].name = KEY_EN_LEFT_BRACKET;
-        led_names[69].name = KEY_EN_UNUSED;     // key not present on the ABNT2 layout
-        led_names[75].name = KEY_FR_CEDILLA_C;
-        led_names[76].name = KEY_BR_TILDE;
-        led_names[77].name = KEY_EN_RIGHT_BRACKET;
-        led_names[78].name = KEY_EN_ISO_ENTER;
-        led_names[82].name = KEY_EN_SEMICOLON;
-    }
-    else 
-    {
-        keyboard_layout = KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_ANSI_QWERTY;
-    }
-    /*-------------------------------------------------------------------*\
-    | Create hashmap of all used keys to connect to the Keyboard layout   | 
-    | and already push the leds.                                          |
-    \*-------------------------------------------------------------------*/
-    for(unsigned int led_idx = 0; led_idx < total_leds; led_idx++)
-    {
-        led new_led;
-        new_led.name  = led_names[led_idx].name;
-        new_led.value = led_names[led_idx].index;
-        leds.push_back(new_led);
+        /*-----------------------------------------------------*\
+        |   Regional configuration can be done by setting       |
+        |   the relevant keys based on the led map.             |
+        \*-----------------------------------------------------*/
+        if(layout_lang == "pt_BR") 
+        {
+            keyboard_layout =  KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_ABNT2;
+            /* Sets the led indexes of this variant */
+            matrix_map[2][14] = NA;
+            matrix_map[3][13] = 77; // ]
+            matrix_map[3][14] = 78; // enter
+            matrix_map[4][ 1] = 34; // backslash
+            matrix_map[4][11] = 82; // ;
+            /* corrects the visual representantion */
+            led_names[ 8].name = KEY_EN_QUOTE;
+            led_names[34].name = KEY_EN_ISO_BACK_SLASH;
+            led_names[67].name = KEY_NORD_ACUTE_GRAVE;
+            led_names[68].name = KEY_EN_LEFT_BRACKET;
+            led_names[69].name = KEY_EN_UNUSED; 
+            led_names[75].name = KEY_FR_CEDILLA_C;
+            led_names[76].name = KEY_BR_TILDE;
+            led_names[77].name = KEY_EN_RIGHT_BRACKET;
+            led_names[78].name = KEY_EN_ISO_ENTER;
+            led_names[82].name = KEY_EN_SEMICOLON;
+        }
+        else 
+        {
+            keyboard_layout = KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_ANSI_QWERTY;
+        }
 
-        if(strcmp(led_names[led_idx].name, KEY_EN_UNUSED)) 
-            um.insert({led_names[led_idx].name, led_names[led_idx].index});
-    }
-    /*-------------------------------------------------------------------------------*\
-    | Even if using a already existing layout, the leds still need to be mapped.      |
-    | Extract the led index from the led structure to avoid rebuilding the            |
-    | matrix map and set it in the KeyboardLayoutManager object.                      |
-    \*-------------------------------------------------------------------------------*/
-    KeyboardLayoutManager new_kb(keyboard_layout, KEYBOARD_SIZE::KEYBOARD_SIZE_TKL);
-    matrix_map_type * keyboard_map  = new matrix_map_type;
-    new_zone.matrix_map             = keyboard_map;
-    new_zone.matrix_map->height     = new_kb.GetRowCount();
-    new_zone.matrix_map->width      = new_kb.GetColumnCount();
-    new_zone.matrix_map->map        = new unsigned int[keyboard_map->height * keyboard_map->width];
-    new_zone.leds_count             = total_leds;
-    new_zone.leds_min               = new_zone.leds_count;
-    new_zone.leds_max               = new_zone.leds_count;
+        for(unsigned int led_idx = 0; led_idx < total_leds; led_idx++)
+        {
+            led new_led;
+            new_led.name  = led_names[led_idx].name;
+            new_led.value = led_names[led_idx].index;
+            leds.push_back(new_led);
+        }
 
-    for(unsigned int i=0; i < new_kb.GetKeyCount(); i++) 
-    {
-        std::string name = new_kb.GetKeyNameAt(i);
-        if(name == KEY_EN_UNUSED)
-            continue;
-        unsigned int value = 0;
-        auto it = um.find(name);
-        if(it != um.end()) 
-            value = it->second;
+        /*-------------------------------------------------------------------------------*\
+        | Even if using a already existing layout, the leds still need to be mapped.      |
+        | Extract the led index from the led structure to avoid rebuilding the            |
+        | matrix map and set it in the KeyboardLayoutManager object.                      |
+        \*-------------------------------------------------------------------------------*/
+        KeyboardLayoutManager new_kb(keyboard_layout, KEYBOARD_SIZE::KEYBOARD_SIZE_TKL);
+        matrix_map_type * keyboard_map  = new matrix_map_type;
+        new_zone.leds_count             = total_leds;
+        new_zone.leds_min               = new_zone.leds_count;
+        new_zone.leds_max               = new_zone.leds_count;
+
+        if(zone_types[zone_idx] == ZONE_TYPE_MATRIX)
+        {
+            new_zone.matrix_map         = keyboard_map;
+            new_zone.matrix_map->height = 6;
+            new_zone.matrix_map->width  = 19;
+            new_zone.matrix_map->map    = (unsigned int *)&matrix_map;
+        }
         else
-            LOG_DEBUG("HyperXAlloyOriginsCoreController: not found key '%s' from keyboard in hashmap of led names. Default to zero", name.c_str());
-        new_kb.SetKeyValueAt(i, value);
+        {
+            new_zone.matrix_map         = NULL;
+        }
+        zones.push_back(new_zone);
     }
-    new_kb.GetKeyMap(keyboard_map->map, KEYBOARD_MAP_FILL_TYPE_VALUE, keyboard_map->height, keyboard_map->width);
-    zones.push_back(new_zone);
-
     SetupColors();
 }
 
