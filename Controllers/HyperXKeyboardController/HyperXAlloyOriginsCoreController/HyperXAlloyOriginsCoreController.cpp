@@ -97,7 +97,7 @@ void HyperXAlloyOriginsCoreController::SetLEDsDirect(std::vector<RGBColor> color
     memset(buf, 0x00, sizeof(buf));
 
     /* transfer the colors to the buffer. Max 94 colors to avoid buffer overflow. */
-    for (unsigned int color_idx = 0; color_idx < 94; color_idx++) 
+    for(unsigned int color_idx = 0; color_idx < 94; color_idx++) 
     {
         unsigned int pos = 0;
         segment  = (color_idx / 12) * 48;
