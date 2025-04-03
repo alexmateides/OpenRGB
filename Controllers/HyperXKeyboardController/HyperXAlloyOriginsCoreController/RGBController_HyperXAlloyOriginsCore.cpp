@@ -51,7 +51,7 @@ static zone_type zone_types[] =
     
 
 /*--------------------------------------------------------------------------------*\
-| This keyboard (TKL) always receives 95 leds colors.                              |
+| This keyboard (TKL) always receives 94 led colors.                               |
 | * Some indexes are just blank (unused).                                          |
 | * Regional layouts have a few different enabled or disabled led indexes.         |
 | * All indexes need to be sent anyway. Declaring all of them makes it easier to   |
@@ -248,7 +248,6 @@ RGBController_HyperXAlloyOriginsCore::~RGBController_HyperXAlloyOriginsCore()
 
 void RGBController_HyperXAlloyOriginsCore::SetupZones()
 {
-    KEYBOARD_LAYOUT keyboard_layout = KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_ANSI_QWERTY;
     const unsigned int total_leds = sizeof(led_names) / sizeof(led_names[0]);
     zone new_zone;
 
@@ -267,7 +266,6 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
         \*-----------------------------------------------------*/
         if(layout_lang == "pt_BR") 
         {
-            keyboard_layout =  KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_ABNT2;
             /* Sets the led indexes of this variant */
             matrix_map[2][14] = NA;
             matrix_map[3][13] = 77; // ]
@@ -286,10 +284,6 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
             led_names[78].name = KEY_EN_ISO_ENTER;
             led_names[82].name = KEY_EN_SEMICOLON;
         }
-        else 
-        {
-            keyboard_layout = KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_ANSI_QWERTY;
-        }
 
         for(unsigned int led_idx = 0; led_idx < total_leds; led_idx++)
         {
@@ -299,12 +293,6 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
             leds.push_back(new_led);
         }
 
-        /*-------------------------------------------------------------------------------*\
-        | Even if using a already existing layout, the leds still need to be mapped.      |
-        | Extract the led index from the led structure to avoid rebuilding the            |
-        | matrix map and set it in the KeyboardLayoutManager object.                      |
-        \*-------------------------------------------------------------------------------*/
-        KeyboardLayoutManager new_kb(keyboard_layout, KEYBOARD_SIZE::KEYBOARD_SIZE_TKL);
         matrix_map_type * keyboard_map  = new matrix_map_type;
         new_zone.leds_count             = total_leds;
         new_zone.leds_min               = new_zone.leds_count;
