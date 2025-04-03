@@ -10,7 +10,6 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-//#include <bits/stdc++.h>
 #include <QApplication>
 #include <QInputMethod>
 #include <QLocale>
