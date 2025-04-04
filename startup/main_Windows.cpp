@@ -38,6 +38,8 @@ static bool                  started_as_service;
 static volatile bool         service_stop_requested;
 static bool                  have_console;
 
+static std::mutex            service_status_mutex;
+
 // detection progress goes from 0 to 100 twice, passing an estimate based on that confuses the service manager
 #define PROGRESS_HACK
 #ifdef PROGRESS_HACK
@@ -77,39 +79,82 @@ static void ServiceStartupProgress(void*)
     ReportServiceStatus(SERVICE_START_PENDING, NO_ERROR, estimate * 1000);
 }
 
+/*--------------------------------------------------------------------------------*\
+|                                                                                  |
+| As of writing this (24H2) there are 7 possible service states:                   |
+|  SERVICE_START_PENDING, SERVICE_RUNNING, SERVICE_STOP_PENDING, SERVICE_STOPPED,  |
+|  SERVICE_PAUSE_PENDING, SERVICE_PAUSED, SERVICE_CONTINUE_PENDING                 |
+|                                                                                  |
+| We don't accept pause requests, so only start_pending through stopped are        |
+| possible.                                                                        |
+|                                                                                  |
+| Control requests can arrive asynchronously so we take some precautions here      |
+| not to report an out of order status.                                            |
+|                                                                                  |
+\*--------------------------------------------------------------------------------*/
+
 static void ReportServiceStatus(DWORD dwCurrentState, DWORD dwWin32ExitCode, DWORD dwWaitHint)
 {
+    static DWORD last_state = SERVICE_START_PENDING;
     LOG_TRACE("ReportServiceStatus(%lu, %lu, %lu), PID %lu Thread %lu",
             dwCurrentState, dwWin32ExitCode, dwWaitHint, GetCurrentProcessId(), GetCurrentThreadId());
-    service_status.dwCurrentState     = dwCurrentState;
-    service_status.dwWin32ExitCode    = dwWin32ExitCode;
-    service_status.dwWaitHint         = dwWaitHint;
+    service_status_mutex.lock();
+
+    switch(last_state)
+    {
+    case SERVICE_RUNNING:
+        // don't go back to SERVICE_START_PENDING
+        if(dwCurrentState == SERVICE_START_PENDING)
+        {
+            service_status_mutex.unlock();
+            return;
+        }
+        break;
+    case SERVICE_STOP_PENDING:
+        // don't go back to starting or running
+        if((dwCurrentState != SERVICE_STOP_PENDING) && (dwCurrentState != SERVICE_STOPPED))
+        {
+            service_status_mutex.unlock();
+            return;
+        }
+        break;
+    case SERVICE_STOPPED:
+        // don't call SetServiceStatus anymore after SERVICE_STOPPED has been reported
+        service_status_mutex.unlock();
+        return;
+    }
+
     switch(dwCurrentState)
     {
     case SERVICE_START_PENDING:
     case SERVICE_STOP_PENDING:
         service_status.dwControlsAccepted = 0;
-        break;
-    default:
-        service_status.dwControlsAccepted =
-            SERVICE_ACCEPT_STOP         |
-            SERVICE_ACCEPT_PRESHUTDOWN  |
-            // SERVICE_ACCEPT_POWEREVENT   |
-            0;
-        break;
-    }
-    switch(dwCurrentState)
-    {
-    case SERVICE_RUNNING:
-    case SERVICE_STOPPED:
-        service_status.dwCheckPoint = 0;
-        break;
-    default:
         service_status.dwCheckPoint = service_checkpoint;
         service_checkpoint += 1;
         break;
+    case SERVICE_RUNNING:
+    case SERVICE_STOPPED:
+        service_status.dwCheckPoint = 0;
+        service_status.dwControlsAccepted =
+            // SERVICE_ACCEPT_POWEREVENT   |
+            SERVICE_ACCEPT_STOP         |
+            SERVICE_ACCEPT_PRESHUTDOWN;
+        break;
+    default:
+        // shouldn't happen
+        service_status_mutex.unlock();
+        return;
     }
+
+    last_state = dwCurrentState;
+    service_status.dwCurrentState     = dwCurrentState;
+    service_status.dwWin32ExitCode    = dwWin32ExitCode;
+    service_status.dwWaitHint         = dwWaitHint;
+
     SetServiceStatus(service_status_handle, &service_status);
+
+    service_status_mutex.unlock();
+    return;
 }
 
 // called asynchronously by the service manager
@@ -153,6 +198,7 @@ static void LogEvent(const char *fmt, ...)
     if(have_console)
     {
         printf("%s\n", buf);
+        free(buf);
         return;
     }
 
@@ -187,6 +233,9 @@ static void LogError(const char *fn, DWORD lasterror)
 
 static void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv)
 {
+    service_status.dwServiceType = SERVICE_WIN32_OWN_PROCESS;
+    service_status.dwServiceSpecificExitCode = 0;
+
     started_as_service = true;
     service_status_handle = RegisterServiceCtrlHandlerEx(service_name, ServiceControlHandler, NULL);
     if(service_status_handle == 0)
@@ -194,8 +243,6 @@ static void WINAPI ServiceMain(DWORD dwArgc, LPTSTR *lpszArgv)
         LogError("RegisterServiceCtrlHandlerEx", GetLastError());
         return;
     }
-    service_status.dwServiceType = SERVICE_WIN32_OWN_PROCESS;
-    service_status.dwServiceSpecificExitCode = 0;
     ReportServiceStatus(SERVICE_START_PENDING, NO_ERROR, 30000);
 
     /*---------------------------------------------------------------------*\
@@ -298,21 +345,13 @@ int main(int argc, char* argv[])
 
 typedef DWORD (*NTSETTIMERRESOLUTION)(ULONG DesiredResolution, BOOLEAN SetResolution, PULONG CurrentResolution);
 static NTSETTIMERRESOLUTION NtSetTimerResolution;
-static HMODULE              NtDllHandle;
-
-static void InitializeTimerResolution()
-{
-    ULONG                CurrentResolution;
-    NtSetTimerResolution(5000, TRUE, &CurrentResolution);
-}
 
 static void InitializeTimerResolutionThreadFunction()
 {
-    NtDllHandle = LoadLibrary("ntdll.dll");
-    NtSetTimerResolution = (NTSETTIMERRESOLUTION)GetProcAddress(NtDllHandle, "NtSetTimerResolution");
+    ULONG CurrentResolution;
     while(1)
     {
-        InitializeTimerResolution();
+        NtSetTimerResolution(5000, TRUE, &CurrentResolution);
         std::this_thread::sleep_for(500ms);
     }
 }
@@ -322,6 +361,18 @@ static void StartTimerResolutionThread()
     /*---------------------------------------------------------*\
     | Windows only - Start timer resolution correction thread   |
     \*---------------------------------------------------------*/
+    static HMODULE NtDllHandle;
+    NtDllHandle = LoadLibrary("ntdll.dll");
+    if(NtDllHandle == NULL)
+    {
+        return;
+    }
+    NtSetTimerResolution = (NTSETTIMERRESOLUTION)GetProcAddress(NtDllHandle, "NtSetTimerResolution");
+    if(NtDllHandle == NULL)
+    {
+        return;
+    }
+
     std::thread * InitializeTimerResolutionThread;
     InitializeTimerResolutionThread = new std::thread(InitializeTimerResolutionThreadFunction);
     InitializeTimerResolutionThread->detach();
@@ -387,6 +438,5 @@ static int common_main(int argc, char* argv[])
     }
     ResourceManager::get()->Cleanup();
     LOG_TRACE("OpenRGB finishing with exit code %d", exitval);
-    printf("common_main end\n");
     return exitval;
 }
