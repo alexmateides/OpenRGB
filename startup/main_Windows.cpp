@@ -337,45 +337,26 @@ int main(int argc, char* argv[])
 *       the timer resolution should be set to a shorter interval.  The shortest interval   *
 *       that can be set is 0.5ms.                                                          *
 *                                                                                          *
-*   TODO this behaves differently under different Windows versions, doesn't do much good   *
-*   on Windows 11 when OpenRGB isn't running in the foreground. Investigate if it can be   *
-*   replaced by something better, maybe Multimedia Class Scheduler Service?                *
-*                                                                                          *
 \******************************************************************************************/
 
-typedef DWORD (*NTSETTIMERRESOLUTION)(ULONG DesiredResolution, BOOLEAN SetResolution, PULONG CurrentResolution);
-static NTSETTIMERRESOLUTION NtSetTimerResolution;
-
-static void InitializeTimerResolutionThreadFunction()
+void InitializeTimerResolution()
 {
-    ULONG CurrentResolution;
-    while(1)
+    HMODULE ntdll = LoadLibrary("ntdll.dll");
+    if(ntdll != NULL)
     {
-        NtSetTimerResolution(5000, TRUE, &CurrentResolution);
-        std::this_thread::sleep_for(500ms);
-    }
-}
-
-static void StartTimerResolutionThread()
-{
-    /*---------------------------------------------------------*\
-    | Windows only - Start timer resolution correction thread   |
-    \*---------------------------------------------------------*/
-    static HMODULE NtDllHandle;
-    NtDllHandle = LoadLibrary("ntdll.dll");
-    if(NtDllHandle == NULL)
-    {
-        return;
-    }
-    NtSetTimerResolution = (NTSETTIMERRESOLUTION)GetProcAddress(NtDllHandle, "NtSetTimerResolution");
-    if(NtDllHandle == NULL)
-    {
-        return;
+        typedef LONG (*NTSETTIMERRESOLUTION)(ULONG DesiredResolution, BOOLEAN SetResolution, PULONG CurrentResolution);
+        ULONG CurrentResolution;
+        NTSETTIMERRESOLUTION NtSetTimerResolution = (NTSETTIMERRESOLUTION)GetProcAddress(ntdll, "NtSetTimerResolution");
+        if(NtSetTimerResolution != NULL)
+        {
+            NtSetTimerResolution(1000, TRUE, &CurrentResolution);
+        }
     }
 
-    std::thread * InitializeTimerResolutionThread;
-    InitializeTimerResolutionThread = new std::thread(InitializeTimerResolutionThreadFunction);
-    InitializeTimerResolutionThread->detach();
+    // PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION = 4, isn't defined in Win10 headers
+    PROCESS_POWER_THROTTLING_STATE PowerThrottlingState { PROCESS_POWER_THROTTLING_CURRENT_VERSION, 4, 0 };
+    // take care of the slowdown on Windows 11
+    SetProcessInformation(GetCurrentProcess(), ProcessPowerThrottling, &PowerThrottlingState, sizeof(PowerThrottlingState));
 }
 
 static void WaitWhileServerOnline(NetworkServer* srv)
@@ -407,7 +388,7 @@ static int common_main(int argc, char* argv[])
     {
         ret_flags = cli_pre_detection(argc, argv);
     }
-    StartTimerResolutionThread();
+    InitializeTimerResolution();
     ResourceManager::get()->Initialize(
         !(ret_flags & RET_FLAG_NO_AUTO_CONNECT),
         !(ret_flags & RET_FLAG_NO_DETECT),
