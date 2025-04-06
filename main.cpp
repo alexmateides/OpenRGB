@@ -46,7 +46,7 @@ using namespace std::chrono_literals;
 
 void InitializeTimerResolution()
 {
-    HMODULE ntdll = GetModuleHandle("ntdll.dll");
+    HMODULE ntdll = LoadLibrary("ntdll.dll");
     if(ntdll != NULL)
     {
         typedef LONG (*NTSETTIMERRESOLUTION)(ULONG DesiredResolution, BOOLEAN SetResolution, PULONG CurrentResolution);
