@@ -1498,7 +1498,7 @@
     </message>
     <message>
         <source>English - US</source>
-        <translation>Українська 🇺🇦</translation>
+        <translation>Українська</translation>
     </message>
     <message>
         <source>System Default</source>
