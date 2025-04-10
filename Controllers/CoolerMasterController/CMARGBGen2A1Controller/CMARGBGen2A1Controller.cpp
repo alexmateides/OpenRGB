@@ -70,7 +70,7 @@ void CMARGBGen2A1controller::SetupDirectMode()
     unsigned char usb_buf[CM_ARGB_GEN2_A1_PACKET_LENGTH];
 
     /*---------------------------------------------*\
-    | Swith to direct mode                          |
+    | Switch to direct mode                          |
     \*---------------------------------------------*/
     usb_buf[1]  = CM_ARGB_GEN2_A1_COMMAND;
     usb_buf[2]  = CM_ARGB_GEN2_A1_HW_MODE_SETUP;
@@ -196,11 +196,11 @@ void CMARGBGen2A1controller::SendChannelColors(unsigned int zone_id, unsigned in
     | Original software appears to not clear them anyways. |
     \*----------------------------------------------------*/
     memset(usb_buf, 0x00, CM_ARGB_GEN2_A1_PACKET_LENGTH);
-    for(unsigned int p = 0; p < CM_ARGB_GEN2_A1_PACKETS_PER_CHANNEL && it != color_data.end(); p++)
+    for(unsigned int pckt_idx = 0; pckt_idx < CM_ARGB_GEN2_A1_PACKETS_PER_CHANNEL && it != color_data.end(); pckt_idx++)
     {
         offset = 1;
 
-        usb_buf[offset++] = p;
+        usb_buf[offset++] = pckt_idx;
         usb_buf[offset++] = CM_ARGB_GEN2_A1_SET_RGB_VALUES;
         usb_buf[offset++] = CM_ARGB_GEN2_A1_WRITE;
         usb_buf[offset++] = 1 << zone_id;
@@ -212,24 +212,38 @@ void CMARGBGen2A1controller::SendChannelColors(unsigned int zone_id, unsigned in
             it++;
         }
 
-        if(p >= CM_ARGB_GEN2_A1_PACKETS_PER_CHANNEL - 1 || it == color_data.end())
+        if(pckt_idx >= CM_ARGB_GEN2_A1_PACKETS_PER_CHANNEL - 1 || it == color_data.end())
         {
             /*--------------------------*\
             | Rewrite as end packet      |
             \*--------------------------*/
-            usb_buf[1] = p + 0x80;
+            usb_buf[1] = pckt_idx + 0x80;
         }
+
 
         hid_write(dev, usb_buf, CM_ARGB_GEN2_A1_PACKET_LENGTH);
 
-        /*-----------------------------------------------*\
-        | This device needs some delay before we send     |
-        | any other packet :(                             |
-        | This time is critical since the device is       |
-        | still latching its input buffer.                |
-        | Reducing this may start to introduce artifacts  |
-        \*-----------------------------------------------*/
-        std::this_thread::sleep_for(std::chrono::milliseconds(CM_ARGB_GEN2_A1_SLEEP_MEDIUM));
+        /*--------------------------*\
+        | Await an ack as it signals |
+        | that the command was      |
+        | successfully processed    |
+        \*--------------------------*/
+        unsigned char ack_buf[CM_ARGB_GEN2_A1_PACKET_LENGTH];
+        int res = hid_read_timeout(dev, ack_buf, CM_ARGB_GEN2_A1_PACKET_LENGTH,
+                               CM_ARGB_GEN2_A1_ACK_TIMEOUT);
+
+        if (res > 0) {
+          LOG_TRACE("[Cooler Master ARGB Gen 2 A1] Acknowledgment received for color packet "
+                    "%d: %d bytes for channel [%d -> (segment %d)]", pckt_idx, res, zone_id, subchannel_id);
+        } else if (res == 0) {
+          LOG_TRACE("[Cooler Master ARGB Gen 2 A1] No acknowledgment received for color packet "
+                    "%d for channel [%d -> (segment %d)]!", pckt_idx, zone_id, subchannel_id);
+
+          // Go for  a retry
+        } else {
+          LOG_ERROR("[Cooler Master ARGB Gen 2 A1] Error sending color data to device: %ls\n", hid_error(dev));
+          return; // Exit if we can't read from the device
+        }
     }
 
     /*---------------------------------------------*\
