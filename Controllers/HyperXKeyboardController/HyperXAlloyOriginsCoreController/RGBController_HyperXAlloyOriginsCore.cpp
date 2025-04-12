@@ -30,25 +30,24 @@ using namespace std::chrono_literals;
 \*----------------------------------*/
 static unsigned int matrix_map[6][19] =
 {
-      /*    0    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16   17   18    */
-        {   0,  NA,   1,   2,   3,   4,   5,   6,   7,  48,  NA,  49,  50,  51,  52,  NA,  53,  54,  55 }, 
+        {   0,  NA,   1,   2,   3,   4,   5,   6,   7,  48,  NA,  49,  50,  51,  52,  NA,  53,  54,  55 },
         {   8,   9,  10,  11,  12,  13,  14,  15,  16,  56,  57,  58,  59,  60,  NA,  NA,  61,  62,  63 },
         {  17,  NA,  18,  19,  20,  21,  22,  23,  24,  64,  65,  66,  67,  68,  69,  NA,  70,  71,  72 },
         {  25,  NA,  26,  27,  28,  29,  30,  31,  32,  73,  74,  75,  76,  78,  NA,  NA,  NA,  NA,  NA },
         {  33,  NA,  35,  36,  37,  38,  39,  40,  79,  80,  81,  NA,  83,  84,  NA,  NA,  NA,  85,  NA },
-        {  41,  42,  43,  NA,  NA,  NA,  45,  NA,  NA,  NA,  NA,  86,  87,  88,  89,  NA,  90,  91,  92 } 
+        {  41,  42,  43,  NA,  NA,  NA,  45,  NA,  NA,  NA,  NA,  86,  87,  88,  89,  NA,  90,  91,  92 }
 };
 
 static const char* zone_names[] =
-{   
+{
     ZONE_EN_KEYBOARD,
-};  
-    
+};
+
 static zone_type zone_types[] =
-{   
+{
     ZONE_TYPE_MATRIX,
-};  
-    
+};
+
 
 /*--------------------------------------------------------------------------------*\
 | This keyboard (TKL) always receives 94 led colors.                               |
@@ -74,7 +73,7 @@ static led_index led_names[] =
     {KEY_EN_F6,               6},
     {KEY_EN_F7,               7},
 
-    {KEY_EN_BACK_TICK,        8}, 
+    {KEY_EN_BACK_TICK,        8},
     {KEY_EN_1,                9},
     {KEY_EN_2,               10},
     {KEY_EN_3,               11},
@@ -156,13 +155,13 @@ static led_index led_names[] =
     {KEY_EN_L,               74},
     {KEY_EN_SEMICOLON,       75},
     {KEY_EN_QUOTE,           76},
-    {KEY_EN_POUND,           77}, 
+    {KEY_EN_POUND,           77},
     {KEY_EN_ANSI_ENTER,      78},
 
     {KEY_EN_M,               79},
     {KEY_EN_COMMA,           80},
     {KEY_EN_PERIOD,          81},
-    {KEY_EN_UNUSED,          82}, 
+    {KEY_EN_UNUSED,          82},
     {KEY_EN_FORWARD_SLASH,   83},
     {KEY_EN_RIGHT_SHIFT,     84},
 
@@ -175,9 +174,7 @@ static led_index led_names[] =
 
     {KEY_EN_LEFT_ARROW,      90},
     {KEY_EN_DOWN_ARROW,      91},
-    {KEY_EN_RIGHT_ARROW,     92},
-
-    {KEY_EN_UNUSED,          93},
+    {KEY_EN_RIGHT_ARROW,     92}
 };
 
 
@@ -256,7 +253,7 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
         QInputMethod *input_method = QGuiApplication::inputMethod();
         QLocale input_layout = input_method->locale();
         std::string layout_lang = input_layout.name().toStdString();
-        
+
         new_zone.name  = zone_names[zone_idx];
         new_zone.type  = zone_types[zone_idx];
 
@@ -264,7 +261,7 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
         |   Regional configuration can be done by setting       |
         |   the relevant keys based on the led map.             |
         \*-----------------------------------------------------*/
-        if(layout_lang == "pt_BR") 
+        if(layout_lang == "pt_BR")
         {
             /* Sets the led indexes of this variant */
             matrix_map[2][14] = NA;
@@ -277,7 +274,7 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
             led_names[34].name = KEY_EN_ISO_BACK_SLASH;
             led_names[67].name = KEY_NORD_ACUTE_GRAVE;
             led_names[68].name = KEY_EN_LEFT_BRACKET;
-            led_names[69].name = KEY_EN_UNUSED; 
+            led_names[69].name = KEY_EN_UNUSED;
             led_names[75].name = KEY_FR_CEDILLA_C;
             led_names[76].name = KEY_BR_TILDE;
             led_names[77].name = KEY_EN_RIGHT_BRACKET;
