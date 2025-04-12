@@ -92,16 +92,23 @@ void HyperXAlloyOriginsCoreController::SetLEDsDirect(std::vector<RGBColor> color
     | keyboard. This allows to lit every key, even if not mapped directly.           |
     \*------------------------------------------------------------------------------*/
     unsigned int segment = 0, sector = 0, sequence = 0;
-
+    unsigned int total_colors = 0;
     unsigned char buf[380];
     memset(buf, 0x00, sizeof(buf));
 
-    /* transfer the colors to the buffer. Max 94 colors to avoid buffer overflow. */
-    for(unsigned int color_idx = 0; color_idx < 94; color_idx++) 
+    /*---------------------------------------------------------------------------*\
+    | transfer the colors to the buffer. Max 94 colors to avoid buffer overflow.  |
+    \*---------------------------------------------------------------------------*/
+    if(colors.size() > 94)
+        total_colors = 94;
+    else
+        total_colors = colors.size();
+
+    for(unsigned int color_idx = 0; color_idx < total_colors; color_idx++)
     {
         unsigned int pos = 0;
         segment  = (color_idx / 12) * 48;
-        sector   = ((color_idx / 6) & 1) * 8; 
+        sector   = ((color_idx / 6) & 1) * 8;
         sequence = color_idx % 6;
 
         pos = segment + sector + sequence;
