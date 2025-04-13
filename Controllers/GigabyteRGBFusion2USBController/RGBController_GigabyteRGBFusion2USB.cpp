@@ -21,9 +21,10 @@
 \*-------------------------------------------------*/
 static FwdLedHeaders LedLookup
 {
-    {"LED1",   0x20}, {"LED2",   0x21}, {"LED3", 0x22}, {"LED4", 0x23},
-    {"LED5",   0x24}, {"LED6",   0x25}, {"LED7", 0x26}, {"LED8", 0x27},
-    {"D_LED1", 0x58}, {"D_LED2", 0x59},
+    {"LED1",   0x20}, {"LED2",   0x21}, {"LED3", 0x22},     {"LED4", 0x23},
+    {"LED5",   0x24}, {"LED6",   0x25}, {"LED7", 0x26},     {"LED8", 0x27},
+    {"D_LED1", 0x58}, {"D_LED2", 0x59}, {"D_LED3", 0x62},   {"LED9", 0x90},
+    {"LED10", 0x91}, {"LED11", 0x92},      
 };
 
 /*-------------------------------------------------*\
@@ -42,6 +43,11 @@ static MBName MBName2LayoutLookup
     {"X570 AORUS PRO WIFI",         "STD_ATX"   },
     {"X570 AORUS ULTRA",            "STD_ATX"   },
     {"X570 I AORUS PRO WIFI",       "ITX"       },
+    {"X870 AORUS ELITE WIFI7",      "X870-WIFI7"},
+    {"X870E AORUS ELITE WIFI7",     "X870-WIFI7"},
+    {"X870 AORUS ELITE WIFI7 ICE",  "X870-WIFI7"},
+    {"X870E AORUS ELITE WIFI7 ICE", "X870-WIFI7"},  
+    {"B650E AORUS STEALTH ICE",     "V3_ATX"    },
     {"X670E AORUS MASTER",          "MSTR_ATX_2"},
     {"Z390 AORUS MASTER-CF",        "MSTR_ATX"  },
 };
@@ -238,6 +244,61 @@ static KnownLayout knownLayoutsLookup
                 {
                     { "Aorus Logo", LED7, 1},
                     { "ESS Logo",   LED4, 1},
+                }
+            }
+        }
+    },
+    {
+        "V3_ATX",
+        {
+            {
+                "Digital Headers",
+                {
+                    { "D_LED1 / D_LED2", HDR_D_LED1, 0},
+                    { "D_ZONE1 / D_ZONE2", HDR_D_LED1, 0},
+                }
+            },
+            {
+                "RGB Strip",
+                {
+                    { "LED C1/C2",  LED5, 1},
+                }
+            },
+            {
+                "Motherboard",
+                {
+                    { "Aorus Logo", LED7, 1},
+                    { "ESS Logo",   LED4, 1},
+                }
+            }
+        }
+    },
+    {
+        "X870-WIFI7",
+        {
+            {
+                "Motherboard",
+                {
+                    { "Chipset",       LED3, 1 },
+                    { "LED C",         LED5, 1 }, 
+                }
+            },
+                {
+                "ARGB V2.3",
+                {
+                    { "ARGB V2.3", HDR_D_LED3, 0 },
+                }
+            },
+            {
+                "ARGB V2.1",
+                {
+                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "ARGB V2.2",
+                {
+                    { "ARGB V2.2", HDR_D_LED2, 0 },
                 }
             }
         }
@@ -593,33 +654,18 @@ void RGBController_RGBFusion2USB::DeviceUpdateLEDs()
 
 void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 {
-    /*---------------------------------------------------------*\
-    | Get mode parameters                                       |
-    \*---------------------------------------------------------*/
-    int     mode_value  = (modes[active_mode].value);
-    bool    random      = (modes[active_mode].color_mode == MODE_COLORS_RANDOM || mode_value == EFFECT_COLORCYCLE);
+    int mode_value = modes[active_mode].value;
+    bool random    = (modes[active_mode].color_mode == MODE_COLORS_RANDOM || mode_value == EFFECT_COLORCYCLE);
 
-    /*---------------------------------------------------------*\
-    | Set motherboard LEDs                                      |
-    \*---------------------------------------------------------*/
-    if(zones[zone].type == ZONE_TYPE_SINGLE)
+    if (zones[zone].type == ZONE_TYPE_SINGLE)
     {
-        unsigned char red = 0;
-        unsigned char grn = 0;
-        unsigned char blu = 0;
+        unsigned char red = 0, grn = 0, blu = 0;
 
-        for(std::size_t led_idx = 0; led_idx < zones[zone].leds_count; led_idx++)
+        for (std::size_t led_idx = 0; led_idx < zones[zone].leds_count; led_idx++)
         {
-            /*---------------------------------------------------------*\
-            | Initialize mode value                                     |
-            \*---------------------------------------------------------*/
             mode_value = modes[active_mode].value;
 
-            /*---------------------------------------------------------*\
-            | Motherboard LEDs always use effect mode, so use static for|
-            | direct mode but get colors from zone                      |
-            \*---------------------------------------------------------*/
-            if(mode_value == 0xFFFF)
+            if (mode_value == 0xFFFF) // Direct mode
             {
                 red = RGBGetRValue(zones[zone].colors[led_idx]);
                 grn = RGBGetGValue(zones[zone].colors[led_idx]);
@@ -627,66 +673,60 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 
                 mode_value = EFFECT_STATIC;
             }
-            /*---------------------------------------------------------*\
-            | If the mode uses mode-specific color, get color from mode |
-            \*---------------------------------------------------------*/
-            else if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
+            else if (modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
             {
                 red = RGBGetRValue(modes[active_mode].colors[0]);
                 grn = RGBGetGValue(modes[active_mode].colors[0]);
                 blu = RGBGetBValue(modes[active_mode].colors[0]);
             }
 
-            /*---------------------------------------------------------*\
-            | Apply the mode and color to the zone                      |
-            \*---------------------------------------------------------*/
             controller->SetLEDEffect(zones[zone].leds[led_idx].value, mode_value, modes[active_mode].speed, modes[active_mode].brightness, random, red, grn, blu);
         }
 
         controller->ApplyEffect();
     }
-    /*---------------------------------------------------------*\
-    | Set strip LEDs                                            |
-    \*---------------------------------------------------------*/
-    else
+    else // ZONE_TYPE_LINEAR
     {
-        if(zones[zone].leds_count)
+        if (zones[zone].leds_count)
         {
-            unsigned char hdr = zones[zone].leds->value;
+            uint8_t hdr = zones[zone].leds->value;
 
-            /*---------------------------------------------------------*\
-            | Direct mode addresses a different register                |
-            \*---------------------------------------------------------*/
-            if(mode_value == 0xFFFF)
+            if (mode_value == 0xFFFF)
             {
-                hdr += RGBFusion2_Digital_Direct_Offset;
-                controller->DisableBuiltinEffect(1, ((hdr == HDR_D_LED1_RGB) ? 0x01 : 0x02));
+                // 💡 Updated: Proper RGB register mapping for each header
+                hdr = GetRgbRegisterFromHeader(hdr);
+
+                if (hdr == HDR_D_LED1_RGB)
+                    controller->DisableBuiltinEffect(0x01, 0x01);
+                else if (hdr == HDR_D_LED2_RGB)
+                    controller->DisableBuiltinEffect(0x02, 0x02);
+                else if (hdr == HDR_D_LED3_RGB)
+                    controller->DisableBuiltinEffect(0x08, 0x08);
+
                 controller->SetStripColors(hdr, zones[zone].colors, zones[zone].leds_count);
             }
-            /*---------------------------------------------------------*\
-            | Effect mode                                               |
-            \*---------------------------------------------------------*/
             else
             {
-                unsigned char red = 0;
-                unsigned char grn = 0;
-                unsigned char blu = 0;
+                unsigned char red = 0, grn = 0, blu = 0;
 
-                /*---------------------------------------------------------*\
-                | If mode has mode specific color, load color from mode     |
-                \*---------------------------------------------------------*/
-                if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
+                if (modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
                 {
                     red = RGBGetRValue(modes[active_mode].colors[0]);
                     grn = RGBGetGValue(modes[active_mode].colors[0]);
                     blu = RGBGetBValue(modes[active_mode].colors[0]);
                 }
 
-                /*---------------------------------------------------------*\
-                | Apply built-in effects to LED strips                      |
-                \*---------------------------------------------------------*/
-                controller->DisableBuiltinEffect(0, hdr == HDR_D_LED1 ? 0x01 : 0x02);
-                controller->SetLEDEffect(hdr, modes[active_mode].value, modes[active_mode].speed, modes[active_mode].brightness, random, red, grn, blu);
+                // 💡 Updated: Proper RGB register mapping
+                hdr = GetRgbRegisterFromHeader(hdr);
+
+                if (hdr == HDR_D_LED1_RGB)
+                    controller->DisableBuiltinEffect(0x01, 0x01);
+                else if (hdr == HDR_D_LED2_RGB)
+                    controller->DisableBuiltinEffect(0x02, 0x02);
+                else if (hdr == HDR_D_LED3_RGB)
+                    controller->DisableBuiltinEffect(0x08, 0x08);
+
+                controller->SetLEDEffect(hdr, mode_value, modes[active_mode].speed, modes[active_mode].brightness, random, red, grn, blu);
                 controller->ApplyEffect();
             }
         }

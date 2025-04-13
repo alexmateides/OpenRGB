@@ -32,6 +32,7 @@ static calibration GigabyteBoardCalibration
 {
     { "D_LED1",     "GRB"   },
     { "D_LED2",     "GRB"   },
+    { "D_LED3",     "GRB"   },    
     { "Mainboard",  "BGR"   },
     { "Spare",      "BGR"   }
 };
@@ -95,6 +96,7 @@ RGBFusion2USBController::RGBFusion2USBController(hid_device* handle, const char 
 
             D_LED1_count = LedCountToEnum(report.total_leds & 0x0F);
             D_LED2_count = LedCountToEnum(report.total_leds & 0xF0);
+            D_LED3_count = LEDS_32;  // ✅ Placeholder
         }
 
         location = path;
@@ -173,6 +175,7 @@ void RGBFusion2USBController::SetCalibration()
     {
         GigabyteBoardCalibration["D_LED1"]      = device_settings[json_cal]["Data"]["D_LED1"];
         GigabyteBoardCalibration["D_LED2"]      = device_settings[json_cal]["Data"]["D_LED2"];
+        GigabyteBoardCalibration["D_LED3"]      = device_settings[json_cal]["Data"]["D_LED3"];
         GigabyteBoardCalibration["Mainboard"]   = device_settings[json_cal]["Data"]["Mainboard"];
         GigabyteBoardCalibration["Spare"]       = device_settings[json_cal]["Data"]["Spare"];
 
@@ -182,8 +185,9 @@ void RGBFusion2USBController::SetCalibration()
 
         SetCalibrationBuffer( GigabyteBoardCalibration.find("D_LED1")->second,      buffer, 2);
         SetCalibrationBuffer( GigabyteBoardCalibration.find("D_LED2")->second,      buffer, 6);
-        SetCalibrationBuffer( GigabyteBoardCalibration.find("Mainboard")->second,   buffer, 10);
-        SetCalibrationBuffer( GigabyteBoardCalibration.find("Spare")->second,       buffer, 14);
+        SetCalibrationBuffer( GigabyteBoardCalibration.find("D_LED3")->second,      buffer, 10);
+        SetCalibrationBuffer( GigabyteBoardCalibration.find("Mainboard")->second,   buffer, 14);
+        SetCalibrationBuffer( GigabyteBoardCalibration.find("Spare")->second,       buffer, 18);
 
         SendPacket(buffer);
     }
@@ -194,16 +198,30 @@ void RGBFusion2USBController::SetLedCount(unsigned int led, unsigned int count)
     /*-----------------------------------------------------------------*\
     | Check which Digital LED we're setting then send the value of both |
     \*-----------------------------------------------------------------*/
-    if(led == HDR_D_LED1)
+    if (led == HDR_D_LED1)
     {
         D_LED1_count = LedCountToEnum(count);
     }
-    else
+    else if (led == HDR_D_LED2)
     {
         D_LED2_count = LedCountToEnum(count);
     }
+    else if (led == HDR_D_LED3)
+    {
+        D_LED3_count = LedCountToEnum(count);
+    }
+    unsigned char buffer[64] = { 0 };
+    buffer[0] = report_id;      // 0xCC
+    buffer[1] = 0x34;           // CC34 command
 
-    SendPacket(0x34, D_LED1_count | (D_LED2_count << 4));
+    // Byte 2 = (D_LED2 << 4) | D_LED1
+    buffer[2] = (D_LED2_count << 4) | D_LED1_count;
+
+    // Byte 3 = (D_LED3_count << 4)  <-- assuming low nibble only used
+    buffer[3] = D_LED3_count;
+
+    SendPacket(buffer);         // Send full HID feature report
+    //SendPacket(0x34, D_LED1_count | (D_LED2_count << 4));
 }
 
 bool RGBFusion2USBController::DisableBuiltinEffect(int enable_bit, int mask)
@@ -338,9 +356,13 @@ void RGBFusion2USBController::SetStripColors
     {
         DisableBuiltinEffect(0x01, 0x01);
     }
-    else
+    else if(hdr == HDR_D_LED2_RGB)
     {
         DisableBuiltinEffect(0x02, 0x02);
+    }
+    else if(hdr == HDR_D_LED3_RGB)
+    {    
+        DisableBuiltinEffect(0x08, 0x08);
     }
 }
 

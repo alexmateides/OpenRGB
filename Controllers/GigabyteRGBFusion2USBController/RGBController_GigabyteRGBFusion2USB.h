@@ -21,7 +21,14 @@
 #define RGBFusion2_Digital_LEDS_Max         1024;
 #define RGBFUSION2_BRIGHTNESS_MIN           0;
 #define RGBFUSION2_BRIGHTNESS_MAX           100;
-#define RGBFusion2_Digital_Direct_Offset    (HDR_D_LED1_RGB - HDR_D_LED1);
+
+inline uint8_t GetRgbRegisterFromHeader(uint8_t hdr)
+{
+    if (hdr == HDR_D_LED1) return HDR_D_LED1_RGB;
+    if (hdr == HDR_D_LED2) return HDR_D_LED2_RGB;
+    if (hdr == HDR_D_LED3) return HDR_D_LED3_RGB;
+    return hdr;
+}
 
 template<typename K, typename V>
 static std::map<V, K> reverse_map(const std::map<K, V>& map)
