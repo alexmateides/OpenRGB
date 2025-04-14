@@ -96,7 +96,7 @@ RGBFusion2USBController::RGBFusion2USBController(hid_device* handle, const char 
 
             D_LED1_count = LedCountToEnum(report.total_leds & 0x0F);
             D_LED2_count = LedCountToEnum(report.total_leds & 0xF0);
-            D_LED3_count = LEDS_32;  // ✅ Placeholder
+            D_LED3_count = LEDS_32;  //Set Static for now
         }
 
         location = path;
