@@ -46,7 +46,9 @@ static MBName MBName2LayoutLookup
     {"X870 AORUS ELITE WIFI7",      "X870-WIFI7"},
     {"X870E AORUS ELITE WIFI7",     "X870-WIFI7"},
     {"X870 AORUS ELITE WIFI7 ICE",  "X870-WIFI7"},
-    {"X870E AORUS ELITE WIFI7 ICE", "X870-WIFI7"},  
+    {"X870E AORUS ELITE WIFI7 ICE", "X870-WIFI7"}    
+    {"X870E AORUS PRO",             "X870E-PRO" },
+    {"X870E AORUS PRO ICE",         "X870E-PRO" }, 
     {"B650E AORUS STEALTH ICE",     "V3_ATX"    },
     {"X670E AORUS MASTER",          "MSTR_ATX_2"},
     {"Z390 AORUS MASTER-CF",        "MSTR_ATX"  },
@@ -281,6 +283,73 @@ static KnownLayout knownLayoutsLookup
                 {
                     { "Chipset",       LED3, 1 },
                     { "LED C",         LED5, 1 }, 
+                }
+            },
+                {
+                "ARGB V2.3",
+                {
+                    { "ARGB V2.3", HDR_D_LED3, 0 },
+                }
+            },
+            {
+                "ARGB V2.1",
+                {
+                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "ARGB V2.2",
+                {
+                    { "ARGB V2.2", HDR_D_LED2, 0 },
+                }
+            }
+        }
+    },
+    {
+        "X870E-PRO",
+        {
+            {
+                "Motherboard",
+                {
+                    { "Logo",           LED10, 1 },
+                    { "Accent",         LED11, 1 },
+                    { "LED C",           LED5, 1 }, 
+                }
+            },
+                {
+                "ARGB V2.3",
+                {
+                    { "ARGB V2.3", HDR_D_LED3, 0 },
+                }
+            },
+            {
+                "ARGB V2.1",
+                {
+                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "ARGB V2.2",
+                {
+                    { "ARGB V2.2", HDR_D_LED2, 0 },
+                }
+            }
+        }
+    },
+    {
+        "IT5711-Generic",
+        {
+            {
+                "Motherboard",
+                {
+                    { "0x20",          LED1, 1 }, //This one should apply everything globally (testing needed). 
+                    { "Ox21",          LED2, 1 },
+                    { "0x22",          LED3, 1 }, //Confirmed accent Lighting for X870 Aorus Elite Boards.
+                    { "0x23",          LED4, 1 },
+                    { "0x24",          LED5, 1 },//should be LED_C on most if not all models.
+                    { "0x90",          LED9, 1 },
+                    { "0x91",          LED10, 1 },//Should be logo on pro models.
+                    { "0x92",          LED11, 1 },//Should be accent on pro models.   
                 }
             },
                 {
@@ -654,7 +723,7 @@ void RGBController_RGBFusion2USB::DeviceUpdateLEDs()
 
 void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 {
-    int mode_value = modes[active_mode].value;
+    int mode_value = (modes[active_mode].value);
     bool random    = (modes[active_mode].color_mode == MODE_COLORS_RANDOM || mode_value == EFFECT_COLORCYCLE);
 
     if (zones[zone].type == ZONE_TYPE_SINGLE)

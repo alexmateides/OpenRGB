@@ -382,6 +382,16 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
     PktEffect pkt;
 
     pkt.Init(led, report_id);
+
+    if (led >= 0x20 && led <= 0x27)
+    {
+        pkt.e.zone0 = static_cast<uint32_t>(1 << (led - 0x20));
+    }
+    else if (led >= 0x90 && led <= 0x92)
+    {
+        pkt.e.zone0 = static_cast<uint32_t>(1 << (led - 0x90));
+    }
+
     pkt.e.effect_type   = mode;
     pkt.e.color0        = r << 16 | g << 8 | b;
 
@@ -425,7 +435,13 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
             }
             break;
     }
-
+    // --- Final formatting fix before sending ---
+    if (led >= 0x90 && led <= 0x92)
+    {
+        pkt.buffer[1] = led;                   // Header (e.g., CC92)
+        pkt.buffer[2] = 0x00;                  // Zeroed
+        pkt.buffer[3] = 1 << (led - 0x90);     // Correct bitmask in third byte
+    }
     SendPacket(pkt.buffer);
 }
 
