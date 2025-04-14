@@ -663,7 +663,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 
         for (std::size_t led_idx = 0; led_idx < zones[zone].leds_count; led_idx++)
         {
-            mode_value = (modes[active_mode].value);
+            mode_value = modes[active_mode].value;
 
             if (mode_value == 0xFFFF) // Direct mode
             {
