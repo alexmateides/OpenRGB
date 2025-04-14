@@ -447,7 +447,7 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
 
 bool RGBFusion2USBController::ApplyEffect()
 {
-    return SendPacket(0x28, 0xFF);
+    return SendPacket(0x28, 0xFF, 0x07);
 }
 
 bool RGBFusion2USBController::SendPacket(uint8_t a, uint8_t b, uint8_t c)
