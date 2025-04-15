@@ -780,7 +780,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
     {
         if (zones[zone].leds_count)
         {
-            unsigned char hdr = zones[zone].leds->value;
+            uint8_t hdr = zones[zone].leds->value;
             /*---------------------------------------------------------*\
             | Direct mode addresses a different register                |
             \*---------------------------------------------------------*/
