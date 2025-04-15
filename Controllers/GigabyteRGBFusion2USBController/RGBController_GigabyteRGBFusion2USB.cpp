@@ -723,8 +723,15 @@ void RGBController_RGBFusion2USB::DeviceUpdateLEDs()
 
 void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 {
+    /*---------------------------------------------------------*\
+    | Get mode parameters                                       |
+    \*---------------------------------------------------------*/
+
     int mode_value = (modes[active_mode].value);
     bool random    = (modes[active_mode].color_mode == MODE_COLORS_RANDOM || mode_value == EFFECT_COLORCYCLE);
+    /*---------------------------------------------------------*\
+    | Set motherboard LEDs                                      |
+    \*---------------------------------------------------------*/
 
     if (zones[zone].type == ZONE_TYPE_SINGLE)
     {
@@ -732,7 +739,16 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 
         for (std::size_t led_idx = 0; led_idx < zones[zone].leds_count; led_idx++)
         {
+              /*---------------------------------------------------------*\
+            | Initialize mode value                                     |
+            \*---------------------------------------------------------*/
+
             mode_value = modes[active_mode].value;
+            /*---------------------------------------------------------*\
+            | Motherboard LEDs always use effect mode, so use static for|
+            | direct mode but get colors from zone                      |
+            \*---------------------------------------------------------*/
+
 
             if (mode_value == 0xFFFF) // Direct mode
             {
@@ -742,6 +758,9 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 
                 mode_value = EFFECT_STATIC;
             }
+            /*---------------------------------------------------------*\
+            | If the mode uses mode-specific color, get color from mode |
+            \*---------------------------------------------------------*/
             else if (modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
             {
                 red = RGBGetRValue(modes[active_mode].colors[0]);
@@ -754,12 +773,17 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 
         controller->ApplyEffect();
     }
+    /*---------------------------------------------------------*\
+    | Set strip LEDs                                            |
+    \*---------------------------------------------------------*/
     else // ZONE_TYPE_LINEAR
     {
         if (zones[zone].leds_count)
         {
-            uint8_t hdr = zones[zone].leds->value;
-
+            unsigned char hdr = zones[zone].leds->value;
+            /*---------------------------------------------------------*\
+            | Direct mode addresses a different register                |
+            \*---------------------------------------------------------*/
             if (mode_value == 0xFFFF)
             {
                 // 💡 Updated: Proper RGB register mapping for each header
@@ -774,6 +798,9 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 
                 controller->SetStripColors(hdr, zones[zone].colors, zones[zone].leds_count);
             }
+            /*---------------------------------------------------------*\
+            | Effect mode                                               |
+            \*---------------------------------------------------------*/
             else
             {
                 unsigned char red = 0, grn = 0, blu = 0;
@@ -795,7 +822,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 else if (hdr == HDR_D_LED3_RGB)
                     controller->DisableBuiltinEffect(0x08, 0x08);
 
-                controller->SetLEDEffect(hdr, mode_value, modes[active_mode].speed, modes[active_mode].brightness, random, red, grn, blu);
+                controller->SetLEDEffect(hdr, modes[active_mode], modes[active_mode].speed, modes[active_mode].brightness, random, red, grn, blu);
                 controller->ApplyEffect();
             }
         }
