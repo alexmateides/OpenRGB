@@ -388,8 +388,7 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
         pkt.e.zone0 = static_cast<uint32_t>(1 << (led - 0x20));
         // If mode is Direct, override to Static and max brightness
         if (mode == 0)
-        {
-            mode = 1;                          // Force Static mode
+        {                        
             brightness = 0xFF;                 // Force max brightness
         }
     }
@@ -399,7 +398,6 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
 // If mode is Direct, override to Static and max brightness
         if (mode == 0)
         {
-            mode = 1;                          // Force Static mode
             brightness = 0xFF;                 // Force max brightness
         }
     }
@@ -419,7 +417,7 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
           pkt.e.max_brightness = 179;
       else
           pkt.e.max_brightness = 255;
-        
+
     switch(mode)
     {
         case 0: // Direct
