@@ -822,7 +822,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 else if (hdr == HDR_D_LED3_RGB)
                     controller->DisableBuiltinEffect(0x08, 0x08);
 
-                controller->SetLEDEffect(hdr, modes[active_mode], modes[active_mode].speed, modes[active_mode].brightness, random, red, grn, blu);
+                controller->SetLEDEffect(hdr, mode_value, modes[active_mode].speed, modes[active_mode].brightness, random, red, grn, blu);
                 controller->ApplyEffect();
             }
         }
