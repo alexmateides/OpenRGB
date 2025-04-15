@@ -32,7 +32,7 @@ static calibration GigabyteBoardCalibration
 {
     { "D_LED1",     "GRB"   },
     { "D_LED2",     "GRB"   },
-    { "D_LED3",     "GRB"   },    
+    { "D_LED3",     "GRB"   },
     { "Mainboard",  "BGR"   },
     { "Spare",      "BGR"   }
 };
@@ -361,7 +361,7 @@ void RGBFusion2USBController::SetStripColors
         DisableBuiltinEffect(0x02, 0x02);
     }
     else if(hdr == HDR_D_LED3_RGB)
-    {    
+    {
         DisableBuiltinEffect(0x08, 0x08);
     }
 }
@@ -386,21 +386,50 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
     if (led >= 0x20 && led <= 0x27)
     {
         pkt.e.zone0 = static_cast<uint32_t>(1 << (led - 0x20));
+        // If mode is Direct, override to Static and max brightness
+        if (mode == 0)
+        {
+            mode = 1;                          // Force Static mode
+            brightness = 0xFF;                 // Force max brightness
+        }
     }
     else if (led >= 0x90 && led <= 0x92)
     {
         pkt.e.zone0 = static_cast<uint32_t>(1 << (led - 0x90));
+// If mode is Direct, override to Static and max brightness
+        if (mode == 0)
+        {
+            mode = 1;                          // Force Static mode
+            brightness = 0xFF;                 // Force max brightness
+        }
     }
 
     pkt.e.effect_type   = mode;
     pkt.e.color0        = r << 16 | g << 8 | b;
 
-    pkt.e.max_brightness = brightness;
+//    pkt.e.max_brightness = brightness;
+// Adjust brightness based on range
+      if (brightness <= 25)
+          pkt.e.max_brightness = 2;
+      else if (brightness <= 50)
+          pkt.e.max_brightness = 77;
+      else if (brightness <= 75)
+          pkt.e.max_brightness = 128;
+      else
+          pkt.e.max_brightness = 179;
 
     switch(mode)
     {
         case 0: // Direct
         case 1: // Static
+            pkt.e.period0 = 0;
+            pkt.e.period1 = 0;
+            pkt.e.period2 = 0;
+            pkt.e.period3 = 0;
+            pkt.e.effect_param0 = 0;
+            pkt.e.effect_param1 = 0;
+            pkt.e.effect_param2 = 0;
+            pkt.e.effect_param3 = 0;
             break;
 
         case 2: //Breathing
