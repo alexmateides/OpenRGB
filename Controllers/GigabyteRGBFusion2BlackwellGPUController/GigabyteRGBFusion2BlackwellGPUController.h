@@ -12,6 +12,7 @@
 #include <string>
 #include "i2c_smbus.h"
 #include "RGBController.h"
+#include "GigabyteRGBFusion2BlackwellGPUDefinitions.h"
 
 typedef unsigned char   rgb_fusion_dev_id;
 
@@ -26,30 +27,30 @@ struct fusion2_config
 
 enum
 {
-    RGB_FUSION2_GPU_REG_COLOR            = 0x12,
-    RGB_FUSION2_GPU_REG_MODE             = 0x16  // Used for 'Intelligent' mode
+    RGB_FUSION2_BLACKWELL_GPU_REG_COLOR            = 0x12,
+    RGB_FUSION2_BLACKWELL_GPU_REG_MODE             = 0x16  // Used for 'Intelligent' mode
 };
 
 enum
 {
-    RGB_FUSION2_GPU_MODE_STATIC          = 0x01,
-    RGB_FUSION2_GPU_MODE_BREATHING       = 0x02,
-    RGB_FUSION2_GPU_MODE_FLASHING        = 0x03,
-    RGB_FUSION2_GPU_MODE_DUAL_FLASHING   = 0x04,
-    RGB_FUSION2_GPU_MODE_COLOR_CYCLE     = 0x05
+    RGB_FUSION2_BLACKWELL_GPU_MODE_STATIC          = 0x01,
+    RGB_FUSION2_BLACKWELL_GPU_MODE_BREATHING       = 0x02,
+    RGB_FUSION2_BLACKWELL_GPU_MODE_FLASHING        = 0x03,
+    RGB_FUSION2_BLACKWELL_GPU_MODE_DUAL_FLASHING   = 0x04,
+    RGB_FUSION2_BLACKWELL_GPU_MODE_COLOR_CYCLE     = 0x05
 };
 
 enum
 {
-    RGB_FUSION2_GPU_SPEED_SLOWEST        = 0x01,
-    RGB_FUSION2_GPU_SPEED_NORMAL         = 0x03,
-    RGB_FUSION2_GPU_SPEED_FASTEST        = 0x06
+    RGB_FUSION2_BLACKWELL_GPU_SPEED_SLOWEST        = 0x01,
+    RGB_FUSION2_BLACKWELL_GPU_SPEED_NORMAL         = 0x03,
+    RGB_FUSION2_BLACKWELL_GPU_SPEED_FASTEST        = 0x06
 };
 
 enum
 {
-    RGB_FUSION2_GPU_BRIGHTNESS_MIN       = 0x00,
-    RGB_FUSION2_GPU_BRIGHTNESS_MAX       = 0x0A
+    RGB_FUSION2_BLACKWELL_GPU_BRIGHTNESS_MIN       = 0x01,
+    RGB_FUSION2_BLACKWELL_GPU_BRIGHTNESS_MAX       = 0x0A
 };
 
 class RGBFusion2BlackwellGPUController
@@ -58,7 +59,7 @@ public:
     RGBFusion2BlackwellGPUController(i2c_smbus_interface* bus, rgb_fusion_dev_id dev);
     ~RGBFusion2BlackwellGPUController();
 
-    RGBColor        zone_color[4];
+    RGBColor        zone_color[RGB_FUSION_2_BLACKWELL_GPU_NUMBER_OF_ZONES];
 
     std::string     GetDeviceLocation();
     void            SaveConfig();

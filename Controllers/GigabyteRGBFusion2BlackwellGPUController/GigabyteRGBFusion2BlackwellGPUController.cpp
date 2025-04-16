@@ -10,6 +10,7 @@
 #include <chrono>
 #include <thread>
 #include "GigabyteRGBFusion2BlackwellGPUController.h"
+#include "GigabyteRGBFusion2BlackwellGPUDefinitions.h"
 #include "LogManager.h"
 
 using namespace std::chrono_literals;
@@ -43,12 +44,12 @@ void RGBFusion2BlackwellGPUController::SaveConfig()
 
 void RGBFusion2BlackwellGPUController::SetMode(uint8_t zone, uint8_t mode, fusion2_config zone_config, uint8_t mystery_flag)
 {
-    if(zone < 4)
+    if (zone < RGB_FUSION_2_BLACKWELL_GPU_NUMBER_OF_ZONES)
     {
         this->zone_color[zone] = zone_config.colors[0];
     }
 
-    uint8_t zone_pkt[64] = { RGB_FUSION2_GPU_REG_COLOR, mystery_flag, mode, zone_config.speed, zone_config.brightness, (uint8_t)(zone + 1), 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+    uint8_t zone_pkt[64] = {RGB_FUSION2_BLACKWELL_GPU_REG_COLOR, mystery_flag, mode, zone_config.speed, zone_config.brightness, RGBGetRValue(this->zone_color[zone]), RGBGetGValue(this->zone_color[zone]), RGBGetBValue(this->zone_color[zone]), 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
     bus->i2c_write_block(dev, sizeof(zone_pkt), zone_pkt);
 }
 
@@ -59,32 +60,32 @@ void RGBFusion2BlackwellGPUController::SetZone(uint8_t zone, uint8_t mode, fusio
 
     switch(mode)
     {
-        case RGB_FUSION2_GPU_MODE_STATIC:
+        case RGB_FUSION2_BLACKWELL_GPU_MODE_STATIC:
             {
                 SetMode(zone, mode, zone_config, mystery_flag);
             }
             break;
 
-        case RGB_FUSION2_GPU_MODE_BREATHING:
+        case RGB_FUSION2_BLACKWELL_GPU_MODE_BREATHING:
             {
-                zone_config.brightness = RGB_FUSION2_GPU_BRIGHTNESS_MAX;
+                zone_config.brightness = RGB_FUSION2_BLACKWELL_GPU_BRIGHTNESS_MAX;
                 SetMode(zone, mode, zone_config, mystery_flag);
             }
             break;
 
-        case RGB_FUSION2_GPU_MODE_FLASHING:
-            {
-                SetMode(zone, mode, zone_config, mystery_flag);
-            }
-            break;
-
-        case RGB_FUSION2_GPU_MODE_DUAL_FLASHING:
+        case RGB_FUSION2_BLACKWELL_GPU_MODE_FLASHING:
             {
                 SetMode(zone, mode, zone_config, mystery_flag);
             }
             break;
 
-        case RGB_FUSION2_GPU_MODE_COLOR_CYCLE:
+        case RGB_FUSION2_BLACKWELL_GPU_MODE_DUAL_FLASHING:
+            {
+                SetMode(zone, mode, zone_config, mystery_flag);
+            }
+            break;
+
+        case RGB_FUSION2_BLACKWELL_GPU_MODE_COLOR_CYCLE:
             {
                 SetMode(zone, mode, zone_config, mystery_flag);
             }

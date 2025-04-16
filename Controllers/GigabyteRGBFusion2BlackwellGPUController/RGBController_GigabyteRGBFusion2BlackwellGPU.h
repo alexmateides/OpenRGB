@@ -12,8 +12,6 @@
 #include "RGBController.h"
 #include "GigabyteRGBFusion2BlackwellGPUController.h"
 
-#define RGB_FUSION_2_GPU_NUMBER_OF_ZONES 4
-
 class RGBController_RGBFusion2BlackwellGPU : public RGBController
 {
 public:
