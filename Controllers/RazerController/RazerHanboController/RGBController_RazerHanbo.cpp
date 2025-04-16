@@ -37,7 +37,7 @@ RGBController_RazerHanbo::RGBController_RazerHanbo(RazerHanboController* control
     mode Direct;
     Direct.name              = "Direct";
     Direct.value             = RAZER_HANBO_MODE_DIRECT;
-    Direct.flags             = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_BRIGHTNESS;
+    Direct.flags             = MODE_FLAG_HAS_PER_LED_COLOR;
     Direct.color_mode        = MODE_COLORS_PER_LED;
     Direct.brightness_min    = MIN_BRIGHTNESS;
     Direct.brightness_max    = MAX_BRIGHTNESS;
@@ -152,12 +152,10 @@ void RGBController_RazerHanbo::DeviceUpdateLEDs()
     UpdateZoneLEDs(FAN1);
     UpdateZoneLEDs(FAN2);
     UpdateZoneLEDs(FAN3);
-    controller->SetBrightness(PUMP, this->modes[RAZER_HANBO_MODE_DIRECT].brightness);
-    controller->SetBrightness(FAN1, this->modes[RAZER_HANBO_MODE_DIRECT].brightness);
 }
 
 /*---------------------------------------------------------*\
-| The Hanbo commmand set is arranged in termns of zones.    |
+| The Hanbo commmand set is arranged in terms of zones.     |
 | Transactions are straight forward when grouped this way.  |
 \*---------------------------------------------------------*/
 
