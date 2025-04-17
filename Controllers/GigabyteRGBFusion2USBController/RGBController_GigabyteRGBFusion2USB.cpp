@@ -811,7 +811,9 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 grn = RGBGetGValue(modes[active_mode].colors[0]);
                 blu = RGBGetBValue(modes[active_mode].colors[0]);
             }
-
+            /*---------------------------------------------------------*\
+            | Apply the mode and color to the zone                      |
+            \*---------------------------------------------------------*/
             controller->SetLEDEffect(zones[zone].leds[led_idx].value, mode_value, modes[active_mode].speed, modes[active_mode].brightness, random, red, grn, blu);
         }
 
@@ -850,7 +852,9 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 unsigned char red = 0;
                 unsigned char grn = 0;
                 unsigned char blu = 0;
-
+                /*---------------------------------------------------------*\
+                | If mode has mode specific color, load color from mode     |
+                \*---------------------------------------------------------*/
                 if (modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
                 {
                     red = RGBGetRValue(modes[active_mode].colors[0]);
@@ -858,7 +862,9 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                     blu = RGBGetBValue(modes[active_mode].colors[0]);
                 }
 
-                // 💡 Updated: Proper RGB register mapping
+                /*---------------------------------------------------------*\
+                | Apply built-in effects to LED strips                      |
+                \*---------------------------------------------------------*/
                 hdr = GetRgbRegisterFromHeader(hdr);
 
                 if(hdr == HDR_D_LED1_RGB)
