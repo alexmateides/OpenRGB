@@ -765,7 +765,9 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 
     if (zones[zone].type == ZONE_TYPE_SINGLE)
     {
-        unsigned char red = 0, grn = 0, blu = 0;
+        unsigned char red = 0;
+        unsigned char grn = 0;
+        unsigned char blu = 0;
 
         for (std::size_t led_idx = 0; led_idx < zones[zone].leds_count; led_idx++)
         {
@@ -833,7 +835,9 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
             \*---------------------------------------------------------*/
             else
             {
-                unsigned char red = 0, grn = 0, blu = 0;
+                unsigned char red = 0;
+                unsigned char grn = 0;
+                unsigned char blu = 0;
 
                 if (modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
                 {
