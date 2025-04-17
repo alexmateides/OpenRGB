@@ -162,6 +162,7 @@ void RGBFusion2USBController::SetCalibration()
     | If Calibration settings are not found then write them out |
     | Calibration will only be executed if it is explicitly     |
     | enabled by the user                                       |
+    | *Note setting this on IT5711 isn't supported yet          |
     \*---------------------------------------------------------*/
     if(!device_settings.contains(json_cal))
     {
@@ -175,7 +176,7 @@ void RGBFusion2USBController::SetCalibration()
     {
         GigabyteBoardCalibration["D_LED1"]      = device_settings[json_cal]["Data"]["D_LED1"];
         GigabyteBoardCalibration["D_LED2"]      = device_settings[json_cal]["Data"]["D_LED2"];
-        GigabyteBoardCalibration["D_LED3"]      = device_settings[json_cal]["Data"]["D_LED3"];
+      //GigabyteBoardCalibration["D_LED3"]      = device_settings[json_cal]["Data"]["D_LED3"];
         GigabyteBoardCalibration["Mainboard"]   = device_settings[json_cal]["Data"]["Mainboard"];
         GigabyteBoardCalibration["Spare"]       = device_settings[json_cal]["Data"]["Spare"];
 
@@ -185,9 +186,9 @@ void RGBFusion2USBController::SetCalibration()
 
         SetCalibrationBuffer( GigabyteBoardCalibration.find("D_LED1")->second,      buffer, 2);
         SetCalibrationBuffer( GigabyteBoardCalibration.find("D_LED2")->second,      buffer, 6);
-        SetCalibrationBuffer( GigabyteBoardCalibration.find("D_LED3")->second,      buffer, 10);
-        SetCalibrationBuffer( GigabyteBoardCalibration.find("Mainboard")->second,   buffer, 14);
-        SetCalibrationBuffer( GigabyteBoardCalibration.find("Spare")->second,       buffer, 18);
+        SetCalibrationBuffer( GigabyteBoardCalibration.find("Mainboard")->second,   buffer, 10);
+        SetCalibrationBuffer( GigabyteBoardCalibration.find("Spare")->second,       buffer, 14);
+      //SetCalibrationBuffer( GigabyteBoardCalibration.find("D_LED3")->second,      buffer, ??);
 
         SendPacket(buffer);
     }
@@ -196,32 +197,27 @@ void RGBFusion2USBController::SetCalibration()
 void RGBFusion2USBController::SetLedCount(unsigned int led, unsigned int count)
 {
     /*-----------------------------------------------------------------*\
-    | Check which Digital LED we're setting then send the value of both |
+    | Check which Digital LED we're setting then send the value of each |
     \*-----------------------------------------------------------------*/
-    if (led == HDR_D_LED1)
+    if(led == HDR_D_LED1)
     {
         D_LED1_count = LedCountToEnum(count);
     }
-    else if (led == HDR_D_LED2)
+    else if(led == HDR_D_LED2)
     {
         D_LED2_count = LedCountToEnum(count);
     }
-    else if (led == HDR_D_LED3)
+    else if(led == HDR_D_LED3)
     {
         D_LED3_count = LedCountToEnum(count);
     }
     unsigned char buffer[64] = { 0 };
     buffer[0] = report_id;      // 0xCC
-    buffer[1] = 0x34;           // CC34 command
-
-    // Byte 2 = (D_LED2 << 4) | D_LED1
+    buffer[1] = 0x34;           // CC34 command 
     buffer[2] = (D_LED2_count << 4) | D_LED1_count;
-
-    // Byte 3 = (D_LED3_count << 4)  <-- assuming low nibble only used
     buffer[3] = D_LED3_count;
 
     SendPacket(buffer);         // Send full HID feature report
-    //SendPacket(0x34, D_LED1_count | (D_LED2_count << 4));
 }
 
 bool RGBFusion2USBController::DisableBuiltinEffect(int enable_bit, int mask)
@@ -288,6 +284,8 @@ void RGBFusion2USBController::SetStripColors
 
     /*-------------------------------------------------------------------------*\
     | FIXME assuming that LED strips ports are 0x58/0x59 for all boards         |
+    | byte order is currently not read correctly from IT5711                    |
+    | For IT5711 defaults to BRG for all LEDS (Current Behavior is Functional)  |
     \*-------------------------------------------------------------------------*/
     uint32_t byteorder;
 
@@ -382,46 +380,48 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
     PktEffect pkt;
 
     pkt.Init(led, report_id);
-
-    if (led >= 0x20 && led <= 0x27)
+    /*-------------------------------------------------------------------------*\
+    | Add handling for different parts of the controller                        |
+    | IT8297, IT5702, and IT5711 seem to support 0x64 on offsets 0x20-0x27 (?)  |
+    | IT5711 seems to only support 4 levels on offset 0x90-0x92                 |
+    \*-------------------------------------------------------------------------*/
+    if(led >= 0x20 && led <= 0x27)
     {
         pkt.e.zone0 = static_cast<uint32_t>(1 << (led - 0x20));
-        // If mode is Direct, override to Static and max brightness
-        if (mode == 0)
-        {                        
-            brightness = 0xFF;                 // Force max brightness
-        }
+        pkt.e.max_brightness = brightness;
     }
-    else if (led >= 0x90 && led <= 0x92)
+    else if(led >= 0x90 && led <= 0x92)
     {
         pkt.e.zone0 = static_cast<uint32_t>(1 << (led - 0x90));
-// If mode is Direct, override to Static and max brightness
-        if (mode == 0)
-        {
-            brightness = 0xFF;                 // Force max brightness
-        }
+        /*------------------------------------------------------*\
+        | Adjust brightness for 0x90-0x92 that don't use 0-100   |
+        | Brightness values supported are as follows:            |
+        | 0xFF = Max Brightness                                  |
+        | 0xB3 = -1  Brightness                                  |
+        | 0x80 = -2  Brightness                                  | 
+        | 0x4D = -3  Brightness                                  |
+        | 0x1a = Min Brightness                                  |
+        \*------------------------------------------------------*/
+        if(brightness == 0)
+            pkt.e.max_brightness = 2;
+        else if(brightness <= 25)
+            pkt.e.max_brightness = 77;
+        else if(brightness <= 50)
+            pkt.e.max_brightness = 128;
+        else if(brightness <= 75)
+            pkt.e.max_brightness = 179;
+        else
+            pkt.e.max_brightness = 255;
     }
 
     pkt.e.effect_type   = mode;
     pkt.e.color0        = r << 16 | g << 8 | b;
 
-//    pkt.e.max_brightness = brightness;
-// Adjust brightness based on range
-      if (brightness == 0)
-          pkt.e.max_brightness = 2;
-      else if (brightness == 1)
-          pkt.e.max_brightness = 77;
-      else if (brightness == 2)
-          pkt.e.max_brightness = 128;
-      else if (brightness == 3)
-          pkt.e.max_brightness = 179;
-      else
-          pkt.e.max_brightness = 255;
 
     switch(mode)
     {
         case 0: // Direct
-        case 1: // Static
+        case 1: // Static zero out other effect parameters (IT5711 needs this)
             pkt.e.period0 = 0;
             pkt.e.period1 = 0;
             pkt.e.period2 = 0;
@@ -464,16 +464,21 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
             }
             break;
     }
-    // --- Final formatting fix before sending ---
-    if (led >= 0x90 && led <= 0x92)
+    /*----------------------------------------*\
+    | Adjust offset formatting for 0x90-0x92   |
+    \*----------------------------------------*/
+    if(led >= 0x90 && led <= 0x92)
     {
-        pkt.buffer[1] = led;                   // Header (e.g., CC92)
-        pkt.buffer[2] = 0x00;                  // Zeroed
-        pkt.buffer[3] = 1 << (led - 0x90);     // Correct bitmask in third byte
+        pkt.buffer[1] = led;
+        pkt.buffer[2] = 0x00;
+        pkt.buffer[3] = 1 << (led - 0x90);
     }
     SendPacket(pkt.buffer);
 }
-
+/*--------------------------------------------------*\
+| IT8297 and IT5702 seem happy with sending 0x28FF   |
+| IT5711 needs 0x28FF07 to work properly (?)         |
+\*--------------------------------------------------*/
 bool RGBFusion2USBController::ApplyEffect()
 {
     return SendPacket(0x28, 0xFF, 0x07);

@@ -33,9 +33,6 @@ const uint8_t LED5          = 0x24;
 const uint8_t LED6          = 0x25;
 const uint8_t LED7          = 0x26;
 const uint8_t LED8          = 0x27;
-const uint8_t LED9          = 0x90;
-const uint8_t LED10         = 0x91;
-const uint8_t LED11         = 0x92;
 
 /*-------------------------------------------------------------*\
 | LED "headers" 0x20..0x27, As seen on Gigabyte X570 Elite board|
@@ -48,7 +45,6 @@ const uint8_t HDR_PCIE      = LED4;
 const uint8_t HDR_LED_C1C2  = LED5;
 const uint8_t HDR_D_LED1    = LED6;
 const uint8_t HDR_D_LED2    = LED7;
-const uint8_t HDR_D_LED3    = LED8;
 const uint8_t HDR_LED_7     = LED8;
 
 /*-------------------------------------------------------------*\
@@ -57,9 +53,16 @@ const uint8_t HDR_LED_7     = LED8;
 const uint8_t HDR_D_LED1_RGB = 0x58;
 const uint8_t HDR_D_LED2_RGB = 0x59;
 /*-------------------------------------------------------------*\
-| 0x62 found on the new 048D:5711 controller chip        |
+| 0x62 & 0x90-92 found on the new IT5711 controller chip        |
 \*-------------------------------------------------------------*/
+const uint8_t LED9          = 0x90;
+const uint8_t LED10         = 0x91;
+const uint8_t LED11         = 0x92;
 const uint8_t HDR_D_LED3_RGB = 0x62;
+/*------------------------------------------*\
+|Defines new mapping for third argb header   |
+\*------------------------------------------*/
+const uint8_t HDR_D_LED3    = LED8;
 
 enum EffectType
 {
@@ -259,5 +262,5 @@ private:
     int                     report_id = 0xCC;
     LEDCount                D_LED1_count;
     LEDCount                D_LED2_count;
-    LEDCount                D_LED3_count;
+    LEDCount                D_LED3_count;   //Third ARGB header count
 };
