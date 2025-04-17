@@ -48,7 +48,7 @@ const uint8_t HDR_D_LED2    = LED7;
 const uint8_t HDR_LED_7     = LED8;
 
 /*-------------------------------------------------------------*\
-| FIXME assuming that it is 0x58/0x59 for all boards                 |
+| FIXME assuming that it is 0x58/0x59 for all boards            |
 \*-------------------------------------------------------------*/
 const uint8_t HDR_D_LED1_RGB = 0x58;
 const uint8_t HDR_D_LED2_RGB = 0x59;
