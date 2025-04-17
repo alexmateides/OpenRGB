@@ -392,15 +392,20 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
     else if(led >= 0x90 && led <= 0x92)
     {
         pkt.e.zone0 = static_cast<uint32_t>(1 << (led - 0x90));
-        /*------------------------------------------------------*\
-        | Adjust brightness for 0x90-0x92 that don't use 0-100   |
-        | Brightness values supported are as follows:            |
-        | 0xFF = Max Brightness                                  |
-        | 0xB3 = -1  Brightness                                  |
-        | 0x80 = -2  Brightness                                  | 
-        | 0x4D = -3  Brightness                                  |
-        | 0x1a = Min Brightness                                  |
-        \*------------------------------------------------------*/
+    }
+
+    pkt.e.effect_type   = mode;
+    pkt.e.color0        = r << 16 | g << 8 | b;
+
+        /*--------------------------------------------------------------------*\
+        | Adjust brightness for 0x20-0x27 and 0x90-0x92 that don't use 0-100   |
+        | Brightness values supported are as follows:                          |
+        | 0xFF = Max Brightness                                                |
+        | 0xB3 = -1  Brightness                                                |
+        | 0x80 = -2  Brightness                                                | 
+        | 0x4D = -3  Brightness                                                |
+        | 0x1a = Min Brightness                                                |
+        \*--------------------------------------------------------------------*/
         if(brightness == 0)
             pkt.e.max_brightness = 2;
         else if(brightness <= 25)
@@ -411,11 +416,6 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
             pkt.e.max_brightness = 179;
         else
             pkt.e.max_brightness = 255;
-    }
-
-    pkt.e.effect_type   = mode;
-    pkt.e.color0        = r << 16 | g << 8 | b;
-
 
     switch(mode)
     {
