@@ -316,7 +316,10 @@ static KnownLayout knownLayoutsLookup
                 {
                     { "Logo",           LED10, 1 },
                     { "Accent",         LED11, 1 },
-                    { "LED C",           LED5, 1 }, 
+                    { "LED C",           LED5, 1 },
+                    { "ARGBV2.1 (Effects)",      LED6, 1 },
+                    { "ARGBV2.2 (Effects)",      LED7, 1 },
+                    { "ARGBV2.3 (Effects)",      LED8, 1 }, 
                 }
             },
                 {
@@ -346,7 +349,10 @@ static KnownLayout knownLayoutsLookup
                 "Motherboard",
                 {
                     { "Accent",         LED11, 1 },
-                    { "LED C",           LED5, 1 }, 
+                    { "LED C",           LED5, 1 },
+                    { "ARGBV2.1 (Effects)",      LED6, 1 },
+                    { "ARGBV2.2 (Effects)",      LED7, 1 },
+                    { "ARGBV2.3 (Effects)",      LED8, 1 }, 
                 }
             },
                 {
@@ -379,7 +385,10 @@ static KnownLayout knownLayoutsLookup
                     { "Ox21",          LED2, 1 },
                     { "0x22",          LED3, 1 }, //Confirmed accent Lighting for X870 Aorus Elite Boards.
                     { "0x23",          LED4, 1 },
-                    { "0x24",          LED5, 1 },//should be LED_C on most if not all models.
+                    { "0x24",          LED5, 1 }, //should be LED_C on most if not all models.
+                    { "ARGBV2.1 (Effects)",      LED6, 1 },
+                    { "ARGBV2.2 (Effects)",      LED7, 1 },
+                    { "ARGBV2.3 (Effects)",      LED8, 1 },
                     { "0x90",          LED9, 1 },
                     { "0x91",          LED10, 1 },//Should be logo on pro models.
                     { "0x92",          LED11, 1 },//Should be accent on pro models.   
