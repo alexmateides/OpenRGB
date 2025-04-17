@@ -791,7 +791,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
             | Motherboard LEDs always use effect mode, so use static for|
             | direct mode but get colors from zone                      |
             \*---------------------------------------------------------*/
-            if(mode_value == 0xFFFF) // Direct mode
+            if(mode_value == 0xFFFF)
             {
                 red = RGBGetRValue(zones[zone].colors[led_idx]);
                 grn = RGBGetGValue(zones[zone].colors[led_idx]);
