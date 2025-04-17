@@ -769,8 +769,8 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
     | Get mode parameters                                       |
     \*---------------------------------------------------------*/
 
-    int mode_value = (modes[active_mode].value);
-    bool random    = (modes[active_mode].color_mode == MODE_COLORS_RANDOM || mode_value == EFFECT_COLORCYCLE);
+    int     mode_value  = (modes[active_mode].value);
+    bool    random      = (modes[active_mode].color_mode == MODE_COLORS_RANDOM || mode_value == EFFECT_COLORCYCLE);
     /*---------------------------------------------------------*\
     | Set motherboard LEDs                                      |
     \*---------------------------------------------------------*/
@@ -786,8 +786,8 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
             /*---------------------------------------------------------*\
             | Initialize mode value                                     |
             \*---------------------------------------------------------*/
-
             mode_value = modes[active_mode].value;
+            
             /*---------------------------------------------------------*\
             | Motherboard LEDs always use effect mode, so use static for|
             | direct mode but get colors from zone                      |
