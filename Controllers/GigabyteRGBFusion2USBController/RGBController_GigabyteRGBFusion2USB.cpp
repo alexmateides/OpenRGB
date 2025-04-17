@@ -43,7 +43,7 @@ static MBName MBName2LayoutLookup
     {"X570 AORUS PRO WIFI",          "STD_ATX"   },
     {"X570 AORUS ULTRA",             "STD_ATX"   },
     {"X570 I AORUS PRO WIFI",        "ITX"       },
-    {"X870 AORUS ELITE WIFI7",   "IT5711-Generic"},
+    {"X870 AORUS ELITE WIFI7",       "X870-WIFI7"},
     {"X870E AORUS ELITE WIFI7",     "X870E-WIFI7"},
     {"X870 AORUS ELITE WIFI7 ICE",   "X870-WIFI7"},
     {"X870E AORUS ELITE WIFI7 ICE", "X870E-WIFI7"},    
