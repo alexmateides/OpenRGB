@@ -387,21 +387,10 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
     if(led >= 0x20 && led <= 0x27)
     {
         pkt.e.zone0 = static_cast<uint32_t>(1 << (led - 0x20));
-        if(mode == 0)
-        {
-            //brightness = 0xFF;                 // Force max brightness
-        }
-
     }
     else if(led >= 0x90 && led <= 0x92)
     {
         pkt.e.zone0 = static_cast<uint32_t>(1 << (led - 0x90));
-        if(mode == 0)
-        {
-            //mode = 1;
-            //brightness = 0xFF;                 // Force max brightness
-        }
-
     }
 
     pkt.e.effect_type   = mode;
