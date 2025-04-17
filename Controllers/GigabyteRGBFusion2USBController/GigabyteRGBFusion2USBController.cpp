@@ -283,7 +283,6 @@ void RGBFusion2USBController::SetStripColors
     pkt.Init(hdr, report_id);
 
     /*-------------------------------------------------------------------------*\
-    | FIXME assuming that LED strips ports are 0x58/0x59 for all boards         |
     | byte order is currently not read correctly from IT5711                    |
     | For IT5711 defaults to BRG for all LEDS (Current Behavior is Functional)  |
     \*-------------------------------------------------------------------------*/
