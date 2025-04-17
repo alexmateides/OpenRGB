@@ -397,7 +397,7 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
     pkt.e.color0        = r << 16 | g << 8 | b;
 
         /*--------------------------------------------------------------------*\
-        | Adjust brightness for 0x20-0x27 and 0x90-0x92 that don't use 0-100   |
+        | Adjust brightness for 0x20-0x27 and 0x90-0x92                        |
         | Brightness values supported are as follows:                          |
         | 0xFF = Max Brightness                                                |
         | 0xB3 = -1  Brightness                                                |
