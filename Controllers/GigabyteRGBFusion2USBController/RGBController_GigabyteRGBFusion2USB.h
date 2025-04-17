@@ -20,7 +20,7 @@
 #define RGBFusion2_Digital_LEDS_Min         0;
 #define RGBFusion2_Digital_LEDS_Max         1024;
 #define RGBFUSION2_BRIGHTNESS_MIN           0;
-#define RGBFUSION2_BRIGHTNESS_MAX           4;
+#define RGBFUSION2_BRIGHTNESS_MAX           3;
 
 inline uint8_t GetRgbRegisterFromHeader(uint8_t hdr)
 {
