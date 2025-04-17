@@ -282,10 +282,10 @@ void RGBFusion2USBController::SetStripColors
     PktRGB pkt;
     pkt.Init(hdr, report_id);
 
-    /*------------------------------------------------------------------------------*\
-    | byte order is currently not read correctly from IT5711                         |
-    | For IT5711 defaults to BRG for all sing LEDs (Current Behavior is Functional)  |
-    \*------------------------------------------------------------------------------*/
+    /*--------------------------------------------------------------------------------*\
+    | byte order is currently not read correctly from IT5711                           |
+    | For IT5711 defaults to BRG for all single LEDs (Current Behavior is Functional)  |
+    \*--------------------------------------------------------------------------------*/
     uint32_t byteorder;
 
     if(hdr == HDR_D_LED1_RGB)
