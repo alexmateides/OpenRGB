@@ -769,7 +769,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 
         for (std::size_t led_idx = 0; led_idx < zones[zone].leds_count; led_idx++)
         {
-              /*---------------------------------------------------------*\
+            /*---------------------------------------------------------*\
             | Initialize mode value                                     |
             \*---------------------------------------------------------*/
 
