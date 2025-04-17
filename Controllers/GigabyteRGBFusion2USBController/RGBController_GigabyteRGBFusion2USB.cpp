@@ -820,7 +820,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
     /*---------------------------------------------------------*\
     | Set strip LEDs                                            |
     \*---------------------------------------------------------*/
-    else 
+    else  
     {
         if(zones[zone].leds_count)
         {
