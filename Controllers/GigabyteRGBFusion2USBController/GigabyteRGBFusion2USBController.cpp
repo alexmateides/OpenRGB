@@ -417,15 +417,15 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
         | 0x1a = Min Brightness                                                |
         \*--------------------------------------------------------------------*/
         if(brightness == 0)
-            pkt.e.max_brightness = 0x1A;
+            pkt.e.max_brightness = 0x00;
         else if(brightness == 1)
-            pkt.e.max_brightness = 0x4D;
+            pkt.e.max_brightness = 0x1A;
         else if(brightness == 2)
-            pkt.e.max_brightness = 0x80;
+            pkt.e.max_brightness = 0x4D;
         else if(brightness == 3)
-            pkt.e.max_brightness = 0xB3;
+            pkt.e.max_brightness = 0x80;
         else
-            pkt.e.max_brightness = 0xFF;
+            pkt.e.max_brightness = 0xB3;
 
     switch(mode)
     {
