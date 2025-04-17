@@ -283,9 +283,9 @@ static KnownLayout knownLayoutsLookup
                 {
                     { "Chipset",       LED3, 1 },
                     { "LED C",         LED5, 1 },
-                    { "ARGBV2.1"}      LED6, 1 },
-                    { "ARGBV2.2"}      LED7, 1 },
-                    { "ARGBV2.3"}      LED8, 1 },
+                    { "ARGBV2.1"},      LED6, 1 },
+                    { "ARGBV2.2"},      LED7, 1 },
+                    { "ARGBV2.3"},      LED8, 1 },
                 }
             },
                 {
