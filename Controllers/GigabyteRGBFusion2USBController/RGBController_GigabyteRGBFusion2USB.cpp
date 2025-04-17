@@ -819,11 +819,11 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 // 💡 Updated: Proper RGB register mapping for each header
                 hdr = GetRgbRegisterFromHeader(hdr);
 
-                if (hdr == HDR_D_LED1_RGB)
+                if(hdr == HDR_D_LED1_RGB)
                     controller->DisableBuiltinEffect(1, 0x01);
-                else if (hdr == HDR_D_LED2_RGB)
+                else if(hdr == HDR_D_LED2_RGB)
                     controller->DisableBuiltinEffect(1, 0x02);
-                else if (hdr == HDR_D_LED3_RGB)
+                else if(hdr == HDR_D_LED3_RGB)
                     controller->DisableBuiltinEffect(1, 0x08);
 
                 controller->SetStripColors(hdr, zones[zone].colors, zones[zone].leds_count);
@@ -845,11 +845,11 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 // 💡 Updated: Proper RGB register mapping
                 hdr = GetRgbRegisterFromHeader(hdr);
 
-                if (hdr == HDR_D_LED1_RGB)
+                if(hdr == HDR_D_LED1_RGB)
                     controller->DisableBuiltinEffect(0, 0x01);
-                else if (hdr == HDR_D_LED2_RGB)
+                else if(hdr == HDR_D_LED2_RGB)
                     controller->DisableBuiltinEffect(0, 0x02);
-                else if (hdr == HDR_D_LED3_RGB)
+                else if(hdr == HDR_D_LED3_RGB)
                     controller->DisableBuiltinEffect(0, 0x08);
 
                 controller->SetLEDEffect(hdr, mode_value, modes[active_mode].speed, modes[active_mode].brightness, random, red, grn, blu);
