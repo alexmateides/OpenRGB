@@ -176,7 +176,7 @@ void RGBFusion2USBController::SetCalibration()
     {
         GigabyteBoardCalibration["D_LED1"]      = device_settings[json_cal]["Data"]["D_LED1"];
         GigabyteBoardCalibration["D_LED2"]      = device_settings[json_cal]["Data"]["D_LED2"];
-      //GigabyteBoardCalibration["D_LED3"]      = device_settings[json_cal]["Data"]["D_LED3"];
+        GigabyteBoardCalibration["D_LED3"]      = device_settings[json_cal]["Data"]["D_LED3"];
         GigabyteBoardCalibration["Mainboard"]   = device_settings[json_cal]["Data"]["Mainboard"];
         GigabyteBoardCalibration["Spare"]       = device_settings[json_cal]["Data"]["Spare"];
 
