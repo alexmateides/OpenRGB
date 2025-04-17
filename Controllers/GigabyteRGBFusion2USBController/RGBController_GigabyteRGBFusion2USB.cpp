@@ -44,9 +44,9 @@ static MBName MBName2LayoutLookup
     {"X570 AORUS ULTRA",            "STD_ATX"   },
     {"X570 I AORUS PRO WIFI",       "ITX"       },
     {"X870 AORUS ELITE WIFI7",      "X870-WIFI7"},
-    {"X870E AORUS ELITE WIFI7",     "X870-WIFI7"},
+    {"X870E AORUS ELITE WIFI7",     "X870E-WIFI7"},
     {"X870 AORUS ELITE WIFI7 ICE",  "X870-WIFI7"},
-    {"X870E AORUS ELITE WIFI7 ICE", "X870-WIFI7"},    
+    {"X870E AORUS ELITE WIFI7 ICE", "X870E-WIFI7"},    
     {"X870E AORUS PRO",             "X870E-PRO" },
     {"X870E AORUS PRO ICE",         "X870E-PRO" }, 
     {"B650E AORUS STEALTH ICE",     "V3_ATX"    },
@@ -312,6 +312,36 @@ static KnownLayout knownLayoutsLookup
                 "Motherboard",
                 {
                     { "Logo",           LED10, 1 },
+                    { "Accent",         LED11, 1 },
+                    { "LED C",           LED5, 1 }, 
+                }
+            },
+                {
+                "ARGB V2.3",
+                {
+                    { "ARGB V2.3", HDR_D_LED3, 0 },
+                }
+            },
+            {
+                "ARGB V2.1",
+                {
+                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "ARGB V2.2",
+                {
+                    { "ARGB V2.2", HDR_D_LED2, 0 },
+                }
+            }
+        }
+    },
+    {
+        "X870E-WIFI7",
+        {
+            {
+                "Motherboard",
+                {
                     { "Accent",         LED11, 1 },
                     { "LED C",           LED5, 1 }, 
                 }
