@@ -641,7 +641,7 @@ void RGBController_RGBFusion2USB::Init_Controller()
     /*---------------------------------------------------------*\
     | Look up channel map based on device name                  |
     \*---------------------------------------------------------*/
-    if (!custom_layout)
+    if(!custom_layout)
     {
         /*-----------------------------------------------------*\
         | If the layout is custom then it's loaded and ready,   |
@@ -775,13 +775,13 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
     | Set motherboard LEDs                                      |
     \*---------------------------------------------------------*/
 
-    if (zones[zone].type == ZONE_TYPE_SINGLE)
+    if(zones[zone].type == ZONE_TYPE_SINGLE)
     {
         unsigned char red = 0;
         unsigned char grn = 0;
         unsigned char blu = 0;
 
-        for (std::size_t led_idx = 0; led_idx < zones[zone].leds_count; led_idx++)
+        for(std::size_t led_idx = 0; led_idx < zones[zone].leds_count; led_idx++)
         {
             /*---------------------------------------------------------*\
             | Initialize mode value                                     |
@@ -794,7 +794,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
             \*---------------------------------------------------------*/
 
 
-            if (mode_value == 0xFFFF) // Direct mode
+            if(mode_value == 0xFFFF) // Direct mode
             {
                 red = RGBGetRValue(zones[zone].colors[led_idx]);
                 grn = RGBGetGValue(zones[zone].colors[led_idx]);
@@ -805,7 +805,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
             /*---------------------------------------------------------*\
             | If the mode uses mode-specific color, get color from mode |
             \*---------------------------------------------------------*/
-            else if (modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
+            else if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
             {
                 red = RGBGetRValue(modes[active_mode].colors[0]);
                 grn = RGBGetGValue(modes[active_mode].colors[0]);
@@ -824,13 +824,13 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
     \*---------------------------------------------------------*/
     else // ZONE_TYPE_LINEAR
     {
-        if (zones[zone].leds_count)
+        if(zones[zone].leds_count)
         {
             uint8_t hdr = zones[zone].leds->value;
             /*---------------------------------------------------------*\
             | Direct mode addresses a different register                |
             \*---------------------------------------------------------*/
-            if (mode_value == 0xFFFF)
+            if(mode_value == 0xFFFF)
             {
                 // 💡 Updated: Proper RGB register mapping for each header
                 hdr = GetRgbRegisterFromHeader(hdr);
@@ -855,7 +855,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 /*---------------------------------------------------------*\
                 | If mode has mode specific color, load color from mode     |
                 \*---------------------------------------------------------*/
-                if (modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
+                if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
                 {
                     red = RGBGetRValue(modes[active_mode].colors[0]);
                     grn = RGBGetGValue(modes[active_mode].colors[0]);
