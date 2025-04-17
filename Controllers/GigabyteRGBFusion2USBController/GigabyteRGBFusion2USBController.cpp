@@ -390,7 +390,7 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
         if(mode == 0)
         {
             mode = 1;
-            brightness = 0xFF;                 // Force max brightness
+            //brightness = 0xFF;                 // Force max brightness
         }
 
     }
@@ -400,7 +400,7 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
         if(mode == 0)
         {
             mode = 1;
-            brightness = 0xFF;                 // Force max brightness
+            //brightness = 0xFF;                 // Force max brightness
         }
 
     }
