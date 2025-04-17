@@ -405,29 +405,29 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
         | 0x4D = -3  Brightness                                                |
         | 0x1a = Min Brightness                                                |
         \*--------------------------------------------------------------------*/
-        if(brightness == 0)
-            pkt.e.max_brightness = 2;
-        else if(brightness == 1)
-            pkt.e.max_brightness = 77;
-        else if(brightness == 2)
-            pkt.e.max_brightness = 128;
-        else if(brightness == 3)
-            pkt.e.max_brightness = 179;
-        else
-            pkt.e.max_brightness = 255;
+        //if(brightness == 0)
+            //pkt.e.max_brightness = 2;
+        //else if(brightness == 1)
+            //pkt.e.max_brightness = 77;
+        //else if(brightness == 2)
+            //pkt.e.max_brightness = 128;
+        //else if(brightness == 3)
+            //pkt.e.max_brightness = 179;
+        //else
+            //pkt.e.max_brightness = 255;
 
     switch(mode)
     {
         case 0: // Direct
         case 1: // Static zero out other effect parameters (IT5711 needs this)
-            pkt.e.period0 = 0;
-            pkt.e.period1 = 0;
-            pkt.e.period2 = 0;
-            pkt.e.period3 = 0;
-            pkt.e.effect_param0 = 0;
-            pkt.e.effect_param1 = 0;
-            pkt.e.effect_param2 = 0;
-            pkt.e.effect_param3 = 0;
+            //pkt.e.period0 = 0;
+            //pkt.e.period1 = 0;
+            //pkt.e.period2 = 0;
+            //pkt.e.period3 = 0;
+            //pkt.e.effect_param0 = 0;
+            //pkt.e.effect_param1 = 0;
+            //pkt.e.effect_param2 = 0;
+            //pkt.e.effect_param3 = 0;
             break;
 
         case 2: //Breathing
