@@ -768,13 +768,12 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
     /*---------------------------------------------------------*\
     | Get mode parameters                                       |
     \*---------------------------------------------------------*/
-
     int     mode_value  = (modes[active_mode].value);
     bool    random      = (modes[active_mode].color_mode == MODE_COLORS_RANDOM || mode_value == EFFECT_COLORCYCLE);
+
     /*---------------------------------------------------------*\
     | Set motherboard LEDs                                      |
     \*---------------------------------------------------------*/
-
     if(zones[zone].type == ZONE_TYPE_SINGLE)
     {
         unsigned char red = 0;
@@ -792,8 +791,6 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
             | Motherboard LEDs always use effect mode, so use static for|
             | direct mode but get colors from zone                      |
             \*---------------------------------------------------------*/
-
-
             if(mode_value == 0xFFFF) // Direct mode
             {
                 red = RGBGetRValue(zones[zone].colors[led_idx]);
@@ -811,6 +808,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 grn = RGBGetGValue(modes[active_mode].colors[0]);
                 blu = RGBGetBValue(modes[active_mode].colors[0]);
             }
+            
             /*---------------------------------------------------------*\
             | Apply the mode and color to the zone                      |
             \*---------------------------------------------------------*/
@@ -822,17 +820,18 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
     /*---------------------------------------------------------*\
     | Set strip LEDs                                            |
     \*---------------------------------------------------------*/
-    else // ZONE_TYPE_LINEAR
+    else 
     {
         if(zones[zone].leds_count)
         {
-            uint8_t hdr = zones[zone].leds->value;
+            unsigned char hdr = zones[zone].leds->value;
+            
             /*---------------------------------------------------------*\
             | Direct mode addresses a different register                |
             \*---------------------------------------------------------*/
             if(mode_value == 0xFFFF)
             {
-                // 💡 Updated: Proper RGB register mapping for each header
+                //Updated: Proper RGB register mapping for each header
                 hdr = GetRgbRegisterFromHeader(hdr);
 
                 if(hdr == HDR_D_LED1_RGB)
@@ -852,6 +851,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 unsigned char red = 0;
                 unsigned char grn = 0;
                 unsigned char blu = 0;
+
                 /*---------------------------------------------------------*\
                 | If mode has mode specific color, load color from mode     |
                 \*---------------------------------------------------------*/
