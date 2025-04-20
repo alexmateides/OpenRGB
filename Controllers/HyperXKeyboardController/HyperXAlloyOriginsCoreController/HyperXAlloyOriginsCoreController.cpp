@@ -14,6 +14,7 @@
 #include <cstring>
 #include "HyperXAlloyOriginsCoreController.h"
 #include "StringUtils.h"
+#include "LogManager.h"
 
 
 HyperXAlloyOriginsCoreController::HyperXAlloyOriginsCoreController(hid_device* dev_handle, hid_device_info* dev_info)
@@ -60,6 +61,38 @@ std::string HyperXAlloyOriginsCoreController::GetFirmwareVersion()
 {
     return(firmware_version);
 }
+
+unsigned int HyperXAlloyOriginsCoreController::GetVariant()
+{
+    unsigned char packet[65];
+    unsigned int variant = 0;
+    int actual = 0;
+
+    memset(packet, 0x00, sizeof(packet));
+
+    /*---------------------------------------*\
+    | Command 10 asks some data from keyboard |
+    | The answer looks like:                  |
+    | * command answer header (bytes 0-4)     |
+    |   * data length: byte 4                 |
+    | * version               (bytes 5-6)     |
+    | * Product string        (bytes 9-33)    |
+    | * Layout variant        (byte  56)      |
+    \*---------------------------------------*/
+    packet[1] = 0x10;
+    hid_write(dev, packet, 65);
+    memset(packet, 0x00, sizeof(packet));
+    actual = hid_read(dev, packet, 65);
+
+    if(actual > 0)
+        variant = packet[56];
+    else
+        variant = 0x09;
+
+    LOG_DEBUG("[HyperX Alloy Origins Core] variant: 0x%02X", variant);
+    return variant;
+}
+
 
 void HyperXAlloyOriginsCoreController::SetBrightness(unsigned int brightness)
 {
