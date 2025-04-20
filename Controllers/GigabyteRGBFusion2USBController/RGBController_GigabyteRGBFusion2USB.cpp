@@ -687,7 +687,7 @@ void RGBController_RGBFusion2USB::Init_Controller()
         }
         else
         {
-            layout = knownLayoutsLookup.find("IT8297BX-GBX570")->second;
+            layout = knownLayoutsLookup.find("IT5711-Generic")->second;
         }
     }
 
