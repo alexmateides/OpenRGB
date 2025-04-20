@@ -10,10 +10,6 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <QApplication>
-#include <QInputMethod>
-#include <QLocale>
-#include "LogManager.h"
 #include "RGBControllerKeyNames.h"
 #include "RGBController_HyperXAlloyOriginsCore.h"
 
@@ -50,14 +46,15 @@ static zone_type zone_types[] =
 
 
 /*--------------------------------------------------------------------------------*\
-| This keyboard (TKL) always receives 94 led colors.                               |
+| This keyboard (TKL) always receives 93 led colors.                               |
 | * Some indexes are just blank (unused).                                          |
 | * Regional layouts have a few different enabled or disabled led indexes.         |
 | * All indexes need to be sent anyway. Declaring all of them makes it easier to   |
 |   add new layouts without creating a new matrix map.                             |
 | * led_names contains the indexes used by the HyperX keyboard                     |
 \*--------------------------------------------------------------------------------*/
-struct led_index {
+struct led_index
+{
    const char *name;
    unsigned int index;
 };
@@ -103,7 +100,6 @@ static led_index led_names[] =
 
     {KEY_EN_LEFT_SHIFT,      33},
     {KEY_EN_UNUSED,          34},
-
     {KEY_EN_Z,               35},
     {KEY_EN_X,               36},
     {KEY_EN_C,               37},
@@ -177,7 +173,6 @@ static led_index led_names[] =
     {KEY_EN_RIGHT_ARROW,     92}
 };
 
-
 /**------------------------------------------------------------------*\
     @name HyperX Alloy Origins Core
     @category Keyboard
@@ -200,6 +195,7 @@ RGBController_HyperXAlloyOriginsCore::RGBController_HyperXAlloyOriginsCore(Hyper
     location    = controller->GetDeviceLocation();
     serial      = controller->GetSerialString();
     version     = controller->GetFirmwareVersion();
+    variant     = controller->GetVariant();
 
     mode Direct;
     Direct.name             = "Direct";
@@ -250,10 +246,6 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
 
     for(unsigned int zone_idx = 0; zone_idx < 1; zone_idx++)
     {
-        QInputMethod *input_method = QGuiApplication::inputMethod();
-        QLocale input_layout = input_method->locale();
-        std::string layout_lang = input_layout.name().toStdString();
-
         new_zone.name  = zone_names[zone_idx];
         new_zone.type  = zone_types[zone_idx];
 
@@ -261,15 +253,16 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
         |   Regional configuration can be done by setting       |
         |   the relevant keys based on the led map.             |
         \*-----------------------------------------------------*/
-        if(layout_lang == "pt_BR")
+        if(variant == HYPERX_ALLOY_ORIGINS_CORE_ABNT2)
         {
-            /* Sets the led indexes of this variant */
+            // Sets the led indexes of this variant
             matrix_map[2][14] = NA;
             matrix_map[3][13] = 77; // ]
             matrix_map[3][14] = 78; // enter
             matrix_map[4][ 1] = 34; // backslash
             matrix_map[4][11] = 82; // ;
-            /* corrects the visual representantion */
+
+            // corrects the visual representantion
             led_names[ 8].name = KEY_EN_QUOTE;
             led_names[34].name = KEY_EN_ISO_BACK_SLASH;
             led_names[67].name = KEY_NORD_ACUTE_GRAVE;
