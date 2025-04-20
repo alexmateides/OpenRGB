@@ -48,7 +48,7 @@ static MBName MBName2LayoutLookup
     {"X870 AORUS ELITE WIFI7 ICE",   "X870-WIFI7"},
     {"X870E AORUS ELITE WIFI7 ICE", "X870E-WIFI7"},    
     {"X870E AORUS PRO",              "X870E-PRO" },
-    {"B650 Eagle AX",            "IT5702-Generic"}, 
+    {"B650 Eagle AX",             "B650-Eagle-AX"}, 
     {"X870E AORUS PRO ICE",          "X870E-PRO" }, 
     {"B650E AORUS STEALTH ICE",      "V3_ATX"    },
     {"X670E AORUS MASTER",           "MSTR_ATX_2"},
@@ -393,6 +393,38 @@ static KnownLayout knownLayoutsLookup
                     { "0x90",          LED9, 1 },
                     { "0x91",          LED10, 1 },//Should be logo on pro models.
                     { "0x92",          LED11, 1 },//Should be accent on pro models.   
+                }
+            },
+                {
+                "ARGB V2.3",
+                {
+                    { "ARGB V2.3", HDR_D_LED3, 0 },
+                }
+            },
+            {
+                "ARGB V2.1",
+                {
+                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "ARGB V2.2",
+                {
+                    { "ARGB V2.2", HDR_D_LED2, 0 },
+                }
+            }
+        }
+    },
+    {
+        "B650-Eagle-AX",
+        {
+            {
+                "Motherboard",
+                {
+                    { "LED_C",          LED5, 1 }, //should be LED_C on most if not all models.
+                    { "ARGBV2.1 (Effects)",      LED6, 1 },
+                    { "ARGBV2.2 (Effects)",      LED7, 1 },
+                    { "ARGBV2.3 (Effects)",      LED8, 1 },  
                 }
             },
                 {
