@@ -48,6 +48,7 @@ static MBName MBName2LayoutLookup
     {"X870 AORUS ELITE WIFI7 ICE",   "X870-WIFI7"},
     {"X870E AORUS ELITE WIFI7 ICE", "X870E-WIFI7"},    
     {"X870E AORUS PRO",              "X870E-PRO" },
+    {"B650 Eagle AX",            "IT5702-Generic"}, 
     {"X870E AORUS PRO ICE",          "X870E-PRO" }, 
     {"B650E AORUS STEALTH ICE",      "V3_ATX"    },
     {"X670E AORUS MASTER",           "MSTR_ATX_2"},
