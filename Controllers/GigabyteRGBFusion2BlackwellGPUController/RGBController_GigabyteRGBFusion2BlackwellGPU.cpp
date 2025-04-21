@@ -167,19 +167,16 @@ void RGBController_RGBFusion2BlackwellGPU::DeviceUpdateLEDs()
 
 void RGBController_RGBFusion2BlackwellGPU::UpdateZoneLEDs(int zone)
 {
-    LOG_TRACE("[%s] Update zone #%d", name.c_str(), zone);
     DeviceUpdateLEDs();
 }
 
 void RGBController_RGBFusion2BlackwellGPU::UpdateSingleLED(int led)
 {
-    LOG_TRACE("[%s] Update single led : %d", name.c_str(), led);
     DeviceUpdateLEDs();
 }
 
 void RGBController_RGBFusion2BlackwellGPU::DeviceUpdateMode()
 {
-    LOG_TRACE("[%s] Switching to mode %s @ brightness %d and speed %d", name.c_str(), modes[active_mode].name.c_str(), modes[active_mode].brightness, modes[active_mode].speed);
     DeviceUpdateLEDs();
 }
 
