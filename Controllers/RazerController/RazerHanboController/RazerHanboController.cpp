@@ -217,7 +217,7 @@ void RazerHanboController::GetFirmware()
     UsbSend(&new_report);
 
     /*---------------------------------------*\
-    | Hanbo sends firmware reports twice      |
+    | The Hanbo sends firmware reports twice  |
     \*---------------------------------------*/
     UsbReceive(&response_report);
     UsbReceive(&response_report);
@@ -231,8 +231,8 @@ void RazerHanboController::GetFirmware()
         char major = firmware_ret[0];
         char minor = firmware_ret[1] >> 4 & 0x0F;
         char patch = firmware_ret[1] & 0x0F;
-        char ver[7];
-        snprintf(ver, sizeof(ver), "V%d.%d.%d", major, minor, patch);
+        char ver[6];
+        snprintf(ver, sizeof(ver), "%u.%u.%u", major, minor, patch);
         firmware_version = std::string(ver);
 
     }
