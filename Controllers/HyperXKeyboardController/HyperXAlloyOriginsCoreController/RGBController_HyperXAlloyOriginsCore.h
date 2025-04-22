@@ -15,9 +15,6 @@
 #include "RGBController.h"
 #include "HyperXAlloyOriginsCoreController.h"
 
-#define HYPERX_ALLOY_ORIGINS_CORE_ANSI      0x09
-#define HYPERX_ALLOY_ORIGINS_CORE_ABNT2     0x10
-
 class RGBController_HyperXAlloyOriginsCore : public RGBController
 {
 public:

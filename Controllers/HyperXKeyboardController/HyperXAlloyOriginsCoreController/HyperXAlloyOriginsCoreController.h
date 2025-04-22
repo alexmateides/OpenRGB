@@ -15,6 +15,9 @@
 #include <hidapi.h>
 #include "RGBController.h"
 
+#define HYPERX_ALLOY_ORIGINS_CORE_ANSI      0x09
+#define HYPERX_ALLOY_ORIGINS_CORE_ABNT2     0x10
+
 class HyperXAlloyOriginsCoreController
 {
 public:
@@ -26,11 +29,13 @@ public:
     std::string     GetFirmwareVersion();
     unsigned int    GetVariant();
 
-    void SetLEDsDirect(std::vector<RGBColor> colors);
+    void SetLEDsDirect(std::vector<led> leds, std::vector<RGBColor> colors);
     void SetBrightness(unsigned int brightness);
 
 private:
     hid_device*     dev;
     std::string     location;
     std::string     firmware_version;
+
+    void SendRGBToDevice(unsigned char buf[], unsigned int buf_size);
 };

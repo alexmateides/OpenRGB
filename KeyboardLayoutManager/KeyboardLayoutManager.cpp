@@ -20,6 +20,7 @@ const char* KEYBOARD_NAME_JIS           = "JIS";
 const char* KEYBOARD_NAME_AZERTY        = "AZERTY";
 const char* KEYBOARD_NAME_QWERTY        = "QWERTY";
 const char* KEYBOARD_NAME_QWERTZ        = "QWERTZ";
+const char* KEYBOARD_NAME_ABNT2         = "ABNT2";
 
 const char* KEYBOARD_NAME_FULL          = "Full 104 key ";
 const char* KEYBOARD_NAME_TKL           = "Tenkeyless ";
@@ -293,6 +294,29 @@ keyboard_keymap_overlay jis
     }
 };
 
+keyboard_keymap_overlay abnt2
+{
+    KEYBOARD_SIZE_FULL,
+    {
+        /*-------------------------------------------------------------------------------------------------------------------------------------*\
+        | Edit Keys                                                                                                                             |
+        |   Zone,   Row,    Column,     Value,      Name,                       Alternate Name,             OpCode                              |
+        \*-------------------------------------------------------------------------------------------------------------------------------------*/
+        {   0,      1,       0,         0,          KEY_EN_QUOTE,               KEY_EN_QUOTE,               KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      2,      11,         0,          KEY_NORD_ACUTE_GRAVE,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      2,      12,         0,          KEY_EN_LEFT_BRACKET,        KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      2,      13,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      10,         0,          KEY_FR_CEDILLA_C,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      11,         0,          KEY_BR_TILDE,               KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      12,         0,          KEY_EN_RIGHT_BRACKET,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      13,         0,          KEY_EN_ISO_ENTER,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      4,       1,         0,          KEY_EN_ISO_BACK_SLASH,      KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      4,      11,         0,          KEY_EN_SEMICOLON,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      4,      12,         0,          KEY_EN_FORWARD_SLASH,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      4,      13,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_REMOVE_SHIFT_LEFT,  },
+    }
+};
+
 KeyboardLayoutManager::KeyboardLayoutManager(KEYBOARD_LAYOUT layout, KEYBOARD_SIZE size) : KeyboardLayoutManager(layout, size, {})
 {
 }
@@ -337,15 +361,6 @@ KeyboardLayoutManager::KeyboardLayoutManager(KEYBOARD_LAYOUT layout, KEYBOARD_SI
     }
 
     /*---------------------------------------------------------------------*\
-    | Add any values passed into the constructor before switching layouts   |
-    |   and declare a value set for any changes afterwards                  |
-    \*---------------------------------------------------------------------*/
-    for(size_t key_idx = 0; key_idx < (unsigned int)values.default_values.size() && key_idx < keymap.size(); key_idx++)
-    {
-        keymap[key_idx].value = values.default_values[key_idx];
-    }
-
-    /*---------------------------------------------------------------------*\
     | Modify the base default QWERTY layout to the desired regional layout  |
     \*---------------------------------------------------------------------*/
     std::string tmp_name;
@@ -386,6 +401,11 @@ KeyboardLayoutManager::KeyboardLayoutManager(KEYBOARD_LAYOUT layout, KEYBOARD_SI
         case KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_JIS:
             ChangeKeys(jis);
             tmp_name = KEYBOARD_NAME_JIS;
+            break;
+
+        case KEYBOARD_LAYOUT::KEYBOARD_LAYOUT_ABNT2:
+            ChangeKeys(abnt2);
+            tmp_name = KEYBOARD_NAME_ABNT2;
             break;
     }
 
@@ -441,6 +461,15 @@ KeyboardLayoutManager::KeyboardLayoutManager(KEYBOARD_LAYOUT layout, KEYBOARD_SI
     | Ensure rows and cols are accurate by updating dimensions              |
     \*---------------------------------------------------------------------*/
     UpdateDimensions();
+
+    /*---------------------------------------------------------------------*\
+    | Add any values passed into the constructor after switching layouts    |
+    |   and declare a value set for any changes afterwards                  |
+    \*---------------------------------------------------------------------*/
+    for(size_t key_idx = 0; key_idx < (unsigned int)values.default_values.size() && key_idx < keymap.size(); key_idx++)
+    {
+        keymap[key_idx].value = values.default_values[key_idx];
+    }
 
     LOG_INFO(LOG_MSG_CREATED_NEW, KLM_CLASS_NAME, name.c_str(), tmp_name.c_str(), rows, cols, keymap.size());
 }

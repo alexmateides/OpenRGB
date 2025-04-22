@@ -87,7 +87,7 @@ unsigned int HyperXAlloyOriginsCoreController::GetVariant()
     if(actual > 0)
         variant = packet[56];
     else
-        variant = 0x09;
+        variant = HYPERX_ALLOY_ORIGINS_CORE_ANSI;
 
     LOG_DEBUG("[HyperX Alloy Origins Core] variant: 0x%02X", variant);
     return variant;
@@ -106,8 +106,7 @@ void HyperXAlloyOriginsCoreController::SetBrightness(unsigned int brightness)
     hid_write(dev, packet, 65);
 }
 
-
-void HyperXAlloyOriginsCoreController::SetLEDsDirect(std::vector<RGBColor> colors)
+void HyperXAlloyOriginsCoreController::SetLEDsDirect(std::vector<led> leds, std::vector<RGBColor> colors)
 {
     /*------------------------------------------------------------------------------*\
     | * Always send 380 bytes to the keyboard and a total of 94 led indexes.         |
@@ -129,30 +128,36 @@ void HyperXAlloyOriginsCoreController::SetLEDsDirect(std::vector<RGBColor> color
     unsigned char buf[380];
     memset(buf, 0x00, sizeof(buf));
 
-    /*---------------------------------------------------------------------------*\
-    | transfer the colors to the buffer. Max 94 colors to avoid buffer overflow.  |
-    \*---------------------------------------------------------------------------*/
-    if(colors.size() > 94)
+    /*------------------------------------*\
+    | transfer the colors to the buffer.   |
+    \*------------------------------------*/
+    if(leds.size() > 94)
         total_colors = 94;
     else
-        total_colors = colors.size();
+        total_colors = leds.size();
 
-    for(unsigned int color_idx = 0; color_idx < total_colors; color_idx++)
+    unsigned int pos = 0, color_idx = 0;
+    for(unsigned int i = 0; i < total_colors; i++)
     {
-        unsigned int pos = 0;
-        segment  = (color_idx / 12) * 48;
-        sector   = ((color_idx / 6) & 1) * 8;
-        sequence = color_idx % 6;
+        color_idx     = leds[i].value;
+        segment       = (color_idx / 12) * 48;
+        sector        = ((color_idx / 6) & 1) * 8;
+        sequence      = color_idx % 6;
 
-        pos = segment + sector + sequence;
+        pos           = segment + sector + sequence;
 
-        buf[pos     ] = RGBGetGValue(colors[color_idx]);
-        buf[pos + 16] = RGBGetRValue(colors[color_idx]);
-        buf[pos + 32] = RGBGetBValue(colors[color_idx]);
+        buf[pos     ] = RGBGetGValue(colors[i]);
+        buf[pos + 16] = RGBGetRValue(colors[i]);
+        buf[pos + 32] = RGBGetBValue(colors[i]);
     }
+    SendRGBToDevice(buf, sizeof(buf));
+}
 
+
+void HyperXAlloyOriginsCoreController::SendRGBToDevice(unsigned char buf[], unsigned int buf_size)
+{
     unsigned int sentBytes   = 0;
-    unsigned int bytesToSend = sizeof(buf);
+    unsigned int bytesToSend = buf_size;
     unsigned int payloadSize = 60;
     unsigned int seq         = 0;
 
