@@ -224,16 +224,17 @@ void RazerHanboController::GetFirmware()
 
     if(response_report.report_id == 0x02)
     {
-       std::string ret_serial(response_report.arguments+1, response_report.arguments+16);
-       serial_string = ret_serial;
+        std::string ret_serial(response_report.arguments+1, response_report.arguments+16);
+        serial_string = ret_serial;
 
-       std::vector<unsigned char> fwonepointtwo{0x80, 0x00, 0x01, 0x01, 0x20, 0x00, 0x02, 0x10 };
-       std::vector<unsigned char> firmware_ret(response_report.arguments+25, response_report.arguments+33);
+        std::vector<unsigned char> firmware_ret(response_report.arguments+28, response_report.arguments+30);
+        char major = firmware_ret[0];
+        char minor = firmware_ret[1] >> 4 & 0x0F;
+        char patch = firmware_ret[1] & 0x0F;
+        char ver[7];
+        snprintf(ver, sizeof(ver), "V%d.%d.%d", major, minor, patch);
+        firmware_version = std::string(ver);
 
-        if (fwonepointtwo == firmware_ret)
-          firmware_version = "V1.2.0";
-        else
-          firmware_version = "NOT V1.2.0";
     }
 }
 
