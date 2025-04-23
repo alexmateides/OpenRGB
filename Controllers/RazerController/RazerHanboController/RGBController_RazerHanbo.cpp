@@ -83,7 +83,6 @@ void RGBController_RazerHanbo::SetupZones()
 
             new_zone.name       = device_list[device_index]->zones[zone_id]->name;
             new_zone.type       = device_list[device_index]->zones[zone_id]->type;
-
             new_zone.leds_count = device_list[device_index]->zones[zone_id]->rows * device_list[device_index]->zones[zone_id]->cols;
             new_zone.leds_min   = new_zone.leds_count;
             new_zone.leds_max   = new_zone.leds_count;
@@ -91,12 +90,11 @@ void RGBController_RazerHanbo::SetupZones()
             if(new_zone.type == ZONE_TYPE_MATRIX)
             {
                 matrix_map_type * new_map = new matrix_map_type;
-                new_zone.matrix_map = new_map;
 
-                new_map->height = device_list[device_index]->zones[zone_id]->rows;
-                new_map->width  = device_list[device_index]->zones[zone_id]->cols;
-
-                new_map->map = new unsigned int[new_map->height * new_map->width];
+                new_zone.matrix_map       = new_map;
+                new_map->height           = device_list[device_index]->zones[zone_id]->rows;
+                new_map->width            = device_list[device_index]->zones[zone_id]->cols;
+                new_map->map              = new unsigned int[new_map->height * new_map->width];
 
                 for(unsigned int y = 0; y < new_map->height; y++)
                 {
@@ -117,11 +115,11 @@ void RGBController_RazerHanbo::SetupZones()
 
     for(unsigned int zone_id = 0; zone_id < zones.size(); zone_id++)
     {
-        for (unsigned int row_id = 0; row_id < device_list[device_index]->zones[zone_id]->rows; row_id++)
+        for(unsigned int row_id = 0; row_id < device_list[device_index]->zones[zone_id]->rows; row_id++)
         {
-            for (unsigned int col_id = 0; col_id < device_list[device_index]->zones[zone_id]->cols; col_id++)
+            for(unsigned int col_id = 0; col_id < device_list[device_index]->zones[zone_id]->cols; col_id++)
             {
-                led* new_led = new led();
+                led* new_led  = new led();
 
                 new_led->name = device_list[device_index]->zones[zone_id]->name;
 
@@ -155,7 +153,7 @@ void RGBController_RazerHanbo::DeviceUpdateLEDs()
 }
 
 /*---------------------------------------------------------*\
-| The Hanbo commmand set is arranged in terms of zones.     |
+| The Hanbo command set is arranged in terms of zones.      |
 | Transactions are straight forward when grouped this way.  |
 \*---------------------------------------------------------*/
 
@@ -174,7 +172,7 @@ void RGBController_RazerHanbo::DeviceUpdateMode()
     switch(modes[active_mode].value)
     {
         case RAZER_HANBO_MODE_DIRECT:
-            if (local_mode != RAZER_HANBO_MODE_DIRECT)
+            if(local_mode != RAZER_HANBO_MODE_DIRECT)
                 controller->SetDirectMode();
             break;
 

@@ -27,14 +27,20 @@
 #endif
 
 /*---------------------------------------------------------*\
-| Windows requires a dummy byte to generate a valid report. |
-| Linux hidapi doesn't, but appears to tolerate it.         |
-| Requests start from report_id[1] to facilitate this.      |
-| Responses start normally from report_id[0].               |
+| The Hanbo does not advertise HID report IDs.              |
+| In this case under Windows, payloads sent to hidapi must  |
+| be prefixed with a byte of value 0 even if this exceeds   |
+| the device report length. This dummy byte never ends up   |
+| on the wire. Hidapi via libusb under Linux is compatible  |
+| with this behavior. This is generally not compatible with |
+| hidraw when using it directly.                            |
+|                                                           |
+| Request payloads start at header[1] to make this byte.    |
+| Responses are unaffected and start at header[0].          |
 \*---------------------------------------------------------*/
 PACK(struct razer_hanbo_report
 {
-    unsigned char report_id[2];
+    unsigned char header[2];
     unsigned char arguments[63];
 });
 
@@ -90,7 +96,7 @@ private:
     /*---------------------------------------------------------*\
     | Private functions                                         |
     \*---------------------------------------------------------*/
-    razer_hanbo_report      razer_hanbo_create_report(unsigned char report_id);
+    razer_hanbo_report      razer_hanbo_create_report(unsigned char header);
     void                    GetFirmware();
     int                     UsbReceive(razer_hanbo_report* report);
     int                     UsbSend(razer_hanbo_report* report);
