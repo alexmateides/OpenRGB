@@ -15,8 +15,6 @@
 #include <hidapi.h>
 #include "RGBController.h"
 
-#define REPORT_SIZE  64
-
 /*---------------------------------------------------------*\
 | Struct packing macro for GCC and MSVC                     |
 \*---------------------------------------------------------*/
@@ -28,10 +26,16 @@
 #define PACK( __Declaration__ ) __pragma( pack(push, 1) ) __Declaration__ __pragma( pack(pop))
 #endif
 
+/*---------------------------------------------------------*\
+| Windows requires a dummy byte to generate a valid report. |
+| Linux hidapi doesn't, but appears to tolerate it.         |
+| Requests start from report_id[1] to facilitate this.      |
+| Responses start normally from report_id[0].               |
+\*---------------------------------------------------------*/
 PACK(struct razer_hanbo_report
 {
-    unsigned char report_id;
-    unsigned char arguments[REPORT_SIZE-1];
+    unsigned char report_id[2];
+    unsigned char arguments[63];
 });
 
 enum
@@ -86,9 +90,8 @@ private:
     /*---------------------------------------------------------*\
     | Private functions                                         |
     \*---------------------------------------------------------*/
+    razer_hanbo_report      razer_hanbo_create_report(unsigned char report_id);
     void                    GetFirmware();
     int                     UsbReceive(razer_hanbo_report* report);
     int                     UsbSend(razer_hanbo_report* report);
-
-
 };

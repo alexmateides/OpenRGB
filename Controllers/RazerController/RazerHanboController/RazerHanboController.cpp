@@ -23,7 +23,6 @@ RazerHanboController::RazerHanboController(hid_device* dev_handle, const char* p
     name            = dev_name;
     device_index    = 0;
 
-
     for (unsigned int i = 0; i < RAZER_NUM_DEVICES; i++)
     {
         if (device_list[i]->pid == dev_pid)
@@ -39,11 +38,6 @@ RazerHanboController::RazerHanboController(hid_device* dev_handle, const char* p
 RazerHanboController::~RazerHanboController()
 {
     hid_close(dev);
-}
-
-std::string RazerHanboController::GetName()
-{
-    return(name);
 }
 
 unsigned int RazerHanboController::GetDeviceIndex()
@@ -71,6 +65,45 @@ std::string RazerHanboController::GetSerialString()
     return serial_string;
 }
 
+std::string RazerHanboController::GetName()
+{
+    return(name);
+}
+
+void RazerHanboController::SetDirectMode()
+{
+    razer_hanbo_report request_report = razer_hanbo_create_report(0x82);
+    razer_hanbo_report response_report = razer_hanbo_create_report(0x00);
+
+    /*---------------------------------------*\
+    | Take the one request and transform as   |
+    | appropriate for the sequence.           |
+    \*---------------------------------------*/
+    request_report.arguments[0] = 0x01;
+    UsbSend(&request_report);
+    UsbReceive(&response_report);
+
+    request_report.report_id[1] = 0x80;
+    request_report.arguments[0] = 0x01;
+    request_report.arguments[1] = 0x00;
+    request_report.arguments[2] = 0x01;
+    UsbSend(&request_report);
+    UsbReceive(&response_report);
+
+    request_report.report_id[1] = 0x80;
+    request_report.arguments[0] = 0x01;
+    request_report.arguments[1] = 0x01;
+    request_report.arguments[2] = 0x01;
+    UsbSend(&request_report);
+    UsbReceive(&response_report);
+
+    memset(&request_report, 0, sizeof(razer_hanbo_report));
+    request_report.report_id[1] = 0x82;
+    request_report.arguments[0] = 0x01;
+    UsbSend(&request_report);
+    UsbReceive(&response_report);
+}
+
 void RazerHanboController::SetModeOff()
 {
     SetDirectMode();
@@ -78,59 +111,65 @@ void RazerHanboController::SetModeOff()
 
 void RazerHanboController::SetModeSpectrumCycle()
 {
-    razer_hanbo_report new_report;
-    razer_hanbo_report response_report;
-    memset(&new_report, 0, sizeof(razer_hanbo_report));
-    memset(&response_report, 0, sizeof(razer_hanbo_report));
+    razer_hanbo_report request_report = razer_hanbo_create_report(0x82);
+    razer_hanbo_report response_report = razer_hanbo_create_report(0x00);
 
-    new_report.report_id = 0x82;
-    new_report.arguments[0] = 0x01;
-    UsbSend(&new_report);
+    request_report.arguments[0] = 0x01;
+    UsbSend(&request_report);
     UsbReceive(&response_report);
 
-    new_report.report_id = 0x80;
-    new_report.arguments[0] = 0x01;
-    UsbSend(&new_report);
+    request_report.report_id[1] = 0x80;
+    request_report.arguments[0] = 0x01;
+    UsbSend(&request_report);
     UsbReceive(&response_report);
 
-    new_report.report_id = 0x80;
-    new_report.arguments[0] = 0x01;
-    new_report.arguments[1] = 0x01;
-    UsbSend(&new_report);
+    request_report.report_id[1] = 0x80;
+    request_report.arguments[0] = 0x01;
+    request_report.arguments[1] = 0x01;
+    UsbSend(&request_report);
     UsbReceive(&response_report);
 }
 
-void RazerHanboController::SetDirectMode()
+void RazerHanboController::SetZoneLeds(int zone_idx, const zone& input_zone)
 {
-    razer_hanbo_report new_report;
-    razer_hanbo_report response_report;
-    memset(&new_report, 0, sizeof(razer_hanbo_report));
-    memset(&response_report, 0, sizeof(razer_hanbo_report));
+    razer_hanbo_report request_report = razer_hanbo_create_report(0x32);
+    std::string header;
+    unsigned int j = 0;
 
-    new_report.report_id = 0x82;
-    new_report.arguments[0] = 0x01;
-    UsbSend(&new_report);
-    UsbReceive(&response_report);
+    if (zone_idx > PUMP)
+        request_report.report_id[1] = 0x40;
 
-    new_report.report_id = 0x80;
-    new_report.arguments[0] = 0x01;
-    new_report.arguments[1] = 0x00;
-    new_report.arguments[2] = 0x01;
-    UsbSend(&new_report);
-    UsbReceive(&response_report);
+    header = "0107000000000" + std::to_string(zone_idx);
 
-    new_report.report_id = 0x80;
-    new_report.arguments[0] = 0x01;
-    new_report.arguments[1] = 0x01;
-    new_report.arguments[2] = 0x01;
-    UsbSend(&new_report);
-    UsbReceive(&response_report);
+    for (unsigned int i = 0; i < header.length(); i += 2)
+    {
+        std::string byteString = header.substr(i, 2);
+        char byte = (char) strtol(byteString.c_str(), NULL, 16);
+        request_report.arguments[j] = byte;
+        j++;
+    }
 
-    memset(&new_report, 0, sizeof(razer_hanbo_report));
-    new_report.report_id = 0x82;
-    new_report.arguments[0] = 0x01;
-    UsbSend(&new_report);
-    UsbReceive(&response_report);
+    /*--------------------------------------------*\
+    | The color command format is G/R/B            |
+    \*--------------------------------------------*/
+
+    for (unsigned int i = 0; i < input_zone.leds_count; i++)
+    {
+        request_report.arguments[j] = RGBGetGValue(input_zone.colors[i]);
+        j++;
+        request_report.arguments[j] = RGBGetRValue(input_zone.colors[i]);
+        j++;
+        request_report.arguments[j] = RGBGetBValue(input_zone.colors[i]);
+        j++;
+    }
+
+    /*--------------------------------------------*\
+    | Writing RGB values does not generate ack     |
+    | reports from the cooler. Add a gap between   |
+    | transactions to not overwhelm it.            |
+    \*--------------------------------------------*/
+    UsbSend(&request_report);
+    std::this_thread::sleep_for(2ms);
 }
 
 /*--------------------------------------------*\
@@ -143,61 +182,36 @@ void RazerHanboController::SetDirectMode()
 \*--------------------------------------------*/
 void RazerHanboController::SetBrightness(int zone, unsigned int brightness)
 {
-    razer_hanbo_report new_report;
-    razer_hanbo_report response_report;
-    memset(&new_report, 0, sizeof(razer_hanbo_report));
-    memset(&response_report, 0, sizeof(razer_hanbo_report));
-    new_report.report_id = 0x70;
-    new_report.arguments[0] = 0x01;
-    new_report.arguments[1] = 0x00;
+    razer_hanbo_report request_report = razer_hanbo_create_report(0x70);
+    razer_hanbo_report response_report = razer_hanbo_create_report(0x00);
+
+    request_report.arguments[0] = 0x01;
+    request_report.arguments[1] = 0x00;
+
     if (zone > PUMP)
-        new_report.arguments[1] = 0x01;
-    new_report.arguments[2] = brightness & 0xFF;
-    UsbSend(&new_report);
+        request_report.arguments[1] = 0x01;
+
+    request_report.arguments[2] = brightness & 0xFF;
+    UsbSend(&request_report);
     UsbReceive(&response_report);
 }
 
-void RazerHanboController::SetZoneLeds(int zone_idx, const zone& input_zone)
+/*---------------------------------------------------------------------------------*\
+| Basic report and response creation function                                       |
+\*---------------------------------------------------------------------------------*/
+
+razer_hanbo_report RazerHanboController::razer_hanbo_create_report(unsigned char report_id)
 {
+    /*---------------------------------------------------------*\
+    | One type supports both requests and responses.            |
+    | Requests start at report_id[1] to provide a dummy byte.   |
+    | Responses provide 0 to this function for consistency      |
+    \*---------------------------------------------------------*/
     razer_hanbo_report new_report;
-    razer_hanbo_report response_report;
+
     memset(&new_report, 0, sizeof(razer_hanbo_report));
-    memset(&response_report, 0, sizeof(razer_hanbo_report));
-    std::string header;
-    unsigned int j = 0;
-
-    new_report.report_id = 0x32;
-    if (zone_idx > PUMP)
-        new_report.report_id = 0x40;
-    header = "0107000000000" + std::to_string(zone_idx);
-
-    for (unsigned int i = 0; i < header.length(); i += 2)
-    {
-        std::string byteString = header.substr(i, 2);
-        char byte = (char) strtol(byteString.c_str(), NULL, 16);
-        new_report.arguments[j] = byte;
-        j++;
-    }
-
-    /*--------------------------------------------*\
-    | Color format is GRB                          |
-    \*--------------------------------------------*/
-    for (unsigned int i = 0; i < input_zone.leds_count; i++)
-    {
-        new_report.arguments[j] = RGBGetGValue(input_zone.colors[i]);
-        j++;
-        new_report.arguments[j] = RGBGetRValue(input_zone.colors[i]);
-        j++;
-        new_report.arguments[j] = RGBGetBValue(input_zone.colors[i]);
-        j++;
-    }
-    /*--------------------------------------------*\
-    | Writing RGB values does not generate ack     |
-    | reports from the cooler. Add a gap between   |
-    | transactions to not overwhelm it.            |
-    \*--------------------------------------------*/
-    UsbSend(&new_report);
-    std::this_thread::sleep_for(2ms);
+    new_report.report_id[1] = report_id;
+    return new_report;
 }
 
 /*---------------------------------------------------------------------------------*\
@@ -207,34 +221,29 @@ void RazerHanboController::SetZoneLeds(int zone_idx, const zone& input_zone)
 void RazerHanboController::GetFirmware()
 {
 
-    razer_hanbo_report new_report;
-    memset(&new_report, 0, sizeof(razer_hanbo_report));
-    new_report.report_id = 0x01;
-    new_report.arguments[0] = 0x01;
+    razer_hanbo_report request_report = razer_hanbo_create_report(0x01);
+    razer_hanbo_report response_report = razer_hanbo_create_report(0x00);
 
-    razer_hanbo_report response_report;
-    memset(&response_report, 0, sizeof(razer_hanbo_report));
-    UsbSend(&new_report);
-
+    request_report.arguments[0] = 0x01;
+    UsbSend(&request_report);
     /*---------------------------------------*\
     | The Hanbo sends firmware reports twice  |
     \*---------------------------------------*/
     UsbReceive(&response_report);
     UsbReceive(&response_report);
 
-    if(response_report.report_id == 0x02)
+    if(response_report.report_id[0] == 0x02)
     {
-        std::string ret_serial(response_report.arguments+1, response_report.arguments+16);
-        serial_string = ret_serial;
-
-        std::vector<unsigned char> firmware_ret(response_report.arguments+28, response_report.arguments+30);
+        std::string ret_serial(response_report.arguments, response_report.arguments+15);
+        std::vector<unsigned char> firmware_ret(response_report.arguments+27, response_report.arguments+29);
         char major = firmware_ret[0];
         char minor = firmware_ret[1] >> 4 & 0x0F;
         char patch = firmware_ret[1] & 0x0F;
         char ver[6];
+
+        serial_string = ret_serial;
         snprintf(ver, sizeof(ver), "%u.%u.%u", major, minor, patch);
         firmware_version = std::string(ver);
-
     }
 }
 
