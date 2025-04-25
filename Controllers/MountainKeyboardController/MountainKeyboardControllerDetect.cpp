@@ -11,6 +11,7 @@
 
 #include <hidapi.h>
 #include "Detector.h"
+#include "QMessageLogger"
 #include "MountainKeyboardController.h"
 #include "RGBController_MountainKeyboard.h"
 #include "Mountain60KeyboardController.h"
@@ -38,6 +39,9 @@
 
 void DetectMountain60KeyboardControllers(hid_device_info* info, const std::string& name)
 {
+    QMessageLogger* log = new QMessageLogger();
+
+    log->info("Hello World 2");
     hid_device* dev = hid_open_path(info->path);
     if(dev)
     {
