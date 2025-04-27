@@ -87,7 +87,7 @@ unsigned int HyperXAlloyOriginsCoreController::GetVariant()
     if(actual > 0)
         variant = packet[56];
     else
-        variant = HYPERX_ALLOY_ORIGINS_CORE_ANSI;
+        variant = 0;
 
     LOG_DEBUG("[HyperX Alloy Origins Core] variant: 0x%02X", variant);
     return variant;
