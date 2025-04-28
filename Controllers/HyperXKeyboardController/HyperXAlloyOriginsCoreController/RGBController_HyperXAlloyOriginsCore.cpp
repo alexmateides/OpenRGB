@@ -162,7 +162,7 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
         switch(variant)
         {
             case HYPERX_ALLOY_ORIGINS_CORE_ABNT2:
-                layout_name = KEYBOARD_LAYOUT_ABNT2;
+                layout_name                       = KEYBOARD_LAYOUT_ABNT2;
                 hyperx_core_layout.default_values = hyperx_core_default_values_abnt2;
                 break;
 

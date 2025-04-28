@@ -410,6 +410,15 @@ KeyboardLayoutManager::KeyboardLayoutManager(KEYBOARD_LAYOUT layout, KEYBOARD_SI
     }
 
     /*---------------------------------------------------------------------*\
+    | Add any values passed into the constructor after switching layouts    |
+    |   and declare a value set for any changes afterwards                  |
+    \*---------------------------------------------------------------------*/
+    for(size_t key_idx = 0; key_idx < (unsigned int)values.default_values.size() && key_idx < keymap.size(); key_idx++)
+    {
+        keymap[key_idx].value = values.default_values[key_idx];
+    }
+
+    /*---------------------------------------------------------------------*\
     | If the regional layouts were passed in count() returns true before    |
     |   attempting to swap keys.                                            |
     \*---------------------------------------------------------------------*/
@@ -461,15 +470,6 @@ KeyboardLayoutManager::KeyboardLayoutManager(KEYBOARD_LAYOUT layout, KEYBOARD_SI
     | Ensure rows and cols are accurate by updating dimensions              |
     \*---------------------------------------------------------------------*/
     UpdateDimensions();
-
-    /*---------------------------------------------------------------------*\
-    | Add any values passed into the constructor after switching layouts    |
-    |   and declare a value set for any changes afterwards                  |
-    \*---------------------------------------------------------------------*/
-    for(size_t key_idx = 0; key_idx < (unsigned int)values.default_values.size() && key_idx < keymap.size(); key_idx++)
-    {
-        keymap[key_idx].value = values.default_values[key_idx];
-    }
 
     LOG_INFO(LOG_MSG_CREATED_NEW, KLM_CLASS_NAME, name.c_str(), tmp_name.c_str(), rows, cols, keymap.size());
 }
