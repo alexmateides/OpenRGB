@@ -78,15 +78,15 @@ layout_values hyperx_core_layout
 };
 
 
-/*-------------------------------------------------------------------*\
-|   @name HyperX Alloy Origins Core                                   |
-|   @category Keyboard                                                |
-|   @type USB                                                         |
-|   @save :x:                                                         |
-|   @direct :white_check_mark:                                        |
-|   @effects :x:                                                      |
-|   @detectors DetectHyperXAlloyOriginsCore                           |
-|   @comment                                                          |
+/**------------------------------------------------------------------*\
+    @name HyperX Alloy Origins Core
+    @category Keyboard
+    @type USB
+    @save :x:
+    @direct :white_check_mark:
+    @effects :x:
+    @detectors DetectHyperXAlloyOriginsCore
+    @comment
 \*-------------------------------------------------------------------*/
 
 RGBController_HyperXAlloyOriginsCore::RGBController_HyperXAlloyOriginsCore(HyperXAlloyOriginsCoreController* controller_ptr)
