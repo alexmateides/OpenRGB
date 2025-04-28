@@ -302,7 +302,7 @@ keyboard_keymap_overlay abnt2
         | Edit Keys                                                                                                                             |
         |   Zone,   Row,    Column,     Value,      Name,                       Alternate Name,             OpCode                              |
         \*-------------------------------------------------------------------------------------------------------------------------------------*/
-        {   0,      1,       0,         0,          KEY_EN_QUOTE,               KEY_EN_QUOTE,               KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      1,       0,         0,          KEY_EN_QUOTE,               KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
         {   0,      2,      11,         0,          KEY_NORD_ACUTE_GRAVE,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
         {   0,      2,      12,         0,          KEY_EN_LEFT_BRACKET,        KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
         {   0,      2,      13,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
