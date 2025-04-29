@@ -50,6 +50,7 @@ static MBName MBName2LayoutLookup
     {"X870 AORUS ELITE WIFI7 ICE",   "X870-WIFI7"},
     {"X870E AORUS ELITE WIFI7 ICE", "X870E-WIFI7"},    
     {"X870E AORUS PRO",              "X870E-PRO" },
+    {"B650M DS3H",                   "B650M-DS3H"},
     {"B650 EAGLE AX",             "B650-Eagle-AX"}, 
     {"X870E AORUS PRO ICE",          "X870E-PRO" }, 
     {"B650E AORUS STEALTH ICE",      "V3_ATX"    },
@@ -447,6 +448,31 @@ static KnownLayout knownLayoutsLookup
                     { "ARGB V2.2", HDR_D_LED2, 0 },
                 }
             }
+        }
+    },
+    {
+        "B650-DS3H",
+        {
+            {
+                "Motherboard",
+                {
+                    { "LED_C",           LED5, 1 }, //should be LED_C on most if not all models.
+                    { "D_LED1 (Effects)" LED6, 1 },
+                    { "D_LED2 (Effects)" LED7, 1 }, 
+                }
+            },
+                {
+                "D_LED1",
+                {
+                    { "D_LED1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "D_LED2",
+                {
+                    { "D_LED2", HDR_D_LED1, 0 },
+                }
+            },
         }
     },
 };
