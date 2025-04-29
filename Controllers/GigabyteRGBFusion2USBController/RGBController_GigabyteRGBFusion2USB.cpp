@@ -379,46 +379,7 @@ static KnownLayout knownLayoutsLookup
             }
         }
     },
-    {
-        "IT5711-Generic",
         {
-            {
-                "Motherboard",
-                {
-                    { "0x20",          LED1, 1 }, //This one should apply everything globally (testing needed). 
-                    { "Ox21",          LED2, 1 },
-                    { "0x22",          LED3, 1 }, //Confirmed accent Lighting for X870 Aorus Elite Boards.
-                    { "0x23",          LED4, 1 },
-                    { "0x24",          LED5, 1 }, //should be LED_C on most if not all models.
-                    { "ARGBV2.1 (Effects)",      LED6, 1 },
-                    { "ARGBV2.2 (Effects)",      LED7, 1 },
-                    { "ARGBV2.3 (Effects)",      LED8, 1 },
-                    { "0x90",          LED9, 1 },
-                    { "0x91",          LED10, 1 },//Should be logo on pro models.
-                    { "0x92",          LED11, 1 },//Should be accent on pro models.   
-                }
-            },
-                {
-                "ARGB V2.3",
-                {
-                    { "ARGB V2.3", HDR_D_LED3, 0 },
-                }
-            },
-            {
-                "ARGB V2.1",
-                {
-                    { "ARGB V2.1", HDR_D_LED1, 0 },
-                }
-            },
-            {
-                "ARGB V2.2",
-                {
-                    { "ARGB V2.2", HDR_D_LED2, 0 },
-                }
-            }
-        }
-    },
-    {
         "B650-Eagle-AX",
         {
             {
@@ -473,6 +434,45 @@ static KnownLayout knownLayoutsLookup
                     { "D_LED2", HDR_D_LED1, 0 },
                 }
             },
+        }
+    },
+    {
+        "IT5711-Generic",
+        {
+            {
+                "Motherboard",
+                {
+                    { "0x20",          LED1, 1 }, //This one should apply everything globally (testing needed). 
+                    { "Ox21",          LED2, 1 },
+                    { "0x22",          LED3, 1 }, //Confirmed accent Lighting for X870 Aorus Elite Boards.
+                    { "0x23",          LED4, 1 },
+                    { "0x24",          LED5, 1 }, //should be LED_C on most if not all models.
+                    { "ARGBV2.1 (Effects)",      LED6, 1 },
+                    { "ARGBV2.2 (Effects)",      LED7, 1 },
+                    { "ARGBV2.3 (Effects)",      LED8, 1 },
+                    { "0x90",          LED9, 1 },
+                    { "0x91",          LED10, 1 },//Should be logo on pro models.
+                    { "0x92",          LED11, 1 },//Should be accent on pro models.   
+                }
+            },
+                {
+                "ARGB V2.3",
+                {
+                    { "ARGB V2.3", HDR_D_LED3, 0 },
+                }
+            },
+            {
+                "ARGB V2.1",
+                {
+                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "ARGB V2.2",
+                {
+                    { "ARGB V2.2", HDR_D_LED2, 0 },
+                }
+            }
         }
     },
 };
