@@ -379,7 +379,7 @@ static KnownLayout knownLayoutsLookup
             }
         }
     },
-        {
+    {
         "B650-Eagle-AX",
         {
             {
