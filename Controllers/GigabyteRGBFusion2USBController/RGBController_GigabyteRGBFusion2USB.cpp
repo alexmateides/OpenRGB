@@ -472,7 +472,7 @@ static KnownLayout knownLayoutsLookup
                 {
                     { "ARGB V2.2", HDR_D_LED2, 0 },
                 }
-            }
+            },
         }
     },
 };
