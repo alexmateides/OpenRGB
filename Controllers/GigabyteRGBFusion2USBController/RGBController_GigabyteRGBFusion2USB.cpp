@@ -418,8 +418,8 @@ static KnownLayout knownLayoutsLookup
                 "Motherboard",
                 {
                     { "LED_C",           LED5, 1 }, //should be LED_C on most if not all models.
-                    { "D_LED1 (Effects)" LED6, 1 },
-                    { "D_LED2 (Effects)" LED7, 1 }, 
+                    { "D_LED1 (Effects)", LED6, 1 },
+                    { "D_LED2 (Effects)", LED7, 1 }, 
                 }
             },
                 {
