@@ -302,12 +302,12 @@ keyboard_keymap_overlay abnt2
         | Edit Keys                                                                                                                             |
         |   Zone,   Row,    Column,     Value,      Name,                       Alternate Name,             OpCode                              |
         \*-------------------------------------------------------------------------------------------------------------------------------------*/
-        {   0,      1,       0,         0,          KEY_EN_QUOTE,               KEY_EN_BACK_TICK,           KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      2,      11,         0,          KEY_NORD_ACUTE_GRAVE,       KEY_EN_LEFT_BRACKET,        KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      2,      12,         0,          KEY_EN_LEFT_BRACKET,        KEY_EN_RIGHT_BRACKET,       KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      3,      10,         0,          KEY_FR_CEDILLA_C,           KEY_EN_SEMICOLON,           KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      3,      11,         0,          KEY_BR_TILDE,               KEY_EN_QUOTE,               KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      3,      12,         0,          KEY_EN_RIGHT_BRACKET,       KEY_EN_POUND,               KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      1,       0,         0,          KEY_EN_UNUSED,              KEY_EN_QUOTE,               KEYBOARD_OPCODE_ADD_ALT_NAME,       },
+        {   0,      2,      11,         0,          KEY_EN_UNUSED,              KEY_NORD_ACUTE_GRAVE,       KEYBOARD_OPCODE_ADD_ALT_NAME,       },
+        {   0,      2,      12,         0,          KEY_EN_UNUSED,              KEY_EN_LEFT_BRACKET,        KEYBOARD_OPCODE_ADD_ALT_NAME,       },
+        {   0,      3,      10,         0,          KEY_EN_UNUSED,              KEY_FR_CEDILLA_C,           KEYBOARD_OPCODE_ADD_ALT_NAME,       },
+        {   0,      3,      11,         0,          KEY_EN_UNUSED,              KEY_BR_TILDE,               KEYBOARD_OPCODE_ADD_ALT_NAME,       },
+        {   0,      3,      12,         0,          KEY_EN_UNUSED,              KEY_EN_RIGHT_BRACKET,       KEYBOARD_OPCODE_ADD_ALT_NAME,       },
         {   0,      4,      11,         0,          KEY_EN_SEMICOLON,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
         {   0,      2,      13,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
         {   0,      4,      13,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_REMOVE_SHIFT_LEFT,  },

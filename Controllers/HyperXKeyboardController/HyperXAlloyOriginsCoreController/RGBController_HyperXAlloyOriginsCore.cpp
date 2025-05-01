@@ -61,6 +61,10 @@ layout_values hyperx_core_layout
     },
 };
 
+/*--------------------------------------------*\
+| Provide values to keys that has been changed |
+| in DEFAULT layout.                           |
+\*--------------------------------------------*/
 std::map<KEYBOARD_LAYOUT, key_set> regional_overlay_abnt2
 {
     {
@@ -70,12 +74,6 @@ std::map<KEYBOARD_LAYOUT, key_set> regional_overlay_abnt2
             | Edit Keys                                                                                                                             |
             |   Zone,   Row,    Column,     Value,      Key,                        Alternate Name,             OpCode,                             |
             \*-------------------------------------------------------------------------------------------------------------------------------------*/
-            {   0,      1,       0,         8,          KEY_EN_QUOTE,               KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-            {   0,      2,      11,        67,          KEY_NORD_ACUTE_GRAVE,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-            {   0,      2,      12,        68,          KEY_EN_LEFT_BRACKET,        KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-            {   0,      3,      10,        75,          KEY_FR_CEDILLA_C,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-            {   0,      3,      11,        76,          KEY_BR_TILDE,               KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-            {   0,      3,      12,        77,          KEY_EN_RIGHT_BRACKET,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
             {   0,      4,      11,        82,          KEY_EN_SEMICOLON,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
         },
     }
@@ -201,7 +199,9 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
         for(unsigned int led_idx = 0; led_idx < total_leds; led_idx++)
         {
             led new_led;
-            new_led.name  = new_kb.GetKeyNameAt(led_idx);
+            new_led.name  = new_kb.GetKeyAltNameAt(led_idx);
+            if(new_led.name == KEY_EN_UNUSED)
+                new_led.name  = new_kb.GetKeyNameAt(led_idx);
             new_led.value = new_kb.GetKeyValueAt(led_idx);
             leds.push_back(new_led);
         }
