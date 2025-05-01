@@ -74,6 +74,7 @@ public:
     void        DeviceUpdateMode();
 
 private:
+    void SendInitPacket(uint8_t a, uint8_t b, uint8_t c); //sets access for the sendpacket wrapper for initilization routine.
     MBName                      MBName2Layout;
     bool                        custom_layout;
     std::string                 detector_name;

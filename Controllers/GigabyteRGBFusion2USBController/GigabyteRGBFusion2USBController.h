@@ -231,6 +231,7 @@ public:
                         int             single_led      = -1
                         );
 
+    void SendPacketPass(uint8_t a, uint8_t b, uint8_t c = 0); //defines access for init routine wrapper
     void            SetLEDEffect(unsigned int led, int mode, unsigned int speed, unsigned char brightness, bool random, unsigned char red, unsigned char green, unsigned char blue);
     void            SetLedCount(unsigned int led, unsigned int count);
     void            SetMode(int mode);

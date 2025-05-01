@@ -501,3 +501,11 @@ int RGBFusion2USBController::SendPacket(unsigned char* packet)
 {
     return hid_send_feature_report(dev, packet, 64);
 }
+
+/*------------------------------------------------------*\
+| Second Part of SendPacket() Wrapper for Init Routine   |
+\*------------------------------------------------------*/
+void RGBFusion2USBController::SendPacketPass(uint8_t a, uint8_t b, uint8_t c)
+{
+    SendPacket(a, b, c);
+}

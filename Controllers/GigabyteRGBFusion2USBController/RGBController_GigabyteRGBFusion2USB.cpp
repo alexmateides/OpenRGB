@@ -699,6 +699,23 @@ void RGBController_RGBFusion2USB::Load_Device_Config()
 
 void RGBController_RGBFusion2USB::Init_Controller()
 {
+    /*-----------------------------------------------------------------------------------------*\
+    | Init routine to zero out all registers before setting up the controllers.                 |
+    | This is required to prevent weird behaviors due to an inconsistent controller state.      |
+    \*-----------------------------------------------------------------------------------------*/
+    for(uint8_t reg = 0x20; reg <= 0x27; ++reg)
+        SendInitPacket(reg, 0x00, 0x00);
+
+    SendInitPacket(0x32, 0x00, 0x00);
+    SendInitPacket(0x34, 0x00, 0x00);
+
+    if (controller->GetDeviceName().find("IT5711") != std::string::npos)
+    {
+        for(uint8_t reg = 0x90; reg <= 0x92; ++reg)
+            SendInitPacket(reg, 0x00, 0x00);
+    }
+
+    SendTriple(0x28, 0xFF, 0x07);
     /*---------------------------------------------------------*\
     | Look up channel map based on device name                  |
     \*---------------------------------------------------------*/
@@ -1016,4 +1033,12 @@ int RGBController_RGBFusion2USB::GetLED_Zone(int led_idx)
     | If zone is not found, return -1   |
     \*---------------------------------*/
     return(-1);
+}
+
+/*-----------------------------------------------------------------------------*\
+| Adds wrapper to allow init routine to use sendpackets for zeroing registers   |
+\*-----------------------------------------------------------------------------*/    
+void RGBController_RGBFusion2USB::SendInitPacket(uint8_t a, uint8_t b, uint8_t c)
+{
+    controller->SendPacketPass(a, b, c);
 }
