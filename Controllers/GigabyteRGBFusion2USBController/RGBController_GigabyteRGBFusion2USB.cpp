@@ -715,7 +715,7 @@ void RGBController_RGBFusion2USB::Init_Controller()
             SendInitPacket(reg, 0x00, 0x00);
     }
 
-    SendTriple(0x28, 0xFF, 0x07);
+    SendInitPacket(0x28, 0xFF, 0x07);
     /*---------------------------------------------------------*\
     | Look up channel map based on device name                  |
     \*---------------------------------------------------------*/
