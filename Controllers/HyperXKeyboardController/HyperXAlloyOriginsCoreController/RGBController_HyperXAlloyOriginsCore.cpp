@@ -40,7 +40,8 @@ static zone_type zone_types[] =
 | This keyboard (TKL) always receives 94 led colors.                               |
 | * Some indexes are just blank (unused).                                          |
 | * Regional layouts have a few different enabled or disabled led indexes.         |
-| * Below there is the association of the led indexes and the keyboard keys        |
+| * Below there is the association of the led indexes and the keyboard keys for    |
+|   DEFAULT layout.                                                                |
 \*--------------------------------------------------------------------------------*/
 
 std::vector<unsigned int> hyperx_core_default_values
@@ -48,27 +49,10 @@ std::vector<unsigned int> hyperx_core_default_values
      0,        1,   2,   3,   4,   5,   6,   7,  48,       49,  50,  51,  52,       53,  54,  55,
      8,   9,  10,  11,  12,  13,  14,  15,  16,  56,  57,  58,  59,  60,            61,  62,  63,
     17,       18,  19,  20,  21,  22,  23,  24,  64,  65,  66,  67,  68,  69,       70,  71,  72,
-    25,       26,  27,  28,  29,  30,  31,  32,  73,  74,  75,  76,  78,
-    33,       35,  36,  37,  38,  39,  40,  79,  80,  81,       83,  84,                 85,
-    41,  42,  43,                 45,                      86,  87,  88,  89,       90,  91,  92,
-};
-
-
-std::vector<unsigned int> hyperx_core_default_values_abnt2
-{
-     0,        1,   2,   3,   4,   5,   6,   7,  48,       49,  50,  51,  52,       53,  54,  55,
-     8,   9,  10,  11,  12,  13,  14,  15,  16,  56,  57,  58,  59,  60,            61,  62,  63,
-    17,       18,  19,  20,  21,  22,  23,  24,  64,  65,  66,  67,  68,            70,  71,  72,
     25,       26,  27,  28,  29,  30,  31,  32,  73,  74,  75,  76,  77,  78,
-    33,  34,  35,  36,  37,  38,  39,  40,  79,  80,  81,  82,  83,  84,                 85,
+    33,  34,  35,  36,  37,  38,  39,  40,  79,  80,  81,       83,  84,                 85,
     41,  42,  43,                 45,                      86,  87,  88,  89,       90,  91,  92,
 };
-
-/*-------------------------------------------------------------------*\
-| Layout used to instantiate KeyboardLayoutManager.                   |
-| * Uses default values for keys, otherwise the leds won't lit up     |
-| * Can be used to set regional changes not included in the KLM.      |
-\*-------------------------------------------------------------------*/
 
 layout_values hyperx_core_layout
 {
@@ -77,6 +61,25 @@ layout_values hyperx_core_layout
     },
 };
 
+std::map<KEYBOARD_LAYOUT, key_set> regional_overlay_abnt2
+{
+    {
+        KEYBOARD_LAYOUT_ABNT2,
+        {
+            /*-------------------------------------------------------------------------------------------------------------------------------------*\
+            | Edit Keys                                                                                                                             |
+            |   Zone,   Row,    Column,     Value,      Key,                        Alternate Name,             OpCode,                             |
+            \*-------------------------------------------------------------------------------------------------------------------------------------*/
+            {   0,      1,       0,         8,          KEY_EN_QUOTE,               KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+            {   0,      2,      11,        67,          KEY_NORD_ACUTE_GRAVE,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+            {   0,      2,      12,        68,          KEY_EN_LEFT_BRACKET,        KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+            {   0,      3,      10,        75,          KEY_FR_CEDILLA_C,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+            {   0,      3,      11,        76,          KEY_BR_TILDE,               KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+            {   0,      3,      12,        77,          KEY_EN_RIGHT_BRACKET,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+            {   0,      4,      11,        82,          KEY_EN_SEMICOLON,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        },
+    }
+};
 
 /**------------------------------------------------------------------*\
     @name HyperX Alloy Origins Core
@@ -148,7 +151,7 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
 {
     unsigned int total_leds = 0;
     zone new_zone;
-    KEYBOARD_LAYOUT layout_name = KEYBOARD_LAYOUT_ANSI_QWERTY;
+    KEYBOARD_LAYOUT layout_name;
 
     for(unsigned int zone_idx = 0; zone_idx < 1; zone_idx++)
     {
@@ -162,13 +165,13 @@ void RGBController_HyperXAlloyOriginsCore::SetupZones()
         switch(variant)
         {
             case HYPERX_ALLOY_ORIGINS_CORE_ABNT2:
-                layout_name                       = KEYBOARD_LAYOUT_ABNT2;
-                hyperx_core_layout.default_values = hyperx_core_default_values_abnt2;
+                layout_name                         = KEYBOARD_LAYOUT_ABNT2;
+                hyperx_core_layout.regional_overlay = regional_overlay_abnt2;
                 break;
 
             case HYPERX_ALLOY_ORIGINS_CORE_ANSI:
             default:
-                hyperx_core_layout.default_values = hyperx_core_default_values;
+                layout_name                         = KEYBOARD_LAYOUT_ANSI_QWERTY;
                 break;
         }
         KeyboardLayoutManager new_kb(layout_name, KEYBOARD_SIZE_TKL, hyperx_core_layout);

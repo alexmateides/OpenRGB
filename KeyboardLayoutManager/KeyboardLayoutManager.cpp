@@ -302,17 +302,14 @@ keyboard_keymap_overlay abnt2
         | Edit Keys                                                                                                                             |
         |   Zone,   Row,    Column,     Value,      Name,                       Alternate Name,             OpCode                              |
         \*-------------------------------------------------------------------------------------------------------------------------------------*/
-        {   0,      1,       0,         0,          KEY_EN_QUOTE,               KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      2,      11,         0,          KEY_NORD_ACUTE_GRAVE,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      2,      12,         0,          KEY_EN_LEFT_BRACKET,        KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      2,      13,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      3,      10,         0,          KEY_FR_CEDILLA_C,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      3,      11,         0,          KEY_BR_TILDE,               KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      3,      12,         0,          KEY_EN_RIGHT_BRACKET,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      3,      13,         0,          KEY_EN_ISO_ENTER,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
-        {   0,      4,       1,         0,          KEY_EN_ISO_BACK_SLASH,      KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      1,       0,         0,          KEY_EN_QUOTE,               KEY_EN_BACK_TICK,           KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      2,      11,         0,          KEY_NORD_ACUTE_GRAVE,       KEY_EN_LEFT_BRACKET,        KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      2,      12,         0,          KEY_EN_LEFT_BRACKET,        KEY_EN_RIGHT_BRACKET,       KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      10,         0,          KEY_FR_CEDILLA_C,           KEY_EN_SEMICOLON,           KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      11,         0,          KEY_BR_TILDE,               KEY_EN_QUOTE,               KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      3,      12,         0,          KEY_EN_RIGHT_BRACKET,       KEY_EN_POUND,               KEYBOARD_OPCODE_SWAP_ONLY,          },
         {   0,      4,      11,         0,          KEY_EN_SEMICOLON,           KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
-        {   0,      4,      12,         0,          KEY_EN_FORWARD_SLASH,       KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
+        {   0,      2,      13,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_SWAP_ONLY,          },
         {   0,      4,      13,         0,          KEY_EN_UNUSED,              KEY_EN_UNUSED,              KEYBOARD_OPCODE_REMOVE_SHIFT_LEFT,  },
     }
 };
@@ -358,6 +355,15 @@ KeyboardLayoutManager::KeyboardLayoutManager(KEYBOARD_LAYOUT layout, KEYBOARD_SI
     if(physical_size & KEYBOARD_ZONE_NUMPAD)
     {
         InsertKeys(keyboard_zone_numpad);
+    }
+
+    /*---------------------------------------------------------------------*\
+    | Add any values passed into the constructor before switching layouts   |
+    |   and declare a value set for any changes afterwards                  |
+    \*---------------------------------------------------------------------*/
+    for(size_t key_idx = 0; key_idx < (unsigned int)values.default_values.size() && key_idx < keymap.size(); key_idx++)
+    {
+        keymap[key_idx].value = values.default_values[key_idx];
     }
 
     /*---------------------------------------------------------------------*\
@@ -407,15 +413,6 @@ KeyboardLayoutManager::KeyboardLayoutManager(KEYBOARD_LAYOUT layout, KEYBOARD_SI
             ChangeKeys(abnt2);
             tmp_name = KEYBOARD_NAME_ABNT2;
             break;
-    }
-
-    /*---------------------------------------------------------------------*\
-    | Add any values passed into the constructor after switching layouts    |
-    |   and declare a value set for any changes afterwards                  |
-    \*---------------------------------------------------------------------*/
-    for(size_t key_idx = 0; key_idx < (unsigned int)values.default_values.size() && key_idx < keymap.size(); key_idx++)
-    {
-        keymap[key_idx].value = values.default_values[key_idx];
     }
 
     /*---------------------------------------------------------------------*\
