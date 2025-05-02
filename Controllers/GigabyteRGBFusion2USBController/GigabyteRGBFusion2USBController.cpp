@@ -459,7 +459,7 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
             pkt.e.effect_type   = 3;
             pkt.e.effect_param2 = 2; // flash twice
 
-            if (random)
+            if(random)
             {
                 pkt.e.effect_param0 = 7;
             }

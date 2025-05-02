@@ -184,7 +184,7 @@ union PktEffect
 
         e.zone0             = (uint32_t)(1 << (e.header - 32));
         e.effect_type       = EFFECT_STATIC;
-        e.max_brightness    = 100;
+        e.max_brightness    = 255;
         e.min_brightness    = 0;
         e.color0            = 0x00FF2100;   //orange
         e.period0           = 0;            //Rising Timer - Needs to be 0 for "Direct"

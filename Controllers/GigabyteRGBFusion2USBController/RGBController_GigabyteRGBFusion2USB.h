@@ -24,9 +24,9 @@
 
 inline uint8_t GetRgbRegisterFromHeader(uint8_t hdr)
 {
-    if (hdr == HDR_D_LED1) return HDR_D_LED1_RGB;
-    if (hdr == HDR_D_LED2) return HDR_D_LED2_RGB;
-    if (hdr == HDR_D_LED3) return HDR_D_LED3_RGB;
+    if(hdr == HDR_D_LED1) return HDR_D_LED1_RGB;
+    if(hdr == HDR_D_LED2) return HDR_D_LED2_RGB;
+    if(hdr == HDR_D_LED3) return HDR_D_LED3_RGB;
     return hdr;
 }
 

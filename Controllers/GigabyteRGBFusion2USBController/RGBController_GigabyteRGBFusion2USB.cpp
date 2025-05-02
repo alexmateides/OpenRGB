@@ -24,7 +24,7 @@ static FwdLedHeaders LedLookup
     {"LED1",   0x20}, {"LED2",   0x21}, {"LED3", 0x22},     {"LED4", 0x23},
     {"LED5",   0x24}, {"LED6",   0x25}, {"LED7", 0x26},     {"LED8", 0x27},
     {"D_LED1", 0x58}, {"D_LED2", 0x59}, {"D_LED3", 0x62},   {"LED9", 0x90},
-    {"LED10", 0x91}, {"LED11", 0x92},      
+    {"LED10", 0x91},  {"LED11", 0x92},      
 };
 
 /*-------------------------------------------------*\
@@ -628,7 +628,7 @@ void RGBController_RGBFusion2USB::Load_Device_Config()
     | Get Custom Layout from the settings manager       |
     \*-------------------------------------------------*/
     layout = HardcodedCustom.find("Custom")->second;
-    if (!device_settings.contains(SectionCustom))
+    if(!device_settings.contains(SectionCustom))
     {
         /*---------------------------------------------*\
         | If the Custom layout is not found then write  |
@@ -709,7 +709,7 @@ void RGBController_RGBFusion2USB::Init_Controller()
     SendInitPacket(0x32, 0x00, 0x00);
     SendInitPacket(0x34, 0x00, 0x00);
 
-    if (controller->GetDeviceName().find("IT5711") != std::string::npos)
+    if(controller->GetDeviceName().find("IT5711") != std::string::npos)
     {
         for(uint8_t reg = 0x90; reg <= 0x92; ++reg)
             SendInitPacket(reg, 0x00, 0x00);
