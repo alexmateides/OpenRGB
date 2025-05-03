@@ -12,6 +12,7 @@
 #include "RGBController.h"
 #include "RGBController_MadCatzCyborg.h"
 #include "ResourceManager.h"
+#include "LogManager.h"
 #include <hidapi.h>
 
 /*-----------------------------------------------------*\
