@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| RGBController_MadCatzCyborg.cpp                           |
+| RGBController_MadCatzCyborg.cpp                          |
 |                                                           |
 |   RGB Controller for MadCatz Cyborg Gaming Light          |
 |                                                           |
@@ -11,13 +11,14 @@
 
 /**------------------------------------------------------------------*\
     @name MadCatz Cyborg Gaming Light
-    @category LEDStrip
+    @category Accessory
     @type USB
     @save :x:
     @direct :white_check_mark:
     @effects :x:
     @detectors DetectMadCatzCyborgControllers
-    @comment The MadCatz Cyborg Gaming Light supports setting colors but no effects.
+    @comment The MadCatz Cyborg Gaming Light is an ambient lighting device with positioning capability.
+    It supports setting colors and intensity but no effects.
 \*-------------------------------------------------------------------*/
 
 RGBController_MadCatzCyborg::RGBController_MadCatzCyborg(MadCatzCyborgController* controller_ptr)
@@ -26,8 +27,8 @@ RGBController_MadCatzCyborg::RGBController_MadCatzCyborg(MadCatzCyborgController
     
     name            = "MadCatz Cyborg Gaming Light";
     vendor          = "MadCatz";
-    type            = DEVICE_TYPE_LEDSTRIP;
-    description     = "MadCatz Cyborg Gaming Light Device";
+    type            = DEVICE_TYPE_ACCESSORY;
+    description     = "MadCatz Cyborg Gaming Light - Ambient RGB lighting accessory";
     location        = controller->GetDeviceLocation();
     serial          = controller->GetSerialString();
     

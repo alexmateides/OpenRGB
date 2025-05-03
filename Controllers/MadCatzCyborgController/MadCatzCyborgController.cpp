@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| MadCatzCyborgController.cpp                                 |
+| MadCatzCyborgController.cpp                                |
 |                                                           |
 |   Driver for MadCatz Cyborg Gaming Light                  |
 |                                                           |
@@ -10,20 +10,6 @@
 #include "MadCatzCyborgController.h"
 #include "LogManager.h"
 #include <cstring>
-
-// Device constants
-#define MADCATZ_CYBORG_CONFIGURATION 1
-
-// Static position constants definition
-const unsigned char MadCatzCyborgController::Position::CENTER[2] = { 0x00, 0x01 };
-const unsigned char MadCatzCyborgController::Position::N[2]      = { 0x01, 0x00 };
-const unsigned char MadCatzCyborgController::Position::NE[2]     = { 0x02, 0x00 };
-const unsigned char MadCatzCyborgController::Position::E[2]      = { 0x04, 0x00 };
-const unsigned char MadCatzCyborgController::Position::SE[2]     = { 0x08, 0x00 };
-const unsigned char MadCatzCyborgController::Position::S[2]      = { 0x10, 0x00 };
-const unsigned char MadCatzCyborgController::Position::SW[2]     = { 0x20, 0x00 };
-const unsigned char MadCatzCyborgController::Position::W[2]      = { 0x40, 0x00 };
-const unsigned char MadCatzCyborgController::Position::NW[2]     = { 0x80, 0x00 };
 
 MadCatzCyborgController::MadCatzCyborgController(hid_device* dev_handle, const char* path)
 {
@@ -58,7 +44,7 @@ std::string MadCatzCyborgController::GetSerialString()
 }
 
 /*---------------------------------------------------------*\
-| Function: Initialize                                       |
+| Function: Initialize                                      |
 |                                                           |
 | Description: Initializes the device, making it ready for  |
 |              color commands and turning off all lights    |
@@ -72,25 +58,38 @@ void MadCatzCyborgController::Initialize()
     // Initialize the device
     hid_set_nonblocking(dev, 0);
     
+    LOG_DEBUG("Initializing MadCatz Cyborg Gaming Light");
+    
     // USB idle request
     UsbIdleRequest();
     
     // Reset request
     UsbResetRequest();
     
+    // Enable the device
+    unsigned char enable_buf[2] = { CMD_ENABLE, 0x00 };
+    int result = hid_send_feature_report(dev, enable_buf, 2);
+    
+    if(result < 0)
+    {
+        LOG_ERROR("Failed to enable Cyborg device - HID error: %ls", hid_error(dev));
+    }
+    
     // Get initial device state
     UsbGetReport();
     
     // Turn off lights initially
     SetLEDColor(0, 0, 0);
+    
+    LOG_DEBUG("MadCatz Cyborg Gaming Light initialized");
 }
 
 /*---------------------------------------------------------*\
-| Function: UsbIdleRequest                                   |
+| Function: UsbIdleRequest                                  |
 |                                                           |
 | Description: Sends an idle request to the device          |
 |              bmRequestType=0x21, bRequest=0x0a           |
-|              wValue=0x00, wIndex=0                        |
+|              wValue=0x00, wIndex=0                       |
 |                                                           |
 | Parameters: None                                          |
 |                                                           |
@@ -98,16 +97,29 @@ void MadCatzCyborgController::Initialize()
 \*---------------------------------------------------------*/
 void MadCatzCyborgController::UsbIdleRequest()
 {
+    if(dev == nullptr)
+    {
+        LOG_ERROR("Cannot send idle request - device not initialized");
+        return;
+    }
+    
+    LOG_DEBUG("Sending USB idle request to Cyborg device");
+    
     unsigned char usb_buf[1] = { 0x00 };
-    hid_send_feature_report(dev, usb_buf, 1);
+    int result = hid_send_feature_report(dev, usb_buf, 1);
+    
+    if(result < 0)
+    {
+        LOG_ERROR("Failed to send idle request - HID error: %ls", hid_error(dev));
+    }
 }
 
 /*---------------------------------------------------------*\
-| Function: UsbResetRequest                                  |
+| Function: UsbResetRequest                                 |
 |                                                           |
 | Description: Sends a reset request to the device          |
 |              bmRequestType=0x21, bRequest=0x09           |
-|              wValue=0x03a7, wIndex=0                      |
+|              wValue=0x03a7, wIndex=0                     |
 |                                                           |
 | Parameters: None                                          |
 |                                                           |
@@ -115,17 +127,34 @@ void MadCatzCyborgController::UsbIdleRequest()
 \*---------------------------------------------------------*/
 void MadCatzCyborgController::UsbResetRequest()
 {
+    if(dev == nullptr)
+    {
+        LOG_ERROR("Cannot send reset request - device not initialized");
+        return;
+    }
+    
+    LOG_DEBUG("Sending USB reset request to Cyborg device");
+    
     unsigned char usb_buf[2] = { CMD_RESET, 0x00 };
     
-    hid_send_feature_report(dev, usb_buf, 2);
+    int result = hid_send_feature_report(dev, usb_buf, 2);
+    
+    if(result < 0)
+    {
+        LOG_ERROR("Failed to send reset request - HID error: %ls", hid_error(dev));
+    }
+    else if(result != 2)
+    {
+        LOG_WARNING("Incomplete HID report sent for reset request: %d of 2 bytes", result);
+    }
 }
 
 /*---------------------------------------------------------*\
-| Function: UsbGetReport                                     |
+| Function: UsbGetReport                                    |
 |                                                           |
 | Description: Gets a feature report from the device        |
 |              bmRequestType=0xa1, bRequest=0x01           |
-|              wValue=0x03b0, wIndex=0                      |
+|              wValue=0x03b0, wIndex=0                     |
 |                                                           |
 | Parameters: None                                          |
 |                                                           |
@@ -133,17 +162,32 @@ void MadCatzCyborgController::UsbResetRequest()
 \*---------------------------------------------------------*/
 void MadCatzCyborgController::UsbGetReport()
 {
+    if(dev == nullptr)
+    {
+        LOG_ERROR("Cannot get feature report - device not initialized");
+        return;
+    }
+    
     unsigned char usb_buf[9] = {0};
     
-    hid_get_feature_report(dev, usb_buf, 9);
+    int result = hid_get_feature_report(dev, usb_buf, 9);
+    
+    if(result < 0)
+    {
+        LOG_ERROR("Failed to get Cyborg feature report - HID error: %ls", hid_error(dev));
+    }
+    else
+    {
+        LOG_DEBUG("Got Cyborg feature report, %d bytes received", result);
+    }
 }
 
 /*---------------------------------------------------------*\
-| Function: SetLEDColor                                      |
+| Function: SetLEDColor                                     |
 |                                                           |
 | Description: Sets the LED color                           |
 |              bmRequestType=0x21, bRequest=0x09           |
-|              wValue=0x03a2, wIndex=0                      |
+|              wValue=0x03a2, wIndex=0                     |
 |                                                           |
 | Parameters:                                               |
 |   red   - Red color component (0-255)                     |
@@ -159,8 +203,6 @@ void MadCatzCyborgController::SetLEDColor(unsigned char red, unsigned char green
         LOG_ERROR("Cannot set LED color - device not initialized");
         return;
     }
-    
-    LOG_DEBUG("Setting Cyborg LED color to RGB: %d,%d,%d", red, green, blue);
     
     // Create the color command packet
     // Format: [CMD_COLOR][0x00][R][G][B][0x00][0x00][0x00][0x00]
@@ -181,11 +223,11 @@ void MadCatzCyborgController::SetLEDColor(unsigned char red, unsigned char green
 }
 
 /*---------------------------------------------------------*\
-| Function: SetIntensity                                     |
+| Function: SetIntensity                                    |
 |                                                           |
 | Description: Sets the brightness/intensity of the light   |
 |              bmRequestType=0x21, bRequest=0x09           |
-|              wValue=0x03a6, wIndex=0                      |
+|              wValue=0x03a6, wIndex=0                     |
 |                                                           |
 | Parameters:                                               |
 |   intensity - Brightness level (0-100)                    |
@@ -207,8 +249,6 @@ void MadCatzCyborgController::SetIntensity(unsigned char intensity)
         intensity = 100;
     }
     
-    LOG_DEBUG("Setting Cyborg light intensity to %d%%", intensity);
-    
     // Create the intensity command packet
     // Format: [CMD_INTENSITY][0x00][intensity_value]
     unsigned char usb_buf[3] = { CMD_INTENSITY, 0x00, intensity };
@@ -228,11 +268,11 @@ void MadCatzCyborgController::SetIntensity(unsigned char intensity)
 }
 
 /*---------------------------------------------------------*\
-| Function: SetPosition                                      |
+| Function: SetPosition                                     |
 |                                                           |
 | Description: Sets the position of the light               |
 |              bmRequestType=0x21, bRequest=0x09           |
-|              wValue=0x03a4, wIndex=0                      |
+|              wValue=0x03a4, wIndex=0                     |
 |                                                           |
 | Parameters:                                               |
 |   position_byte1 - First byte of position data            |
@@ -242,9 +282,24 @@ void MadCatzCyborgController::SetIntensity(unsigned char intensity)
 \*---------------------------------------------------------*/
 void MadCatzCyborgController::SetPosition(unsigned char position_byte1, unsigned char position_byte2)
 {
+    if(dev == nullptr)
+    {
+        LOG_ERROR("Cannot set position - device not initialized");
+        return;
+    }
+    
     unsigned char usb_buf[4] = { CMD_POSITION, 0x00, position_byte1, position_byte2 };
     
-    hid_send_feature_report(dev, usb_buf, 4);
+    int result = hid_send_feature_report(dev, usb_buf, 4);
+    
+    if(result < 0)
+    {
+        LOG_ERROR("Failed to set Cyborg light position - HID error: %ls", hid_error(dev));
+    }
+    else if(result != 4)
+    {
+        LOG_WARNING("Incomplete HID report sent for Cyborg light position: %d of 4 bytes", result);
+    }
 }
 
 /*---------------------------------------------------------*\
@@ -252,7 +307,7 @@ void MadCatzCyborgController::SetPosition(unsigned char position_byte1, unsigned
 |                                                           |
 | Description: Sets the vertical position of the light      |
 |              bmRequestType=0x21, bRequest=0x09           |
-|              wValue=0x03a5, wIndex=0                      |
+|              wValue=0x03a5, wIndex=0                     |
 |                                                           |
 | Parameters:                                               |
 |   v_pos - Vertical position (use VerticalPosition enum)   |
@@ -261,7 +316,22 @@ void MadCatzCyborgController::SetPosition(unsigned char position_byte1, unsigned
 \*---------------------------------------------------------*/
 void MadCatzCyborgController::SetVerticalPosition(unsigned char v_pos)
 {
+    if(dev == nullptr)
+    {
+        LOG_ERROR("Cannot set vertical position - device not initialized");
+        return;
+    }
+    
     unsigned char usb_buf[3] = { CMD_V_POS, 0x00, v_pos };
     
-    hid_send_feature_report(dev, usb_buf, 3);
+    int result = hid_send_feature_report(dev, usb_buf, 3);
+    
+    if(result < 0)
+    {
+        LOG_ERROR("Failed to set Cyborg light vertical position - HID error: %ls", hid_error(dev));
+    }
+    else if(result != 3)
+    {
+        LOG_WARNING("Incomplete HID report sent for Cyborg light vertical position: %d of 3 bytes", result);
+    }
 }
