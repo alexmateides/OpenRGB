@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| MadCatzCyborgController.h                                   |
+| MadCatzCyborgController.h                                 |
 |                                                           |
 |   Driver for MadCatz Cyborg Gaming Light                  |
 |                                                           |
