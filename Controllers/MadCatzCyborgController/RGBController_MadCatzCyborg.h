@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| RGBController_MadCatzCyborg.h                            |
+| RGBController_MadCatzCyborg.h                             |
 |                                                           |
 |   RGB Controller for MadCatz Cyborg Gaming Light          |
 |                                                           |

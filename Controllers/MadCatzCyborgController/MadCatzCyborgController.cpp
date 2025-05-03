@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| MadCatzCyborgController.cpp                                |
+| MadCatzCyborgController.cpp                               |
 |                                                           |
 |   Driver for MadCatz Cyborg Gaming Light                  |
 |                                                           |
@@ -88,8 +88,8 @@ void MadCatzCyborgController::Initialize()
 | Function: UsbIdleRequest                                  |
 |                                                           |
 | Description: Sends an idle request to the device          |
-|              bmRequestType=0x21, bRequest=0x0a           |
-|              wValue=0x00, wIndex=0                       |
+|              bmRequestType=0x21, bRequest=0x0a            |
+|              wValue=0x00, wIndex=0                        |
 |                                                           |
 | Parameters: None                                          |
 |                                                           |
@@ -118,8 +118,8 @@ void MadCatzCyborgController::UsbIdleRequest()
 | Function: UsbResetRequest                                 |
 |                                                           |
 | Description: Sends a reset request to the device          |
-|              bmRequestType=0x21, bRequest=0x09           |
-|              wValue=0x03a7, wIndex=0                     |
+|              bmRequestType=0x21, bRequest=0x09            |
+|              wValue=0x03a7, wIndex=0                      |
 |                                                           |
 | Parameters: None                                          |
 |                                                           |
@@ -153,8 +153,8 @@ void MadCatzCyborgController::UsbResetRequest()
 | Function: UsbGetReport                                    |
 |                                                           |
 | Description: Gets a feature report from the device        |
-|              bmRequestType=0xa1, bRequest=0x01           |
-|              wValue=0x03b0, wIndex=0                     |
+|              bmRequestType=0xa1, bRequest=0x01            |
+|              wValue=0x03b0, wIndex=0                      |
 |                                                           |
 | Parameters: None                                          |
 |                                                           |
@@ -186,8 +186,8 @@ void MadCatzCyborgController::UsbGetReport()
 | Function: SetLEDColor                                     |
 |                                                           |
 | Description: Sets the LED color                           |
-|              bmRequestType=0x21, bRequest=0x09           |
-|              wValue=0x03a2, wIndex=0                     |
+|              bmRequestType=0x21, bRequest=0x09            |
+|              wValue=0x03a2, wIndex=0                      |
 |                                                           |
 | Parameters:                                               |
 |   red   - Red color component (0-255)                     |
@@ -226,8 +226,8 @@ void MadCatzCyborgController::SetLEDColor(unsigned char red, unsigned char green
 | Function: SetIntensity                                    |
 |                                                           |
 | Description: Sets the brightness/intensity of the light   |
-|              bmRequestType=0x21, bRequest=0x09           |
-|              wValue=0x03a6, wIndex=0                     |
+|              bmRequestType=0x21, bRequest=0x09            |
+|              wValue=0x03a6, wIndex=0                      |
 |                                                           |
 | Parameters:                                               |
 |   intensity - Brightness level (0-100)                    |
@@ -271,8 +271,8 @@ void MadCatzCyborgController::SetIntensity(unsigned char intensity)
 | Function: SetPosition                                     |
 |                                                           |
 | Description: Sets the position of the light               |
-|              bmRequestType=0x21, bRequest=0x09           |
-|              wValue=0x03a4, wIndex=0                     |
+|              bmRequestType=0x21, bRequest=0x09            |
+|              wValue=0x03a4, wIndex=0                      |
 |                                                           |
 | Parameters:                                               |
 |   position_byte1 - First byte of position data            |
@@ -306,8 +306,8 @@ void MadCatzCyborgController::SetPosition(unsigned char position_byte1, unsigned
 | Function: SetVerticalPosition                             |
 |                                                           |
 | Description: Sets the vertical position of the light      |
-|              bmRequestType=0x21, bRequest=0x09           |
-|              wValue=0x03a5, wIndex=0                     |
+|              bmRequestType=0x21, bRequest=0x09            |
+|              wValue=0x03a5, wIndex=0                      |
 |                                                           |
 | Parameters:                                               |
 |   v_pos - Vertical position (use VerticalPosition enum)   |

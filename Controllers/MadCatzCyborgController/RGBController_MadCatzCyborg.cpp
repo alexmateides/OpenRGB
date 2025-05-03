@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| RGBController_MadCatzCyborg.cpp                          |
+| RGBController_MadCatzCyborg.cpp                           |
 |                                                           |
 |   RGB Controller for MadCatz Cyborg Gaming Light          |
 |                                                           |
@@ -9,17 +9,17 @@
 
 #include "RGBController_MadCatzCyborg.h"
 
-/**------------------------------------------------------------------*\
-    @name MadCatz Cyborg Gaming Light
-    @category Accessory
-    @type USB
-    @save :x:
-    @direct :white_check_mark:
-    @effects :x:
-    @detectors DetectMadCatzCyborgControllers
-    @comment The MadCatz Cyborg Gaming Light is an ambient lighting device with positioning capability.
-    It supports setting colors and intensity but no effects.
-\*-------------------------------------------------------------------*/
+/**-----------------------------------------------------------------------------------------------------*\
+    @name MadCatz Cyborg Gaming Light																	 |
+    @category Accessory																					 |
+    @type USB																							 |
+    @save :x:																							 |	
+    @direct :white_check_mark:																			 |		
+    @effects :x:																						 |	
+    @detectors DetectMadCatzCyborgControllers															 |	
+    @comment The MadCatz Cyborg Gaming Light is an ambient lighting device with positioning capability.	 |
+    It supports setting colors and intensity but no effects.											 |
+\*------------------------------------------------------------------------------------------------------*/
 
 RGBController_MadCatzCyborg::RGBController_MadCatzCyborg(MadCatzCyborgController* controller_ptr)
 {
