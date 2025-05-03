@@ -177,7 +177,7 @@ bool AMBXController::IsInitialized()
 
 
 /*---------------------------------------------------------*\
-| Function: SendPacket                                       |
+| Function: SendPacket                                      |
 |                                                           |
 | Description: Sends a packet to the AMBX device            |
 |                                                           |  
@@ -211,8 +211,8 @@ void AMBXController::SendPacket(unsigned char* packet, unsigned int size)
     }
     
     /*-------------------------------------------------------*\
-    | Send the packet to the device using interrupt transfer   |
-    | The timeout of 100ms is sufficient for most operations   |
+    | Send the packet to the device using interrupt transfer  |
+    | The timeout of 100ms is sufficient for most operations  |
     \*-------------------------------------------------------*/
     int actual_length = 0;
     int result = libusb_interrupt_transfer(dev_handle, AMBX_ENDPOINT_OUT, packet, size, &actual_length, 100);
@@ -232,7 +232,7 @@ void AMBXController::SendPacket(unsigned char* packet, unsigned int size)
 }
 
 /*---------------------------------------------------------*\
-| Function: SetSingleColor                                   |
+| Function: SetSingleColor                                  |
 |                                                           |
 | Description: Sets a single light to the specified RGB     |
 |              color value                                  |
@@ -286,9 +286,9 @@ void AMBXController::SetSingleColor(unsigned int light, unsigned char red, unsig
 }
 
 /*---------------------------------------------------------*\
-| Function: SetAllColors                                     |
+| Function: SetAllColors                                    |
 |                                                           |
-| Description: Sets all lights to the same color             |
+| Description: Sets all lights to the same color            |
 |                                                           |
 | Parameters:                                               |
 |   color - RGB color value to set for all lights           |
@@ -312,9 +312,9 @@ void AMBXController::SetAllColors(RGBColor color)
 }
 
 /*---------------------------------------------------------*\
-| Function: SetLEDColor                                      |
+| Function: SetLEDColor                                     |
 |                                                           |
-| Description: Sets a specific LED to a color                |
+| Description: Sets a specific LED to a color               |
 |                                                           |
 | Parameters:                                               |
 |   led   - The ID of the LED to set                        |
@@ -346,9 +346,9 @@ void AMBXController::SetLEDColor(unsigned int led, RGBColor color)
 }
 
 /*---------------------------------------------------------*\
-| Function: SetLEDColors                                     |
+| Function: SetLEDColors                                    |
 |                                                           |
-| Description: Sets multiple LEDs to different colors        |
+| Description: Sets multiple LEDs to different colors       |
 |                                                           |
 | Parameters:                                               |
 |   leds   - Array of LED IDs                               |
