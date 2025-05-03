@@ -221,7 +221,7 @@ void RGBController_AMBX::DeviceUpdateMode()
 }
 
 /*-------------------------------------------------*\
-| Function to put the device in direct control mode  |
+| Function to put the device in direct control mode |
 \*-------------------------------------------------*/
 void RGBController_AMBX::SetCustomMode()
 {
