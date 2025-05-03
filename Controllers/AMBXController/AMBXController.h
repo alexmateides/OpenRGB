@@ -26,7 +26,7 @@
 |   1. Setting individual lights with their IDs             |
 |   2. Setting all lights simultaneously with a sequence    |
 |                                                           |
-|   Compatible with Philips amBX Gaming lights               |
+|   Compatible with Philips amBX Gaming lights              |
 \*---------------------------------------------------------*/
 
 #pragma once
@@ -54,9 +54,9 @@
 | AMBX Endpoints                                        |
 |                                                       |
 | The device uses interrupt transfers for communication |
-| 0x02 is the OUT endpoint for sending commands        |
-| 0x81 is the IN endpoint for receiving data           |
-| 0x83 is used for PnP events                          |
+| 0x02 is the OUT endpoint for sending commands         |
+| 0x81 is the IN endpoint for receiving data            |
+| 0x83 is used for PnP events                           |
 \*-----------------------------------------------------*/
 #define AMBX_ENDPOINT_IN                    0x81
 #define AMBX_ENDPOINT_OUT                   0x02
@@ -65,9 +65,9 @@
 /*-----------------------------------------------------*\
 | AMBX Commands                                         |
 |                                                       |
-| 0xA1 - Packet header for all commands                |
-| 0x03 - Set color command (followed by RGB values)    |
-| 0x72 - Set timed color sequence (for animations)     |
+| 0xA1 - Packet header for all commands                 |
+| 0x03 - Set color command (followed by RGB values)     |
+| 0x72 - Set timed color sequence (for animations)      |
 \*-----------------------------------------------------*/
 #define AMBX_PACKET_HEADER                  0xA1
 #define AMBX_SET_COLOR                      0x03
@@ -76,13 +76,13 @@
 /*-----------------------------------------------------*\
 | AMBX Lights                                           |
 |                                                       |
-| IDs for each of the 5 light zones:                   |
-| 0x0B - Left satellite light                          |
-| 0x1B - Right satellite light                         |
-| 0x2B - Left section of wallwasher                    |
-| 0x3B - Center section of wallwasher                  |
-| 0x4B - Right section of wallwasher                   |
-| 0xFF - Special value to address all lights at once   |
+| IDs for each of the 5 light zones:                    |
+| 0x0B - Left satellite light                           |
+| 0x1B - Right satellite light                          |
+| 0x2B - Left section of wallwasher                     |
+| 0x3B - Center section of wallwasher                   |
+| 0x4B - Right section of wallwasher                    |
+| 0xFF - Special value to address all lights at once    |
 \*-----------------------------------------------------*/
 enum
 {
