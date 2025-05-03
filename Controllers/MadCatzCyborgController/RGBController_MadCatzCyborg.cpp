@@ -19,7 +19,7 @@
     @detectors DetectMadCatzCyborgControllers
     @comment The MadCatz Cyborg Gaming Light is an ambient lighting device with positioning capability.
     It supports setting colors and intensity but no effects.
-\*-----------------------------------------------------*/
+\*---------------------------------------------------------*/
 
 RGBController_MadCatzCyborg::RGBController_MadCatzCyborg(MadCatzCyborgController* controller_ptr)
 {
