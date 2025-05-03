@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| MadCatzCyborgControllerDetect.cpp                          |
+| MadCatzCyborgControllerDetect.cpp                         |
 |                                                           |
 |   Detector for MadCatz Cyborg Gaming Light                |
 |                                                           |
@@ -35,12 +35,18 @@ void DetectMadCatzCyborgControllers(hid_device_info* info, const std::string& na
     if(dev)
     {
         MadCatzCyborgController* controller = new MadCatzCyborgController(dev, info->path);
+        
+        // The Initialize function handles device setup and error logging
         controller->Initialize();
         
         RGBController_MadCatzCyborg* rgb_controller = new RGBController_MadCatzCyborg(controller);
         rgb_controller->name = name;
         
         ResourceManager::get()->RegisterRGBController(rgb_controller);
+    }
+    else
+    {
+        LOG_WARNING("Failed to open MadCatz Cyborg device at %s", info->path);
     }
 }
 
