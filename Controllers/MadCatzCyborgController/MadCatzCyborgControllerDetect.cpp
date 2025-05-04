@@ -12,7 +12,6 @@
 #include "RGBController.h"
 #include "RGBController_MadCatzCyborg.h"
 #include "ResourceManager.h"
-#include "LogManager.h"
 #include <hidapi.h>
 
 /*-----------------------------------------------------*\
@@ -36,18 +35,14 @@ void DetectMadCatzCyborgControllers(hid_device_info* info, const std::string& na
     if(dev)
     {
         MadCatzCyborgController* controller = new MadCatzCyborgController(dev, info->path);
-        
-        // The Initialize function handles device setup and error logging
         controller->Initialize();
         
         RGBController_MadCatzCyborg* rgb_controller = new RGBController_MadCatzCyborg(controller);
-        rgb_controller->name = name;
+        
+        // Include device path in name to differentiate multiple devices
+        rgb_controller->name = name + " at " + std::string(info->path);
         
         ResourceManager::get()->RegisterRGBController(rgb_controller);
-    }
-    else
-    {
-        LOG_WARNING("Failed to open MadCatz Cyborg device at %s", info->path);
     }
 }
 
