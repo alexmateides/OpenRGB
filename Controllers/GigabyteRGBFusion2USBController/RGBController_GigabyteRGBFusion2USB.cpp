@@ -50,6 +50,8 @@ static MBName MBName2LayoutLookup
     {"X870 AORUS ELITE WIFI7 ICE",   "X870-WIFI7"},
     {"X870E AORUS ELITE WIFI7 ICE", "X870E-WIFI7"},    
     {"X870E AORUS PRO",              "X870E-PRO" },
+    {"Z890 AORUS ELITE WIFI7",       "Z890-WIFI7"},
+    {"Z890 AORUS ELITE WIFI7 ICE",   "Z890-WIFI7"},
     {"B650M DS3H",                   "B650M-DS3H"},
     {"B650 EAGLE AX",             "B650-Eagle-AX"}, 
     {"X870E AORUS PRO ICE",          "X870E-PRO" }, 
@@ -285,7 +287,7 @@ static KnownLayout knownLayoutsLookup
             {
                 "Motherboard",
                 {
-                    { "Chipset",       LED3, 1 },
+                    { "Accent",        LED3, 1 },
                     { "LED C",         LED5, 1 },
                     { "ARGBV2.1 (Effects)",      LED6, 1 },
                     { "ARGBV2.2 (Effects)",      LED7, 1 },
@@ -353,6 +355,40 @@ static KnownLayout knownLayoutsLookup
                 "Motherboard",
                 {
                     { "Accent",         LED11, 1 },
+                    { "LED C",           LED5, 1 },
+                    { "ARGBV2.1 (Effects)",      LED6, 1 },
+                    { "ARGBV2.2 (Effects)",      LED7, 1 },
+                    { "ARGBV2.3 (Effects)",      LED8, 1 }, 
+                }
+            },
+                {
+                "ARGB V2.3",
+                {
+                    { "ARGB V2.3", HDR_D_LED3, 0 },
+                }
+            },
+            {
+                "ARGB V2.1",
+                {
+                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "ARGB V2.2",
+                {
+                    { "ARGB V2.2", HDR_D_LED2, 0 },
+                }
+            }
+        }
+    },
+    {
+        "Z890-WIFI7",
+        {
+            {
+                "Motherboard",
+                {
+                    { "Logo",           LED10, 1 },
+                    { "Accent",          LED3, 1 },
                     { "LED C",           LED5, 1 },
                     { "ARGBV2.1 (Effects)",      LED6, 1 },
                     { "ARGBV2.2 (Effects)",      LED7, 1 },
