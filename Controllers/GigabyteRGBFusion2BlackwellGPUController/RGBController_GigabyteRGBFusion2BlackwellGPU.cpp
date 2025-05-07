@@ -97,7 +97,7 @@ RGBController_RGBFusion2BlackwellGPU::RGBController_RGBFusion2BlackwellGPU(RGBFu
     SpectrumCycle.brightness        = RGB_FUSION2_BLACKWELL_GPU_BRIGHTNESS_MAX;
     modes.push_back(SpectrumCycle);
 
-    if (led_layout == RGB_FUSION2_BLACKWELL_GPU_GAMING_LAYOUT)
+    if(led_layout == RGB_FUSION2_BLACKWELL_GPU_GAMING_LAYOUT)
     {
         mode Wave;
         Wave.name = "Wave";
@@ -175,7 +175,7 @@ void RGBController_RGBFusion2BlackwellGPU::SetupZones()
     | LED's in the zone and does not allow per LED control.     |
     \*---------------------------------------------------------*/
 
-    if (gpu_layout == RGB_FUSION2_BLACKWELL_GPU_SINGLE_ZONE)
+    if(gpu_layout == RGB_FUSION2_BLACKWELL_GPU_SINGLE_ZONE)
     {
         zone new_zone;
         led  new_led;
@@ -194,14 +194,14 @@ void RGBController_RGBFusion2BlackwellGPU::SetupZones()
         leds.push_back(new_led);
         zones.push_back(new_zone);
     }
-    else if (gpu_layout == RGB_FUSION2_BLACKWELL_GPU_GAMING_LAYOUT)
+    else if(gpu_layout == RGB_FUSION2_BLACKWELL_GPU_GAMING_LAYOUT)
     {
-        for (uint8_t zone_idx = 0; zone_idx < 4; zone_idx++)
+        for(uint8_t zone_idx = 0; zone_idx < 4; zone_idx++)
         {
             zone new_zone;
             led  new_led;
 
-            switch (zone_idx)
+            switch(zone_idx)
             {
                 case 0: new_zone.name = "Right fan"; break;
                 case 1: new_zone.name = "Left fan"; break;
@@ -241,14 +241,14 @@ void RGBController_RGBFusion2BlackwellGPU::DeviceUpdateLEDs()
     zone_config.speed           = modes[active_mode].speed;
     zone_config.direction       = modes[active_mode].direction;
     zone_config.numberOfColors  = 0;
-    if (modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
+    if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
         zone_config.numberOfColors = (uint8_t)modes[active_mode].colors.size();
 
-    if (zones.size() == 1)
+    if(zones.size() == 1)
     {
         zone_config.colors[0] = colors[0];
 
-        for (uint8_t i = 0; i < zone_config.numberOfColors; i++)
+        for(uint8_t i = 0; i < zone_config.numberOfColors; i++)
         {
             zone_config.colors[i] = modes[active_mode].colors[i];
         }
@@ -258,14 +258,14 @@ void RGBController_RGBFusion2BlackwellGPU::DeviceUpdateLEDs()
     else
     {
         // replicating GCC that sends up to 0x05 even when there is less zones
-        for (uint8_t zone_idx = 0; zone_idx < RGB_FUSION_2_BLACKWELL_GPU_NUMBER_OF_ZONES; zone_idx++)
+        for(uint8_t zone_idx = 0; zone_idx < RGB_FUSION_2_BLACKWELL_GPU_NUMBER_OF_ZONES; zone_idx++)
         {
-            if (zone_idx >= zones.size())
+            if(zone_idx >= zones.size())
                 zone_config.colors[0] = colors.back();
             else
                 zone_config.colors[0] = colors[zone_idx];
 
-            for (uint8_t i = 0; i < zone_config.numberOfColors; i++)
+            for(uint8_t i = 0; i < zone_config.numberOfColors; i++)
             {
                 zone_config.colors[i] = modes[active_mode].colors[i];
             }

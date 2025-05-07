@@ -81,7 +81,7 @@ bool TestForGigabyteRGBFusion2BlackwellGPUController(i2c_smbus_interface* bus, u
 void DetectGigabyteRGBFusion2BlackwellGPUControllers(i2c_smbus_interface* bus, uint8_t i2c_addr, const std::string& name, uint8_t led_zones)
 {
     // Check for RGB Fusion2 controller
-    if (TestForGigabyteRGBFusion2BlackwellGPUController(bus, i2c_addr))
+    if(TestForGigabyteRGBFusion2BlackwellGPUController(bus, i2c_addr))
     {
         RGBFusion2BlackwellGPUController* controller = new RGBFusion2BlackwellGPUController(bus, i2c_addr);
         RGBController_RGBFusion2BlackwellGPU* rgb_controller = new RGBController_RGBFusion2BlackwellGPU(controller, led_zones);
