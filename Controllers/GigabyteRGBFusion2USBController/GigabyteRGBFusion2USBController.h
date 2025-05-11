@@ -198,16 +198,17 @@ union PktEffect
     }
 };
 
-/*----------------------------------------------------------------------------------*\
-| Definitions for Initial controller response struct.                                |
-| Byte orders are little endian little-endian 0x00RRGGBB?                            |
-| byteorder0 is location of "Spare" calibration location.                            |
-| byteorder1 is location of "D_LED1" calibration location.                           |
-| byteorder2 is location of "D_LED2/D_LED3" calibration location.                    |
-| byteorder3 is location of "Mainboard" calibration location.                        |
-| byteorder4 is location of fifth calibration location.                              |
-| *Note that the calibration locations aren't fully understood yet for the IT5711.   |
-\*----------------------------------------------------------------------------------*/
+/*--------------------------------------------------------------------------------------*\
+| Definitions for Initial controller response struct.                                    |
+| curr_led_count_high and curr_led_count_low contain the numbers of leds in each header. |
+| Byte orders are little endian little-endian 0x00RRGGBB?                                |
+| byteorder0 is location of "Spare" calibration location.                                |
+| byteorder1 is location of "D_LED1" calibration location.                               |
+| byteorder2 is location of "D_LED2/D_LED3" calibration location.                        |
+| byteorder3 is location of "Mainboard" calibration location.                            |
+| byteorder4 is location of fifth calibration location.                                  |
+| *Note that the calibration locations aren't fully understood yet for the IT5711.       |
+\*--------------------------------------------------------------------------------------*/
 struct IT8297Report
 {
     uint8_t report_id;
