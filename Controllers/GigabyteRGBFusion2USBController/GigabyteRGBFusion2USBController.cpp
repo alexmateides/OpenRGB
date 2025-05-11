@@ -162,7 +162,8 @@ void RGBFusion2USBController::SetCalibration()
     | If Calibration settings are not found then write them out |
     | Calibration will only be executed if it is explicitly     |
     | enabled by the user                                       |
-    | *Note IT5711 shares calibration between D_LED2 and D_LED3 |
+    | *Note IT5711 calibration is only partially functional.    |
+    | *Use Calibration at your own risk.                        |   
     \*---------------------------------------------------------*/
     if(!device_settings.contains(json_cal))
     {
@@ -280,19 +281,19 @@ void RGBFusion2USBController::SetStripColors
     PktRGB pkt;
     pkt.Init(hdr, report_id);
 
-    /*--------------------------------------------------------------------------------*\
-    | byte order is currently not read correctly from IT5711                           |
-    | For IT5711 defaults to BRG for all single LEDs (Current Behavior is Functional)  |
-    \*--------------------------------------------------------------------------------*/
+    /*------------------------------------------------------------------------------------*\
+    | byte order is correct for it5711 though there is more work to do.                    |
+    | For IT5711 defaults to byteorder1/2 for LED strips (Current Behavior is Functional)  |
+    \*------------------------------------------------------------------------------------*/
     uint32_t byteorder;
 
     if(hdr == HDR_D_LED1_RGB)
     {
-        byteorder       = report.byteorder0;
+        byteorder       = report.byteorder1;
     }
     else
     {
-        byteorder       = report.byteorder1;
+        byteorder       = report.byteorder2;
     }
 
     unsigned char bo_r  = byteorder >> 16;
@@ -379,8 +380,7 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
     pkt.Init(led, report_id);
     /*-------------------------------------------------------------------------*\
     | Add handling for different parts of the controller                        |
-    | IT8297, IT5702, and IT5711 seem to support 0x64 on offsets 0x20-0x27 (?)  |
-    | IT5711 seems to only support 4 levels on offset 0x90-0x92                 |
+    | IT8297, IT5702, and IT5711 seems to only support 5 levels of brightness   |
     \*-------------------------------------------------------------------------*/
     if(led >= 0x20 && led <= 0x27)
     {
