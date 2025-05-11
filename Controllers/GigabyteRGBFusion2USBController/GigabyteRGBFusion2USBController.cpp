@@ -69,7 +69,6 @@ RGBFusion2USBController::RGBFusion2USBController(hid_device* handle, const char 
     if(dev)
     {
         SetCalibration();
-        
         name = mb_name;
 
         /*---------------------------------------------------------*\
