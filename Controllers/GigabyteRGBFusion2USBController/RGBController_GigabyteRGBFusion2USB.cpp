@@ -682,14 +682,20 @@ void RGBController_RGBFusion2USB::Load_Device_Config()
     }
 
     /*-------------------------------------------------*\
-    | Get Custom Layout from the settings manager       |
+    | Get Custom Layout from the settings manager.      |
+    | Selects appropriate layout based on controller.   |
     \*-------------------------------------------------*/
     uint16_t pid = controller->GetProductID();
+    
     if(pid == 0x5711)
+    {
         layout = HardcodedCustom_Gen2.find("Custom")->second;
-    else if(pid == 0x8297 || pid == 0x5702)
+    }
+    else
+    {
         layout = HardcodedCustom_Gen1.find("Custom")->second;
-    if (!device_settings.contains(SectionCustom))
+    }
+
     {
         /*---------------------------------------------*\
         | If the Custom layout is not found then write  |
