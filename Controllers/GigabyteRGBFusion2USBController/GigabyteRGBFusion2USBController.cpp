@@ -30,11 +30,10 @@ static RGBCalibration GigabyteCalibrationsLookup
 
 static calibration GigabyteBoardCalibration
 {
-    { "D_LED1",     "GRB"   },
-    { "D_LED2",     "GRB"   },
-    { "D_LED3",     "GRB"   },
-    { "Mainboard",  "BGR"   },
-    { "Spare",      "BGR"   }
+    { "D_LED1",            "GRB"   },
+    { "D_LED2/D_LED3",     "GRB"   },
+    { "Mainboard",         "BGR"   },
+    { "Spare",             "BGR"   }
 };
 
 static LEDCount LedCountToEnum(unsigned int c)
@@ -61,7 +60,7 @@ static LEDCount LedCountToEnum(unsigned int c)
     }
 }
 
-RGBFusion2USBController::RGBFusion2USBController(hid_device* handle, const char *path, std::string mb_name) : dev(handle)
+RGBFusion2USBController::RGBFusion2USBController(hid_device* handle, const char *path, std::string mb_name, uint16_t pid) : dev(handle), product_id(pid)
 {
     int res                     = 0;
     char text[64]               = { 0x00 };
@@ -69,8 +68,8 @@ RGBFusion2USBController::RGBFusion2USBController(hid_device* handle, const char 
 
     if(dev)
     {
-        SetCalibration();
 
+        SetCalibration();
         name = mb_name;
 
         /*---------------------------------------------------------*\
@@ -94,13 +93,14 @@ RGBFusion2USBController::RGBFusion2USBController(hid_device* handle, const char 
             snprintf(text, 11, "0x%08X", report.chip_id);
             chip_id = text;
 
-            D_LED1_count = LedCountToEnum(report.total_leds & 0x0F);
-            D_LED2_count = LedCountToEnum(report.total_leds & 0xF0);
-            D_LED3_count = LEDS_32;  //Set Static for now
+            D_LED1_count = LedCountToEnum(report.curr_led_count_low & 0x0F);
+            D_LED2_count = LedCountToEnum((report.curr_led_count_low >> 4) & 0x0F);
+            D_LED3_count = LedCountToEnum(report.curr_led_count_high & 0x0F);
         }
 
         location = path;
 
+        ResetController(pid);
         EnableBeat(false);
     }
 }
@@ -162,7 +162,7 @@ void RGBFusion2USBController::SetCalibration()
     | If Calibration settings are not found then write them out |
     | Calibration will only be executed if it is explicitly     |
     | enabled by the user                                       |
-    | *Note setting this on IT5711 isn't supported yet          |
+    | *Note IT5711 shares calibration between D_LED2 and D_LED3 |
     \*---------------------------------------------------------*/
     if(!device_settings.contains(json_cal))
     {
@@ -174,21 +174,19 @@ void RGBFusion2USBController::SetCalibration()
     }
     else if(device_settings[json_cal]["Enabled"])
     {
-        GigabyteBoardCalibration["D_LED1"]      = device_settings[json_cal]["Data"]["D_LED1"];
-        GigabyteBoardCalibration["D_LED2"]      = device_settings[json_cal]["Data"]["D_LED2"];
-        GigabyteBoardCalibration["D_LED3"]      = device_settings[json_cal]["Data"]["D_LED3"];
-        GigabyteBoardCalibration["Mainboard"]   = device_settings[json_cal]["Data"]["Mainboard"];
-        GigabyteBoardCalibration["Spare"]       = device_settings[json_cal]["Data"]["Spare"];
+        GigabyteBoardCalibration["D_LED1"]          = device_settings[json_cal]["Data"]["D_LED1"];
+        GigabyteBoardCalibration["D_LED2/D_LED3"]   = device_settings[json_cal]["Data"]["D_LED2/D_LED3"];
+        GigabyteBoardCalibration["Mainboard"]       = device_settings[json_cal]["Data"]["Mainboard"];
+        GigabyteBoardCalibration["Spare"]           = device_settings[json_cal]["Data"]["Spare"];
 
         uint8_t buffer[64]                      = { 0x00 };
         buffer[0]                               = report_id;
         buffer[1]                               = 0x33;
 
-        SetCalibrationBuffer( GigabyteBoardCalibration.find("D_LED1")->second,      buffer, 2);
-        SetCalibrationBuffer( GigabyteBoardCalibration.find("D_LED2")->second,      buffer, 6);
-        SetCalibrationBuffer( GigabyteBoardCalibration.find("Mainboard")->second,   buffer, 10);
-        SetCalibrationBuffer( GigabyteBoardCalibration.find("Spare")->second,       buffer, 14);
-      //SetCalibrationBuffer( GigabyteBoardCalibration.find("D_LED3")->second,      buffer, ??);
+        SetCalibrationBuffer(GigabyteBoardCalibration["D_LED1"],          buffer, 2);
+        SetCalibrationBuffer(GigabyteBoardCalibration["D_LED2/D_LED3"],   buffer, 6);
+        SetCalibrationBuffer(GigabyteBoardCalibration["Mainboard"],       buffer, 10);
+        SetCalibrationBuffer(GigabyteBoardCalibration["Spare"],           buffer, 14);
 
         SendPacket(buffer);
     }
@@ -213,7 +211,7 @@ void RGBFusion2USBController::SetLedCount(unsigned int led, unsigned int count)
     }
     unsigned char buffer[64] = { 0 };
     buffer[0] = report_id;      // 0xCC
-    buffer[1] = 0x34;           // CC34 command 
+    buffer[1] = 0x34;           // CC34 command
     buffer[2] = (D_LED2_count << 4) | D_LED1_count;
     buffer[3] = D_LED3_count;
 
@@ -401,7 +399,7 @@ void RGBFusion2USBController::SetLEDEffect(unsigned int led, int mode, unsigned 
         | Brightness values supported are as follows:                          |
         | 0xFF = Max Brightness                                                |
         | 0xB3 = -1  Brightness                                                |
-        | 0x80 = -2  Brightness                                                | 
+        | 0x80 = -2  Brightness                                                |
         | 0x4D = -3  Brightness                                                |
         | 0x1a = -4  Brightness                                                |
         | 0x00 = Min Brightness                                                |
@@ -502,10 +500,28 @@ int RGBFusion2USBController::SendPacket(unsigned char* packet)
     return hid_send_feature_report(dev, packet, 64);
 }
 
-/*------------------------------------------------------*\
-| Second Part of SendPacket() Wrapper for Init Routine   |
-\*------------------------------------------------------*/
-void RGBFusion2USBController::SendPacketPass(uint8_t a, uint8_t b, uint8_t c)
+/*-----------------------------------------------------------------------------------------*\
+| Init routine to zero out all registers before setting up the controllers.                 |
+| This is required to prevent weird behaviors due to an inconsistent controller state.      |
+\*-----------------------------------------------------------------------------------------*/
+void RGBFusion2USBController::ResetController(uint16_t pid)
 {
-    SendPacket(a, b, c);
+    for(uint8_t reg = 0x20; reg <= 0x27; ++reg)
+        SendPacket(reg, 0x00, 0x00);
+
+    SendPacket(0x32, 0x00, 0x00);
+    SendPacket(0x34, 0x00, 0x00);
+
+    if(pid == 0x5711)
+    {
+        for(uint8_t reg = 0x90; reg <= 0x92; ++reg)
+            SendPacket(reg, 0x00, 0x00);
+    }
+
+    SendPacket(0x28, 0xFF, 0x07);
+}
+
+uint16_t RGBFusion2USBController::GetProductID() const
+{
+    return product_id;
 }

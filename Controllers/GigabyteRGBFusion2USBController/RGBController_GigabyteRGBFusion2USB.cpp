@@ -24,7 +24,7 @@ static FwdLedHeaders LedLookup
     {"LED1",   0x20}, {"LED2",   0x21}, {"LED3", 0x22},     {"LED4", 0x23},
     {"LED5",   0x24}, {"LED6",   0x25}, {"LED7", 0x26},     {"LED8", 0x27},
     {"D_LED1", 0x58}, {"D_LED2", 0x59}, {"D_LED3", 0x62},   {"LED9", 0x90},
-    {"LED10", 0x91},  {"LED11", 0x92},      
+    {"LED10", 0x91},  {"LED11", 0x92},
 };
 
 /*-------------------------------------------------*\
@@ -48,13 +48,13 @@ static MBName MBName2LayoutLookup
     {"X870 AORUS ELITE WIFI7",       "X870-WIFI7"},
     {"X870E AORUS ELITE WIFI7",     "X870E-WIFI7"},
     {"X870 AORUS ELITE WIFI7 ICE",   "X870-WIFI7"},
-    {"X870E AORUS ELITE WIFI7 ICE", "X870E-WIFI7"},    
+    {"X870E AORUS ELITE WIFI7 ICE", "X870E-WIFI7"},
     {"X870E AORUS PRO",              "X870E-PRO" },
     {"Z890 AORUS ELITE WIFI7",       "Z890-WIFI7"},
     {"Z890 AORUS ELITE WIFI7 ICE",   "Z890-WIFI7"},
     {"B650M DS3H",                   "B650M-DS3H"},
-    {"B650 EAGLE AX",             "B650-Eagle-AX"}, 
-    {"X870E AORUS PRO ICE",          "X870E-PRO" }, 
+    {"B650 EAGLE AX",             "B650-Eagle-AX"},
+    {"X870E AORUS PRO ICE",          "X870E-PRO" },
     {"B650E AORUS STEALTH ICE",      "V3_ATX"    },
     {"X670E AORUS MASTER",           "MSTR_ATX_2"},
     {"Z390 AORUS MASTER-CF",         "MSTR_ATX"  },
@@ -64,7 +64,7 @@ static MBName MBName2LayoutLookup
 | This is the default Custom layout that will be    |
 | written into config if it doesn't exist           |
 \*-------------------------------------------------*/
-static const KnownLayout HardcodedCustom
+static const KnownLayout HardcodedCustom_Gen1
 {
     {
         "Custom",
@@ -72,12 +72,12 @@ static const KnownLayout HardcodedCustom
             {
                 "Motherboard",
                 {
-                    { "Name for Led 1", LED1, 1 },
-                    { "Name for Led 2", LED2, 1 },
-                    { "Name for Led 3", LED3, 1 },
-                    { "Name for Led 4", LED4, 1 },
-                    { "Name for Led 5", LED5, 1 },
-                    { "Name for Led 8", LED8, 1 },
+                    { "Name for Led 1",     LED1, 1 },
+                    { "Name for Led 2",     LED2, 1 },
+                    { "Name for Led 3",     LED3, 1 },
+                    { "Name for Led 4",     LED4, 1 },
+                    { "Name for Led 5",     LED5, 1 },
+                    { "Name for Led 8",     LED8, 1 },
                 }
             },
             {
@@ -95,6 +95,47 @@ static const KnownLayout HardcodedCustom
         }
     }
 };
+
+static const KnownLayout HardcodedCustom_Gen2
+{
+    {
+        "Custom",
+        {
+            {
+                "Motherboard",
+                {
+                    { "0x20",                   LED1, 1 }, //This one should apply everything globally (testing needed).
+                    { "0x21",                   LED2, 1 },
+                    { "0x22",                   LED3, 1 }, //Confirmed accent Lighting for X870 Aorus Elite Boards.
+                    { "0x23",                   LED4, 1 },
+                    { "0x24",                   LED5, 1 }, //should be LED_C on most if not all models.
+                    { "0x90",                   LED9, 1 },
+                    { "0x91",                   LED10, 1 },//Should be logo on pro models.
+                    { "0x92",                   LED11, 1 },//Should be accent on pro models.
+                }
+            },
+                {
+                "ARGB V2.3",
+                {
+                    { "ARGB V2.3", HDR_D_LED3, 0 },
+                }
+            },
+            {
+                "ARGB V2.1",
+                {
+                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "ARGB V2.2",
+                {
+                    { "ARGB V2.2", HDR_D_LED2, 0 },
+                }
+            }
+        }
+    },
+};
+
 
 /*-------------------------------------------------*\
 | KnownLayoutsLookup now needs to be variable to    |
@@ -289,9 +330,6 @@ static KnownLayout knownLayoutsLookup
                 {
                     { "Accent",        LED3, 1 },
                     { "LED C",         LED5, 1 },
-                    { "ARGBV2.1 (Effects)",      LED6, 1 },
-                    { "ARGBV2.2 (Effects)",      LED7, 1 },
-                    { "ARGBV2.3 (Effects)",      LED8, 1 },
                 }
             },
                 {
@@ -323,9 +361,6 @@ static KnownLayout knownLayoutsLookup
                     { "Logo",           LED10, 1 },
                     { "Accent",         LED11, 1 },
                     { "LED C",           LED5, 1 },
-                    { "ARGBV2.1 (Effects)",      LED6, 1 },
-                    { "ARGBV2.2 (Effects)",      LED7, 1 },
-                    { "ARGBV2.3 (Effects)",      LED8, 1 }, 
                 }
             },
                 {
@@ -356,9 +391,6 @@ static KnownLayout knownLayoutsLookup
                 {
                     { "Accent",         LED11, 1 },
                     { "LED C",           LED5, 1 },
-                    { "ARGBV2.1 (Effects)",      LED6, 1 },
-                    { "ARGBV2.2 (Effects)",      LED7, 1 },
-                    { "ARGBV2.3 (Effects)",      LED8, 1 }, 
                 }
             },
                 {
@@ -390,9 +422,6 @@ static KnownLayout knownLayoutsLookup
                     { "Logo",           LED10, 1 },
                     { "Accent",          LED3, 1 },
                     { "LED C",           LED5, 1 },
-                    { "ARGBV2.1 (Effects)",      LED6, 1 },
-                    { "ARGBV2.2 (Effects)",      LED7, 1 },
-                    { "ARGBV2.3 (Effects)",      LED8, 1 }, 
                 }
             },
                 {
@@ -422,9 +451,6 @@ static KnownLayout knownLayoutsLookup
                 "Motherboard",
                 {
                     { "LED_C",          LED5, 1 }, //should be LED_C on most if not all models.
-                    { "ARGBV2.1 (Effects)",      LED6, 1 },
-                    { "ARGBV2.2 (Effects)",      LED7, 1 },
-                    { "ARGBV2.3 (Effects)",      LED8, 1 },  
                 }
             },
                 {
@@ -454,8 +480,6 @@ static KnownLayout knownLayoutsLookup
                 "Motherboard",
                 {
                     { "LED_C",           LED5, 1 }, //should be LED_C on most if not all models.
-                    { "D_LED1 (Effects)", LED6, 1 },
-                    { "D_LED2 (Effects)", LED7, 1 }, 
                 }
             },
                 {
@@ -478,17 +502,14 @@ static KnownLayout knownLayoutsLookup
             {
                 "Motherboard",
                 {
-                    { "0x20",          LED1, 1 }, //This one should apply everything globally (testing needed). 
+                    { "0x20",          LED1, 1 }, //This one should apply everything globally (testing needed).
                     { "Ox21",          LED2, 1 },
                     { "0x22",          LED3, 1 }, //Confirmed accent Lighting for X870 Aorus Elite Boards.
                     { "0x23",          LED4, 1 },
                     { "0x24",          LED5, 1 }, //should be LED_C on most if not all models.
-                    { "ARGBV2.1 (Effects)",      LED6, 1 },
-                    { "ARGBV2.2 (Effects)",      LED7, 1 },
-                    { "ARGBV2.3 (Effects)",      LED8, 1 },
                     { "0x90",          LED9, 1 },
                     { "0x91",          LED10, 1 },//Should be logo on pro models.
-                    { "0x92",          LED11, 1 },//Should be accent on pro models.   
+                    { "0x92",          LED11, 1 },//Should be accent on pro models.
                 }
             },
                 {
@@ -645,7 +666,7 @@ void RGBController_RGBFusion2USB::Load_Device_Config()
     | If MotherboardLayouts is not found then write it  |
     | to settings                                       |
     \*-------------------------------------------------*/
-    if(!device_settings.contains(SectionLayout))
+        if(!device_settings.contains(SectionLayout))
     {
         device_settings[SectionLayout] = MBName2LayoutLookup;
         settings_manager->SetSettings(detector_name, device_settings);
@@ -660,98 +681,99 @@ void RGBController_RGBFusion2USB::Load_Device_Config()
         }
     }
 
-    /*-------------------------------------------------*\
-    | Get Custom Layout from the settings manager       |
-    \*-------------------------------------------------*/
-    layout = HardcodedCustom.find("Custom")->second;
-    if(!device_settings.contains(SectionCustom))
+    // Select layout based on controller PID
+    uint16_t pid = controller->GetProductID();
+    const KnownLayout* selected_layout = nullptr;
+
+    if (pid == 0x5711)
+        selected_layout = &HardcodedCustom_Gen2;
+    else if (pid == 0x8297 || pid == 0x5702)
+        selected_layout = &HardcodedCustom_Gen1;
+
+    bool section_missing = !device_settings.contains(SectionCustom);
+    bool data_missing = section_missing || !device_settings[SectionCustom].contains("Data");
+    bool enabled_missing = section_missing || !device_settings[SectionCustom].contains("Enabled");
+
+    // Only write layout and set Enabled if both are missing
+    if (data_missing && selected_layout)
     {
-        /*---------------------------------------------*\
-        | If the Custom layout is not found then write  |
-        | it to settings                                |
-        \*---------------------------------------------*/
-        json json_HCL;
-
-        for(ZoneLeds::iterator zl = layout.begin(); zl != layout.end(); zl++)
+        auto it = selected_layout->find("Custom");
+        if (it != selected_layout->end())
         {
-            std::vector<LedPort> v_lp = zl->second;
-            json json_zl;
+            const ZoneLeds& selected = it->second;
+            json json_HCL;
 
-            for(std::vector<LedPort>::iterator lp_it = v_lp.begin(); lp_it != v_lp.end(); lp_it++)
+            for (const auto& zl : selected)
             {
-                json json_lp;
-                json_lp["name"]     = lp_it[0].name;
-                json_lp["header"]   = ReverseLedLookup.find(lp_it[0].header)->second;
-                json_zl.push_back(json_lp);
-            }
-            json_HCL.emplace(zl->first, json_zl);
-        }
+                const std::vector<LedPort>& v_lp = zl.second;
+                json json_zl;
 
-        device_settings[SectionCustom]["Enabled"] = false;
-        device_settings[SectionCustom]["Data"] = json_HCL;
-        settings_manager->SetSettings(detector_name, device_settings);
-        settings_manager->SaveSettings();
+                for (const LedPort& lp : v_lp)
+                {
+                    json json_lp;
+                    json_lp["name"]   = lp.name;
+                    json_lp["header"] = ReverseLedLookup.find(lp.header)->second;
+                    json_zl.push_back(json_lp);
+                }
+
+                json_HCL[zl.first] = json_zl;
+            }
+
+            device_settings[SectionCustom]["Data"] = json_HCL;
+
+            if (enabled_missing)
+                device_settings[SectionCustom]["Enabled"] = false;
+
+            settings_manager->SetSettings(detector_name, device_settings);
+            settings_manager->SaveSettings();
+        }
+    }
+
+    // Read Enabled flag (default to false if missing or null)
+    if (device_settings.contains(SectionCustom) &&
+        device_settings[SectionCustom].is_object() &&
+        device_settings[SectionCustom].contains("Enabled") &&
+        device_settings[SectionCustom]["Enabled"].is_boolean())
+    {
+        custom_layout = device_settings[SectionCustom]["Enabled"].get<bool>();
     }
     else
     {
-        custom_layout = device_settings[SectionCustom]["Enabled"];
+        custom_layout = false;
+    }
 
-        /*---------------------------------------------*\
-        | If the Custom layout is found and enabled     |
-        | then read it in from config                   |
-        \*---------------------------------------------*/
-        if(custom_layout)
+    // Apply layout only if custom layout is enabled
+    if (custom_layout)
+    {
+        layout.clear();
+        json json_HCL = device_settings[SectionCustom]["Data"];
+
+        for (const auto& json_layout_it : json_HCL.items())
         {
-            json json_HCL = device_settings[SectionCustom]["Data"];
-            layout.clear();
+            const json& json_zl = json_layout_it.value();
+            std::vector<LedPort> v_lp;
 
-            for(const nlohmann::detail::iteration_proxy_value<nlohmann::detail::iter_impl<nlohmann::json>>& json_layout_it : json_HCL.items())
+            for (const auto& zl : json_zl)
             {
-                json json_zl = json_layout_it.value();
-                std::vector<LedPort> v_lp;
+                LedPort lp;
+                lp.name   = zl["name"].get<std::string>();
+                lp.header = LedLookup.find(zl["header"].get<std::string>())->second;
 
-                for(json& zl : json_zl)
-                {
-                    json json_vlp = zl;
+                if(lp.header == HDR_D_LED1 || lp.header == HDR_D_LED2 || lp.header == HDR_D_LED3)
+                    lp.count = 0;
+                else
+                    lp.count = 1;
 
-                    LedPort lp;
-
-                    /*---------------------------------*\
-                    | Initialize the name, header, and  |
-                    | count values.  Set the D_LED      |
-                    | headers LED count to 0            |
-                    \*---------------------------------*/
-                    lp.name         = json_vlp["name"].get<std::string>();
-                    lp.header       = LedLookup.find(json_vlp["header"].get<std::string>())->second;
-                    lp.count        = ((lp.header == LED6) || (lp.header == LED7)) ? 0 : 1;
-                    v_lp.push_back(lp);
-                }
-
-                layout.insert(std::pair<std::string,std::vector<LedPort>>(json_layout_it.key(),v_lp));
+                v_lp.push_back(lp);
             }
+
+            layout[json_layout_it.key()] = v_lp;
         }
     }
 }
 
 void RGBController_RGBFusion2USB::Init_Controller()
 {
-    /*-----------------------------------------------------------------------------------------*\
-    | Init routine to zero out all registers before setting up the controllers.                 |
-    | This is required to prevent weird behaviors due to an inconsistent controller state.      |
-    \*-----------------------------------------------------------------------------------------*/
-    for(uint8_t reg = 0x20; reg <= 0x27; ++reg)
-        SendInitPacket(reg, 0x00, 0x00);
-
-    SendInitPacket(0x32, 0x00, 0x00);
-    SendInitPacket(0x34, 0x00, 0x00);
-
-    if(controller->GetDeviceName().find("IT5711") != std::string::npos)
-    {
-        for(uint8_t reg = 0x90; reg <= 0x92; ++reg)
-            SendInitPacket(reg, 0x00, 0x00);
-    }
-
-    SendInitPacket(0x28, 0xFF, 0x07);
     /*---------------------------------------------------------*\
     | Look up channel map based on device name                  |
     \*---------------------------------------------------------*/
@@ -768,7 +790,24 @@ void RGBController_RGBFusion2USB::Init_Controller()
         }
         else
         {
-            layout = knownLayoutsLookup.find("IT5711-Generic")->second;
+            uint16_t pid = controller->GetProductID();
+            std::string fallback_layout;
+
+            switch(pid)
+            {
+                case 0x5711:
+                    fallback_layout = "IT5711-Generic";
+                    break;
+                case 0x5702:
+                    fallback_layout = "STD_ATX";
+                    break;
+                case 0x8297:
+                    fallback_layout = "STD_ATX";
+                    break;
+                default:
+                    fallback_layout = "IT5711-Generic";  // safest default
+                    break;
+            }
         }
     }
 
@@ -900,7 +939,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
             | Initialize mode value                                     |
             \*---------------------------------------------------------*/
             mode_value = modes[active_mode].value;
-            
+
             /*---------------------------------------------------------*\
             | Motherboard LEDs always use effect mode, so use static for|
             | direct mode but get colors from zone                      |
@@ -922,7 +961,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 grn = RGBGetGValue(modes[active_mode].colors[0]);
                 blu = RGBGetBValue(modes[active_mode].colors[0]);
             }
-            
+
             /*---------------------------------------------------------*\
             | Apply the mode and color to the zone                      |
             \*---------------------------------------------------------*/
@@ -939,7 +978,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
         if(zones[zone].leds_count)
         {
             unsigned char hdr = zones[zone].leds->value;
-            
+
             /*---------------------------------------------------------*\
             | Direct mode addresses a different register                |
             \*---------------------------------------------------------*/
@@ -948,12 +987,20 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 //Updated: Proper RGB register mapping for each header
                 hdr = GetRgbRegisterFromHeader(hdr);
 
-                if(hdr == HDR_D_LED1_RGB)
-                    controller->DisableBuiltinEffect(1, 0x01);
-                else if(hdr == HDR_D_LED2_RGB)
-                    controller->DisableBuiltinEffect(1, 0x02);
-                else if(hdr == HDR_D_LED3_RGB)
-                    controller->DisableBuiltinEffect(1, 0x08);
+                switch(hdr)
+                {
+                    case HDR_D_LED1_RGB:
+                        controller->DisableBuiltinEffect(1, 0x01);
+                        break;
+                    case HDR_D_LED2_RGB:
+                        controller->DisableBuiltinEffect(1, 0x02);
+                        break;
+                    case HDR_D_LED3_RGB:
+                        controller->DisableBuiltinEffect(1, 0x08);
+                        break;
+                    default:
+                    break;
+                }
 
                 controller->SetStripColors(hdr, zones[zone].colors, zones[zone].leds_count);
             }
@@ -979,14 +1026,22 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 /*---------------------------------------------------------*\
                 | Apply built-in effects to LED strips                      |
                 \*---------------------------------------------------------*/
-                hdr = GetRgbRegisterFromHeader(hdr);
+               unsigned char hdr_rgb = GetRgbRegisterFromHeader(hdr);
 
-                if(hdr == HDR_D_LED1_RGB)
-                    controller->DisableBuiltinEffect(0, 0x01);
-                else if(hdr == HDR_D_LED2_RGB)
-                    controller->DisableBuiltinEffect(0, 0x02);
-                else if(hdr == HDR_D_LED3_RGB)
-                    controller->DisableBuiltinEffect(0, 0x08);
+                switch(hdr_rgb)
+                {
+                    case HDR_D_LED1_RGB:
+                        controller->DisableBuiltinEffect(0, 0x01);
+                        break;
+                    case HDR_D_LED2_RGB:
+                        controller->DisableBuiltinEffect(0, 0x02);
+                        break;
+                    case HDR_D_LED3_RGB:
+                        controller->DisableBuiltinEffect(0, 0x08);
+                        break;
+                    default:
+                    break;
+                }
 
                 controller->SetLEDEffect(hdr, mode_value, modes[active_mode].speed, modes[active_mode].brightness, random, red, grn, blu);
                 controller->ApplyEffect();
@@ -1069,12 +1124,4 @@ int RGBController_RGBFusion2USB::GetLED_Zone(int led_idx)
     | If zone is not found, return -1   |
     \*---------------------------------*/
     return(-1);
-}
-
-/*-----------------------------------------------------------------------------*\
-| Adds wrapper to allow init routine to use sendpackets for zeroing registers   |
-\*-----------------------------------------------------------------------------*/    
-void RGBController_RGBFusion2USB::SendInitPacket(uint8_t a, uint8_t b, uint8_t c)
-{
-    controller->SendPacketPass(a, b, c);
 }

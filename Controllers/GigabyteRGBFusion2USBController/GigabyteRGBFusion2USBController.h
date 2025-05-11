@@ -205,14 +205,16 @@ struct IT8297Report
     uint8_t device_num;
     uint8_t total_leds;
     uint32_t fw_ver;
-    uint16_t curr_led_count;
+    uint8_t curr_led_count_high;
+    uint8_t curr_led_count_low;
     uint16_t reserved0;
-    char str_product[32];           // might be 28 and an extra byteorder3
+    char str_product[28];           // is 28 and an extra byteorder3
+    uint32_t byteorder3;             //spare calibration location.
     uint32_t byteorder0;            // is little-endian 0x00RRGGBB ?
     uint32_t byteorder1;
     uint32_t byteorder2;
     uint32_t chip_id;
-    uint32_t reserved1;
+    uint32_t byteorder4;             //5th calibration slot.
 };
 
 #pragma pack(pop)
@@ -220,7 +222,7 @@ struct IT8297Report
 class RGBFusion2USBController
 {
 public:
-    RGBFusion2USBController(hid_device* handle, const char *path, std::string mb_name);
+    RGBFusion2USBController(hid_device* handle, const char *path, std::string mb_name, uint16_t pid);
     ~RGBFusion2USBController();
 
     void            SetStripColors
@@ -231,7 +233,8 @@ public:
                         int             single_led      = -1
                         );
 
-    void SendPacketPass(uint8_t a, uint8_t b, uint8_t c = 0); //defines access for init routine wrapper
+    void            ResetController(uint16_t pid);
+    uint16_t        GetProductID() const;
     void            SetLEDEffect(unsigned int led, int mode, unsigned int speed, unsigned char brightness, bool random, unsigned char red, unsigned char green, unsigned char blue);
     void            SetLedCount(unsigned int led, unsigned int count);
     void            SetMode(int mode);
@@ -252,6 +255,7 @@ private:
     void            SetCalibrationBuffer(std::string rgb_order, uint8_t* buffer, uint8_t offset);
 
     hid_device*             dev;
+    uint16_t                product_id;
     int                     mode;
     IT8297Report            report;
     std::string             name;
