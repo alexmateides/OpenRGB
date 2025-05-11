@@ -24,11 +24,15 @@
 
 inline uint8_t GetRgbRegisterFromHeader(uint8_t hdr)
 {
-    if(hdr == HDR_D_LED1) return HDR_D_LED1_RGB;
-    if(hdr == HDR_D_LED2) return HDR_D_LED2_RGB;
-    if(hdr == HDR_D_LED3) return HDR_D_LED3_RGB;
-    return hdr;
+    switch(hdr)
+    {
+        case HDR_D_LED1: return HDR_D_LED1_RGB;
+        case HDR_D_LED2: return HDR_D_LED2_RGB;
+        case HDR_D_LED3: return HDR_D_LED3_RGB;
+        default:         return hdr;
+    }
 }
+
 
 template<typename K, typename V>
 static std::map<V, K> reverse_map(const std::map<K, V>& map)
@@ -74,7 +78,6 @@ public:
     void        DeviceUpdateMode();
 
 private:
-    void SendInitPacket(uint8_t a, uint8_t b, uint8_t c); //sets access for the sendpacket wrapper for initilization routine.
     MBName                      MBName2Layout;
     bool                        custom_layout;
     std::string                 detector_name;
