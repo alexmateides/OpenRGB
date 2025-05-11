@@ -666,7 +666,7 @@ void RGBController_RGBFusion2USB::Load_Device_Config()
     | If MotherboardLayouts is not found then write it  |
     | to settings                                       |
     \*-------------------------------------------------*/
-        if(!device_settings.contains(SectionLayout))
+    if(!device_settings.contains(SectionLayout))
     {
         device_settings[SectionLayout] = MBName2LayoutLookup;
         settings_manager->SetSettings(detector_name, device_settings);
@@ -681,93 +681,82 @@ void RGBController_RGBFusion2USB::Load_Device_Config()
         }
     }
 
-    // Select layout based on controller PID
+    /*-------------------------------------------------*\
+    | Get Custom Layout from the settings manager       |
+    \*-------------------------------------------------*/
     uint16_t pid = controller->GetProductID();
-    const KnownLayout* selected_layout = nullptr;
-
     if(pid == 0x5711)
-        selected_layout = &HardcodedCustom_Gen2;
+        layout = HardcodedCustom_Gen2.find("Custom")->second;
     else if(pid == 0x8297 || pid == 0x5702)
-        selected_layout = &HardcodedCustom_Gen1;
-
-    bool section_missing = !device_settings.contains(SectionCustom);
-    bool data_missing = section_missing || !device_settings[SectionCustom].contains("Data");
-    bool enabled_missing = section_missing || !device_settings[SectionCustom].contains("Enabled");
-
-    // Only write layout and set Enabled if both are missing
-    if(data_missing && selected_layout)
+        layout = HardcodedCustom_Gen1.find("Custom")->second;
+    if (!device_settings.contains(SectionCustom))
     {
-        auto it = selected_layout->find("Custom");
-        if(it != selected_layout->end())
+        /*---------------------------------------------*\
+        | If the Custom layout is not found then write  |
+        | it to settings                                |
+        \*---------------------------------------------*/
+        json json_HCL;
+
+        for(ZoneLeds::iterator zl = layout.begin(); zl != layout.end(); zl++)
         {
-            const ZoneLeds& selected = it->second;
-            json json_HCL;
+            std::vector<LedPort> v_lp = zl->second;
+            json json_zl;
 
-            for(const auto& zl : selected)
+            for(std::vector<LedPort>::iterator lp_it = v_lp.begin(); lp_it != v_lp.end(); lp_it++)
             {
-                const std::vector<LedPort>& v_lp = zl.second;
-                json json_zl;
-
-                for(const LedPort& lp : v_lp)
-                {
-                    json json_lp;
-                    json_lp["name"]   = lp.name;
-                    json_lp["header"] = ReverseLedLookup.find(lp.header)->second;
-                    json_zl.push_back(json_lp);
-                }
-
-                json_HCL[zl.first] = json_zl;
+                json json_lp;
+                json_lp["name"]     = lp_it[0].name;
+                json_lp["header"]   = ReverseLedLookup.find(lp_it[0].header)->second;
+                json_zl.push_back(json_lp);
             }
-
-            device_settings[SectionCustom]["Data"] = json_HCL;
-
-            if(enabled_missing)
-                device_settings[SectionCustom]["Enabled"] = false;
-
-            settings_manager->SetSettings(detector_name, device_settings);
-            settings_manager->SaveSettings();
+            json_HCL.emplace(zl->first, json_zl);
         }
-    }
 
-    // Read Enabled flag (default to false if missing or null)
-    if(device_settings.contains(SectionCustom) &&
-        device_settings[SectionCustom].is_object() &&
-        device_settings[SectionCustom].contains("Enabled") &&
-        device_settings[SectionCustom]["Enabled"].is_boolean())
-    {
-        custom_layout = device_settings[SectionCustom]["Enabled"].get<bool>();
+        device_settings[SectionCustom]["Enabled"] = false;
+        device_settings[SectionCustom]["Data"] = json_HCL;
+        settings_manager->SetSettings(detector_name, device_settings);
+        settings_manager->SaveSettings();
     }
     else
     {
-        custom_layout = false;
-    }
+        custom_layout = device_settings[SectionCustom]["Enabled"];
 
-    // Apply layout only if custom layout is enabled
-    if(custom_layout)
-    {
-        layout.clear();
-        json json_HCL = device_settings[SectionCustom]["Data"];
-
-        for(const auto& json_layout_it : json_HCL.items())
+        /*---------------------------------------------*\
+        | If the Custom layout is found and enabled     |
+        | then read it in from config                   |
+        \*---------------------------------------------*/
+        if(custom_layout)
         {
-            const json& json_zl = json_layout_it.value();
-            std::vector<LedPort> v_lp;
+            json json_HCL = device_settings[SectionCustom]["Data"];
+            layout.clear();
 
-            for(const auto& zl : json_zl)
+            for(const nlohmann::detail::iteration_proxy_value<nlohmann::detail::iter_impl<nlohmann::json>>& json_layout_it : json_HCL.items())
             {
-                LedPort lp;
-                lp.name   = zl["name"].get<std::string>();
-                lp.header = LedLookup.find(zl["header"].get<std::string>())->second;
+                json json_zl = json_layout_it.value();
+                std::vector<LedPort> v_lp;
 
-                if(lp.header == HDR_D_LED1 || lp.header == HDR_D_LED2 || lp.header == HDR_D_LED3)
-                    lp.count = 0;
-                else
-                    lp.count = 1;
+                for(json& zl : json_zl)
+                {
+                    json json_vlp = zl;
 
-                v_lp.push_back(lp);
+                    LedPort lp;
+
+                    /*---------------------------------*\
+                    | Initialize the name, header, and  |
+                    | count values.  Set the D_LED      |
+                    | headers LED count to 0            |
+                    \*---------------------------------*/
+                    lp.name         = json_vlp["name"].get<std::string>();
+                    lp.header       = LedLookup.find(json_vlp["header"].get<std::string>())->second;
+                    if(lp.header == HDR_D_LED1 || lp.header == HDR_D_LED2 || lp.header == HDR_D_LED3)
+                        lp.count = 0;
+                    else
+                        lp.count = 1;
+                    v_lp.push_back(lp);
+                }
+
+                layout.insert(std::pair<std::string,std::vector<LedPort>>(json_layout_it.key(),v_lp));
             }
-
-            layout[json_layout_it.key()] = v_lp;
         }
     }
 }
