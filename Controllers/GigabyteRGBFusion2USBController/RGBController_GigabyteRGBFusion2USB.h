@@ -22,18 +22,6 @@
 #define RGBFUSION2_BRIGHTNESS_MIN           0;
 #define RGBFUSION2_BRIGHTNESS_MAX           5;
 
-inline uint8_t GetRgbRegisterFromHeader(uint8_t hdr)
-{
-    switch(hdr)
-    {
-        case HDR_D_LED1: return HDR_D_LED1_RGB;
-        case HDR_D_LED2: return HDR_D_LED2_RGB;
-        case HDR_D_LED3: return HDR_D_LED3_RGB;
-        default:         return hdr;
-    }
-}
-
-
 template<typename K, typename V>
 static std::map<V, K> reverse_map(const std::map<K, V>& map)
 {

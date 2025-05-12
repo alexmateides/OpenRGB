@@ -695,7 +695,7 @@ void RGBController_RGBFusion2USB::Load_Device_Config()
     {
         layout = HardcodedCustom_Gen1.find("Custom")->second;
     }
-    
+
     if (!device_settings.contains(SectionCustom))
     {
         /*---------------------------------------------*\
@@ -981,21 +981,22 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
             if(mode_value == 0xFFFF)
             {
                 //Updated: Proper RGB register mapping for each header
-                hdr = GetRgbRegisterFromHeader(hdr);
-
                 switch(hdr)
                 {
-                    case HDR_D_LED1_RGB:
+                    case HDR_D_LED1:
+                        hdr = HDR_D_LED1_RGB;
                         controller->DisableBuiltinEffect(1, 0x01);
                         break;
-                    case HDR_D_LED2_RGB:
+                    case HDR_D_LED2:
+                        hdr = HDR_D_LED2_RGB;
                         controller->DisableBuiltinEffect(1, 0x02);
                         break;
-                    case HDR_D_LED3_RGB:
+                    case HDR_D_LED3:
+                        hdr = HDR_D_LED3_RGB;
                         controller->DisableBuiltinEffect(1, 0x08);
                         break;
                     default:
-                    break;
+                        break;
                 }
 
                 controller->SetStripColors(hdr, zones[zone].colors, zones[zone].leds_count);
@@ -1022,17 +1023,16 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
                 /*---------------------------------------------------------*\
                 | Apply built-in effects to LED strips                      |
                 \*---------------------------------------------------------*/
-               unsigned char hdr_rgb = GetRgbRegisterFromHeader(hdr);
 
-                switch(hdr_rgb)
+                switch(hdr)
                 {
-                    case HDR_D_LED1_RGB:
+                    case HDR_D_LED1:
                         controller->DisableBuiltinEffect(0, 0x01);
                         break;
-                    case HDR_D_LED2_RGB:
+                    case HDR_D_LED2:
                         controller->DisableBuiltinEffect(0, 0x02);
                         break;
-                    case HDR_D_LED3_RGB:
+                    case HDR_D_LED3:
                         controller->DisableBuiltinEffect(0, 0x08);
                         break;
                     default:
