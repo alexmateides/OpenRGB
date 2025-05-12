@@ -33,31 +33,32 @@ static FwdLedHeaders LedLookup
 \*-------------------------------------------------*/
 static MBName MBName2LayoutLookup
 {
-    {"B550 AORUS ELITE",             "STD_ATX"   },
-    {"B550 AORUS PRO",               "STD_ATX"   },
-    {"B550I AORUS PRO AX",           "ITX"       },
-    {"X570 AORUS ELITE",             "STD_ATX"   },
-    {"X570 AORUS MASTER",            "MSTR_ATX_3"},
-    {"X570 AORUS PRO",               "STD_ATX"   },
-    {"X570 AORUS ELITE WIFI",        "STD_ATX"   },
-    {"X570 AORUS PRO WIFI",          "STD_ATX"   },
-    {"X570 AORUS ULTRA",             "STD_ATX"   },
-    {"X570 I AORUS PRO WIFI",        "ITX"       },
-    {"B850 AORUS ELITE WIFI7",       "X870-WIFI7"},
-    {"B850 AORUS ELITE WIFI7 ICE",   "X870-WIFI7"},
-    {"X870 AORUS ELITE WIFI7",       "X870-WIFI7"},
-    {"X870E AORUS ELITE WIFI7",     "X870E-WIFI7"},
-    {"X870 AORUS ELITE WIFI7 ICE",   "X870-WIFI7"},
-    {"X870E AORUS ELITE WIFI7 ICE", "X870E-WIFI7"},
-    {"X870E AORUS PRO",              "X870E-PRO" },
-    {"Z890 AORUS ELITE WIFI7",       "Z890-WIFI7"},
-    {"Z890 AORUS ELITE WIFI7 ICE",   "Z890-WIFI7"},
-    {"B650M DS3H",                   "B650M-DS3H"},
-    {"B650 EAGLE AX",             "B650-Eagle-AX"},
-    {"X870E AORUS PRO ICE",          "X870E-PRO" },
-    {"B650E AORUS STEALTH ICE",      "V3_ATX"    },
-    {"X670E AORUS MASTER",           "MSTR_ATX_2"},
-    {"Z390 AORUS MASTER-CF",         "MSTR_ATX"  },
+    {"B550 AORUS ELITE",                    "STD_ATX" },
+    {"B550 AORUS PRO",                      "STD_ATX" },
+    {"B550I AORUS PRO AX",                      "ITX" },
+    {"B650 EAGLE AX",                 "B650-Eagle-AX" },
+    {"B650E AORUS STEALTH",     "B650E-AORUS-STEALTH" },
+    {"B650E AORUS STEALTH ICE", "B650E-AORUS-STEALTH" },
+    {"B650M DS3H",                       "B650M-DS3H" },
+    {"B850 AORUS ELITE WIFI7",           "X870-WIFI7" },
+    {"B850 AORUS ELITE WIFI7 ICE",       "X870-WIFI7" },
+    {"X570 AORUS ELITE",                    "STD_ATX" },
+    {"X570 AORUS ELITE WIFI",               "STD_ATX" },
+    {"X570 AORUS MASTER",                "MSTR_ATX_3" },
+    {"X570 AORUS PRO",                      "STD_ATX" },
+    {"X570 AORUS PRO WIFI",                 "STD_ATX" },
+    {"X570 AORUS ULTRA",                    "STD_ATX" },
+    {"X570 I AORUS PRO WIFI",                   "ITX" },
+    {"X670E AORUS MASTER",               "MSTR_ATX_2" },
+    {"X870 AORUS ELITE WIFI7",           "X870-WIFI7" },
+    {"X870 AORUS ELITE WIFI7 ICE",       "X870-WIFI7" },
+    {"X870E AORUS ELITE WIFI7",         "X870E-WIFI7" },
+    {"X870E AORUS ELITE WIFI7 ICE",     "X870E-WIFI7" },
+    {"X870E AORUS PRO",                   "X870E-PRO" },
+    {"X870E AORUS PRO ICE",               "X870E-PRO" },
+    {"Z390 AORUS MASTER-CF",               "MSTR_ATX" },
+    {"Z890 AORUS ELITE WIFI7",           "Z890-WIFI7" },
+    {"Z890 AORUS ELITE WIFI7 ICE",       "Z890-WIFI7" }
 };
 
 /*-------------------------------------------------*\
@@ -144,36 +145,6 @@ static const KnownLayout HardcodedCustom_Gen2
 static KnownLayout knownLayoutsLookup
 {
     {
-        "IT8297BX-GBX570",    //Left as a catch all
-        {
-            {
-                "Motherboard",
-                {
-                    { "Name for Led 1", LED1, 1 },
-                    { "Name for Led 2", LED2, 1 },
-                    { "Name for Led 3", LED3, 1 },
-                    { "Name for Led 4", LED4, 1 },
-                    { "Name for Led 5", LED5, 1 },
-                    { "Name for Led 6", LED6, 1 },
-                    { "Name for Led 7", LED7, 1 },
-                    { "Name for Led 8", LED8, 1 },
-                }
-            },
-            {
-                "D_LED1 Bottom",
-                {
-                    { "Name for LED Strip 1", HDR_D_LED1, 0 },
-                }
-            },
-            {
-                "D_LED2 Top",
-                {
-                    { "Name for LED Strip 2", HDR_D_LED2, 0 },
-                }
-            }
-        }
-    },
-    {
         "STD_ATX",
         {
             {
@@ -181,8 +152,8 @@ static KnownLayout knownLayoutsLookup
                 {
                     { "Back I/O",   HDR_BACK_IO, 1 },
                     { "CPU Header", HDR_CPU, 1 },
-                    { "PCIe",       HDR_PCIE, 1},
-                    { "LED C1/C2",  HDR_LED_C1C2, 1 }, // 12VGRB headers seem to be connected
+                    { "PCIe",       HDR_PCIE, 1 },
+                    { "LED C1/C2",  HDR_LED_C1C2, 1 },
                 }
             },
             {
@@ -209,7 +180,7 @@ static KnownLayout knownLayoutsLookup
                     { "LED Group1", HDR_CPU, 1 },
                     { "LED Group2", HDR_LED_2, 1 },
                     { "LED Group3", HDR_PCIE, 1 },
-                    { "LED C1/C2",  HDR_LED_C1C2, 1 }, // 12VGRB headers seem to be connected
+                    { "LED C1/C2",  HDR_LED_C1C2, 1 },
                 }
             },
             {
@@ -221,103 +192,78 @@ static KnownLayout knownLayoutsLookup
         }
     },
     {
-        "MSTR_ATX",
+        "B650-Eagle-AX",
         {
-            {
-                "Digital Headers",
-                {
-                    { "D_LED1 / D_LED2", LED6, 0},
-                }
-            },
-            {
-                "ARGB Strip",
-                {
-                    { "Back IO / VRM",  LED7, 0},
-                }
-            },
             {
                 "Motherboard",
                 {
-                    { "XMP Logo",       LED2, 1},
-                    { "Chipset Logo",   LED3, 1},
-                    { "PCIe",           LED4, 1},
-                    { "LED C1/C2",      LED5, 1},
+                    { "LED_C",          LED5, 1 },
+                }
+            },
+            {
+                "ARGB V2.3",
+                {
+                    { "ARGB V2.3", HDR_D_LED3, 0 },
+                }
+            },
+            {
+                "ARGB V2.1",
+                {
+                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "ARGB V2.2",
+                {
+                    { "ARGB V2.2", HDR_D_LED2, 0 },
                 }
             }
         }
     },
     {
-        "MSTR_ATX_2",
+        "B650E-AORUS-STEALTH",
         {
-            {
-                "D_LED1 Bottom",
-                {
-                    { "D_LED1 Bottom", HDR_D_LED2, 0},
-                }
-            },
-            {
-                "D_LED2 Top",
-                {
-                    { "D_LED2 Top",  HDR_D_LED1, 0},
-                }
-            },
             {
                 "Motherboard",
                 {
-                    { "LED C1",         LED2, 1},
-                    { "LED C2",         LED5, 1},
-                    { "CPU Header",     LED3, 1},
-                    { "Cover Left",     LED4, 1},
-                    { "Cover Right",    LED1, 1},
+                    { "Logo",           LED10, 1 },
+                    { "Accent",         LED11, 1 },
+                    { "LED C",           LED5, 1 },
+                }
+            },
+            {
+                "ARGB V2.1",
+                {
+                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "ARGB V2.2",
+                {
+                    { "ARGB V2.2", HDR_D_LED2, 0 },
                 }
             }
         }
     },
     {
-        "MSTR_ATX_3",
+        "B650M-DS3H",
         {
-            {
-                "Digital Headers",
-                {
-                    { "D_LED1 / D_LED2", HDR_D_LED1, 0},
-                }
-            },
-            {
-                "ARGB Strip",
-                {
-                    { "LED C1/C2",  LED5, 1},
-                }
-            },
             {
                 "Motherboard",
                 {
-                    { "Aorus Logo", LED7, 1},
-                    { "ESS Logo",   LED4, 1},
-                }
-            }
-        }
-    },
-    {
-        "V3_ATX",
-        {
-            {
-                "Digital Headers",
-                {
-                    { "D_LED1 / D_LED2", HDR_D_LED1, 0},
-                    { "D_ZONE1 / D_ZONE2", HDR_D_LED1, 0},
+                    { "LED_C",           LED5, 1 },
                 }
             },
             {
-                "RGB Strip",
+                "D_LED1",
                 {
-                    { "LED C1/C2",  LED5, 1},
+                    { "D_LED1", HDR_D_LED1, 0 },
                 }
             },
             {
-                "Motherboard",
+                "D_LED2",
                 {
-                    { "Aorus Logo", LED7, 1},
-                    { "ESS Logo",   LED4, 1},
+                    { "D_LED2", HDR_D_LED1, 0 },
                 }
             }
         }
@@ -332,7 +278,37 @@ static KnownLayout knownLayoutsLookup
                     { "LED C",         LED5, 1 },
                 }
             },
+            {
+                "ARGB V2.3",
                 {
+                    { "ARGB V2.3", HDR_D_LED3, 0 },
+                }
+            },
+            {
+                "ARGB V2.1",
+                {
+                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "ARGB V2.2",
+                {
+                    { "ARGB V2.2", HDR_D_LED2, 0 },
+                }
+            }
+        }
+    },
+    {
+        "X870E-WIFI7",
+        {
+            {
+                "Motherboard",
+                {
+                    { "Accent",         LED11, 1 },
+                    { "LED C",           LED5, 1 },
+                }
+            },
+            {
                 "ARGB V2.3",
                 {
                     { "ARGB V2.3", HDR_D_LED3, 0 },
@@ -363,7 +339,7 @@ static KnownLayout knownLayoutsLookup
                     { "LED C",           LED5, 1 },
                 }
             },
-                {
+            {
                 "ARGB V2.3",
                 {
                     { "ARGB V2.3", HDR_D_LED3, 0 },
@@ -384,31 +360,78 @@ static KnownLayout knownLayoutsLookup
         }
     },
     {
-        "X870E-WIFI7",
+        "MSTR_ATX_2",
         {
+            {
+                "D_LED1 Bottom",
+                {
+                    { "D_LED1 Bottom", HDR_D_LED2, 0 },
+                }
+            },
+            {
+                "D_LED2 Top",
+                {
+                    { "D_LED2 Top",  HDR_D_LED1, 0 },
+                }
+            },
             {
                 "Motherboard",
                 {
-                    { "Accent",         LED11, 1 },
-                    { "LED C",           LED5, 1 },
+                    { "LED C1",         LED2, 1 },
+                    { "LED C2",         LED5, 1 },
+                    { "CPU Header",     LED3, 1 },
+                    { "Cover Left",     LED4, 1 },
+                    { "Cover Right",    LED1, 1 },
                 }
-            },
+            }
+        }
+    },
+    {
+        "MSTR_ATX_3",
+        {
+            {
+                "Digital Headers",
                 {
-                "ARGB V2.3",
-                {
-                    { "ARGB V2.3", HDR_D_LED3, 0 },
+                    { "D_LED1 / D_LED2", HDR_D_LED1, 0 },
                 }
             },
             {
-                "ARGB V2.1",
+                "ARGB Strip",
                 {
-                    { "ARGB V2.1", HDR_D_LED1, 0 },
+                    { "LED C1/C2",  LED5, 1 },
                 }
             },
             {
-                "ARGB V2.2",
+                "Motherboard",
                 {
-                    { "ARGB V2.2", HDR_D_LED2, 0 },
+                    { "Aorus Logo", LED7, 1 },
+                    { "ESS Logo",   LED4, 1 },
+                }
+            }
+        }
+    },
+    {
+        "MSTR_ATX",
+        {
+            {
+                "Digital Headers",
+                {
+                    { "D_LED1 / D_LED2", LED6, 0 },
+                }
+            },
+            {
+                "ARGB Strip",
+                {
+                    { "Back IO / VRM",  LED7, 0 },
+                }
+            },
+            {
+                "Motherboard",
+                {
+                    { "XMP Logo",       LED2, 1 },
+                    { "Chipset Logo",   LED3, 1 },
+                    { "PCIe",           LED4, 1 },
+                    { "LED C1/C2",      LED5, 1 },
                 }
             }
         }
@@ -424,7 +447,7 @@ static KnownLayout knownLayoutsLookup
                     { "LED C",           LED5, 1 },
                 }
             },
-                {
+            {
                 "ARGB V2.3",
                 {
                     { "ARGB V2.3", HDR_D_LED3, 0 },
@@ -440,58 +463,6 @@ static KnownLayout knownLayoutsLookup
                 "ARGB V2.2",
                 {
                     { "ARGB V2.2", HDR_D_LED2, 0 },
-                }
-            }
-        }
-    },
-    {
-        "B650-Eagle-AX",
-        {
-            {
-                "Motherboard",
-                {
-                    { "LED_C",          LED5, 1 }, //should be LED_C on most if not all models.
-                }
-            },
-                {
-                "ARGB V2.3",
-                {
-                    { "ARGB V2.3", HDR_D_LED3, 0 },
-                }
-            },
-            {
-                "ARGB V2.1",
-                {
-                    { "ARGB V2.1", HDR_D_LED1, 0 },
-                }
-            },
-            {
-                "ARGB V2.2",
-                {
-                    { "ARGB V2.2", HDR_D_LED2, 0 },
-                }
-            }
-        }
-    },
-    {
-        "B650-DS3H",
-        {
-            {
-                "Motherboard",
-                {
-                    { "LED_C",           LED5, 1 }, //should be LED_C on most if not all models.
-                }
-            },
-                {
-                "D_LED1",
-                {
-                    { "D_LED1", HDR_D_LED1, 0 },
-                }
-            },
-            {
-                "D_LED2",
-                {
-                    { "D_LED2", HDR_D_LED1, 0 },
                 }
             }
         }
@@ -502,17 +473,17 @@ static KnownLayout knownLayoutsLookup
             {
                 "Motherboard",
                 {
-                    { "0x20",          LED1, 1 }, //This one should apply everything globally (testing needed).
+                    { "0x20",          LED1, 1 },
                     { "Ox21",          LED2, 1 },
-                    { "0x22",          LED3, 1 }, //Confirmed accent Lighting for X870 Aorus Elite Boards.
+                    { "0x22",          LED3, 1 },
                     { "0x23",          LED4, 1 },
-                    { "0x24",          LED5, 1 }, //should be LED_C on most if not all models.
+                    { "0x24",          LED5, 1 },
                     { "0x90",          LED9, 1 },
-                    { "0x91",          LED10, 1 },//Should be logo on pro models.
-                    { "0x92",          LED11, 1 },//Should be accent on pro models.
+                    { "0x91",          LED10, 1 },
+                    { "0x92",          LED11, 1 },
                 }
             },
-                {
+            {
                 "ARGB V2.3",
                 {
                     { "ARGB V2.3", HDR_D_LED3, 0 },
@@ -532,7 +503,38 @@ static KnownLayout knownLayoutsLookup
             }
         }
     },
+    {
+        "IT8297BX-GBX570",
+        {
+            {
+                "Motherboard",
+                {
+                    { "Name for Led 1", LED1, 1 },
+                    { "Name for Led 2", LED2, 1 },
+                    { "Name for Led 3", LED3, 1 },
+                    { "Name for Led 4", LED4, 1 },
+                    { "Name for Led 5", LED5, 1 },
+                    { "Name for Led 6", LED6, 1 },
+                    { "Name for Led 7", LED7, 1 },
+                    { "Name for Led 8", LED8, 1 },
+                }
+            },
+            {
+                "D_LED1 Bottom",
+                {
+                    { "Name for LED Strip 1", HDR_D_LED1, 0 },
+                }
+            },
+            {
+                "D_LED2 Top",
+                {
+                    { "Name for LED Strip 2", HDR_D_LED2, 0 },
+                }
+            }
+        }
+    }
 };
+
 
 /**------------------------------------------------------------------*\
     @name Gigabyte RGB Fusion 2 USB
