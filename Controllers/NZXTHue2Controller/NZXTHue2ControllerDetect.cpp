@@ -9,7 +9,6 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <cstdio>
 #include <hidapi.h>
 #include "Detector.h"
 #include "LogManager.h"
@@ -45,15 +44,16 @@ static void spawn_hue(hid_device_info* info, const std::string& name, int rgb_ch
 
     if(dev)
     {
-        LOG_TRACE("Setup NZXT Controller: %s", info->path);
         NZXTHue2Controller*     controller     = new NZXTHue2Controller(dev, rgb_channels, fan_channels, info->path);
         RGBController_NZXTHue2* rgb_controller = new RGBController_NZXTHue2(controller);
         rgb_controller->name                   = name;
 
         ResourceManager::get()->RegisterRGBController(rgb_controller);
-        LOG_TRACE("NZXT Controller setup: %s", info->path);
-    } else {
-        LOG_DEBUG("Failed to load device: %s! Make sure your udev rules are configured correctly.", info->path);
+        LOG_TRACE("[NZXTHue2Controller] NZXT Controller setup: %s", info->path);
+    }
+    else 
+    {
+        LOG_DEBUG("[NZXTHue2Controller] Failed to load device: %s!", info->path);
     }
 }
 
