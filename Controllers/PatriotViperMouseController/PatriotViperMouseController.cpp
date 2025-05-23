@@ -11,7 +11,7 @@
 
 #include <PatriotViperMouseController.h>
 
-PatriotViperMouseController(hid_device* dev_handle, const char* path) 
+PatriotViperMouseController::PatriotViperMouseController(hid_device* dev_handle, const char* path) 
 {
     _dev                            = dev_handle;
     _location                       = path;
@@ -20,17 +20,17 @@ PatriotViperMouseController(hid_device* dev_handle, const char* path)
     hid_send_feature_report(_dev, init_packet, 64);
 }
 
-~PatriotViperMouseController()
+PatriotViperMouseController::~PatriotViperMouseController()
 {
     hid_close(_dev);
 }
 
-std::string GetLocation()
+std::string PatriotViperMouseController::GetLocation()
 {
     return "HID " + _location;
 }
 
-std::string GetSerial() 
+std::string PatriotViperMouseController::GetSerial() 
 {
     wchar_t serial_string[128];
     int ret = hid_get_serial_number_string(_dev, serial_string, 128);
@@ -41,7 +41,7 @@ std::string GetSerial()
     return StringUtils::wstring_to_string(serial_string);
 }
 
-void SetRGB(std::vector<RGBColor> colors)
+void PatriotViperMouseController::SetRGB(std::vector<RGBColor> colors)
 {
 
     /*------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*\
