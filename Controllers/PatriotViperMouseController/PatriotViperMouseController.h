@@ -9,7 +9,11 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
+#pragma once
+
 #include <hidapi.h>
+#include "StringUtils.h"
+#include <cstring>
 #include "RGBController.h"
 
 class PatriotViperMouseController
@@ -25,4 +29,4 @@ public:
 private:
     hid_device*             _dev;
     std::string             _location;
-}
+};

@@ -10,8 +10,6 @@
 \*---------------------------------------------------------*/
 
 #include "RGBController_PatriotViperMouse.h"
-#include "StringUtils.h"
-#include <cstring>
 
 /**------------------------------------------------------------------*\
     @name Patriot Viper V550
