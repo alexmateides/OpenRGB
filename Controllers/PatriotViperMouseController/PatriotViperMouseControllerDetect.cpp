@@ -10,6 +10,7 @@
 \*---------------------------------------------------------*/
 
 #include "Detector.h"
+#include "PatriotViperMouseController.h"
 #include "RGBController_PatriotViperMouse.h"
 
 
@@ -27,7 +28,8 @@ void DetectPatriotViperMouseControllers(hid_device_info* info, const std::string
 
     if(dev)
     {
-        RGBController_PatriotViperMouse* rgb_controller = new RGBController_PatriotViperMouse(dev, info->path);
+        PatriotViperMouseController*     controller     = new PatriotViperMouseController(dev, info->path);
+        RGBController_PatriotViperMouse* rgb_controller = new RGBController_PatriotViperMouse(controller);
         rgb_controller->name = name;
 
         ResourceManager::get()->RegisterRGBController(rgb_controller);

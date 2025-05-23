@@ -11,13 +11,13 @@
 
 #pragma once
 
-#include <hidapi.h>
 #include "RGBController.h"
+#include "PatriotViperMouseController.h"
 
 class RGBController_PatriotViperMouse : public RGBController
 {
 public:
-    RGBController_PatriotViperMouse(hid_device* dev_handle, const char* path);
+    RGBController_PatriotViperMouse(PatriotViperMouseController* controller_ptr);
     ~RGBController_PatriotViperMouse();
 
     void        SetupZones();
@@ -31,6 +31,5 @@ public:
     void        DeviceUpdateMode();
 
 private:
-    hid_device*             _dev;
-    std::string             _location;
+    PatriotViperMouseController* controller;
 };
