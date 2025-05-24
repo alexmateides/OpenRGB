@@ -31,11 +31,15 @@ io_connect_t macUSPCIO_driver_connection;
 #include "macutils.h"
 #endif
 
+#ifdef __linux__
+#include <csignal>
+#endif
+
 using namespace std::chrono_literals;
 
 /******************************************************************************************\
 *                                                                                          *
-*   InitializeTimerResolution (Win32)                                                      *
+*   InitializeTimerResolutionThreadFunction (Win32)                                        *
 *                                                                                          *
 *       On Windows, the default timer resolution is 15.6ms.  For higher accuracy delays,   *
 *       the timer resolution should be set to a shorter interval.  The shortest interval   *
@@ -43,25 +47,46 @@ using namespace std::chrono_literals;
 *                                                                                          *
 \******************************************************************************************/
 #ifdef _WIN32
-
-void InitializeTimerResolution()
+void InitializeTimerResolutionThreadFunction()
 {
-    HMODULE ntdll = LoadLibrary("ntdll.dll");
-    if(ntdll != NULL)
-    {
-        typedef LONG (*NTSETTIMERRESOLUTION)(ULONG DesiredResolution, BOOLEAN SetResolution, PULONG CurrentResolution);
-        ULONG CurrentResolution;
-        NTSETTIMERRESOLUTION NtSetTimerResolution = (NTSETTIMERRESOLUTION)GetProcAddress(ntdll, "NtSetTimerResolution");
-        if(NtSetTimerResolution != NULL)
-        {
-            NtSetTimerResolution(1000, TRUE, &CurrentResolution);
-        }
-    }
+    /*-----------------------------------------------------*\
+    | NtSetTimerResolution function pointer type            |
+    \*-----------------------------------------------------*/
+    typedef unsigned int NTSTATUS;
+    typedef NTSTATUS (*NTSETTIMERRESOLUTION)(ULONG DesiredResolution, BOOLEAN SetResolution, PULONG CurrentResolution);
 
-    // PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION = 4, isn't defined in Win10 headers
+    /*-----------------------------------------------------*\
+    | PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION = 4, |
+    | isn't defined in Win10 headers                        |
+    \*-----------------------------------------------------*/
     PROCESS_POWER_THROTTLING_STATE PowerThrottlingState { PROCESS_POWER_THROTTLING_CURRENT_VERSION, 4, 0 };
-    // take care of the slowdown on Windows 11
+
+    ULONG                CurrentResolution;
+    HMODULE              NtDllHandle;
+    NTSETTIMERRESOLUTION NtSetTimerResolution;
+
+    /*-----------------------------------------------------*\
+    | Load ntdll.dll and get pointer to NtSetTimerResolution|
+    \*-----------------------------------------------------*/
+    NtDllHandle             = LoadLibrary("ntdll.dll");
+    NtSetTimerResolution    = (NTSETTIMERRESOLUTION)GetProcAddress(NtDllHandle, "NtSetTimerResolution");
+
+    /*-----------------------------------------------------*\
+    | Windows 11 requires                                   |
+    | PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION      |
+    \*-----------------------------------------------------*/
     SetProcessInformation(GetCurrentProcess(), ProcessPowerThrottling, &PowerThrottlingState, sizeof(PowerThrottlingState));
+
+    /*-----------------------------------------------------*\
+    | Call NtSetTimerResolution to set timer resolution to  |
+    | 0.5ms every 500ms                                     |
+    \*-----------------------------------------------------*/
+    while(1)
+    {
+        NtSetTimerResolution(5000, TRUE, &CurrentResolution);
+
+        std::this_thread::sleep_for(500ms);
+    }
 }
 #endif
 
@@ -149,6 +174,19 @@ void InstallWinRing0()
 
 /******************************************************************************************\
 *                                                                                          *
+*   Linux signal handler                                                                   *
+*                                                                                          *
+\******************************************************************************************/
+#ifdef __linux__
+void sigHandler(int s)
+{
+    std::signal(s, SIG_DFL);
+    qApp->quit();
+}
+#endif
+
+/******************************************************************************************\
+*                                                                                          *
 *   main                                                                                   *
 *                                                                                          *
 *       Main function.  Detects busses and Aura controllers, then opens the main window    *
@@ -176,7 +214,9 @@ int main(int argc, char* argv[])
     /*---------------------------------------------------------*\
     | Windows only - Start timer resolution correction thread   |
     \*---------------------------------------------------------*/
-    InitializeTimerResolution();
+    std::thread * InitializeTimerResolutionThread;
+    InitializeTimerResolutionThread = new std::thread(InitializeTimerResolutionThreadFunction);
+    InitializeTimerResolutionThread->detach();
 
     /*---------------------------------------------------------*\
     | Windows only - Install SMBus Driver WinRing0              |
@@ -265,6 +305,10 @@ int main(int argc, char* argv[])
         }
 
         LOG_TRACE("[main] Ready to exec() the dialog");
+#ifdef __linux__
+        std::signal(SIGINT,  sigHandler);
+        std::signal(SIGTERM, sigHandler);
+#endif
         exitval = a.exec();
     }
     else
