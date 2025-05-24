@@ -119,6 +119,7 @@
 #define NVIDIA_RTX4080_DEV                              0x2704
 #define NVIDIA_RTX4080S_DEV                             0x2702
 #define NVIDIA_RTX4090_DEV                              0x2684
+#define NVIDIA_RTX5070_DEV                              0x2F04
 #define NVIDIA_RTX5070TI_DEV                            0x2C05
 #define NVIDIA_RTX5080_DEV                              0x2C02
 #define NVIDIA_RTX5090_DEV                              0x2B85
@@ -198,11 +199,13 @@
 #define ASUS_ROG_STRIX_RTX2060_O6G_GAMING_86D2          0x86D2
 #define ASUS_ROG_STRIX_RTX2060_EVO_GAMING               0x86D3
 #define ASUS_ROG_STRIX_RTX2060_O6G_EVO_GAMING           0x8775
+#define ASUS_ROG_STRIX_RTX2060_06G_EVO_V2_GAMING        0x880B
 #define ASUS_ROG_STRIX_RTX2060S_A8G_EVO_GAMING          0x8703
 #define ASUS_ROG_STRIX_RTX2060S_8G_GAMING               0x8730
 #define ASUS_ROG_STRIX_RTX2060S_O8G_GAMING              0x86FB
 #define ASUS_ROG_STRIX_RTX2060S_8G_GAMING_8702          0x8702
 #define ASUS_ROG_STRIX_RTX2060S_A8G_GAMING              0x86FC
+#define ASUS_ROG_STRIX_RTX2060S_A8G_GAMING_86FD         0x86FD
 #define ASUS_ROG_STRIX_RTX2070_A8G_GAMING               0x8671
 #define ASUS_ROG_STRIX_RTX2070_O8G_GAMING               0x8670
 #define ASUS_ROG_STRIX_RTX2070S_A8G_GAMING              0x8728
@@ -343,12 +346,15 @@
 #define ASUS_ROG_STRIX_RTX_4090_O24G_GAMING_WHITE       0x88C3
 #define ASUS_ROG_STRIX_RTX_4090_O24G_GAMING_WHITE_2     0x88F1
 #define ASUS_ROG_MATRIX_PLATINUM_RTX_4090_24G           0x8934
+#define ASUS_TUF_RTX_5070_O12G_GAMING                   0x89F2
 #define ASUS_TUF_RTX_5070TI_O16G_GAMING                 0x89F4
+#define ASUS_ROG_STRIX_RTX_5070TI_O16G_GAMING_OC        0x8A0D
 #define ASUS_TUF_RTX_5080_O16G_GAMING                   0x89D7
 #define ASUS_ROG_ASTRAL_RTX_5080_O16G_GAMING            0x89DE
 #define ASUS_ROG_ASTRAL_RTX_5080_16G_GAMING             0x89DF
 #define ASUS_ROG_ASTRAL_RTX_5090_O32G_GAMING            0x89E3
 #define ASUS_ROG_ASTRAL_LC_RTX_5090_O32G_GAMING         0x89EC
+#define ASUS_TUF_RTX_5090_O32G_GAMING                   0x89EE
 #define ASUS_AREZ_STRIX_VEGA56_08G_GAMING               0x0555
 #define ASUS_VEGA64_STRIX                               0x04C4
 #define ASUS_RX470_STRIX_O4G_GAMING                     0x04B0
@@ -652,6 +658,7 @@
 #define GIGABYTE_RTX4070TI_GAMING_12G                   0x40DF
 #define GIGABYTE_RTX4070TI_GAMING_OC_12G                0x40C6
 #define GIGABYTE_RTX4070TI_EAGLE_OC_SUB_DEV             0x40CA
+#define GIGABYTE_RTX4070_EAGLE_OC_SUB_DEV               0x40ED
 #define GIGABYTE_RTX4070TI_EAGLE_OC_V2_SUB_DEV          0x40EC
 #define GIGABYTE_RTX4070TI_GAMING_OC_12G_SUB_DEV2       0x4100
 #define GIGABYTE_RTX4070TI_MASTER_12G                   0x40BB
@@ -668,11 +675,16 @@
 #define GIGABYTE_RTX4090_GAMING_OC_24G_SUB_DEV          0x40BF
 #define GIGABYTE_AORUS_RTX4090_MASTER_24G_SUB_DEV       0x40C0
 #define GIGABYTE_RX7800XT_GAMING_OC_16G_SUB_DEV         0x2413
+#define GIGABYTE_RTX5070_GAMING_OC_16G_SUB_DEV          0x4174
 #define GIGABYTE_RTX5070TI_EAGLE_OC_16G_SUB_DEV         0x4180
 #define GIGABYTE_RTX5070TI_AERO_OC_16G_SUB_DEV          0x417F
+#define GIGABYTE_RTX5070TI_GAMING_OC_16G_SUB_DEV        0x4181
+#define GIGABYTE_RTX5080_GAMING_OC_16G_SUB_DEV          0x4176
+#define GIGABYTE_RTX5090_GAMING_OC_32G_SUB_DEV          0x416F
 #define GIGABYTE_AORUS_RTX5090_MASTER_32G_SUB_DEV       0x416E
 #define GIGABYTE_AORUS_RTX5090_MASTER_ICE_32G_SUB_DEV   0x4199
 #define GIGABYTE_AORUS_RTX5090D_MASTER_32G_SUB_DEV      0x4188
+#define GIGABYTE_AORUS_RX_6750_XT_ELITE_12G_SUB_DEV     0x2407
 
 /*-----------------------------------------------------*\
 | MSI Sub-Device IDs                                    |
@@ -767,6 +779,7 @@
 #define MSI_RX6800XT_GAMING_Z_TRIO_SUB_DEV              0x3953
 #define MSI_RX6900XT_GAMING_X_TRIO_SUB_DEV              0x3952
 #define MSI_RX6950XT_GAMING_X_TRIO_SUB_DEV              0x3955
+#define MSI_RX7900XT_GAMING_TRIO_CLASSIC_SUB_DEV        0x5201
 
 /*-----------------------------------------------------*\
 | PNY Sub-Device IDs                                    |
@@ -848,6 +861,7 @@
 #define SAPPHIRE_NAVI31_NITRO_PLUS_SUB_DEV              0xE471
 #define SAPPHIRE_NAVI48_NITRO_PLUS_SUB_DEV              0xE489
 #define SAPPHIRE_NAVI48_PURE_SUB_DEV                    0x4499
+#define SAPPHIRE_NAVI48_PURE_XT_SUB_DEV                 0x3490
 #define SAPPHIRE_NAVI31_GRE_NITRO_PLUS_SUB_DEV          0xE475
 #define SAPPHIRE_NAVI32_7800XT_NITRO_PLUS_SUB_DEV       0xD475
 #define SAPPHIRE_NAVI32_7700XT_NITRO_PLUS_SUB_DEV       0xF475
