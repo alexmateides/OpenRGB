@@ -160,7 +160,7 @@ RGBController_RGBFusion2BlackwellGPU::RGBController_RGBFusion2BlackwellGPU(RGBFu
         modes.push_back(Dazzle);*/
     }
 
-    /*if(led_layout == RGB_FUSION2_BLACKWELL_GPU_WATERFORCE_LAYOUT)
+    if(led_layout == RGB_FUSION2_BLACKWELL_GPU_WATERFORCE_LAYOUT)
     {
         mode Tricolor;
         Tricolor.name = "Tricolor";
@@ -177,7 +177,7 @@ RGBController_RGBFusion2BlackwellGPU::RGBController_RGBFusion2BlackwellGPU(RGBFu
         Tricolor.brightness_max = RGB_FUSION2_BLACKWELL_GPU_BRIGHTNESS_MAX;
         Tricolor.brightness = RGB_FUSION2_BLACKWELL_GPU_BRIGHTNESS_MAX;
         modes.push_back(Tricolor);
-    }*/
+    }
 
     SetupZones();
 }
@@ -298,7 +298,7 @@ void RGBController_RGBFusion2BlackwellGPU::DeviceUpdateLEDs()
         default: gpu_zones = 1; return;
     }
 
-    for (uint8_t zone_idx = 0; zone_idx < gpu_zones; zone_idx++)
+    for(uint8_t zone_idx = 0; zone_idx < gpu_zones; zone_idx++)
     {
         if(zone_idx >= zones.size())
             zone_config.colors[zone_idx] = colors.back();
