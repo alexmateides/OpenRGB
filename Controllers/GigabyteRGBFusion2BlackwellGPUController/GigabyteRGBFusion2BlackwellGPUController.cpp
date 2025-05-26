@@ -44,8 +44,8 @@ void RGBFusion2BlackwellGPUController::SaveConfig()
 
 void RGBFusion2BlackwellGPUController::SetMode(uint8_t zone, uint8_t mode, fusion2_config zone_config)
 {
-    if(zone < RGB_FUSION_2_BLACKWELL_GPU_NUMBER_OF_ZONES)
-        this->zone_color[zone] = zone_config.colors[0];
+    if(zone_config.numberOfColors == 0 && zone < RGB_FUSION_2_BLACKWELL_GPU_NUMBER_OF_ZONES)
+        this->zone_color[zone] = zone_config.colors[zone];
 
     /************************************************************************************\
     *                                                                                    *
