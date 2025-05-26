@@ -295,15 +295,19 @@ void RGBController_RGBFusion2BlackwellGPU::DeviceUpdateLEDs()
         case RGB_FUSION2_BLACKWELL_GPU_SINGLE_ZONE: gpu_zones = 1; break;
         case RGB_FUSION2_BLACKWELL_GPU_GAMING_LAYOUT: gpu_zones = 6; break; 
         case RGB_FUSION2_BLACKWELL_GPU_WATERFORCE_LAYOUT: gpu_zones = 3; break;
-        default: gpu_zones = 1; return;
+        default: LOG_TRACE("[%s] Invalid GPU layout (%d) when updating LEDs.", name.c_str(), gpu_layout); return; // should not happen
     }
 
+    LOG_TRACE("DeviceUpdateLEDs: zones = %d, numberOfColors = %d, colors size = %d, zones size = %d", gpu_zones, zone_config.numberOfColors, colors.size(), zones.size());
     for(uint8_t zone_idx = 0; zone_idx < gpu_zones; zone_idx++)
     {
+
         if(zone_idx >= zones.size())
             zone_config.colors[zone_idx] = colors.back();
         else
             zone_config.colors[zone_idx] = colors[zone_idx];
+
+        LOG_TRACE("Zone %d = RGB(%d,%d,%d)", zone_idx, RGBGetRValue(zone_config.colors[zone_idx]), RGBGetGValue(zone_config.colors[zone_idx]), RGBGetBValue(zone_config.colors[zone_idx]));
 
         for(uint8_t i = 0; i < zone_config.numberOfColors; i++) // specific for MODE_COLORS_MODE_SPECIFIC
             zone_config.colors[i] = modes[active_mode].colors[i];
