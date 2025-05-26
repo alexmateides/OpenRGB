@@ -41,6 +41,7 @@ enum
     RGB_FUSION2_BLACKWELL_GPU_MODE_WAVE            = 0x06, //not available to Eagle/Aero
     RGB_FUSION2_BLACKWELL_GPU_MODE_GRADIENT        = 0x07, //not available to Eagle/Aero
     RGB_FUSION2_BLACKWELL_GPU_MODE_COLOR_SHIFT     = 0x08, //not available to Eagle/Aero
+    RGB_FUSION2_BLACKWELL_GPU_MODE_TRICOLOR        = 0x09, //available to Waterforce
     RGB_FUSION2_BLACKWELL_GPU_MODE_DAZZLE          = 0x0A, //not available to Eagle/Aero
 };
 
@@ -61,6 +62,7 @@ enum
 {
     RGB_FUSION2_BLACKWELL_GPU_SINGLE_ZONE          = 0,
     RGB_FUSION2_BLACKWELL_GPU_GAMING_LAYOUT        = 1,
+    RGB_FUSION2_BLACKWELL_GPU_WATERFORCE_LAYOUT    = 2,
 };
 
 class RGBFusion2BlackwellGPUController
