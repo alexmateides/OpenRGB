@@ -6,7 +6,7 @@ One of the biggest complaints about RGB is the software ecosystem surrounding it
 
 ## Features
 
-* Set colors and select effect modes for a wide variety of RGB hardware
+* Set colors and select effect modes for a wide variety of RGB hardware woooo
 * Save and load profiles
 * Control lighting from third party software using the OpenRGB SDK
 * Command line interface
