@@ -160,25 +160,6 @@ RGBController_RGBFusion2BlackwellGPU::RGBController_RGBFusion2BlackwellGPU(RGBFu
         modes.push_back(Dazzle);*/
     }
 
-    if(led_layout == RGB_FUSION2_BLACKWELL_GPU_WATERFORCE_LAYOUT)
-    {
-        mode Tricolor;
-        Tricolor.name = "Tricolor";
-        Tricolor.value = RGB_FUSION2_BLACKWELL_GPU_MODE_TRICOLOR;
-        Tricolor.flags = MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_MANUAL_SAVE;
-        Tricolor.speed_min = RGB_FUSION2_BLACKWELL_GPU_SPEED_SLOWEST;
-        Tricolor.speed_max = RGB_FUSION2_BLACKWELL_GPU_SPEED_FASTEST;
-        Tricolor.speed = RGB_FUSION2_BLACKWELL_GPU_SPEED_NORMAL;
-        Tricolor.color_mode = MODE_COLORS_MODE_SPECIFIC;
-        Tricolor.colors_min = 1;
-        Tricolor.colors_max = 3;
-        Tricolor.colors.resize(3);
-        Tricolor.brightness_min = RGB_FUSION2_BLACKWELL_GPU_BRIGHTNESS_MIN;
-        Tricolor.brightness_max = RGB_FUSION2_BLACKWELL_GPU_BRIGHTNESS_MAX;
-        Tricolor.brightness = RGB_FUSION2_BLACKWELL_GPU_BRIGHTNESS_MAX;
-        modes.push_back(Tricolor);
-    }
-
     SetupZones();
 }
 
