@@ -13,10 +13,11 @@
 #include "HIDLampArrayController.h"
 #include "RGBController.h"
 #include "RGBController_HIDLampArray.h"
+#include <map>
 #include <vector>
 #include <hidapi/hidapi.h>
 
-static lamparray_hid_devs devs;
+static std::map<std::string, lamparray_hid_devs> devs;
 
 void DetectHIDLampArrayControllers(hid_device_info* info, const std::string& name)
 {
@@ -26,49 +27,49 @@ void DetectHIDLampArrayControllers(hid_device_info* info, const std::string& nam
     {
         if(info->usage_page == 0x59 && info->usage == 0x01)
         {
-            devs.hid_dev_LampArray = dev;
+            devs[info->path].hid_dev_LampArray = dev;
         }
 
         if(info->usage_page == 0x59 && info->usage == 0x02)
         {
-            devs.hid_dev_LampArrayAttributesReport = dev;
+            devs[info->path].hid_dev_LampArrayAttributesReport = dev;
         }
 
         if(info->usage_page == 0x59 && info->usage == 0x20)
         {
-            devs.hid_dev_LampAttributesRequestReport = dev;
+            devs[info->path].hid_dev_LampAttributesRequestReport = dev;
         }
 
         if(info->usage_page == 0x59 && info->usage == 0x22)
         {
-            devs.hid_dev_LampAttributesResponseReport = dev;
+            devs[info->path].hid_dev_LampAttributesResponseReport = dev;
         }
 
         if(info->usage_page == 0x59 && info->usage == 0x50)
         {
-            devs.hid_dev_LampMultiUpdateReport = dev;
+            devs[info->path].hid_dev_LampMultiUpdateReport = dev;
         }
 
         if(info->usage_page == 0x59 && info->usage == 0x60)
         {
-            devs.hid_dev_LampRangeUpdateReport = dev;
+            devs[info->path].hid_dev_LampRangeUpdateReport = dev;
         }
 
         if(info->usage_page == 0x59 && info->usage == 0x70)
         {
-            devs.hid_dev_LampArrayControlReport = dev;
+            devs[info->path].hid_dev_LampArrayControlReport = dev;
         }
     }
 
-    if(devs.hid_dev_LampArray
-    && devs.hid_dev_LampArrayAttributesReport
-    && devs.hid_dev_LampAttributesRequestReport
-    && devs.hid_dev_LampAttributesResponseReport
-    && devs.hid_dev_LampMultiUpdateReport
-    && devs.hid_dev_LampRangeUpdateReport
-    && devs.hid_dev_LampArrayControlReport)
+    if(devs[info->path].hid_dev_LampArray
+    && devs[info->path].hid_dev_LampArrayAttributesReport
+    && devs[info->path].hid_dev_LampAttributesRequestReport
+    && devs[info->path].hid_dev_LampAttributesResponseReport
+    && devs[info->path].hid_dev_LampMultiUpdateReport
+    && devs[info->path].hid_dev_LampRangeUpdateReport
+    && devs[info->path].hid_dev_LampArrayControlReport)
     {
-        HIDLampArrayController*     controller     = new HIDLampArrayController(&devs);
+        HIDLampArrayController*     controller     = new HIDLampArrayController(&devs[info->path]);
         RGBController_HIDLampArray* rgb_controller = new RGBController_HIDLampArray(controller);
         rgb_controller->name                       = name;
 
