@@ -112,7 +112,6 @@ void RGBController_AMBX::DeviceUpdateLEDs()
     unsigned int led_values[5];
     RGBColor led_colors[5];
     
-    // Use C-style indexed for loop per CONTRIBUTING.md
     for(unsigned int led_idx = 0; led_idx < leds.size(); led_idx++)
     {
         led_values[led_idx] = leds[led_idx].value;
