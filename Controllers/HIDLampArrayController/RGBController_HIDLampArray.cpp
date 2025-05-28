@@ -1,7 +1,7 @@
 /*---------------------------------------------------------*\
 | RGBController_HIDLampArray.cpp                            |
 |                                                           |
-|   RGBController for HID LampArray Devices                 |
+|   RGBController for HID LampArray Controllers             |
 |                                                           |
 |   Adam Honse (calcprogrammer1@gmail.com)      26 Mar 2024 |
 |                                                           |
