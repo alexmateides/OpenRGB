@@ -76,4 +76,6 @@ void DetectHIDLampArrayControllers(hid_device_info* info, const std::string& nam
     }
 }   /* DetectHIDLampArrayControllers() */
 
-REGISTER_HID_DETECTOR("Arduino Zero HID Lamp Array Demo", DetectHIDLampArrayControllers, 0x2341, 0x804D);
+REGISTER_HID_DETECTOR("Arduino Zero HID LampArray Example", DetectHIDLampArrayControllers, 0x2341, 0x804D);
+REGISTER_HID_DETECTOR("Adafruit MacroPad HID LampArray Example", DetectHIDLampArrayControllers, 0xCAFE, 0x4005);
+REGISTER_HID_DETECTOR("TUXEDO Sirius 16 Gen1 and Gen2", DetectHIDLampArrayControllers, 0x21BA, 0x0400);
