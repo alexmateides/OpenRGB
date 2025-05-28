@@ -20,7 +20,7 @@ AMBXController::AMBXController(const char* path)
     usb_context      = nullptr;
     dev_handle       = nullptr;
     
-    location = "USB amBX: ";
+    location = "USB: ";
     location += path;
     
     // Initialize libusb in this instance
