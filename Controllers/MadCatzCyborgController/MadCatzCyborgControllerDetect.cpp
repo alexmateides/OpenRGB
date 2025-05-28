@@ -40,9 +40,6 @@ void DetectMadCatzCyborgControllers(hid_device_info* info, const std::string& na
             
             RGBController_MadCatzCyborg* rgb_controller = new RGBController_MadCatzCyborg(controller);
             
-            // Include device path in name to differentiate multiple devices
-            rgb_controller->name = name + " at " + std::string(info->path);
-            
             ResourceManager::get()->RegisterRGBController(rgb_controller);
         }
         catch(...)

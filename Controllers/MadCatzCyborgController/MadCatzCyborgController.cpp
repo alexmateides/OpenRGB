@@ -60,7 +60,9 @@ void MadCatzCyborgController::Initialize()
         // Turn off lights initially
         SetLEDColor(0, 0, 0);
     }
-    catch(...) {}
+    catch(...)
+    {
+    }
 }
 
 void MadCatzCyborgController::SetLEDColor(unsigned char red, unsigned char green, unsigned char blue)
@@ -73,7 +75,8 @@ void MadCatzCyborgController::SetLEDColor(unsigned char red, unsigned char green
     try
     {
         // Format: [CMD_COLOR][0x00][R][G][B][0x00][0x00][0x00][0x00]
-        unsigned char usb_buf[9] = { 
+        unsigned char usb_buf[9] = 
+        { 
             CMD_COLOR, 
             0x00, 
             red, 
@@ -87,7 +90,9 @@ void MadCatzCyborgController::SetLEDColor(unsigned char red, unsigned char green
         
         hid_send_feature_report(dev, usb_buf, 9);
     }
-    catch(...) {}
+    catch(...)
+    {
+    }
 }
 
 void MadCatzCyborgController::SetIntensity(unsigned char intensity)
@@ -109,5 +114,7 @@ void MadCatzCyborgController::SetIntensity(unsigned char intensity)
         unsigned char usb_buf[3] = { CMD_INTENSITY, 0x00, intensity };
         hid_send_feature_report(dev, usb_buf, 3);
     }
-    catch(...) {}
+    catch(...)
+    {
+    }
 }

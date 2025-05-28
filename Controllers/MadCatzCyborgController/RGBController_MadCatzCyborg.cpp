@@ -47,7 +47,9 @@ RGBController_MadCatzCyborg::RGBController_MadCatzCyborg(MadCatzCyborgController
     {
         controller->SetIntensity(modes[active_mode].brightness);
     }
-    catch(...) {}
+    catch(...)
+    {
+    }
 }
 
 RGBController_MadCatzCyborg::~RGBController_MadCatzCyborg()
@@ -90,7 +92,9 @@ void RGBController_MadCatzCyborg::DeviceUpdateLEDs()
             controller->SetLEDColor(RGBGetRValue(color), RGBGetGValue(color), RGBGetBValue(color));
         }
     }
-    catch(...) {}
+    catch(...)
+    {
+    }
 }
 
 void RGBController_MadCatzCyborg::UpdateZoneLEDs(int /*zone*/)
@@ -112,7 +116,9 @@ void RGBController_MadCatzCyborg::DeviceUpdateMode()
             controller->SetIntensity(modes[active_mode].brightness);
         }
     }
-    catch(...) {}
+    catch(...)
+    {
+    }
 }
 
 void RGBController_MadCatzCyborg::SetCustomMode()
