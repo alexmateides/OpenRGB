@@ -138,7 +138,7 @@ AMBXController::~AMBXController()
             RGBColor colors[5] = { 0, 0, 0, 0, 0 };
             SetLEDColors(led_ids, colors, 5);
         }
-        catch(...) 
+        catch(...)
         {
         }
     }
@@ -154,7 +154,7 @@ AMBXController::~AMBXController()
             libusb_close(dev_handle);
             dev_handle = nullptr;
         }
-        catch(...) 
+        catch(...)
         {
         }
     }
@@ -166,7 +166,7 @@ AMBXController::~AMBXController()
             libusb_exit(usb_context);
             usb_context = nullptr;
         }
-        catch(...) 
+        catch(...)
         {
         }
     }
@@ -199,7 +199,7 @@ void AMBXController::SendPacket(unsigned char* packet, unsigned int size)
         int actual_length = 0;
         libusb_interrupt_transfer(dev_handle, AMBX_ENDPOINT_OUT, packet, size, &actual_length, 100);
     }
-    catch(...) 
+    catch(...)
     {
     }
 }
@@ -227,7 +227,7 @@ void AMBXController::SetLEDColor(unsigned int led, RGBColor color)
         
         std::this_thread::sleep_for(std::chrono::milliseconds(2));
     }
-    catch(...) 
+    catch(...)
     {
     }
 }
