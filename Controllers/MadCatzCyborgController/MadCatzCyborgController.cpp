@@ -54,9 +54,6 @@ void MadCatzCyborgController::Initialize()
     // Enable the device
     unsigned char enable_buf[2] = { CMD_ENABLE, 0x00 };
     hid_send_feature_report(dev, enable_buf, 2);
-    
-    // Turn off lights initially
-    SetLEDColor(0, 0, 0);
 }
 
 void MadCatzCyborgController::SetLEDColor(unsigned char red, unsigned char green, unsigned char blue)
