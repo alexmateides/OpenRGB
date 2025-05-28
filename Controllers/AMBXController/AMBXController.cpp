@@ -101,22 +101,6 @@ AMBXController::AMBXController(const char* path)
     }
     
     libusb_free_device_list(device_list, 1);
-    
-    if(initialized)
-    {
-        // Turn off all lights initially
-        unsigned int led_ids[5] = 
-        { 
-            AMBX_LIGHT_LEFT,
-            AMBX_LIGHT_RIGHT,
-            AMBX_LIGHT_WALL_LEFT,
-            AMBX_LIGHT_WALL_CENTER,
-            AMBX_LIGHT_WALL_RIGHT
-        };
-        
-        RGBColor colors[5] = { 0, 0, 0, 0, 0 };
-        SetLEDColors(led_ids, colors, 5);
-    }
 }
 
 AMBXController::~AMBXController()
