@@ -24,7 +24,7 @@ DRGBController::DRGBController(hid_device* dev_handle, const char* path, unsigne
     /*-----------------------------------------------------*\
     | Initialize controller                                 |
     \*-----------------------------------------------------*/
-    InitController();
+    // InitController();
 
     /*-----------------------------------------------------*\
     | Exit hardware effects.  Start a thread to continuously|
