@@ -23,6 +23,10 @@ DRGBController::DRGBController(hid_device* dev_handle, const char* path, unsigne
 
     /*-----------------------------------------------------*\
     | Initialize controller                                 |
+    | When starting the system for the first time and       |
+    | running OpenRGB, the configured number of channel     |
+    | light beads cannot be loaded.                         |
+    | So temporarily delete the InitController();           |
     \*-----------------------------------------------------*/
     // InitController();
 
