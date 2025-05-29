@@ -67,7 +67,7 @@ void DRGBController::InitController()
     cmd_data[1]=0x02;
     cmd_data[2]=0x00;
     hid_write(dev, cmd_data, 65);
-    hid_read(dev, cmd_data, 6);
+    hid_read_timeout(dev, cmd_data, 6,100);
     version[0] = cmd_data[1];
     version[1] = cmd_data[2];
     version[2] = cmd_data[3];
