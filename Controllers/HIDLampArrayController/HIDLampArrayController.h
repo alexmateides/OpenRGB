@@ -92,13 +92,13 @@ PACK(struct LampMultiUpdate
     LampArrayColor  UpdateColors[LAMP_MULTI_UPDATE_LAMP_COUNT];
 });
 
-enum
-{
-    HID_LAMPARRAY_LAMP_ARRAY_ATTRIBUTES_REPORT_ID       = 0x01, /* LampArrayAttributesReport ID     */
-    HID_LAMPARRAY_LAMP_ATTRIBUTES_REQUEST_REPORT_ID     = 0x02, /* LampAttributesRequestReport ID   */
-    HID_LAMPARRAY_LAMP_ATTRIBUTES_RESPONSE_REPORT_ID    = 0x03, /* LampAttributesResponseReport ID  */
-    HID_LAMPARRAY_LAMP_MULTI_UPDATE_REPORT_ID           = 0x04, /* LampMultiUpdateReport ID         */
-    HID_LAMPARRAY_LAMP_ARRAY_CONTROL_REPORT_ID          = 0x06, /* LampArrayControlReport ID        */
+struct HIDLampArrayReportIDs {
+    unsigned char LampArrayAttributesReportID;
+    unsigned char LampAttributesRequestReportID;
+    unsigned char LampAttributesResponseReportID;
+    unsigned char LampMultiUpdateReportID;
+    unsigned char LampRangeUpdateReportID;
+    unsigned char LampArrayControlReportID;
 };
 
 enum
@@ -136,6 +136,7 @@ private:
 
 
     lamparray_hid_devs * devs;
+    struct HIDLampArrayReportIDs ids;
     std::string location;
 
     /*-----------------------------------------------------*\
