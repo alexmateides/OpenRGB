@@ -107,52 +107,34 @@ AMBXController::~AMBXController()
 {
     if(initialized)
     {
-        try
-        {
-            // Turn off all lights before closing
-            unsigned int led_ids[5] = 
-            { 
-                AMBX_LIGHT_LEFT,
-                AMBX_LIGHT_RIGHT,
-                AMBX_LIGHT_WALL_LEFT,
-                AMBX_LIGHT_WALL_CENTER,
-                AMBX_LIGHT_WALL_RIGHT
-            };
-            
-            RGBColor colors[5] = { 0, 0, 0, 0, 0 };
-            SetLEDColors(led_ids, colors, 5);
-        }
-        catch(...)
-        {
-        }
+        // Turn off all lights before closing
+        unsigned int led_ids[5] = 
+        { 
+            AMBX_LIGHT_LEFT,
+            AMBX_LIGHT_RIGHT,
+            AMBX_LIGHT_WALL_LEFT,
+            AMBX_LIGHT_WALL_CENTER,
+            AMBX_LIGHT_WALL_RIGHT
+        };
+        
+        RGBColor colors[5] = { 0, 0, 0, 0, 0 };
+        SetLEDColors(led_ids, colors, 5);
     }
     
     if(dev_handle != nullptr)
     {
-        try
-        {
-            // Release the interface
-            libusb_release_interface(dev_handle, 0);
-            
-            // Close the device
-            libusb_close(dev_handle);
-            dev_handle = nullptr;
-        }
-        catch(...)
-        {
-        }
+        // Release the interface
+        libusb_release_interface(dev_handle, 0);
+        
+        // Close the device
+        libusb_close(dev_handle);
+        dev_handle = nullptr;
     }
     
     if(usb_context != nullptr)
     {
-        try
-        {
-            libusb_exit(usb_context);
-            usb_context = nullptr;
-        }
-        catch(...)
-        {
-        }
+        libusb_exit(usb_context);
+        usb_context = nullptr;
     }
 }
 
@@ -178,14 +160,8 @@ void AMBXController::SendPacket(unsigned char* packet, unsigned int size)
         return;
     }
     
-    try
-    {
-        int actual_length = 0;
-        libusb_interrupt_transfer(dev_handle, AMBX_ENDPOINT_OUT, packet, size, &actual_length, 100);
-    }
-    catch(...)
-    {
-    }
+    int actual_length = 0;
+    libusb_interrupt_transfer(dev_handle, AMBX_ENDPOINT_OUT, packet, size, &actual_length, 100);
 }
 
 void AMBXController::SetLEDColor(unsigned int led, RGBColor color)
@@ -195,25 +171,19 @@ void AMBXController::SetLEDColor(unsigned int led, RGBColor color)
         return;
     }
     
-    try
-    {
-        unsigned char color_buf[6] = 
-        { 
-            AMBX_PACKET_HEADER, 
-            static_cast<unsigned char>(led), 
-            AMBX_SET_COLOR,
-            RGBGetRValue(color),
-            RGBGetGValue(color),
-            RGBGetBValue(color)
-        };
+    unsigned char color_buf[6] = 
+    { 
+        AMBX_PACKET_HEADER, 
+        static_cast<unsigned char>(led), 
+        AMBX_SET_COLOR,
+        RGBGetRValue(color),
+        RGBGetGValue(color),
+        RGBGetBValue(color)
+    };
 
-        SendPacket(color_buf, 6);
-        
-        std::this_thread::sleep_for(std::chrono::milliseconds(2));
-    }
-    catch(...)
-    {
-    }
+    SendPacket(color_buf, 6);
+    
+    std::this_thread::sleep_for(std::chrono::milliseconds(2));
 }
 
 void AMBXController::SetLEDColors(unsigned int* leds, RGBColor* colors, unsigned int count)
