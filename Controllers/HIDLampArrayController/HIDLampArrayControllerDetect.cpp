@@ -17,11 +17,11 @@
 #include <vector>
 #include <hidapi/hidapi.h>
 
-static std::map<std::string, lamparray_hid_devs> devs;
+static std::map<std::string, lamparray_hid_devs> devs; //FIXME make sure this is cleared before rescan
 
 void DetectHIDLampArrayControllers(hid_device_info* info, const std::string& name)
 {
-    hid_device* dev = hid_open_path(info->path);
+    hid_device* dev = hid_open_path(info->path); //FIXME hid_open_path must be followed by hid_close somewhere in the destructor
 
     if(dev)
     {
