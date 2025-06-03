@@ -13,7 +13,7 @@
 #include "HIDLampArrayController.h"
 #include <hidapi/hidapi.h>
 #include <cstdio>
-#include "hid_util.h"
+#include "HIDLampArrayControllerHIDUtil.h"
 
 HIDLampArrayController::HIDLampArrayController(lamparray_hid_devs *devs_handle)
 {
