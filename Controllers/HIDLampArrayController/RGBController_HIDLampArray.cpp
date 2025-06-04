@@ -327,7 +327,7 @@ void RGBController_HIDLampArray::SetupZones()
     SetupColors();
 }
 
-void RGBController_HIDLampArray::ResizeZone(int zone, int new_size)
+void RGBController_HIDLampArray::ResizeZone([[maybe_unused]] int zone, [[maybe_unused]] int new_size)
 {
 
 }
@@ -369,12 +369,12 @@ void RGBController_HIDLampArray::DeviceUpdateLEDs()
     }
 }
 
-void RGBController_HIDLampArray::UpdateZoneLEDs(int zone)
+void RGBController_HIDLampArray::UpdateZoneLEDs([[maybe_unused]] int zone)
 {
 
 }
 
-void RGBController_HIDLampArray::UpdateSingleLED(int led)
+void RGBController_HIDLampArray::UpdateSingleLED([[maybe_unused]] int led)
 {
 
 }
