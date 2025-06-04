@@ -292,20 +292,25 @@ void RGBController_HIDLampArray::SetupZones()
     new_zone.leds_max   = new_zone.leds_count;
 
     std::vector<LampAttributes> Lamps = controller->GetLamps();
+
     std::set<unsigned int> rows, columns;
     for (LampAttributes lamp : Lamps) {
         rows.insert(lamp.PositionYInMillimeters);
         columns.insert(lamp.PositionXInMillimeters);
     }
     size_t height = rows.size(), width = columns.size();
+
     size_t matrix_size = height * width;
     unsigned int *map = new unsigned int[matrix_size];
     std::fill_n(map, matrix_size, 0xffffffff);
-    for(size_t i = 0; i < Lamps.size(); ++i) { //FIXME this assumes that matrix_size is big enough which is only guaranteed when no key possition is doubled
+    for(size_t i = 0; i < Lamps.size(); ++i) { // FIXME this assumes that matrix_size is big enough,
+                                               // which is only guaranteed when no key position is
+                                               // doubled in the (x, y) tuple without z.
         size_t idx = std::distance(columns.begin(), columns.find(Lamps[i].PositionXInMillimeters));
         size_t idy = std::distance(rows.begin(), rows.find(Lamps[i].PositionYInMillimeters));
         map[idx + idy * width] = i;
     }
+
     new_zone.matrix_map = new matrix_map_type;
     new_zone.matrix_map->height = height;
     new_zone.matrix_map->width = width;
