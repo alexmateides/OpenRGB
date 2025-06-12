@@ -1,15 +1,13 @@
 /*---------------------------------------------------------*\
-| MSIMysticLight185Controller.h                             |
+| MSIMysticLight185Controller.cpp                           |
 |                                                           |
-|   Driver for MSI Mystic Light 185-byte motherboard        |
+|   Driver for MSI Mystic Light 761-byte motherboard        |
 |                                                           |
 |   Direct mode functionality has been implemented based on |
-|   the mystic-why project provided by Aleksandr            |
-|   Garashchenko                                            |
-|   (https://github.com/garashchenko/mystic-why)            |
+|   the SignalRGB project                                   |
+|   (https://signalrgb.com/)                                |
 |                                                           |
-|   T-bond                                      03 Apr 2020 |
-|   Adam Honse                                  06 Mar 2021 |
+|   rom4ster                                    11 Jun 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
