@@ -123,8 +123,6 @@ private:
     std::string                     name;
     std::vector<MSIMysticLight761Controller::ZoneConfig> zone_configs;
 
-
-
     ZoneData*       GetZoneData
         (
             FeaturePacket_761&  data_packet,
