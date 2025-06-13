@@ -46,21 +46,14 @@ void DetectMSIMysticLightControllers
     const std::string&  /*name*/
     )
 {
-    LOG_INFO("BEGIN MSI DETECT");
-
-
     hid_device* dev = hid_open_path(info->path);
     if(dev != nullptr)
     {
-        LOG_INFO("BEGIN COMPARISONS");
         unsigned char temp_buffer[200];
         temp_buffer[0] = 0x52;
         size_t packet_length = hid_get_feature_report(dev, temp_buffer, 200);
         DMIInfo dmi;
 
-
-        LOG_INFO("Paket Len is");
-        LOG_INFO(std::to_string(packet_length).c_str());
          if((packet_length >= sizeof(FeaturePacket_185)) && (packet_length <= (sizeof(FeaturePacket_185) + 1)))  //WHY r we doing this ? why not ==
         {
             MSIMysticLight185Controller*     controller     = new MSIMysticLight185Controller(dev, info->path, info->product_id);
@@ -85,35 +78,32 @@ void DetectMSIMysticLightControllers
         else    // no supported length returned
         {
 
-
             unsigned char second_buffer [1000];
             second_buffer[0] = 0x51;
 
-            for (int i = 1; i < 1000; i++)
+            for(int i = 1; i < 1000; i++)
             {
                 second_buffer[i] = 0x0;
             }
 
             size_t packet_length_new_attempt = hid_get_feature_report(dev, second_buffer, 1000);
 
-            if (packet_length_new_attempt >=290 && packet_length_new_attempt <= 291) {
+           if(packet_length_new_attempt >=290 && packet_length_new_attempt <= 291)
+            {
                 MSIMysticLight761Controller*  controller = new MSIMysticLight761Controller(dev, info->path, info->product_id);
                 RGBController_MSIMysticLight761* rgb_controller = new RGBController_MSIMysticLight761(controller);
                 rgb_controller->name = "MSI " + dmi.getMainboard();
                 ResourceManager::get()->RegisterRGBController(rgb_controller);
 
-
-            } else {
+            }
+            else
+            {
                 std::string name = "MSI " + dmi.getMainboard();
                 LOG_INFO("No matching driver found for %s, packet length = %d", name.c_str(), packet_length);
                 return;
             }
-
-
         }
     }
-
-    LOG_INFO("DEV NULLPTR");
 }
 
 

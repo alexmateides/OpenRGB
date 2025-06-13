@@ -13,7 +13,6 @@
 #include "RGBController_MSIMysticLight761.h"
 #include "LogManager.h"
 
-
 struct ZoneDescription
 {
     std::string name;
@@ -59,7 +58,6 @@ RGBController_MSIMysticLight761::RGBController_MSIMysticLight761
     version     = controller->GetFWVersion();
     location    = controller->GetDeviceLocation();
     serial      = controller->GetSerial();
-
 
     const std::vector<MSI_ZONE>* supported_zones = controller->GetSupportedZones();
 
@@ -323,46 +321,6 @@ void RGBController_MSIMysticLight761::SetupModes()
         SetupMode("Direct",                 MSI_MODE_DIRECT_DUMMY,                  MODE_FLAG_HAS_PER_LED_COLOR);
     }
 
-    //SetupMode("Static",                     MSI_MODE_STATIC,                        MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_MANUAL_SAVE);
-    //// SetupMode("Off",                        MSI_MODE_DISABLE,                       0);
-    //SetupMode("Breathing",                  MSI_MODE_BREATHING,                     PER_LED_ONLY);
-    //SetupMode("Flashing",                   MSI_MODE_FLASHING,                      COMMON);
-    //SetupMode("Double flashing",            MSI_MODE_DOUBLE_FLASHING,               COMMON);
-    //SetupMode("Lightning",                  MSI_MODE_LIGHTNING,                     PER_LED_ONLY);
-    //// SetupMode("MSI Marquee",                MSI_MODE_MSI_MARQUEE,                   COMMON);
-    //SetupMode("Meteor",                     MSI_MODE_METEOR,                        COMMON);
-    //// SetupMode("Water drop",                 MSI_MODE_WATER_DROP,                    COMMON);
-    //// SetupMode("MSI Rainbow",                MSI_MODE_MSI_RAINBOW,                   RANDOM_ONLY);
-    //// SetupMode("Pop",                        MSI_MODE_POP,                           COMMON);
-    //// SetupMode("Rap",                        MSI_MODE_RAP,                           COMMON);
-    //// SetupMode("Jazz",                       MSI_MODE_JAZZ,                          COMMON);
-    //// SetupMode("Play",                       MSI_MODE_PLAY,                          COMMON);
-    //// SetupMode("Movie",                      MSI_MODE_MOVIE,                         COMMON);
-    //SetupMode("Color ring",                 MSI_MODE_COLOR_RING,                    RANDOM_ONLY);
-    //SetupMode("Planetary",                  MSI_MODE_PLANETARY,                     RANDOM_ONLY);
-    //SetupMode("Double meteor",              MSI_MODE_DOUBLE_METEOR,                 RANDOM_ONLY);
-    //SetupMode("Energy",                     MSI_MODE_ENERGY,                        RANDOM_ONLY);
-    //SetupMode("Blink",                      MSI_MODE_BLINK,                         COMMON);
-    //SetupMode("Clock",                      MSI_MODE_CLOCK,                         RANDOM_ONLY);
-    //SetupMode("Color pulse",                MSI_MODE_COLOR_PULSE,                   COMMON);
-    //SetupMode("Color shift",                MSI_MODE_COLOR_SHIFT,                   RANDOM_ONLY);
-    //SetupMode("Color wave",                 MSI_MODE_COLOR_WAVE,                    COMMON);
-    //SetupMode("Marquee",                    MSI_MODE_MARQUEE,                       PER_LED_ONLY);
-    //// SetupMode("Rainbow",                    MSI_MODE_RAINBOW,                       COMMON);
-    //SetupMode("Rainbow wave",               MSI_MODE_RAINBOW_WAVE,                  RANDOM_ONLY);
-    //SetupMode("Visor",                      MSI_MODE_VISOR,                         COMMON);
-    //// SetupMode("JRainbow",                   MSI_MODE_JRAINBOW,                      COMMON);
-    //SetupMode("Rainbow flashing",           MSI_MODE_RAINBOW_FLASHING,              RANDOM_ONLY);
-    //// SetupMode("Rainbow double flashing",    MSI_MODE_RAINBOW_DOUBLE_FLASHING,       COMMON);
-    //// SetupMode("Random",                     MSI_MODE_RANDOM,                        COMMON);
-    //// SetupMode("Fan control",                MSI_MODE_FAN_CONTROL,                   COMMON);
-    //// SetupMode("Off 2",                      MSI_MODE_DISABLE_2,                     COMMON);
-    //// SetupMode("Color ring flashing",        MSI_MODE_COLOR_RING_FLASHING,           COMMON);
-    //SetupMode("Color ring double flashing", MSI_MODE_COLOR_RING_DOUBLE_FLASHING,    RANDOM_ONLY);
-    //SetupMode("Stack",                      MSI_MODE_STACK,                         COMMON);
-    //// SetupMode("Corsair Que",                MSI_MODE_CORSAIR_QUE,                   COMMON);
-    //SetupMode("Fire",                       MSI_MODE_FIRE,                          RANDOM_ONLY);
-    // SetupMode("Lava",                       MSI_MODE_LAVA,                          COMMON);
 }
 
 void RGBController_MSIMysticLight761::UpdateLed

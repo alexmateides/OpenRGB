@@ -22,13 +22,9 @@
 
 
 #define NUM_CONFS sizeof(board_configs) / sizeof(mystic_light_761_config)
-
 #define COLOR_BLACK {0, 0, 0}
-
 #define IS_JARGB(X) (X == MSI_ZONE_JARGB_1 || X == MSI_ZONE_JARGB_2 || X == MSI_ZONE_JARGB_3)
-
 #define GET_CHAR_PTR_REF(X) (unsigned char *) &(X)
-
 
 struct mystic_light_761_config
 {
@@ -40,9 +36,6 @@ struct mystic_light_761_config
     const std::vector<MSI_ZONE>*             supported_zones;       // pointer to vector of supported zones
     MSIMysticLight761Controller::DIRECT_MODE per_led_mode;          // type of direct mode support
 };
-
-
-
 
 const std::vector<MSI_ZONE> x870tomawhawk_zones =
 {
@@ -57,9 +50,6 @@ static const mystic_light_761_config board_configs[] =
   { 0x0076, 0,  0,  0, 1, &x870tomawhawk_zones,  MSIMysticLight761Controller::DIRECT_MODE_ZONE_BASED },    // MSI X870 TOMAHAWK WIFI
 };
 
-
-
-
 void init_packet(FeaturePacket_Zone_761 * packet)
 {
     packet->packet.fixed1 = 0x09;
@@ -67,13 +57,12 @@ void init_packet(FeaturePacket_Zone_761 * packet)
     packet->packet.fixed3 = 0x00;
     packet->packet.hdr2 = 240;
 
-    for (int i = 0; i < NUM_LEDS_761; i++)
+    for(int i = 0; i < NUM_LEDS_761; i++)
     {
         packet->packet.colors[i] = 0x0;
     }
 
 }
-
 
 MSIMysticLight761Controller::MSIMysticLight761Controller
     (
@@ -87,33 +76,30 @@ MSIMysticLight761Controller::MSIMysticLight761Controller
     supported_zones = new std::vector<MSI_ZONE>;
     const mystic_light_761_config * board_config = nullptr;
 
-    for (int i = 0; i < NUM_CONFS; i++)
+    for(int i = 0; i < NUM_CONFS; i++)
     {
-        if (board_configs[i].pid == pid)
+        if(board_configs[i].pid == pid)
         {
             board_config = &board_configs[i];
             break;
         }
     }
 
-
-
-
-    if (board_config != nullptr)
+    if(board_config != nullptr)
     {
         supported_zones = (std::vector<MSI_ZONE>*) board_config->supported_zones;
         unsigned int max = 0;
-        for (int i = 0; i < board_config->supported_zones[0].size(); i++)
+        for(int i = 0; i < board_config->supported_zones[0].size(); i++)
         {
             unsigned int curr_val = (unsigned int) (board_config->supported_zones[0][i]);
-            if ( (unsigned int) curr_val > max)
+            if( (unsigned int) curr_val > max )
             {
                 max = curr_val;
             }
         }
     }
 
-    for (MSI_ZONE supp_zone : *supported_zones )
+    for(MSI_ZONE supp_zone : *supported_zones )
     {
         ZoneConfig conf;
         conf.msi_zone = supp_zone;
@@ -154,12 +140,7 @@ MSIMysticLight761Controller::MSIMysticLight761Controller
 
     }
 
-
-
-
 }
-
-
 
 MSIMysticLight761Controller::~MSIMysticLight761Controller()
 {
@@ -177,7 +158,6 @@ void MSIMysticLight761Controller::SetMode
 {
     return; // Only supporting direct for now
 }
-
 
 std::string MSIMysticLight761Controller::GetDeviceName()
 {
@@ -217,35 +197,22 @@ bool MSIMysticLight761Controller::ReadSettings()
     return (hid_get_feature_report(dev, buffer, 500)) > 0 ;
 }
 
-
-
-
-
-
 bool MSIMysticLight761Controller::Update
     (
         bool save
     )
 {
 
-    // for (ZoneConfig zd : zone_configs) {
-
-
-
-
-
     int ret = 0;
     bool flag = true;
     ret = hid_send_feature_report(dev, GET_CHAR_PTR_REF(data->jaf.packet) , sizeof(FeaturePacket_PerLED_761));
-    if (ret < 0) { flag = false;}
+    if(ret < 0) { flag = false;}
     ret = hid_send_feature_report(dev, GET_CHAR_PTR_REF(data->jargb1.packet) , sizeof(FeaturePacket_PerLED_761));
-    if (ret < 0) { flag = false;}
+    if(ret < 0) { flag = false;}
     ret = hid_send_feature_report(dev, GET_CHAR_PTR_REF(data->jargb2.packet) , sizeof(FeaturePacket_PerLED_761));
-    if (ret < 0) { flag = false;}
+    if(ret < 0) { flag = false;}
     ret = hid_send_feature_report(dev, GET_CHAR_PTR_REF(data->jargb3.packet) , sizeof(FeaturePacket_PerLED_761));
-    if (ret < 0) { flag = false;}
-
-
+    if(ret < 0) { flag = false;}
 
     return flag;
 }
@@ -263,9 +230,9 @@ void MSIMysticLight761Controller::SetZoneColor
         unsigned char   blu2
     )
 {
-    for (int i = 0; i < zone_configs.size(); i++)
+    for(int i = 0; i < zone_configs.size(); i++)
     {
-        if (zone_configs[i].msi_zone == zone)
+        if(zone_configs[i].msi_zone == zone)
         {
             zone_configs[i].zone_data->color.R = red1;
             zone_configs[i].zone_data->color.G = grn1;
@@ -279,7 +246,7 @@ void MSIMysticLight761Controller::SetZoneColor
 
 void set_data_color(FeaturePacket_Zone_761 * packet, int index, unsigned char color_val  )
 {
-    if (packet == nullptr)
+    if(packet == nullptr)
     {
         return;
     }
@@ -296,11 +263,8 @@ void MSIMysticLight761Controller::SetLedColor
         )
 {
 
-
-
-
     FeaturePacket_Zone_761 * ptr = nullptr;
-    switch (zone)
+    switch(zone)
     {
         case MSI_ZONE_JAF:
             ptr = &data->jaf;
@@ -320,7 +284,7 @@ void MSIMysticLight761Controller::SetLedColor
 
     size_t candidate_index = index*3;
 
-    if (candidate_index + 2 <= GetMaxDirectLeds(zone) && candidate_index >= 0)
+    if(candidate_index + 2 <= GetMaxDirectLeds(zone) && candidate_index >= 0)
     {
         set_data_color(ptr, candidate_index, red);
         set_data_color(ptr, candidate_index+1, grn);
@@ -335,15 +299,14 @@ ZoneData *MSIMysticLight761Controller::GetZoneData
         MSI_ZONE            zone
     )
 {
-    for (ZoneConfig zd : zone_configs)
+    for(ZoneConfig zd : zone_configs)
     {
-        if (zd.msi_zone == zone)
+        if(zd.msi_zone == zone)
         {
             return zd.zone_data;
         }
     }
     return nullptr;
-
 }
 
 Color *MSIMysticLight761Controller::GetPerLedZoneData
@@ -423,7 +386,7 @@ void MSIMysticLight761Controller::GetMode
     | Update pointers with data                             |
     \*-----------------------------------------------------*/
 
-    // LOOK INTO THIS
+    // Actual support of non direct modes needs to be further investigated
     mode            = (MSI_MODE)zone_data->effect;
     speed           = (MSI_SPEED)(zone_data->speedAndBrightnessFlags & 0x03);
     brightness      = (MSI_BRIGHTNESS)((zone_data->speedAndBrightnessFlags >> 2) & 0x1F);
@@ -472,4 +435,3 @@ void MSIMysticLight761Controller::SelectPerLedProtocol()
 {
     return;
 }
-

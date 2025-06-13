@@ -170,8 +170,6 @@ HEADERS +=                                                                      
     $$GUI_H                                                                                     \
     $$CONTROLLER_H                                                                              \
     Colors.h                                                                                    \
-    Controllers/MSIMysticLightController/MSIMysticLight185Controller/MSIMysticLight761Controller.h \
-    Controllers/MSIMysticLightController/MSIMysticLight185Controller/RGBController_MSIMysticLight761.h \
     dependencies/ColorWheel/ColorWheel.h                                                        \
     dependencies/json/nlohmann/json.hpp                                                         \
     LogManager.h                                                                                \
@@ -212,8 +210,6 @@ HEADERS +=                                                                      
 SOURCES +=                                                                                      \
     $$GUI_CPP                                                                                   \
     $$CONTROLLER_CPP                                                                            \
-    Controllers/MSIMysticLightController/MSIMysticLight185Controller/MSIMysticLight761Controller.cpp \
-    Controllers/MSIMysticLightController/MSIMysticLight185Controller/RGBController_MSIMysticLight761.cpp \
     dependencies/ColorWheel/ColorWheel.cpp                                                      \
     dependencies/hueplusplus-1.2.0/src/Action.cpp                                               \
     dependencies/hueplusplus-1.2.0/src/APICache.cpp                                             \
