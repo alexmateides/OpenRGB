@@ -199,8 +199,8 @@ void RGBController_RedDevilGPU::SetupZones()
     new_zone->matrix_map = NULL;
 
     /*---------------------------------------------------------*\
-    | This device can controll up to 12 LEDs                    |
-    | For now all LEDs show the same color
+    | This device can control up to 12 LEDs                     |
+    | For now all LEDs show the same color                      |
     \*---------------------------------------------------------*/
 
     led* new_led = new led();

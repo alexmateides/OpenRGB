@@ -41,7 +41,9 @@ std::string RedDevilGPUController::GetDeviceLocation()
 void RedDevilGPUController::SetLEDColor(int led, RGBColor color)
 {
     if(led > RED_DEVIL_GPU_LED_MAX_COUNT)
+    {
         return;
+    }
 
     unsigned char data[3] =
     {
@@ -56,7 +58,9 @@ void RedDevilGPUController::SetLEDColor(int led, RGBColor color)
 RGBColor RedDevilGPUController::GetLEDColor(int led)
 {
     if(led > RED_DEVIL_GPU_LED_MAX_COUNT)
+    {
         return RGBColor(0);
+    }
 
     unsigned char data[3] = {0};
     RegisterRead(RED_DEVIL_GPU_REG_LED_1 + RED_DEVIL_GPU_READ_OFFSET, data);
