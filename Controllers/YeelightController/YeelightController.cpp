@@ -26,6 +26,7 @@ YeelightController::YeelightController(std::string ip)
     | Open a UDP client sending to the device's IP, port 55444          |
     \*-----------------------------------------------------------------*/
     port.udp_client(ip.c_str(), "55444");
+    port.set_receive_timeout(1, 0);
 
     /*-----------------------------------------------------------------*
     | Initialize session and power state                                |
@@ -61,7 +62,7 @@ void YeelightController::StartUDPSession()
         std::string command_str = command.dump() + "\r\n";
         port.udp_write((char*)command_str.c_str(), (int)command_str.length());
 
-        int size = port.udp_listen_timeout(recv_buf, 1024, 1, 0);
+        int size = port.udp_listen(recv_buf, 1024);
         if (size > 0)
         {
             std::string response(recv_buf, size);
@@ -131,6 +132,8 @@ void YeelightController::ListenForErrorsFunction()
     char recv_buf[1024];
 
     LOG_DEBUG("[YeelightController] Error listener started.");
+
+    port.set_receive_timeout(10, 0);
 
     while (ListenForErrorsRun.load())
     {
