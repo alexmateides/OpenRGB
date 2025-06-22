@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| AirgooController_DRGB.cpp                                 |
+| RGBController_Airgoo.cpp                                  |
 |                                                           |
 |   Driver for Airgoo Controller                            |
 |                                                           |
@@ -21,11 +21,11 @@
     @save :x:
     @direct :white_check_mark:
     @effects :white_check_mark:
-    @detectors DetectDRGBControllers
+    @detectors DetectAirgooControllers
     @comment
 \*-------------------------------------------------------------------*/
 
-RGBController_DRGB::RGBController_DRGB(DRGBController* controller_ptr)
+RGBController_Airgoo::RGBController_Airgoo(AirgooController* controller_ptr)
 {
     controller  = controller_ptr;
 
@@ -47,12 +47,12 @@ RGBController_DRGB::RGBController_DRGB(DRGBController* controller_ptr)
     SetupZones();
 }
 
-RGBController_DRGB::~RGBController_DRGB()
+RGBController_Airgoo::~RGBController_Airgoo()
 {
     delete controller;
 }
 
-void RGBController_DRGB::SetupZones()
+void RGBController_Airgoo::SetupZones()
 {
     /*-------------------------------------------------*\
     | Only set LED count on the first run               |
@@ -180,7 +180,7 @@ void RGBController_DRGB::SetupZones()
 
 }
 
-void RGBController_DRGB::ResizeZone(int zone, int new_size)
+void RGBController_Airgoo::ResizeZone(int zone, int new_size)
 {
     if((size_t) zone >= zones.size())
     {
@@ -194,7 +194,7 @@ void RGBController_DRGB::ResizeZone(int zone, int new_size)
     }
 }
 
-void RGBController_DRGB::DeviceUpdateLEDs()
+void RGBController_Airgoo::DeviceUpdateLEDs()
 {
     switch(Version)
     {
@@ -329,18 +329,18 @@ void RGBController_DRGB::DeviceUpdateLEDs()
     }
 }
 
-void RGBController_DRGB::UpdateZoneLEDs(int zone)
+void RGBController_Airgoo::UpdateZoneLEDs(int zone)
 {
     controller->SetChannelLEDs(zone, zones[zone].colors, zones[zone].leds_count);
 }
 
-void RGBController_DRGB::UpdateSingleLED(int led)
+void RGBController_Airgoo::UpdateSingleLED(int led)
 {
     unsigned int channel = leds_channel[led];
     controller->SetChannelLEDs(channel, zones[channel].colors, zones[channel].leds_count);
 }
 
-void RGBController_DRGB::DeviceUpdateMode()
+void RGBController_Airgoo::DeviceUpdateMode()
 {
     DeviceUpdateLEDs();
 }

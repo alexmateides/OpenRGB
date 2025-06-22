@@ -15,7 +15,7 @@
 
 using namespace std::chrono_literals;
 
-DRGBController::DRGBController(hid_device* dev_handle, const char* path, unsigned short pid)
+AirgooController::AirgooController(hid_device* dev_handle, const char* path, unsigned short pid)
 {
     dev         = dev_handle;
     location    = path;
@@ -26,10 +26,10 @@ DRGBController::DRGBController(hid_device* dev_handle, const char* path, unsigne
     | send a keepalive packet every 500ms                   |
     \*-----------------------------------------------------*/
     keepalive_thread_run = 1;
-    keepalive_thread     = new std::thread(&DRGBController::KeepaliveThread, this);
+    keepalive_thread     = new std::thread(&AirgooController::KeepaliveThread, this);
 }
 
-DRGBController::~DRGBController()
+AirgooController::~AirgooController()
 {
     keepalive_thread_run = 0;
     keepalive_thread->join();
@@ -37,7 +37,7 @@ DRGBController::~DRGBController()
     hid_close(dev);
 }
 
-void DRGBController::KeepaliveThread()
+void AirgooController::KeepaliveThread()
 {
     unsigned char   sleep_buf[65];
     sleep_buf[0] = 0x65;
@@ -51,17 +51,17 @@ void DRGBController::KeepaliveThread()
     }
 }
 
-std::string DRGBController::GetFirmwareString()
+std::string AirgooController::GetFirmwareString()
 {
     return "v"+std::to_string(version[0]) + "." + std::to_string(version[1]) + "." + std::to_string(version[2]) + "." + std::to_string(version[3]);
 }
 
-std::string DRGBController::GetLocationString()
+std::string AirgooController::GetLocationString()
 {
     return("HID: " + location);
 }
 
-std::string DRGBController::GetSerialString()
+std::string AirgooController::GetSerialString()
 {
     wchar_t serial_string[128];
     int ret = hid_get_serial_number_string(dev, serial_string, 128);
@@ -74,17 +74,17 @@ std::string DRGBController::GetSerialString()
     return(StringUtils::wstring_to_string(serial_string));
 }
 
-unsigned short DRGBController::GetDevicePID()
+unsigned short AirgooController::GetDevicePID()
 {
     return(device_pid);
 }
 
-void DRGBController::SetChannelLEDs(unsigned char /*channel*/, RGBColor* /*colors*/, unsigned int /*num_colors*/)
+void AirgooController::SetChannelLEDs(unsigned char /*channel*/, RGBColor* /*colors*/, unsigned int /*num_colors*/)
 {
 
 }
 
-void DRGBController::SendPacket(unsigned char* colors, unsigned int buf_packets , unsigned int LEDtotal)
+void AirgooController::SendPacket(unsigned char* colors, unsigned int buf_packets , unsigned int LEDtotal)
 {
     unsigned char   usb_buf[1025];
     unsigned int    buf_idx = 0;
@@ -114,7 +114,7 @@ void DRGBController::SendPacket(unsigned char* colors, unsigned int buf_packets 
     }
 }
 
-void DRGBController::SendPacketFS(unsigned char* colors, unsigned int buf_packets , unsigned int Array)
+void AirgooController::SendPacketFS(unsigned char* colors, unsigned int buf_packets , unsigned int Array)
 {
     unsigned char   usb_buf[65];
     unsigned int    buf_idx = 0;

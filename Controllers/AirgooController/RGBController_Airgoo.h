@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| AirgooController_DRGB.h                                   |
+| RGBController_Airgoo.h                                    |
 |                                                           |
 |   Driver for Airgoo Controller                            |
 |                                                           |
@@ -15,15 +15,11 @@
 #include "RGBController.h"
 #include "AirgooController.h"
 
-#define AirgooController_VID              0x2486
-#define AG_DRGB_04_PID         			  0x3204
-#define AG_DRGB_16_PID                    0x3216
-
-class RGBController_DRGB : public RGBController
+class RGBController_Airgoo : public RGBController
 {
 public:
-    RGBController_DRGB(DRGBController* controller_ptr);
-    ~RGBController_DRGB();
+    RGBController_Airgoo(AirgooController* controller_ptr);
+    ~RGBController_Airgoo();
 
     void        SetupZones();
     void        ResizeZone(int zone, int new_size);
@@ -33,7 +29,7 @@ public:
     void        DeviceUpdateMode();
 
 private:
-    DRGBController*     controller;
+    AirgooController*     controller;
     std::vector<unsigned int>   leds_channel;
     std::vector<unsigned int>   zones_channel;
     unsigned int Version   = 4;

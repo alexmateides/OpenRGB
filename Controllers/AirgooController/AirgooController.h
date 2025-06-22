@@ -22,11 +22,15 @@
 #define DRGB_V3_PACKAGE_SIZE        21
 #define DRGB_V2_PACKAGE_SIZE        20
 
-class DRGBController
+#define AirgooController_VID        0x2486
+#define AG_DRGB_04_PID         		0x3204
+#define AG_DRGB_16_PID              0x3216
+
+class AirgooController
 {
 public:
-    DRGBController(hid_device* dev_handle, const char* path,  unsigned short pid);
-    ~DRGBController();
+    AirgooController(hid_device* dev_handle, const char* path,  unsigned short pid);
+    ~AirgooController();
     void            KeepaliveThread();
     std::string     GetFirmwareString();
     std::string     GetLocationString();
@@ -42,6 +46,6 @@ private:
     std::atomic<bool>       keepalive_thread_run;
     std::chrono::time_point<std::chrono::steady_clock> last_commit_time;
     unsigned char           version[4] = {0, 0, 0,0};
-    DeviceGuardManager*                                 guard_manager_ptr;
+    DeviceGuardManager*     guard_manager_ptr;
     unsigned short          device_pid;
 };
