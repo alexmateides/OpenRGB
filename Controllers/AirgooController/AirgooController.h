@@ -22,7 +22,7 @@
 #define DRGB_V3_PACKAGE_SIZE        21
 #define DRGB_V2_PACKAGE_SIZE        20
 
-#define AirgooController_VID        0x2486
+#define AIRGOODRGB_VID              0x2486
 #define AG_DRGB_04_PID         		0x3204
 #define AG_DRGB_16_PID              0x3216
 

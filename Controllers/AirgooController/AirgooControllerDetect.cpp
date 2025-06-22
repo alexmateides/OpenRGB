@@ -30,5 +30,5 @@ void DetectAirgooControllers(hid_device_info* info, const std::string& name)
     }
 }
 
-REGISTER_HID_DETECTOR("AG-DRGB04", DetectAirgooControllers, AirgooController_VID, AG_DRGB_04_PID);
-REGISTER_HID_DETECTOR("AG-DRGB16", DetectAirgooControllers, AirgooController_VID, AG_DRGB_16_PID);
+REGISTER_HID_DETECTOR("Airgoo AG-DRGB04", DetectAirgooControllers, AIRGOODRGB_VID, AG_DRGB_04_PID);
+REGISTER_HID_DETECTOR("Airgoo AG-DRGB16", DetectAirgooControllers, AIRGOODRGB_VID, AG_DRGB_16_PID);
