@@ -43,19 +43,12 @@ RGBController_XG270QG::RGBController_XG270QG(VS_XG270QG_Controller* controller_p
     mode StaticColor;
     StaticColor.name        = "Static";
     StaticColor.value       = VS_MODE_STATIC;
-    StaticColor.flags       = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_AUTOMATIC_SAVE;
+    StaticColor.flags       = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_AUTOMATIC_SAVE;
     StaticColor.colors_min  = 1;
     StaticColor.colors_max  = 1;
-    StaticColor.color_mode  = MODE_COLORS_MODE_SPECIFIC;
+    StaticColor.color_mode  = MODE_COLORS_PER_LED;
     StaticColor.colors.resize(1);
     modes.push_back(StaticColor);
-
-    mode Direct;
-    Direct.name             = "Direct";
-    Direct.value            = VS_MODE_STATIC;
-    Direct.flags            = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_AUTOMATIC_SAVE;
-    Direct.color_mode       = MODE_COLORS_PER_LED;
-    modes.push_back(Direct);
 
     mode Rainbow;
     Rainbow.name            = "Rainbow Wave";
@@ -67,10 +60,10 @@ RGBController_XG270QG::RGBController_XG270QG(VS_XG270QG_Controller* controller_p
     mode Breath;
     Breath.name             = "Breathing";
     Breath.value            = VS_MODE_BREATHING;
-    Breath.flags            = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_AUTOMATIC_SAVE;
+    Breath.flags            = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_AUTOMATIC_SAVE;
     Breath.colors_min       = 1;
     Breath.colors_max       = 1;
-    Breath.color_mode       = MODE_COLORS_MODE_SPECIFIC;
+    Breath.color_mode       = MODE_COLORS_PER_LED;
     Breath.colors.resize(1);
     modes.push_back(Breath);
 
@@ -84,10 +77,10 @@ RGBController_XG270QG::RGBController_XG270QG(VS_XG270QG_Controller* controller_p
     mode Elite;
     Elite.name              = "Elite";
     Elite.value             = VS_MODE_ELITE;
-    Elite.flags             = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_AUTOMATIC_SAVE;
+    Elite.flags             = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_AUTOMATIC_SAVE;
     Elite.colors_min        = 1;
     Elite.colors_max        = 1;
-    Elite.color_mode        = MODE_COLORS_MODE_SPECIFIC;
+    Elite.color_mode        = MODE_COLORS_PER_LED;
     Elite.colors.resize(1);
     modes.push_back(Elite);
 
