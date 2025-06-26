@@ -448,6 +448,8 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
         /*-----------------------------------------------------*\
         | For colors with more than 4 keys. Better to use big   |
         | (6F) packets to save USB transfers.                   |
+        | Large frame: [R, G, B, Key0, Key1, ..., Key16]        |
+        | If less than 16 keys, terminate using 0xFF            |
         \*-----------------------------------------------------*/
         if(x.second.size() > 4)
         {
@@ -492,18 +494,16 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
         /*-----------------------------------------------------*\
         | For colors with up to 4 keys. Use 1F packet to send   |
         | up to 4 colors-keys combinations per packet.          |
+        | small frame: [KEY, R, G, B]                           |
+        | If less than 4 keys, terminate using 0xFF             |
         \*-----------------------------------------------------*/
         else
         {
-            li = 0;
-
-            while(li < x.second.size())
-            {
+            for (size_t li = 0; li < x.second.size(); li++) {
                 frame_buffer_little_mode[led_in_little_frame*4 + 0] = x.second[li];
                 frame_buffer_little_mode[led_in_little_frame*4 + 1] = RGBGetRValue(x.first);
                 frame_buffer_little_mode[led_in_little_frame*4 + 2] = RGBGetGValue(x.first);
                 frame_buffer_little_mode[led_in_little_frame*4 + 3] = RGBGetBValue(x.first);
-                li++;
                 led_in_little_frame++;
 
                 if(led_in_little_frame == 4)
@@ -524,15 +524,20 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
     \*---------------------------------------------------------*/
     if(led_in_little_frame > 0)
     {
+        size_t last_led_start_idx = led_in_little_frame * 4;
         /*-----------------------------------------------------*\
-        | Zeroing just what is needed                           |
-        \*-----------------------------------------------------*/
-        memset(frame_buffer_little_mode + (led_in_little_frame * 4 - 1), 0x00, sizeof(frame_buffer_little_mode) - led_in_little_frame * 4);
+        | Zeroing non-filled in leds                            |
+        \*-----------------------------------------------------*/        
+        memset(
+            &frame_buffer_little_mode[last_led_start_idx],
+            0x00,
+            data_size - last_led_start_idx
+        );
 
         /*-----------------------------------------------------*\
-        | Data byte                                             |
+        | Termination byte                                      |
         \*-----------------------------------------------------*/
-        frame_buffer_little_mode[led_in_little_frame*4 + 0] = 0xFF;
+        frame_buffer_little_mode[last_led_start_idx] = 0xFF;
 
         /*-----------------------------------------------------*\
         | Send little frame and clear little frame buffer       |
@@ -543,7 +548,7 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
     {
         /*-----------------------------------------------------*\
         | Copy the current color vector to avoid set keys that  |
-        | has not being                                         |
+        | have not changed                                      |
         \*-----------------------------------------------------*/
         controller->Commit();
         std::copy(new_colors.begin(), new_colors.end(),current_colors.begin());
