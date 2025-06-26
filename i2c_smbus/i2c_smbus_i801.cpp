@@ -485,7 +485,7 @@ int i2c_smbus_i801::i801_wait_byte_done()
     /* We will always wait for a fraction of a second! */
     do
     {
-        //std::this_thread::sleep_for(1ms);
+        std::this_thread::sleep_for(1ms);
         //usleep_range(250, 500);
         status = ReadIoPortByte(SMBHSTSTS);
     } while (!(status & (STATUS_ERROR_FLAGS | SMBHSTSTS_BYTE_DONE)) && (timeout++ < MAX_RETRIES));
