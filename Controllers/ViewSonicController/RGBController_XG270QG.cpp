@@ -40,15 +40,15 @@ RGBController_XG270QG::RGBController_XG270QG(VS_XG270QG_Controller* controller_p
     Off.color_mode          = MODE_COLORS_NONE;
     modes.push_back(Off);
 
-    mode StaticColor;
-    StaticColor.name        = "Static";
-    StaticColor.value       = VS_MODE_STATIC;
-    StaticColor.flags       = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_AUTOMATIC_SAVE;
-    StaticColor.colors_min  = 1;
-    StaticColor.colors_max  = 1;
-    StaticColor.color_mode  = MODE_COLORS_PER_LED;
-    StaticColor.colors.resize(1);
-    modes.push_back(StaticColor);
+    mode Custom;
+    Custom.name        = "Custom";
+    Custom.value       = VS_MODE_STATIC;
+    Custom.flags       = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_AUTOMATIC_SAVE;
+    Custom.colors_min  = 1;
+    Custom.colors_max  = 1;
+    Custom.color_mode  = MODE_COLORS_PER_LED;
+    Custom.colors.resize(1);
+    modes.push_back(Custom);
 
     mode Rainbow;
     Rainbow.name            = "Rainbow Wave";
