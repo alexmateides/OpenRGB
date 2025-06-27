@@ -530,6 +530,9 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
     std::vector<BigFrame> big_frames;
     LittleFrame cur_small;
 
+    // group by 13 of the same color
+    // any leftovers (less than 4s), should be sent to a smaller package
+
     /*---------------------------------------------------------*\
     | Create frame_buffers of type 1F (Little, up to 4 leds     |
     | per packet) and 6F (big, up to 13 leds per packet).       |
