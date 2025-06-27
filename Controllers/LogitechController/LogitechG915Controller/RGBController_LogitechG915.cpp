@@ -15,6 +15,13 @@
 #include "RGBControllerKeyNames.h"
 #include "RGBController_LogitechG915.h"
 
+
+#include <iostream>
+#include <sstream>
+#include <iomanip>
+#include <cstdint>
+#include "LogManager.h"
+
 #define NA  0xFFFFFFFF
 const size_t DATA_FRAME_SIZE        = 16;
 const size_t BIG_FRAME_MAX_KEYS     = 13;
@@ -530,8 +537,13 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
     std::vector<BigFrame> big_frames;
     LittleFrame cur_small;
 
-    // group by 13 of the same color
-    // any leftovers (less than 4s), should be sent to a smaller package
+
+    std::vector<SmallFrame> little_frames;
+    std::vector<BigFrame> big_frames;
+    SmallFrame cur_small;
+
+    // size of packet needed per key: 
+    // small size = 4 * key
 
     /*---------------------------------------------------------*\
     | Create frame_buffers of type 1F (Little, up to 4 leds     |
