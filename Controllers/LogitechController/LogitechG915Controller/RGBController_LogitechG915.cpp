@@ -15,13 +15,6 @@
 #include "RGBControllerKeyNames.h"
 #include "RGBController_LogitechG915.h"
 
-
-#include <iostream>
-#include <sstream>
-#include <iomanip>
-#include <cstdint>
-#include "LogManager.h"
-
 #define NA  0xFFFFFFFF
 const size_t DATA_FRAME_SIZE        = 16;
 const size_t BIG_FRAME_MAX_KEYS     = 13;
@@ -217,6 +210,16 @@ void terminate_buffer(unsigned char buf[DATA_FRAME_SIZE], size_t idx)
     buf[idx] = 0xFF;
 }
 
+
+/*-------------------------------------------*\
+| Add termination byte and zero out rest      |
+\*-------------------------------------------*/
+void terminate_buffer(unsigned char buf[DATA_FRAME_SIZE], size_t idx)
+{
+    memset(&buf[idx], 0x00, DATA_FRAME_SIZE - idx);
+    buf[idx] = 0xFF;
+}
+
 /*-------------------------------------------*\
 | small frame: [KEY, R, G, B]                 |
 | If less than 4 keys, terminate using 0xFF   |
@@ -270,6 +273,7 @@ size_t populate_big_frame_data(unsigned char buf[DATA_FRAME_SIZE], const BigFram
     }
     return DATA_FRAME_SIZE;
 }
+
 
 /**------------------------------------------------------------------*\
     @name Logitech G915
@@ -538,9 +542,9 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
     LittleFrame cur_small;
 
 
-    std::vector<SmallFrame> little_frames;
+    std::vector<LittleFrame> little_frames;
     std::vector<BigFrame> big_frames;
-    SmallFrame cur_small;
+    LittleFrame cur_small;
 
     // size of packet needed per key: 
     // small size = 4 * key
