@@ -439,6 +439,9 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
     size_t frame_pos            = 3;
     uint8_t li                  = 0;
 
+    // group by 13 of the same color
+    // any leftovers (less than 4s), should be sent to a smaller package
+
     /*---------------------------------------------------------*\
     | Create frame_buffers of type 1F (Little, up to 4 leds     |
     | per packet) and 6F (big, up to 13 leds per packet).       |
@@ -453,20 +456,18 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
         \*-----------------------------------------------------*/
         if(x.second.size() > 4)
         {
-            bi = 0;
-
-            while(bi < x.second.size())
+            for(size_t bi = 0; bi < x.second.size(); bi += max_key_per_color)
             {
                 frame_buffer_big_mode[0] = RGBGetRValue(x.first);
                 frame_buffer_big_mode[1] = RGBGetGValue(x.first);
                 frame_buffer_big_mode[2] = RGBGetBValue(x.first);
-                frame_pos                = 3;
+                frame_pos = 3;
 
                 for(uint8_t i = 0; i < max_key_per_color; i++)
                 {
                     if((bi + i) < (uint8_t)x.second.size())
                     {
-                        frame_buffer_big_mode[frame_pos] = x.second[bi+i];
+                        frame_buffer_big_mode[frame_pos] = x.second[bi + i];
                         frame_pos++;
                     }
                 }
@@ -488,7 +489,6 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
                 | Zeroing just what is needed                           |
                 \*-----------------------------------------------------*/
                 controller->SetDirect(LOGITECH_G915_ZONE_FRAME_TYPE_BIG, frame_buffer_big_mode);
-                bi = bi + max_key_per_color;
             }
         }
         /*-----------------------------------------------------*\
@@ -499,7 +499,8 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
         \*-----------------------------------------------------*/
         else
         {
-            for (size_t li = 0; li < x.second.size(); li++) {
+            for(size_t li = 0; li < x.second.size(); li++)
+            {
                 frame_buffer_little_mode[led_in_little_frame*4 + 0] = x.second[li];
                 frame_buffer_little_mode[led_in_little_frame*4 + 1] = RGBGetRValue(x.first);
                 frame_buffer_little_mode[led_in_little_frame*4 + 2] = RGBGetGValue(x.first);
