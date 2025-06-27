@@ -318,10 +318,12 @@ void LogitechG915Controller::SendDirectFrame
     size_t              length
     )
 {
-    if(length < MIN_DATA_FRAME_SIZE){
+    if(length < MIN_DATA_FRAME_SIZE)
+    {
         return;
     }
-    else if (length > MAX_DATA_FRAME_SIZE) {
+    else if(length > MAX_DATA_FRAME_SIZE)
+    {
         length = MAX_DATA_FRAME_SIZE;
     }
 
