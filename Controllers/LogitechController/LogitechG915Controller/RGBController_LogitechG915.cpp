@@ -15,13 +15,6 @@
 #include "RGBControllerKeyNames.h"
 #include "RGBController_LogitechG915.h"
 
-
-#include <iostream>
-#include <sstream>
-#include <iomanip>
-#include <cstdint>
-#include "LogManager.h"
-
 #define NA  0xFFFFFFFF
 const size_t DATA_FRAME_SIZE        = 16;
 const size_t BIG_FRAME_MAX_KEYS     = 13;
@@ -188,23 +181,42 @@ static const led_type led_names[] =
 };
 
 
-struct SmallFrame {
-    std::pair<RGBColor, char> color_key[4];
+/*--------------------------------------*\
+| Small dataframe                        |
+| Contains a max of 4 <key, color> pairs |
+\*--------------------------------------*/
+struct LittleFrame {
+    std::pair<RGBColor, char> color_key[LITTLE_FRAME_MAX_KEYS];
     size_t len = 0;
 };
 
+/*--------------------------------------*\
+| Small dataframe                        |
+| Contains 1 color for max 13 keys       |
+\*--------------------------------------*/
 struct BigFrame {
     RGBColor color;
-    char keys[13];
+    char keys[BIG_FRAME_MAX_KEYS];
     size_t len = 0;
 };
 
+
+
+/*-------------------------------------------*\
+| Add termination byte and zero out rest      |
+\*-------------------------------------------*/
+void terminate_buffer(unsigned char buf[DATA_FRAME_SIZE], size_t idx)
+{
+    memset(&buf[idx], 0x00, DATA_FRAME_SIZE - idx);
+    buf[idx] = 0xFF;
+}
 
 /*-------------------------------------------*\
 | small frame: [KEY, R, G, B]                 |
 | If less than 4 keys, terminate using 0xFF   |
 \*-------------------------------------------*/
-size_t populate_little_frame_data(unsigned char buf[DATA_FRAME_SIZE], const SmallFrame& frame) {
+size_t populate_little_frame_data(unsigned char buf[DATA_FRAME_SIZE], const LittleFrame& frame)
+{
     if(frame.len == 0)
     {
         return 0;
@@ -220,10 +232,8 @@ size_t populate_little_frame_data(unsigned char buf[DATA_FRAME_SIZE], const Smal
 
     if(frame.len < LITTLE_FRAME_MAX_KEYS)
     {
-        size_t last_key_start_idx = 4 * frame.len;
-         memset(&buf[last_key_start_idx], 0x00, DATA_FRAME_SIZE - last_key_start_idx);
-        buf[last_key_start_idx] = 0xFF;
-        return last_key_start_idx + 1; // termination byte
+        terminate_buffer(buf, 4 * frame.len);
+        return 4 * frame.len + 1; // termination byte
     }
     return DATA_FRAME_SIZE;
 }
@@ -232,7 +242,8 @@ size_t populate_little_frame_data(unsigned char buf[DATA_FRAME_SIZE], const Smal
 | Large frame: [R, G, B, Key0, Key1, ..., Key12]    |
 | If less than 13 keys, terminate using 0xFF        |
 \*--------------------------------------------------*/
-size_t populate_big_frame_data(unsigned char buf[DATA_FRAME_SIZE], const BigFrame& frame) {
+size_t populate_big_frame_data(unsigned char buf[DATA_FRAME_SIZE], const BigFrame& frame)
+{
     if(frame.len == 0)
     {
         return 0;
@@ -248,13 +259,12 @@ size_t populate_big_frame_data(unsigned char buf[DATA_FRAME_SIZE], const BigFram
 
     if(frame.len < BIG_FRAME_MAX_KEYS)
     {
-        size_t last_key_start_idx = frame.len + 3;
-         memset(&buf[last_key_start_idx], 0x00, DATA_FRAME_SIZE - last_key_start_idx);
-        buf[last_key_start_idx] = 0xFF;
+        terminate_buffer(buf, frame.len + 3);
         return frame.len + 4; // color + termination byte
     }
     return DATA_FRAME_SIZE;
 }
+
 
 /**------------------------------------------------------------------*\
     @name Logitech G915
@@ -509,15 +519,19 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
         ledsByColors[colorkey].push_back(idx);
     }
 
-    if (ledsByColors.size() == 0) {
+    /*-------------------------------------------------*\
+    | Nothing to do, we can skip rest of work           |
+    \*-------------------------------------------------*/
+    if(ledsByColors.size() == 0)
+    {
         return;
     }
     std::copy(new_colors.begin(), new_colors.end(),current_colors.begin());
 
 
-    std::vector<SmallFrame> little_frames;
+    std::vector<LittleFrame> little_frames;
     std::vector<BigFrame> big_frames;
-    SmallFrame cur_small;
+    LittleFrame cur_small;
 
     // size of packet needed per key: 
     // small size = 4 * key
@@ -564,7 +578,7 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
                     if(cur_small.len >= LITTLE_FRAME_MAX_KEYS)
                     {
                         little_frames.push_back(std::move(cur_small));
-                        cur_small = SmallFrame();
+                        cur_small = LittleFrame();
                     }
                 }
             }
@@ -587,7 +601,7 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
         controller->SetDirect(LOGITECH_G915_ZONE_FRAME_TYPE_BIG, frame_buffer, length);
     }
 
-    for(const SmallFrame& frame : little_frames)
+    for(const LittleFrame& frame : little_frames)
     {
         // LOG_TRACE("Sending little frame with %d colors", frame.len);
         size_t length = populate_little_frame_data(frame_buffer, frame);
