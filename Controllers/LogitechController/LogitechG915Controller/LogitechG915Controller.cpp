@@ -18,6 +18,7 @@ const size_t MIN_DATA_FRAME_SIZE    = 4;
 const size_t MAX_DATA_FRAME_SIZE    = 16;
 const size_t HEADER_SIZE            = 4;
 const size_t MESSAGE_LEN            = 20;
+const size_t RESPONSE_LEN           = 20;
 
 LogitechG915Controller::LogitechG915Controller(hid_device* dev_handle, bool wired)
 {
@@ -140,8 +141,8 @@ void LogitechG915Controller::SendCommit()
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_write(dev_handle, usb_buf, MESSAGE_LEN);
-    hid_read_timeout(dev_handle, usb_buf, MESSAGE_LEN, LOGITECH_READ_TIMEOUT);
+    hid_write(dev_handle, usb_buf, 4);
+    hid_read_timeout(dev_handle, usb_buf, RESPONSE_LEN, LOGITECH_READ_TIMEOUT);
 }
 
 void LogitechG915Controller::BeginModeSet()
@@ -164,8 +165,8 @@ void LogitechG915Controller::BeginModeSet()
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_write(dev_handle, usb_buf, MESSAGE_LEN);
-    hid_read(dev_handle,  usb_buf, MESSAGE_LEN);
+    hid_write(dev_handle, usb_buf, 4);
+    hid_read(dev_handle,  usb_buf, RESPONSE_LEN);
 
     /*-----------------------------------------------------*\
     | Zero out buffer                                       |
@@ -183,8 +184,8 @@ void LogitechG915Controller::BeginModeSet()
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_write(dev_handle, usb_buf, MESSAGE_LEN);
-    hid_read(dev_handle,  usb_buf, MESSAGE_LEN);
+    hid_write(dev_handle, usb_buf, 4);
+    hid_read(dev_handle,  usb_buf, RESPONSE_LEN);
 }
 
 void LogitechG915Controller::InitializeModeSet()
@@ -210,8 +211,8 @@ void LogitechG915Controller::InitializeModeSet()
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_write(dev_handle, usb_buf, MESSAGE_LEN);
-    hid_read(dev_handle,  usb_buf, MESSAGE_LEN);
+    hid_write(dev_handle, usb_buf, 7);
+    hid_read(dev_handle,  usb_buf, RESPONSE_LEN);
 }
 
 void LogitechG915Controller::InitializeDirect()
@@ -234,8 +235,8 @@ void LogitechG915Controller::InitializeDirect()
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_write(dev_handle, usb_buf, MESSAGE_LEN);
-    hid_read(dev_handle,  usb_buf, MESSAGE_LEN);
+    hid_write(dev_handle, usb_buf, 4);
+    hid_read(dev_handle,  usb_buf, RESPONSE_LEN);
 
     /*-----------------------------------------------------*\
     | Zero out buffer                                       |
@@ -253,8 +254,8 @@ void LogitechG915Controller::InitializeDirect()
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_write(dev_handle, usb_buf, MESSAGE_LEN);
-    hid_read(dev_handle,  usb_buf, MESSAGE_LEN);
+    hid_write(dev_handle, usb_buf, 4);
+    hid_read(dev_handle,  usb_buf, RESPONSE_LEN);
 
     /*-----------------------------------------------------*\
     | Zero out buffer                                       |
@@ -273,7 +274,7 @@ void LogitechG915Controller::InitializeDirect()
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_write(dev_handle, usb_buf, MESSAGE_LEN);
+    hid_write(dev_handle, usb_buf, 17);
     hid_read(dev_handle,  usb_buf, MESSAGE_LEN);
 
     /*-----------------------------------------------------*\
@@ -294,8 +295,8 @@ void LogitechG915Controller::InitializeDirect()
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_write(dev_handle, usb_buf, MESSAGE_LEN);
-    hid_read(dev_handle,  usb_buf, MESSAGE_LEN);
+    hid_write(dev_handle, usb_buf, 17);
+    hid_read(dev_handle,  usb_buf, RESPONSE_LEN);
 }
 
 void LogitechG915Controller::SendSingleLed
@@ -347,8 +348,8 @@ void LogitechG915Controller::SendDirectFrame
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_write(dev_handle, usb_buf, MESSAGE_LEN);
-    hid_read_timeout(dev_handle, usb_buf, MESSAGE_LEN, LOGITECH_READ_TIMEOUT);
+    hid_write(dev_handle, usb_buf, HEADER_SIZE + length);
+    hid_read_timeout(dev_handle, usb_buf, RESPONSE_LEN, LOGITECH_READ_TIMEOUT);
 }
 
 void LogitechG915Controller::SendMode
@@ -362,7 +363,7 @@ void LogitechG915Controller::SendMode
     unsigned char       blue
     )
 {    
-    unsigned char usb_buf[MESSAGE_LEN];
+    unsigned char usb_buf[HEADER_SIZE + 13];
 
     /*-----------------------------------------------------*\
     | Zero out buffer                                       |
@@ -425,6 +426,6 @@ void LogitechG915Controller::SendMode
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_write(dev_handle, usb_buf, MESSAGE_LEN);
-    hid_read(dev_handle, usb_buf, MESSAGE_LEN);
+    hid_write(dev_handle, usb_buf, HEADER_SIZE + 13);
+    hid_read(dev_handle, usb_buf, RESPONSE_LEN);
 }
