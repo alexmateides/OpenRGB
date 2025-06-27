@@ -555,7 +555,7 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
                 BigFrame b_frame;
                 b_frame.color = x.first;
 
-                for(size_t i = 0; i < BIG_FRAME_MAX_KEYS && i < x.second.size(); i++)
+                for(size_t i = 0; i < BIG_FRAME_MAX_KEYS && i < n_colors_left; i++)
                 {
                     b_frame.keys[i] = x.second[bi + i];
                     b_frame.len++;
