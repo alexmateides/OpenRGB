@@ -916,6 +916,11 @@ void RGBController_RGBFusion2USB::DeviceUpdateLEDs()
 
 void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 {
+    if(size_t(zone) >= zones.size())
+    {
+        return;
+    }
+
     /*---------------------------------------------------------*\
     | Get mode parameters                                       |
     \*---------------------------------------------------------*/
