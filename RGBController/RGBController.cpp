@@ -1894,6 +1894,13 @@ void RGBController::SetSegmentDescription(unsigned char* data_buf)
 
 void RGBController::SetupColors()
 {
+    /*---------------------------------------------------------*\
+    | We are about to change the structure of the controller    |
+    | Prevent other threads from interacting with vectors       |
+    | vectors WILL be invalid until the lock is released        |
+    \*---------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     unsigned int total_led_count;
     unsigned int zone_led_count;
 
@@ -1947,6 +1954,11 @@ void RGBController::SetupColors()
 
 unsigned int RGBController::GetLEDsInZone(unsigned int zone)
 {
+    /*-----------------------------------------------------------*\
+    | Ensure no other thread is currently changing the structures |
+    \*-----------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     unsigned int leds_count = zones[zone].leds_count;
 
     if(zones[zone].flags & ZONE_FLAG_RESIZE_EFFECTS_ONLY)
@@ -1962,6 +1974,11 @@ unsigned int RGBController::GetLEDsInZone(unsigned int zone)
 
 RGBColor RGBController::GetLED(unsigned int led)
 {
+    /*-----------------------------------------------------------*\
+    | Ensure no other thread is currently changing the structures |
+    \*-----------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     if(led < colors.size())
     {
         return(colors[led]);
@@ -1974,6 +1991,11 @@ RGBColor RGBController::GetLED(unsigned int led)
 
 void RGBController::SetLED(unsigned int led, RGBColor color)
 {
+    /*-----------------------------------------------------------*\
+    | Ensure no other thread is currently changing the structures |
+    \*-----------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     if(led < colors.size())
     {
         colors[led] = color;
@@ -1982,6 +2004,11 @@ void RGBController::SetLED(unsigned int led, RGBColor color)
 
 void RGBController::SetAllLEDs(RGBColor color)
 {
+    /*-----------------------------------------------------------*\
+    | Ensure no other thread is currently changing the structures |
+    \*-----------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     for(std::size_t zone_idx = 0; zone_idx < zones.size(); zone_idx++)
     {
         SetAllZoneLEDs((int)zone_idx, color);
@@ -1990,6 +2017,11 @@ void RGBController::SetAllLEDs(RGBColor color)
 
 void RGBController::SetAllZoneLEDs(int zone, RGBColor color)
 {
+    /*-----------------------------------------------------------*\
+    | Ensure no other thread is currently changing the structures |
+    \*-----------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     for (std::size_t color_idx = 0; color_idx < GetLEDsInZone(zone); color_idx++)
     {
         zones[zone].colors[color_idx] = color;
@@ -2157,12 +2189,28 @@ void RGBController::DeviceSaveMode()
 
 void RGBController::ClearSegments(int zone)
 {
-    zones[zone].segments.clear();
+    /*-----------------------------------------------------------*\
+    | Ensure no other thread is currently changing the structures |
+    \*-----------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
+    if(zone < zones.size())
+    {
+        zones[zone].segments.clear();
+    }
 }
 
 void RGBController::AddSegment(int zone, segment new_segment)
 {
-    zones[zone].segments.push_back(new_segment);
+    /*-----------------------------------------------------------*\
+    | Ensure no other thread is currently changing the structures |
+    \*-----------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
+    if(zone < zones.size())
+    {
+        zones[zone].segments.push_back(new_segment);
+    }
 }
 
 std::string device_type_to_str(device_type type)

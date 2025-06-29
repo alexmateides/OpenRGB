@@ -16,7 +16,6 @@
 #include <vector>
 #include <string>
 #include <thread>
-#include <chrono>
 #include <mutex>
 
 /*------------------------------------------------------------------*\
@@ -424,4 +423,10 @@ private:
     std::mutex                          UpdateMutex;
     std::vector<RGBControllerCallback>  UpdateCallbacks;
     std::vector<void *>                 UpdateCallbackArgs;
+
+protected:
+    /*-----------------------------------------------------------------*\
+    | Structure mutex prevents access to vectors that are being resized |
+    \*-----------------------------------------------------------------*/
+    std::recursive_mutex        structure_mutex;
 };

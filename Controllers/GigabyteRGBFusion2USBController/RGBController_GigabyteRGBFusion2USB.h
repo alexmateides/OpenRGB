@@ -16,7 +16,6 @@
 #include "GigabyteRGBFusion2USBController.h"
 #include <map>
 #include <vector>
-#include <mutex>
 
 #define RGBFusion2_Digital_LEDS_Min         0;
 #define RGBFusion2_Digital_LEDS_Max         1024;
@@ -73,8 +72,6 @@ private:
 
     RGBFusion2USBController*    controller;
     ZoneLeds                    layout;
-
-    std::recursive_mutex        structure_mutex;
 
     void        Load_Device_Config();
     void        Init_Controller();
