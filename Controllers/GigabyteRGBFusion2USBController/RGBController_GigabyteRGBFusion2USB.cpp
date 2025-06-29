@@ -10,8 +10,6 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <array>
-#include <sstream>
 #include "RGBController_GigabyteRGBFusion2USB.h"
 #include "ResourceManager.h"
 #include "SettingsManager.h"
@@ -652,6 +650,12 @@ RGBController_RGBFusion2USB::RGBController_RGBFusion2USB(RGBFusion2USBController
 
 RGBController_RGBFusion2USB::~RGBController_RGBFusion2USB()
 {
+    /*---------------------------------------------------------*\
+    | Ensure nothing is trying to interact with the controller  |
+    | bc we are already deleting it                             |
+    \*---------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     delete controller;
 }
 
@@ -773,6 +777,13 @@ void RGBController_RGBFusion2USB::Load_Device_Config()
 void RGBController_RGBFusion2USB::Init_Controller()
 {
     /*---------------------------------------------------------*\
+    | We are about to change the structure of the controller    |
+    | Prevent other threads from interacting with vectors       |
+    | vectors WILL be invalid until the lock is released        |
+    \*---------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
+    /*---------------------------------------------------------*\
     | Look up channel map based on device name                  |
     \*---------------------------------------------------------*/
     if(!custom_layout)
@@ -846,6 +857,13 @@ void RGBController_RGBFusion2USB::Init_Controller()
 
 void RGBController_RGBFusion2USB::SetupZones()
 {
+    /*---------------------------------------------------------*\
+    | We are about to change the structure of the controller    |
+    | Prevent other threads from interacting with vectors       |
+    | vectors WILL be invalid until the lock is released        |
+    \*---------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     /*-------------------------------------------------*\
     | Clear any existing color/LED configuration        |
     \*-------------------------------------------------*/
@@ -893,6 +911,13 @@ void RGBController_RGBFusion2USB::SetupZones()
 
 void RGBController_RGBFusion2USB::ResizeZone(int zone, int new_size)
 {
+    /*---------------------------------------------------------*\
+    | We are about to change the structure of the controller    |
+    | Prevent other threads from interacting with vectors       |
+    | vectors WILL be invalid until the lock is released        |
+    \*---------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     if((size_t) zone >= zones.size())
     {
         return;
@@ -908,6 +933,11 @@ void RGBController_RGBFusion2USB::ResizeZone(int zone, int new_size)
 
 void RGBController_RGBFusion2USB::DeviceUpdateLEDs()
 {
+    /*-----------------------------------------------------------*\
+    | Ensure no other thread is currently changing the structures |
+    \*-----------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     for(int zone_idx = 0; zone_idx < (int)zones.size(); zone_idx++)
     {
         UpdateZoneLEDs(zone_idx);
@@ -916,6 +946,11 @@ void RGBController_RGBFusion2USB::DeviceUpdateLEDs()
 
 void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
 {
+    /*-----------------------------------------------------------*\
+    | Ensure no other thread is currently changing the structures |
+    \*-----------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     if(size_t(zone) >= zones.size())
     {
         return;
@@ -978,7 +1013,7 @@ void RGBController_RGBFusion2USB::UpdateZoneLEDs(int zone)
     \*---------------------------------------------------------*/
     else
     {
-        if(zones[zone].leds_count)
+        if(zones[zone].leds && zones[zone].leds_count)
         {
             unsigned char hdr = zones[zone].leds->value;
 
@@ -1112,6 +1147,11 @@ void RGBController_RGBFusion2USB::DeviceUpdateMode()
 
 int RGBController_RGBFusion2USB::GetLED_Zone(int led_idx)
 {
+    /*-----------------------------------------------------------*\
+    | Ensure no other thread is currently changing the structures |
+    \*-----------------------------------------------------------*/
+    std::lock_guard lock(structure_mutex);
+
     for(int zone_idx = 0; zone_idx < (int)zones.size(); zone_idx++)
     {
         int zone_start  = zones[zone_idx].start_idx;

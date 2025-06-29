@@ -11,14 +11,11 @@
 
 #pragma once
 
-#include <algorithm>
-#include <array>
-#include <chrono>
+#include "RGBController.h"
+#include <hidapi.h>
+
 #include <cstring>
 #include <map>
-#include <thread>
-#include <hidapi.h>
-#include "RGBController.h"
 
 #define GB_CALIBRATION_SIZE (sizeof(GB_Calibrations) / sizeof(GB_Calibrations[0]))
 
