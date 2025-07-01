@@ -9,28 +9,20 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <cmath>
 #include <string.h>
 #include "RoccatEloController.h"
 #include "StringUtils.h"
 
-RoccatEloController::RoccatEloController(hid_device* dev_handle, const hid_device_info& info)
+RoccatEloController::RoccatEloController(hid_device* dev_handle, const char* /*path*/)
 {
     dev                 = dev_handle;
-    location            = info.path;
     version             = "";
-
     SendInit();
 }
 
 RoccatEloController::~RoccatEloController()
 {
     hid_close(dev);
-}
-
-std::string RoccatEloController::GetDeviceLocation()
-{
-    return("HID: " + location);
 }
 
 std::string RoccatEloController::GetSerialString()

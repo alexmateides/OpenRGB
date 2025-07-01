@@ -8,6 +8,7 @@
 \*---------------------------------------------------------*/
 
 #include "Detector.h"
+#include "ResourceManager.h"
 #include "ColorfulTuringGPUController.h"
 #include "RGBController_ColorfulTuringGPU.h"
 #include "i2c_smbus.h"

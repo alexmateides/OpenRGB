@@ -9,8 +9,6 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include <chrono>
-#include <thread>
 #include "RGBController_RoccatElo.h"
 
 /**------------------------------------------------------------------*\
@@ -27,11 +25,9 @@
 RGBController_RoccatElo::RGBController_RoccatElo(RoccatEloController* controller_ptr)
 {
     controller                          = controller_ptr;
-    name                                = "Roccat Elo 7.1";
     vendor                              = "Roccat";
     type                                = DEVICE_TYPE_HEADSET;
     description                         = name;
-    location                            = controller->GetDeviceLocation();
     serial                              = controller->GetSerialString();
     version                             = "";
 

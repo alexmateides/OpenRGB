@@ -29,11 +29,9 @@
 RGBController_N5312A::RGBController_N5312A(N5312AController* controller_ptr)
 {
     controller                          = controller_ptr;
-    name                                = "N5312A Device";
     vendor                              = "Unknown";
     type                                = DEVICE_TYPE_MOUSE;
-    description                         = name;
-    location                            = controller->GetDeviceLocation();
+    description                         = "N5312A Device";
     serial                              = controller->GetSerialString();
     version                             = controller->GetFirmwareVersion();
 

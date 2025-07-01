@@ -430,11 +430,9 @@ typedef struct
 RGBController_KeychronKeyboard::RGBController_KeychronKeyboard(KeychronKeyboardController* controller_ptr)
 {
     controller                          = controller_ptr;
-    name                                = "Keychron Keyboard";
     vendor                              = "Keychron";
     type                                = DEVICE_TYPE_KEYBOARD;
-    description                         = name;
-    location                            = controller->GetDeviceLocation();
+    description                         = "Keychron Keyboard";
     serial                              = controller->GetSerialString();
     version                             = controller->GetFirmwareVersion();
 

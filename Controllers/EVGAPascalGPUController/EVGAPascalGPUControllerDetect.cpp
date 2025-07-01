@@ -11,6 +11,7 @@
 
 #include <vector>
 #include "Detector.h"
+#include "ResourceManager.h"
 #include "EVGAGPUv1Controller.h"
 #include "LogManager.h"
 #include "RGBController_EVGAGPUv1.h"

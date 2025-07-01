@@ -9,6 +9,7 @@
 
 #include "Detector.h"
 #include "LogManager.h"
+#include "ResourceManager.h"
 #include "ColorfulGPUController.h"
 #include "RGBController_ColorfulGPU.h"
 #include "i2c_smbus.h"

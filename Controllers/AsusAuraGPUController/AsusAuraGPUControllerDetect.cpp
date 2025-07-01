@@ -10,6 +10,7 @@
 \*---------------------------------------------------------*/
 
 #include "Detector.h"
+#include "ResourceManager.h"
 #include "AsusAuraGPUController.h"
 #include "LogManager.h"
 #include "RGBController_AsusAuraGPU.h"

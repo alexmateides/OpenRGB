@@ -9,7 +9,7 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include "Detector.h"
+#include "HidDetector.h"
 #include "KeychronKeyboardController.h"
 #include "RGBController_KeychronKeyboard.h"
 
@@ -23,17 +23,6 @@
 \*---------------------------------------------------------*/
 #define KEYCHRON_K3_V2_OPTICAL_RGB_PID                 0x024F
 
-void DetectKeychronKeyboardControllers(hid_device_info* info, const std::string& name)
-{
-    hid_device* dev = hid_open_path(info->path);
-
-    if(dev)
-    {
-        KeychronKeyboardController*     controller      = new KeychronKeyboardController(dev, *info);
-        RGBController_KeychronKeyboard* rgb_controller  = new RGBController_KeychronKeyboard(controller);
-        rgb_controller->name                            = name;
-        ResourceManager::get()->RegisterRGBController(rgb_controller);
-    }
-}
+GENERIC_HOTPLUGGABLE_DETECTOR(DetectKeychronKeyboardControllers, KeychronKeyboardController, RGBController_KeychronKeyboard)
 
 REGISTER_HID_DETECTOR_IPU("Keychron Gaming Keyboard 1", DetectKeychronKeyboardControllers, KEYCHRON_KEYBOARD_VID, KEYCHRON_K3_V2_OPTICAL_RGB_PID, 0, 0x0001, 0x06);

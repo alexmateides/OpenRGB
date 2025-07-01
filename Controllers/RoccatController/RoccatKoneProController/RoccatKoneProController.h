@@ -44,11 +44,10 @@ enum
 class RoccatKoneProController
 {
 public:
-    RoccatKoneProController(hid_device* dev_handle, const hid_device_info& info);
+    RoccatKoneProController(hid_device* dev_handle, const char* path);
     ~RoccatKoneProController();
 
     std::string     GetSerialString();
-    std::string     GetDeviceLocation();
     std::string     GetFirmwareVersion();
 
     void            SetupDirectMode();
@@ -62,7 +61,6 @@ public:
                             );
 private:
     hid_device*     dev;
-    std::string     location;
     std::string     version;
 
     unsigned int    CalculateCRC(unsigned char* bytes);

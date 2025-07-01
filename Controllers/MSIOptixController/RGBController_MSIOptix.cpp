@@ -27,11 +27,9 @@
 RGBController_MSIOptix::RGBController_MSIOptix(MSIOptixController* controller_ptr)
 {
     controller                          = controller_ptr;
-    name                                = "MSI Optix USB Device";
     vendor                              = "MSI";
     type                                = DEVICE_TYPE_LEDSTRIP;
-    description                         = name;
-    location                            = controller->GetDeviceLocation();
+    description                         = "MSI Optix USB Device";
     serial                              = controller->GetSerialString();
     version                             = controller->GetFirmwareVersion();
 

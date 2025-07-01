@@ -15,21 +15,15 @@
 
 using namespace std::chrono_literals;
 
-HyperXPulsefireRaidController::HyperXPulsefireRaidController(hid_device* dev_handle, const hid_device_info& info)
+HyperXPulsefireRaidController::HyperXPulsefireRaidController(hid_device* dev_handle, const char* /*path*/)
 {
     dev                 = dev_handle;
-    location            = info.path;
     version             = "";
 }
 
 HyperXPulsefireRaidController::~HyperXPulsefireRaidController()
 {
     hid_close(dev);
-}
-
-std::string HyperXPulsefireRaidController::GetDeviceLocation()
-{
-    return("HID: " + location);
 }
 
 std::string HyperXPulsefireRaidController::GetSerialString()

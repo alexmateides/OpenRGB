@@ -13,11 +13,10 @@
 #include "RoccatHordeAimoController.h"
 #include "StringUtils.h"
 
-RoccatHordeAimoController::RoccatHordeAimoController(hid_device* dev_handle, const hid_device_info& info)
+RoccatHordeAimoController::RoccatHordeAimoController(hid_device* dev_handle, const char* /*path*/)
 {
     dev                 = dev_handle;
     version             = "";
-    location            = info.path;
 
     InitialPacket();
 }
@@ -56,11 +55,6 @@ std::string RoccatHordeAimoController::GetSerialString()
     }
 
     return(StringUtils::wstring_to_string(serial_string));
-}
-
-std::string RoccatHordeAimoController::GetDeviceLocation()
-{
-    return("HID: " + location);
 }
 
 void RoccatHordeAimoController::SetColors(std::vector<RGBColor> colors)

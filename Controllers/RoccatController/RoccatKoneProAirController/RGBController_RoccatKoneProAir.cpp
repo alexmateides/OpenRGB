@@ -31,7 +31,6 @@ RGBController_RoccatKoneProAir::RGBController_RoccatKoneProAir(RoccatKoneProAirC
     type                        = DEVICE_TYPE_MOUSE;
     description                 = "Roccat Kone Pro Air Mouse";
     serial                      = controller->GetSerialString();
-    location                    = controller->GetDeviceLocation();
     version                     = controller->GetFirmwareVersion();
 
     mode Direct;

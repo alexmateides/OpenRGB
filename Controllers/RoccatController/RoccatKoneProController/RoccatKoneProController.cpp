@@ -13,11 +13,10 @@
 #include "RoccatKoneProController.h"
 #include "StringUtils.h"
 
-RoccatKoneProController::RoccatKoneProController(hid_device* dev_handle, const hid_device_info& info)
+RoccatKoneProController::RoccatKoneProController(hid_device* dev_handle, const char* /*path*/)
 {
     dev                 = dev_handle;
     version             = "";
-    location            = info.path;
 
     SetupDirectMode();
 }
@@ -43,11 +42,6 @@ std::string RoccatKoneProController::GetSerialString()
     }
 
     return(StringUtils::wstring_to_string(serial_string));
-}
-
-std::string RoccatKoneProController::GetDeviceLocation()
-{
-    return("HID: " + location);
 }
 
 void RoccatKoneProController::SetupDirectMode()

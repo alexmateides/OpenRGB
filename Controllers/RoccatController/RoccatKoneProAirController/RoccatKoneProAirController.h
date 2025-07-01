@@ -43,11 +43,10 @@ enum
 class RoccatKoneProAirController
 {
 public:
-    RoccatKoneProAirController(hid_device* dev_handle, const hid_device_info& info);
+    RoccatKoneProAirController(hid_device* dev_handle, const char* path);
     ~RoccatKoneProAirController();
 
     std::string     GetSerialString();
-    std::string     GetDeviceLocation();
     std::string     GetFirmwareVersion();
 
     void            SendDirect(std::vector<RGBColor> colors);
@@ -55,7 +54,6 @@ public:
 
 private:
     hid_device*     dev;
-    std::string     location;
     std::string     version;
 
     void            SendRGB(bool direct, std::vector<RGBColor> colors, unsigned char mode_value, unsigned char speed, unsigned char brightness);

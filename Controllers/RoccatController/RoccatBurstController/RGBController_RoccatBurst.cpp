@@ -27,7 +27,6 @@ RGBController_RoccatBurst::RGBController_RoccatBurst(RoccatBurstController* cont
 {
     controller                  = controller_ptr;
 
-    name                        = "Roccat Burst Core";
     vendor                      = "Roccat";
     type                        = DEVICE_TYPE_MOUSE;
     description                 = "Roccat Burst Core Mouse";

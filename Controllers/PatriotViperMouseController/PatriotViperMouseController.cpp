@@ -10,11 +10,11 @@
 \*---------------------------------------------------------*/
 
 #include <PatriotViperMouseController.h>
+#include "StringUtils.h"
 
-PatriotViperMouseController::PatriotViperMouseController(hid_device* dev_handle, const char* path) 
+PatriotViperMouseController::PatriotViperMouseController(hid_device* dev_handle, const char* /*path*/)
 {
     _dev                            = dev_handle;
-    _location                       = path;
 
     const unsigned char init_packet[64] = {0x01, 0x00, 0x12, 0x12, 0x00, 0x00, 0x00, 0x00, 0x70, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x50, 0xDE, 0x8D, 0x77, 0x09, 0xDF, 0x8D, 0x77, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x30, 0x58, 0x7C, 0x77, 0x78, 0x81, 0x43, 0x00, 0x30, 0x58, 0x7C, 0x77, 0x8C, 0x5D, 0x9B, 0x77, 0x00, 0x00, 0x3D, 0x00, 0x98, 0xF5, 0x19, 0x08, 0x00, 0x00, 0x00, 0xEE};
     hid_send_feature_report(_dev, init_packet, 64);
@@ -23,11 +23,6 @@ PatriotViperMouseController::PatriotViperMouseController(hid_device* dev_handle,
 PatriotViperMouseController::~PatriotViperMouseController()
 {
     hid_close(_dev);
-}
-
-std::string PatriotViperMouseController::GetLocation()
-{
-    return "HID " + _location;
 }
 
 std::string PatriotViperMouseController::GetSerial() 

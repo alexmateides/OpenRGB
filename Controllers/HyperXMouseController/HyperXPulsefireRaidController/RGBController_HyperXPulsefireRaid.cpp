@@ -28,11 +28,9 @@ RGBController_HyperXPulsefireRaid::RGBController_HyperXPulsefireRaid(HyperXPulse
 {
     controller  = controller_ptr;
 
-    name        = "HyperX Pulsefire Raid Device";
     vendor      = "HyperX";
     type        = DEVICE_TYPE_MOUSE;
     description = "HyperX Pulsefire Raid Device";
-    location    = controller->GetDeviceLocation();
     serial      = controller->GetSerialString();
     version     = controller->GetFirmwareVersion();
 

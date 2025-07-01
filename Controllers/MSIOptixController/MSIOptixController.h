@@ -67,11 +67,10 @@ enum
 class MSIOptixController
 {
 public:
-    MSIOptixController(hid_device* dev_handle, const hid_device_info& info);
+    MSIOptixController(hid_device* dev_handle, const char* path);
     ~MSIOptixController();
 
     std::string                 GetSerialString();
-    std::string                 GetDeviceLocation();
     std::string                 GetFirmwareVersion();
 
     void                        SetDirect(std::vector<RGBColor> colors, unsigned char brightness);
@@ -81,7 +80,6 @@ protected:
     hid_device* dev;
 
 private:
-    std::string                 location;
     std::string                 version;
 
     unsigned char               GetMysteriousFlag(unsigned char mode_value);
