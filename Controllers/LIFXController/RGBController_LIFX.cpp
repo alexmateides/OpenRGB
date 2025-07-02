@@ -51,14 +51,15 @@ RGBController_LIFX::~RGBController_LIFX()
 
 void RGBController_LIFX::SetupZones()
 {
+    zone led_zone;
+
     unsigned int zone_count = controller->GetZoneCount();
 
     /*---------------------------------------------------------*\
-    | If there is only one zone, set up a single LED & zone     |
+    | If there is only one zone, set up a single LED            |
     \*---------------------------------------------------------*/
     if(zone_count <= 1)
     {
-        zone led_zone;
         led_zone.name       = "RGB Light";
         led_zone.type       = ZONE_TYPE_SINGLE;
         led_zone.leds_min   = 1;
@@ -74,28 +75,27 @@ void RGBController_LIFX::SetupZones()
     }
     else
     {
+        /*---------------------------------------------------------*\
+        | Set up multiple LEDs                                      |
+        \*---------------------------------------------------------*/
+        led_zone.name = "RGB Light Strip";
+        led_zone.type = ZONE_TYPE_LINEAR;
+        led_zone.leds_min = 1;
+        led_zone.leds_max = zone_count;
+        led_zone.leds_count = zone_count;
+        led_zone.matrix_map = NULL;
+
+        zones.push_back(led_zone);
+
         for(size_t zone_idx = 0; zone_idx < zone_count; zone_idx++)
         {
-            /*---------------------------------------------------------*\
-            | Set up zones                                              |
-            \*---------------------------------------------------------*/
-            zone new_zone;
-
-            new_zone.name = "LIFX Zone " + std::to_string(zone_idx + 1);
-            new_zone.type = ZONE_TYPE_LINEAR;
-            new_zone.leds_min = 1;
-            new_zone.leds_max = 1;
-            new_zone.leds_count = 1;
-            new_zone.matrix_map = NULL;
-
-            zones.push_back(new_zone);
 
             /*---------------------------------------------------------*\
             | Set up LEDs                                               |
             \*---------------------------------------------------------*/
             led new_led;
 
-            new_led.name = zones[zone_idx].name + " LED";
+            new_led.name = "LED " + std::to_string(zone_idx);
 
             leds.push_back(new_led);
         }
