@@ -67,7 +67,7 @@ void LIFXSettingsEntry::setName(QString name)
     ui->NameEdit->setText(name);
 }
 
-void Ui::OpenRGBLIFXSettingsEntry::on_MultizoneCheckBox_stateChanged(int checkState)
+void LIFXSettingsEntry::on_MultizoneCheckBox_stateChanged(int checkState)
 {
     if (checkState == Qt::Checked) {
         ui->ExtendedMultizoneCheckBox->setEnabled(true);
