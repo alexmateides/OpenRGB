@@ -13,7 +13,6 @@
 #include "LogitechG915Controller.h"
 #include "StringUtils.h"
 
-
 const size_t MIN_DATA_FRAME_SIZE    = 4;
 const size_t MAX_DATA_FRAME_SIZE    = 16;
 const size_t HEADER_SIZE            = 4;
@@ -128,7 +127,7 @@ void LogitechG915Controller::SendCommit()
     /*-----------------------------------------------------*\
     | Zero out buffer                                       |
     \*-----------------------------------------------------*/
-     memset(usb_buf, 0x00, sizeof(usb_buf));
+    memset(usb_buf, 0x00, sizeof(usb_buf));
 
     /*-----------------------------------------------------*\
     | Set up Commit packet                                  |
@@ -364,7 +363,7 @@ void LogitechG915Controller::SendMode
     unsigned char       green,
     unsigned char       blue
     )
-{    
+{
     unsigned char usb_buf[HEADER_SIZE + 13];
 
     /*-----------------------------------------------------*\
