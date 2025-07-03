@@ -180,12 +180,12 @@ static const led_type led_names[] =
     { "Key: G5",                LOGITECH_G915_ZONE_MODE_GKEYS,          0x05    },
 };
 
-
 /*--------------------------------------*\
 | Small dataframe                        |
 | Contains a max of 4 <key, color> pairs |
 \*--------------------------------------*/
-struct LittleFrame {
+struct LittleFrame
+{
     std::pair<RGBColor, char> color_key[LITTLE_FRAME_MAX_KEYS];
     size_t len = 0;
 };
@@ -194,13 +194,12 @@ struct LittleFrame {
 | Small dataframe                        |
 | Contains 1 color for max 13 keys       |
 \*--------------------------------------*/
-struct BigFrame {
+struct BigFrame
+{
     RGBColor color;
     char keys[BIG_FRAME_MAX_KEYS];
     size_t len = 0;
 };
-
-
 
 /*-------------------------------------------*\
 | Add termination byte and zero out rest      |
@@ -264,7 +263,6 @@ size_t populate_big_frame_data(unsigned char buf[DATA_FRAME_SIZE], const BigFram
     }
     return DATA_FRAME_SIZE;
 }
-
 
 /**------------------------------------------------------------------*\
     @name Logitech G915
@@ -528,13 +526,9 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
     }
     std::copy(new_colors.begin(), new_colors.end(),current_colors.begin());
 
-
     std::vector<LittleFrame> little_frames;
     std::vector<BigFrame> big_frames;
     LittleFrame cur_small;
-
-    // size of packet needed per key: 
-    // small size = 4 * key
 
     /*---------------------------------------------------------*\
     | Create frame_buffers of type 1F (Little, up to 4 leds     |
@@ -596,14 +590,12 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
     unsigned char frame_buffer[DATA_FRAME_SIZE];
     for(const BigFrame& frame : big_frames)
     {
-        // LOG_TRACE("Sending big frame with color: %d, %d, %d (%d keys)", RGBGetRValue(frame.color), RGBGetGValue(frame.color), RGBGetBValue(frame.color), frame.len);
         size_t length = populate_big_frame_data(frame_buffer, frame);
         controller->SetDirect(LOGITECH_G915_ZONE_FRAME_TYPE_BIG, frame_buffer, length);
     }
 
     for(const LittleFrame& frame : little_frames)
     {
-        // LOG_TRACE("Sending little frame with %d colors", frame.len);
         size_t length = populate_little_frame_data(frame_buffer, frame);
         controller->SetDirect(LOGITECH_G915_ZONE_FRAME_TYPE_LITTLE, frame_buffer, length);
     }
