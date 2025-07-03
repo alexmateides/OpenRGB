@@ -274,7 +274,6 @@ size_t populate_big_frame_data(unsigned char buf[DATA_FRAME_SIZE], const BigFram
     return DATA_FRAME_SIZE;
 }
 
-
 /**------------------------------------------------------------------*\
     @name Logitech G915
     @category Keyboard
@@ -545,9 +544,6 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
     std::vector<LittleFrame> little_frames;
     std::vector<BigFrame> big_frames;
     LittleFrame cur_small;
-
-    // size of packet needed per key: 
-    // small size = 4 * key
 
     /*---------------------------------------------------------*\
     | Create frame_buffers of type 1F (Little, up to 4 leds     |
