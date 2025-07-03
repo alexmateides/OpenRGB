@@ -11,7 +11,6 @@
 
 #include "LIFXController.h"
 #include <nlohmann/json.hpp>
-#include <climits>
 #include "hsv.h"
 
 using json = nlohmann::json;
@@ -57,7 +56,7 @@ std::string LIFXController::GetVersion()
 
 std::string LIFXController::GetManufacturer()
 {
-    return(DEFAULT_MANUFACTURER);
+    return(LIFX_MANUFACTURER);
 }
 
 std::string LIFXController::GetUniqueID()
@@ -288,17 +287,25 @@ void LIFXController::HeaderPacketSetProtocol(unsigned short protocol)
 void LIFXController::HeaderPacketSetAddressable(bool addressable)
 {
     if(addressable)
+    {
         data[LIFX_HEADER_PACKET_OFFSET_ADDRESSABLE_TAGGED_ORIGIN] |= 0x10;
+    }
     else
+    {
         data[LIFX_HEADER_PACKET_OFFSET_ADDRESSABLE_TAGGED_ORIGIN] &= ~0x10;
+    }
 }
 
 void LIFXController::HeaderPacketSetTagged(bool tagged)
 {
     if(tagged)
+    {
         data[LIFX_HEADER_PACKET_OFFSET_ADDRESSABLE_TAGGED_ORIGIN] |= 0x20;
+    }
     else
+    {
         data[LIFX_HEADER_PACKET_OFFSET_ADDRESSABLE_TAGGED_ORIGIN] &= ~0x20;
+    }
 }
 
 void LIFXController::HeaderPacketSetOrigin(unsigned char origin)
@@ -320,17 +327,25 @@ void LIFXController::HeaderPacketSetTarget(unsigned char* target)
 void LIFXController::HeaderPacketSetResponseRequired(bool response_required)
 {
     if(response_required)
+    {
         data[LIFX_HEADER_PACKET_OFFSET_RESPONSE_REQUIRED_ACKNOWLEDGE_REQUIRED] |= 0x01;
+    }
     else
+    {
         data[LIFX_HEADER_PACKET_OFFSET_RESPONSE_REQUIRED_ACKNOWLEDGE_REQUIRED] &= ~0x01;
+    }
 }
 
 void LIFXController::HeaderPacketSetAcknowledgeRequired(bool acknowledge_required)
 {
     if(acknowledge_required)
+    {
         data[LIFX_HEADER_PACKET_OFFSET_RESPONSE_REQUIRED_ACKNOWLEDGE_REQUIRED] |= 0x02;
+    }
     else
+    {
         data[LIFX_HEADER_PACKET_OFFSET_RESPONSE_REQUIRED_ACKNOWLEDGE_REQUIRED] &= ~0x02;
+    }
 }
 
 void LIFXController::HeaderPacketSetSequence(unsigned char sequence)

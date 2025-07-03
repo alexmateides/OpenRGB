@@ -13,10 +13,11 @@
 
 #include <string>
 #include <vector>
+#include <climits>
 #include "RGBController.h"
 #include "net_port.h"
 
-#define DEFAULT_MANUFACTURER "LIFX"
+#define LIFX_MANUFACTURER    "LIFX"
 #define LIFX_UDP_PORT        "56700"
 #define LIFX_PROTOCOL        1024
 #define TARGET_LENGTH        8

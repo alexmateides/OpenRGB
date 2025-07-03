@@ -69,10 +69,12 @@ void LIFXSettingsEntry::setName(QString name)
 
 void LIFXSettingsEntry::on_MultizoneCheckBox_stateChanged(int checkState)
 {
-    if (checkState == Qt::Checked) {
+    if (checkState == Qt::Checked)
+    {
         ui->ExtendedMultizoneCheckBox->setEnabled(true);
     }
-    else {
+    else
+    {
         ui->ExtendedMultizoneCheckBox->setEnabled(false);
         ui->ExtendedMultizoneCheckBox->setCheckState(Qt::Unchecked);
     }
