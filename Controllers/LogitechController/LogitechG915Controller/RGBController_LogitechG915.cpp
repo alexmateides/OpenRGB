@@ -210,16 +210,6 @@ void terminate_buffer(unsigned char buf[DATA_FRAME_SIZE], size_t idx)
     buf[idx] = 0xFF;
 }
 
-
-/*-------------------------------------------*\
-| Add termination byte and zero out rest      |
-\*-------------------------------------------*/
-void terminate_buffer(unsigned char buf[DATA_FRAME_SIZE], size_t idx)
-{
-    memset(&buf[idx], 0x00, DATA_FRAME_SIZE - idx);
-    buf[idx] = 0xFF;
-}
-
 /*-------------------------------------------*\
 | small frame: [KEY, R, G, B]                 |
 | If less than 4 keys, terminate using 0xFF   |
@@ -534,12 +524,12 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
     {
         return;
     }
+
+    /*-----------------------------------------------------*\
+    | Copy the current color vector to avoid set keys that  |
+    | have not changed                                      |
+    \*-----------------------------------------------------*/
     std::copy(new_colors.begin(), new_colors.end(),current_colors.begin());
-
-    std::vector<LittleFrame> little_frames;
-    std::vector<BigFrame> big_frames;
-    LittleFrame cur_small;
-
 
     std::vector<LittleFrame> little_frames;
     std::vector<BigFrame> big_frames;
@@ -569,7 +559,7 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
                     b_frame.keys[i] = x.second[bi + i];
                     b_frame.len++;
                 }
-                big_frames.push_back(std::move(b_frame));
+                big_frames.push_back(b_frame);
             }
             /*-----------------------------------------------------*\
             | For colors with up to 4 keys. Use 1F packet to send   |
@@ -615,10 +605,6 @@ void RGBController_LogitechG915::DeviceUpdateLEDs()
         controller->SetDirect(LOGITECH_G915_ZONE_FRAME_TYPE_LITTLE, frame_buffer, length);
     }
 
-    /*-----------------------------------------------------*\
-    | Copy the current color vector to avoid set keys that  |
-    | have not changed                                      |
-    \*-----------------------------------------------------*/
     controller->Commit();
 }
 
