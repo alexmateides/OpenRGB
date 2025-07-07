@@ -12,13 +12,11 @@
 #include "MSIMysticLight112Controller.h"
 #include "MSIMysticLight162Controller.h"
 #include "MSIMysticLight185Controller.h"
-#include "MSIMysticLightKBController.h"
 #include "MSIMysticLight761Controller.h"
 #include "RGBController_MSIMysticLight64.h"
 #include "RGBController_MSIMysticLight112.h"
 #include "RGBController_MSIMysticLight162.h"
 #include "RGBController_MSIMysticLight185.h"
-#include "RGBController_MSIMysticLightKB.h"
 #include "RGBController_MSIMysticLight761.h"
 #include "dmiinfo.h"
 #include "LogManager.h"
@@ -125,23 +123,6 @@ void DetectMSIMysticLight64Controllers
 }
 
 
-void DetectMSIMysticLight1565Controller
-    (
-    hid_device_info*    info,
-    const std::string&  /*name*/
-    )
-{
-    hid_device* dev = hid_open_path(info->path);
-    if(dev != nullptr)
-    {
-        MSIMysticLight1565Controller*     controller     = new MSIMysticLight1565Controller(dev, info->path);
-        RGBController_MSIMysticLight1565* rgb_controller = new RGBController_MSIMysticLight1565(controller);
-        ResourceManager::get()->RegisterRGBController(rgb_controller);
-    }
-}
-
-
-REGISTER_HID_DETECTOR_PU("MSI Mystic Light MS_1565",    DetectMSIMysticLight1565Controller, MSI_USB_VID,    0x1601,   0x00FF, 0x01);
 REGISTER_HID_DETECTOR_PU("MSI Mystic Light MS_1562",    DetectMSIMysticLight64Controllers, MSI_USB_VID,    0x1562,   0x00FF, 0x01);
 REGISTER_HID_DETECTOR_PU("MSI Mystic Light MS_1563",    DetectMSIMysticLight64Controllers, MSI_USB_VID,    0x1563,   0x00FF, 0x01);
 REGISTER_HID_DETECTOR_PU("MSI Mystic Light MS_1564",    DetectMSIMysticLight64Controllers, MSI_USB_VID,    0x1564,   0x00FF, 0x01);
