@@ -10,12 +10,17 @@
 #ifndef MSIMYSTICLIGHTKBCONTROLLER_H
 #define MSIMYSTICLIGHTKBCONTROLLER_H
 
-#include "MSIMysticLightCommon.h"
-
 #include <cstring>
 #include <string>
 #include <hidapi.h>
 #include <vector>
+
+struct Color
+{
+    unsigned char R;
+    unsigned char G;
+    unsigned char B;
+};
 
 struct ColorKeyFrame
 {
@@ -69,15 +74,15 @@ enum MS_1565_ZONE
     MS_1565_ZONE_DEVICE
 };
 
-class MSIMysticLight1565Controller
+class MSIKeyboardController
 {
 public:
-    MSIMysticLight1565Controller
+    MSIKeyboardController
         (
         hid_device* handle,
         const char* path
         );
-    ~MSIMysticLight1565Controller();
+    ~MSIKeyboardController();
 
     void SetMode
     (
@@ -103,4 +108,4 @@ private:
 };
 
 
-#endif // MSIMYSTICLIGHT1565CONTROLLER_H
+#endif // MSIMYSTICLIGHTKBCONTROLLER_H

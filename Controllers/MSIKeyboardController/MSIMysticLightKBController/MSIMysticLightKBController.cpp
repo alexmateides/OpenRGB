@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| MSIMysticLightKBController.cpp                          |
+| MSIMysticLightKBController.cpp                            |
 |                                                           |
 |   Driver for MSI Mystic Light MS-1565 keyboard leds       |
 |                                                           |
@@ -22,7 +22,7 @@ std::map<MS_1565_ZONE, unsigned char> zone_map =
     { MS_1565_ZONE_DEVICE, 15}
 };
 
-MSIMysticLight1565Controller::MSIMysticLight1565Controller
+MSIKeyboardController::MSIKeyboardController
 (
     hid_device *handle,
     const char *path
@@ -35,12 +35,12 @@ MSIMysticLight1565Controller::MSIMysticLight1565Controller
     }
 }
 
-MSIMysticLight1565Controller::~MSIMysticLight1565Controller()
+MSIKeyboardController::~MSIKeyboardController()
 {
     hid_close(dev);
 }
 
-void MSIMysticLight1565Controller::SetMode
+void MSIKeyboardController::SetMode
 (
     MS_1565_MODE mode,
     MS_1565_SPEED speed1,
@@ -73,7 +73,7 @@ void MSIMysticLight1565Controller::SetMode
     return;
 }
 
-std::string MSIMysticLight1565Controller::GetDeviceName()
+std::string MSIKeyboardController::GetDeviceName()
 {
     wchar_t tname[256];
 
@@ -100,7 +100,7 @@ std::string MSIMysticLight1565Controller::GetDeviceName()
     return(name);
 }
 
-std::string MSIMysticLight1565Controller::GetFWVersion()
+std::string MSIKeyboardController::GetFWVersion()
 {
     /*-----------------------------------------------------*\
     | This device doesn't support firmware version          |
@@ -109,12 +109,12 @@ std::string MSIMysticLight1565Controller::GetFWVersion()
     return firmware_version;
 }
 
-std::string MSIMysticLight1565Controller::GetDeviceLocation()
+std::string MSIKeyboardController::GetDeviceLocation()
 {
     return ("HID: " + location);
 }
 
-std::string MSIMysticLight1565Controller::GetSerial()
+std::string MSIKeyboardController::GetSerial()
 {
     wchar_t serial_string[128];
     int ret = hid_get_serial_number_string(dev, serial_string, 128);

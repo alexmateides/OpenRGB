@@ -10,15 +10,14 @@
 #ifndef RGBCONTROLLER_MSIMYSTICLIGHTKB_H
 #define RGBCONTROLLER_MSIMYSTICLIGHTKB_H
 
-
 #include "RGBController.h"
 #include "MSIMysticLightKBController.h"
 
-class RGBController_MSIMysticLight1565 : public RGBController
+class RGBController_MSIKeyboard : public RGBController
 {
 public:
-    RGBController_MSIMysticLight1565(MSIMysticLight1565Controller* controller_ptr);
-    ~RGBController_MSIMysticLight1565();
+    RGBController_MSIKeyboard(MSIKeyboardController* controller_ptr);
+    ~RGBController_MSIKeyboard();
 
     void        SetupZones();
     void        ResizeZone(int zone, int new_size);
@@ -30,7 +29,7 @@ public:
     void        DeviceUpdateMode();
 
 private:
-    MSIMysticLight1565Controller*       controller;
+    MSIKeyboardController*       controller;
 
     void        SetupModes();
     void        SetupMode
@@ -48,4 +47,4 @@ private:
                 );
 };
 
-#endif // RGBCONTROLLER_MSIMYSTICLIGHT1565_H
+#endif // RGBCONTROLLER_MSIMYSTICLIGHTKB_H

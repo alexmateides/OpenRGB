@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| RGBController_MSIMysticLightKB.cpp                      |
+| RGBController_MSIMysticLightKB.cpp                        |
 |                                                           |
 |   Driver for MSI Mystic Light MS-1565 keyboard leds       |
 |                                                           |
@@ -9,7 +9,6 @@
 
 #include "RGBController_MSIMysticLightKB.h"
 #include "MSIMysticLightKBController.h"
-#include "MSIMysticLightCommon.h"
 #include "RGBController.h"
 
 #include <cstddef>
@@ -25,9 +24,9 @@
     @comment
 \*-------------------------------------------------------------------*/
 
-RGBController_MSIMysticLight1565::RGBController_MSIMysticLight1565
+RGBController_MSIKeyboard::RGBController_MSIKeyboard
 (
-    MSIMysticLight1565Controller *controller_ptr
+    MSIKeyboardController *controller_ptr
 )
 {
     controller  = controller_ptr;
@@ -42,12 +41,12 @@ RGBController_MSIMysticLight1565::RGBController_MSIMysticLight1565
     SetupColors();
 }
 
-RGBController_MSIMysticLight1565::~RGBController_MSIMysticLight1565()
+RGBController_MSIKeyboard::~RGBController_MSIKeyboard()
 {
     delete controller;
 }
 
-void RGBController_MSIMysticLight1565::ResizeZone
+void RGBController_MSIKeyboard::ResizeZone
 (
     int /*zone*/,
     int /*new_size*/
@@ -55,16 +54,16 @@ void RGBController_MSIMysticLight1565::ResizeZone
 {
 }
 
-void RGBController_MSIMysticLight1565::SetupZones()
+void RGBController_MSIKeyboard::SetupZones()
 {
 }
 
-void RGBController_MSIMysticLight1565::DeviceUpdateMode()
+void RGBController_MSIKeyboard::DeviceUpdateMode()
 {
     DeviceUpdateLEDs();
 }
 
-void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
+void RGBController_MSIKeyboard::DeviceUpdateLEDs()
 {
     mode &Mode = modes[active_mode];
     MS_1565_MODE msi_mode = (MS_1565_MODE)Mode.value;
@@ -102,15 +101,15 @@ void RGBController_MSIMysticLight1565::DeviceUpdateLEDs()
     controller->SetMode(msi_mode, speed1, speed2, wave_direction, zone, ck);
 }
 
-void RGBController_MSIMysticLight1565::UpdateZoneLEDs(int /*zone*/)
+void RGBController_MSIKeyboard::UpdateZoneLEDs(int /*zone*/)
 {
 }
 
-void RGBController_MSIMysticLight1565::UpdateSingleLED(int /*led*/)
+void RGBController_MSIKeyboard::UpdateSingleLED(int /*led*/)
 {
 }
 
-void RGBController_MSIMysticLight1565::SetupModes()
+void RGBController_MSIKeyboard::SetupModes()
 {
     SetupZonesMode("Off",         MS_1565_MODE::MS_1565_OFF,       0);
     SetupZonesMode("Static",      MS_1565_MODE::MS_1565_STEADY,    MODE_FLAG_HAS_MODE_SPECIFIC_COLOR |
@@ -127,7 +126,7 @@ void RGBController_MSIMysticLight1565::SetupModes()
                                                                                       MODE_FLAG_HAS_DIRECTION_LR);
 }
 
-void RGBController_MSIMysticLight1565::SetupMode
+void RGBController_MSIKeyboard::SetupMode
 (
     const std::string name,
     MS_1565_MODE mod,
@@ -189,7 +188,7 @@ void RGBController_MSIMysticLight1565::SetupMode
     controller->mode_zones.push_back(zone);
 }
 
-void RGBController_MSIMysticLight1565::SetupZonesMode
+void RGBController_MSIKeyboard::SetupZonesMode
 (
     const std::string name,
     MS_1565_MODE mod,
