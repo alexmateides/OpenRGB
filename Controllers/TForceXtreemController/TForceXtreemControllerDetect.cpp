@@ -94,11 +94,11 @@ bool TestForTForceXtreemController(i2c_smbus_interface* bus, unsigned char addre
 
         LOG_DEBUG("[%s] Detected an I2C device at address %02X, testing register range", DETECTOR_NAME, address);
 
-        for (int i = 0x90; i < 0xA1; i++)
+        for(int i = 0x90; i < 0xA1; i++)
         {
             res = bus->i2c_smbus_read_byte_data(address, i);
 
-            if (res != (i - 0x80))
+            if(res != (i - 0x80))
             {
                 LOG_VERBOSE("[%s] Detection failed testing register %02X.  Expected %02X, got %02X.", DETECTOR_NAME, i, (i - 0x80), res);
 
@@ -136,7 +136,7 @@ void DetectTForceXtreemControllers(i2c_smbus_interface* bus, std::vector<SPDWrap
         /*-------------------------------------------------*\
         | Full test to avoid conflicts with other ENE DRAMs |
         \*-------------------------------------------------*/
-        if (!TestForTForceXtreemController(bus, 0x77))
+        if(!TestForTForceXtreemController(bus, 0x77))
         {
             LOG_DEBUG("[%s] No device detected at 0x77, aborting remap", DETECTOR_NAME);
 
@@ -157,7 +157,7 @@ void DetectTForceXtreemControllers(i2c_smbus_interface* bus, std::vector<SPDWrap
             {
                 break;
             }
-        } while (res >= 0);
+        } while(res >= 0);
 
         if(address_list_idx < XTREEM_RAM_ADDRESS_COUNT)
         {
@@ -169,9 +169,9 @@ void DetectTForceXtreemControllers(i2c_smbus_interface* bus, std::vector<SPDWrap
     }
 
     // Add ENE controllers at their remapped addresses
-    for (unsigned int address_list_idx = 0; address_list_idx < XTREEM_RAM_ADDRESS_COUNT; address_list_idx++)
+    for(unsigned int address_list_idx = 0; address_list_idx < XTREEM_RAM_ADDRESS_COUNT; address_list_idx++)
     {
-        if (TestForTForceXtreemController(bus, xtreem_ram_addresses[address_list_idx]))
+        if(TestForTForceXtreemController(bus, xtreem_ram_addresses[address_list_idx]))
         {
             TForceXtreemController*      controller     = new TForceXtreemController(bus, xtreem_ram_addresses[address_list_idx]);
             RGBController_TForceXtreem*  rgb_controller = new RGBController_TForceXtreem(controller);

@@ -451,7 +451,7 @@ void RGBController_TForceXtreem::ResizeZone(int /*zone*/, int /*new_size*/)
 
 void RGBController_TForceXtreem::DeviceUpdateMode()
 {
-    if (modes[active_mode].value == 0xFFFF)
+    if(modes[active_mode].value == 0xFFFF)
     {
         controller->SetDirect(true);
     }
