@@ -133,6 +133,53 @@ OpenRGBDevicePage::OpenRGBDevicePage(RGBController *dev, QWidget *parent) :
 
     ui->ApplyColorsButton->setDisabled(autoUpdateEnabled());
     ui->SetAllButton->setDisabled(device->modes[0].name != "Direct" && device->modes[0].name != "Custom" && device->modes[0].name != "Static");
+
+    ui->TypeValue->setText(device_type_to_str(dev->type).c_str());
+
+    ui->NameValue->setText(QString::fromStdString(dev->GetName()));
+    ui->VendorValue->setText(QString::fromStdString(dev->GetVendor()));
+    ui->DescriptionValue->setText(QString::fromStdString(dev->GetDescription()));
+    ui->VersionValue->setText(QString::fromStdString(dev->GetVersion()));
+    ui->LocationValue->setText(QString::fromStdString(dev->GetLocation()));
+    ui->SerialValue->setText(QString::fromStdString(dev->GetSerial()));
+
+    std::string flags_string = "";
+    bool        need_separator = false;
+
+    if(dev->flags & CONTROLLER_FLAG_LOCAL)
+    {
+        flags_string   += "Local";
+        need_separator  = true;
+    }
+    if(dev->flags & CONTROLLER_FLAG_REMOTE)
+    {
+        if(need_separator)
+        {
+            flags_string += ", ";
+        }
+        flags_string   += "Remote";
+        need_separator  = true;
+    }
+    if(dev->flags & CONTROLLER_FLAG_VIRTUAL)
+    {
+        if(need_separator)
+        {
+            flags_string += ", ";
+        }
+        flags_string   += "Virtual";
+        need_separator  = true;
+    }
+    if(dev->flags & CONTROLLER_FLAG_RESET_BEFORE_UPDATE)
+    {
+        if(need_separator)
+        {
+            flags_string += ", ";
+        }
+        flags_string   += "Reset Before Update";
+        need_separator  = true;
+    }
+
+    ui->FlagsValue->setText(QString::fromStdString(flags_string));
 }
 
 OpenRGBDevicePage::~OpenRGBDevicePage()
