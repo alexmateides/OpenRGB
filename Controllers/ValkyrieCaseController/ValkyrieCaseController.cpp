@@ -1,0 +1,185 @@
+/*---------------------------------------------------------*\
+| RGBController_ValkyrieCase.cpp                            |
+|                                                           |
+|   Driver for Valkyrie case                                |
+|                                                           |
+|   KunKun                                      10 Mar 2025 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
+
+#include <hidapi.h>
+#include "ValkyrieCaseController.h"
+#include <cstring>
+#include "LogManager.h"
+#include "StringUtils.h"
+
+ValkyrieCaseController::ValkyrieCaseController(hid_device* dev_handle, const char* path, const unsigned short pid, const int interface) :
+    dev(dev_handle),
+    location(path),
+    usb_pid(pid),
+    interface_num(interface),
+    current_mode(0),
+    current_speed(0),
+    current_direction(0),
+    current_brightness(0)
+{
+}
+
+ValkyrieCaseController::~ValkyrieCaseController()
+{
+    if(dev)
+    {
+        hid_close(dev);
+    }
+}
+
+std::string ValkyrieCaseController::GetDeviceLocation()
+{
+    return("HID: " + location);
+}
+
+std::string ValkyrieCaseController::GetSerialString()
+{
+    wchar_t serial_string[128];
+    int ret = hid_get_serial_number_string(dev, serial_string, 128);
+
+    if(ret != 0)
+    {
+        return("");
+    }
+
+    return(StringUtils::wstring_to_string(serial_string));
+}
+
+unsigned short ValkyrieCaseController::GetUSBPID()
+{
+    return(usb_pid);
+}
+
+int ValkyrieCaseController::GetInterfaceNum()
+{
+    return(interface_num);
+}
+
+void ValkyrieCaseController::SetLEDs(unsigned char* colors)
+{
+    if(dev)
+    {
+        unsigned char usb_buf[65];
+        memset(usb_buf, 0x00, sizeof(usb_buf));
+        
+        usb_buf[0] = 0x00;    // Report ID
+        usb_buf[1] = 0x5A;    // Start byte
+        usb_buf[2] = 0x04;    // Command byte - Set LED colors
+        memcpy(&usb_buf[3], colors, 60);  // Copy color data
+        usb_buf[64] = 0xA5;   // End byte
+        
+        hid_write(dev, usb_buf, 65);
+    }
+}
+
+void ValkyrieCaseController::SetMode(unsigned char mode, unsigned char speed)
+{
+    // 保持现有的方向和亮度值
+    SetMode(mode, speed, current_direction, current_brightness);
+}
+
+void ValkyrieCaseController::SetMode(unsigned char mode, unsigned char speed, unsigned char direction, unsigned char brightness)
+{
+    if(dev)
+    {
+        unsigned char usb_buf[65];
+        memset(usb_buf, 0x00, sizeof(usb_buf));
+        
+        usb_buf[0] = 0x00;    // Report ID
+        usb_buf[1] = 0x5A;    // Start byte
+        usb_buf[2] = 0x02;    // Command byte
+        usb_buf[3] = mode;    // Mode
+        usb_buf[4] = speed;   // Speed value (第四字节是速度值)
+        usb_buf[64] = 0xA5;   // End byte
+        
+        hid_write(dev, usb_buf, 65);
+    }
+    
+    // 保存当前设置
+    current_mode = mode;
+    current_speed = speed;
+    current_direction = direction;
+    current_brightness = brightness;
+}
+
+void ValkyrieCaseController::SetModeColor(unsigned char red, unsigned char green, unsigned char blue)
+{
+    if(dev)
+    {
+        unsigned char color_buf[65];
+        memset(color_buf, 0x00, sizeof(color_buf));
+        
+        color_buf[0] = 0x00;    // Report ID
+        color_buf[1] = 0x5A;    // Start byte
+        color_buf[2] = 0x03;    // Command byte - Set mode color
+        color_buf[3] = red;
+        color_buf[4] = green;
+        color_buf[5] = blue;
+        color_buf[64] = 0xA5;   // End byte
+        
+        hid_write(dev, color_buf, 65);
+    }
+}
+
+void ValkyrieCaseController::SetBrightness(unsigned char brightness_value)
+{
+    unsigned char usb_buf[65];
+    memset(usb_buf, 0x00, sizeof(usb_buf));
+
+    usb_buf[0] = 0x00;    // Report ID
+    usb_buf[1] = 0x5A;    // Start byte
+    usb_buf[2] = 0x05;    // Command byte
+    usb_buf[3] = brightness_value;  // Brightness value
+    usb_buf[64] = 0xA5;   // End byte
+
+    int result = hid_write(dev, usb_buf, 65);
+
+    if(result == 65)
+    {
+        current_brightness = brightness_value;
+    }
+}
+
+void ValkyrieCaseController::SetDirection(unsigned char direction_value)
+{
+    unsigned char usb_buf[65];
+    memset(usb_buf, 0x00, sizeof(usb_buf));
+
+    usb_buf[0] = 0x00;    // Report ID
+    usb_buf[1] = 0x5A;    // Start byte
+    usb_buf[2] = 0x06;    // Command byte
+    usb_buf[3] = direction_value;  // Direction value
+    usb_buf[64] = 0xA5;   // End byte
+
+    int result = hid_write(dev, usb_buf, 65);
+
+    if(result == 65)
+    {
+        current_direction = direction_value;
+    }
+}
+
+void ValkyrieCaseController::SaveSettings()
+{
+    if(dev)
+    {
+        unsigned char usb_buf[65];
+        memset(usb_buf, 0x00, sizeof(usb_buf));
+        
+        usb_buf[0] = 0x00;    // Report ID
+        usb_buf[1] = 0x5A;    // Start byte
+        usb_buf[2] = 0x07;    // Command byte - Save settings
+        usb_buf[64] = 0xA5;   // End byte
+        
+        hid_write(dev, usb_buf, 65);
+    }
+}
+
