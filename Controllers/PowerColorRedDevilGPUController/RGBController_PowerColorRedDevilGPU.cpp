@@ -1,11 +1,13 @@
-/*-----------------------------------------*\
-|  RGBController_PowerColorRedDevilGPU.cpp  |
-|                                           |
-|  Generic RGB Interface for PowerColor     |
-|  Red Devil GPU RGB controllers            |
-|                                           |
-|  Jana Rettig (SapphicKitten) 14.01.2023   |
-\*-----------------------------------------*/
+/*---------------------------------------------------------*\
+| RGBController_PowerColorRedDevilGPU.cpp                   |
+|                                                           |
+|   Driver for PowerColor Red Devil GPU                     |
+|                                                           |
+|   Jana Rettig (SapphicKitten)                 14 Jan 2023 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #include "RGBController_PowerColorRedDevilGPU.h"
 
@@ -151,10 +153,10 @@ RGBController_RedDevilGPU::RGBController_RedDevilGPU(RedDevilGPUController* cont
     if(controller->has_sync_mode)
     {
         mode Sync;
-        Sync.name                   = "Sync with Motherboard";
-        Sync.value                  = RED_DEVIL_GPU_MODE_MB_SYNC;
-        Sync.flags                  = MODE_FLAG_AUTOMATIC_SAVE;
-        Sync.color_mode             = MODE_COLORS_NONE;
+        Sync.name       = "Sync with Motherboard";
+        Sync.value      = RED_DEVIL_GPU_MODE_MB_SYNC;
+        Sync.flags      = MODE_FLAG_AUTOMATIC_SAVE;
+        Sync.color_mode = MODE_COLORS_NONE;
         modes.push_back(Sync);
     }
 

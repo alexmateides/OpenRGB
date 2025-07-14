@@ -1,11 +1,13 @@
-/*-----------------------------------------*\
-|  PowerColorRedDevilGPUController.h        |
-|                                           |
-|  Definitions and types for PowerColor     |
-|  Red Devil GPU RGB controllers            |
-|                                           |
-|  Jana Rettig (SapphicKitten) 14.01.2023   |
-\*-----------------------------------------*/
+/*---------------------------------------------------------*\
+| PowerColorRedDevilGPUController.h                         |
+|                                                           |
+|   Driver for PowerColor Red Devil GPU                     |
+|                                                           |
+|   Jana Rettig (SapphicKitten)                 14 Jan 2023 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #include <string>
 #include "i2c_smbus.h"

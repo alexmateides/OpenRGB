@@ -1,11 +1,13 @@
-/*-----------------------------------------*\
-|  PowerColorRedDevilGPUController.cpp      |
-|                                           |
-|  Driver for PowerColor Red Devil GPU      |
-|  RGB controllers                          |
-|                                           |
-|  Jana Rettig (SapphicKitten) 14.01.2023   |
-\*-----------------------------------------*/
+/*---------------------------------------------------------*\
+| PowerColorRedDevilGPUController.cpp                       |
+|                                                           |
+|   Driver for PowerColor Red Devil GPU                     |
+|                                                           |
+|   Jana Rettig (SapphicKitten)                 14 Jan 2023 |
+|                                                           |
+|   This file is part of the OpenRGB project                |
+|   SPDX-License-Identifier: GPL-2.0-only                   |
+\*---------------------------------------------------------*/
 
 #include "pci_ids.h"
 #include "PowerColorRedDevilGPUController.h"
