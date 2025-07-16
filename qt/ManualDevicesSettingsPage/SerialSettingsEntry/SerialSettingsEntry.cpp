@@ -9,7 +9,8 @@
 
 #include "SerialSettingsEntry.h"
 #include "ui_SerialSettingsEntry.h"
-#include "ResourceManager.h"
+
+#include "serial_port.h"
 #include <QStandardItemModel>
 
 SerialSettingsEntry::SerialSettingsEntry(QWidget *parent) :
@@ -23,7 +24,7 @@ SerialSettingsEntry::SerialSettingsEntry(QWidget *parent) :
     ui->ProtocolComboBox->addItem("TPM2");
     ui->ProtocolComboBox->addItem("Basic I2C");
 
-    std::vector<std::string> serialPorts = ResourceManager::get()->getSerialPorts();
+    std::vector<std::string> serialPorts = serial_port::getSerialPorts();
     for(size_t i = 0; i < serialPorts.size(); ++i)
     {
         ui->PortComboBox->addItem(QString::fromStdString(serialPorts[i]));
