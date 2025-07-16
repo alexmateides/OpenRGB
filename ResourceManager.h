@@ -164,8 +164,6 @@ public:
     void RegisterNetworkClient(NetworkClient* new_client);
     void UnregisterNetworkClient(NetworkClient* network_client);
 
-    std::vector<std::string> getSerialPorts();
-
     std::vector<NetworkClient*>&    GetClients();
     NetworkServer*                  GetServer();
 
