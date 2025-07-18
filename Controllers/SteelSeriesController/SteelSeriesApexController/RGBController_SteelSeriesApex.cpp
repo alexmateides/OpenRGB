@@ -91,7 +91,15 @@ void RGBController_SteelSeriesApex::SetupZones()
     | the region.                                               |
     \*---------------------------------------------------------*/
 
-    std::string sku = serial.substr(0, 5);
+    std::string sku;
+    if(proto_type == APEX_9)
+    {
+        sku = "64847";
+    }
+    else
+    {
+        sku = serial.substr(0, 5);
+    }
 
     unsigned int total_led_count = 0;
 
@@ -106,7 +114,7 @@ void RGBController_SteelSeriesApex::SetupZones()
             new_zone.matrix_map         = new matrix_map_type;
             new_zone.matrix_map->map    = (unsigned int *) malloc(matrix_mapsize*sizeof(unsigned int));
 
-            if((proto_type == APEX) || (proto_type == APEX_M))
+            if((proto_type == APEX) || (proto_type == APEX_M) || (proto_type == APEX_9))
             {
                 SetSkuRegion(*new_zone.matrix_map, sku);
             }
@@ -116,7 +124,7 @@ void RGBController_SteelSeriesApex::SetupZones()
             new_zone.matrix_map         = NULL;
         }
 
-        if((proto_type == APEX) || (proto_type == APEX_M))
+        if((proto_type == APEX) || (proto_type == APEX_M) || (proto_type == APEX_9))
         {
             new_zone.leds_min   = zone_sizes[zone_idx];
             new_zone.leds_max   = zone_sizes[zone_idx];
