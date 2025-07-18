@@ -323,6 +323,15 @@ static const std::map<std::string, sku_patch> patch_lookup =
     { "64629", { {}, apex_jp_region_patch, apex_jp_keyname_lookup }},
 
     /*--------*\
+    | APEX 9   |
+    \*--------*/
+    { "64847", { apex_tkl_us_region_patch, {}, {} }},
+    { "64848", { apex_tkl_us_region_patch, apex_iso_region_patch, apex_uk_keyname_lookup }},
+    { "64849", { apex_tkl_us_region_patch, apex_iso_region_patch, apex_nor_keyname_lookup }},
+    // { "64850", { apex_tkl_us_region_patch, apex_iso_region_patch, {} }},
+    // { "64851", { apex_tkl_us_region_patch, apex_iso_region_patch, {} }},
+
+    /*--------*\
     | APEX 7   |
     \*--------*/
     { "64646", { apex_tkl_us_region_patch, {}, {} }},
@@ -427,6 +436,16 @@ static void SetSkuLedNames (std::vector<led>& input, std::string& sku, unsigned 
 |  "64737", // Japanese TKL                                   |
 |  "64738", // Nordic TKL                                     |
 |  "64739", // UK TKL                                         |
+|                                                             |
+|  -- APEX 9   --                                             |
+|                                                             |
+|  >> APEX 9 TKL                                              |
+|                                                             |
+|  "64847", // US TKL                                         |
+|  "64848", // UK TKL                                         |
+|  "64849", // Nordic TKL                                     |
+|  "64850", // German TKL                                     |
+|  "64851", // French TKL                                     |
 |                                                             |
 |  -- APEX 7   --                                             |
 |                                                             |
