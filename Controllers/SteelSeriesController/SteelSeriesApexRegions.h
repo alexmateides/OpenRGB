@@ -447,6 +447,14 @@ static void SetSkuLedNames (std::vector<led>& input, std::string& sku, unsigned 
 |  "64850", // German TKL                                     |
 |  "64851", // French TKL                                     |
 |                                                             |
+|  >> APEX 9 Mini                                             |
+|                                                             |
+|  "64837", // US Mini                                        |
+|  "64838", // UK Mini                                        |
+|  "64839", // German Mini                                    |
+|  "64840", // French Mini                                    |
+|  "64841", // Nordic Mini                                    |
+|                                                             |
 |  -- APEX 7   --                                             |
 |                                                             |
 |  >> RED switches                                            |
