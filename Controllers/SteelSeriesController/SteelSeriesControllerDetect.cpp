@@ -246,28 +246,26 @@ void DetectSteelSeriesApex(hid_device_info* info, const std::string& name)
     }
 }
 
-void DetectSteelSeriesApex9TKL(hid_device_info* info, const std::string& name)
+void DetectSteelSeriesApex9(hid_device_info* info, const std::string& name, steelseries_type proto_type)
 {
     hid_device* dev = hid_open_path(info->path);
     if(dev)
     {
-        SteelSeriesApex9Controller* controller              = new SteelSeriesApex9Controller(dev, APEX_9_TKL, info->path);
+        SteelSeriesApex9Controller* controller              = new SteelSeriesApex9Controller(dev, proto_type, info->path);
         RGBController_SteelSeriesApex* rgb_controller       = new RGBController_SteelSeriesApex(controller);
         rgb_controller->name                                = name;
         ResourceManager::get()->RegisterRGBController(rgb_controller);
     }
 }
 
+void DetectSteelSeriesApex9TKL(hid_device_info* info, const std::string& name)
+{
+    DetectSteelSeriesApex9(info, name, APEX_9_TKL);
+}
+
 void DetectSteelSeriesApex9Mini(hid_device_info* info, const std::string& name)
 {
-    hid_device* dev = hid_open_path(info->path);
-    if(dev)
-    {
-        SteelSeriesApex9Controller* controller              = new SteelSeriesApex9Controller(dev, APEX_9_MINI, info->path);
-        RGBController_SteelSeriesApex* rgb_controller       = new RGBController_SteelSeriesApex(controller);
-        rgb_controller->name                                = name;
-        ResourceManager::get()->RegisterRGBController(rgb_controller);
-    }
+    DetectSteelSeriesApex9(info, name, APEX_9_MINI);
 }
 
 void DetectSteelSeriesApexM(hid_device_info* info, const std::string& name)
