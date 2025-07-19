@@ -71,13 +71,16 @@ public:
                 return_string = serialnum;
             }
         }
+        else if(proto_type == APEX_9)
+        {
+            // TBD
+        }
 
          return(return_string);
     }
 
     std::string GetVersionString()
     {
-
         std::string return_string = "Unsupported protocol";
 
         if(proto_type == APEX)
@@ -151,6 +154,11 @@ public:
                 }
             }
         }
+        else if(proto_type == APEX_9)
+        {
+            // TBD
+        }
+
         return(return_string);
     }
 
