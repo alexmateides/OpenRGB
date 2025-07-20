@@ -35,8 +35,8 @@ public:
 
     void SetLEDsDirect(std::vector<RGBColor> colors);
 
-    std::string GetSerialString();
-    std::string GetVersionString();
+    std::string GetSerialString() override;
+    std::string GetVersionString() override;
 
 private:
 

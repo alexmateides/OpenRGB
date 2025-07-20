@@ -108,7 +108,7 @@ std::string SteelSeriesApex9Controller::GetSerialString()
 
 std::string SteelSeriesApex9Controller::GetVersionString()
 {
-    std::string return_string = "";
+    std::string return_string = "To be implemented";
 
     return(return_string);
 }
