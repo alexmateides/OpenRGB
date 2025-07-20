@@ -34,9 +34,6 @@
 #include "RGBController_SteelSeriesSensei.h"
 #include "RGBController_SteelSeriesSiberia.h"
 
-#include "LogManager.h"
-
-
 /*-----------------------------------------------------*\
 | Vendor ID                                             |
 \*-----------------------------------------------------*/
