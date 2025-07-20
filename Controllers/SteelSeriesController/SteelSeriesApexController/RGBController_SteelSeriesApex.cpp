@@ -91,8 +91,7 @@ void RGBController_SteelSeriesApex::SetupZones()
     | the region.                                               |
     \*---------------------------------------------------------*/
 
-    std::string sku;
-    sku = serial.substr(0, 5);
+    std::string sku = serial.substr(0, 5);
 
     unsigned int total_led_count = 0;
 

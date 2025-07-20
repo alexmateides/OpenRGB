@@ -71,10 +71,6 @@ public:
                 return_string = serialnum;
             }
         }
-        else if((proto_type == APEX_9_TKL) || (proto_type == APEX_9_MINI))
-        {
-            // TBD
-        }
 
          return(return_string);
     }
@@ -153,10 +149,6 @@ public:
                     }
                 }
             }
-        }
-        else if((proto_type == APEX_9_TKL) || (proto_type == APEX_9_MINI))
-        {
-            // TBD
         }
 
         return(return_string);
