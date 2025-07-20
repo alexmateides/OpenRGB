@@ -92,18 +92,7 @@ void RGBController_SteelSeriesApex::SetupZones()
     \*---------------------------------------------------------*/
 
     std::string sku;
-    if(proto_type == APEX_9_TKL)
-    {
-        sku = "64847";
-    }
-    else if(proto_type == APEX_9_MINI)
-    {
-        sku = "64837";
-    }
-    else
-    {
-        sku = serial.substr(0, 5);
-    }
+    sku = serial.substr(0, 5);
 
     unsigned int total_led_count = 0;
 

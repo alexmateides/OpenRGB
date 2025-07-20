@@ -35,6 +35,8 @@ public:
 
     void SetLEDsDirect(std::vector<RGBColor> colors);
 
+    std::string GetSerialString();
+
 private:
 
     void    SelectProfile

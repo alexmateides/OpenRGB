@@ -87,6 +87,24 @@ void SteelSeriesApex9Controller::SetLEDsDirect(std::vector<RGBColor> colors)
 
 }
 
+std::string SteelSeriesApex9Controller::GetSerialString()
+    {
+        std::string return_string = "";
+        switch(proto_type)
+        {
+        case APEX_9_TKL:
+            return_string = "64847";
+            break;
+        case APEX_9_MINI:
+            return_string = "64837";
+            break;
+        default:
+            return_string = "";
+        }
+
+         return(return_string);
+    }
+
 /*-------------------------------------------------------------------------------------------------*\
 | Private packet sending functions.                                                                 |
 \*-------------------------------------------------------------------------------------------------*/
