@@ -52,7 +52,7 @@ void SteelSeriesApex9Controller::SetMode
 
 void SteelSeriesApex9Controller::SetLEDsDirect(std::vector<RGBColor> colors)
 {
-    unsigned char buf[643];
+    unsigned char buf[APEX_9_PACKET_LENGTH];
     int num_keys = 0;
 
     num_keys = sizeof(keys) / sizeof(*keys);
