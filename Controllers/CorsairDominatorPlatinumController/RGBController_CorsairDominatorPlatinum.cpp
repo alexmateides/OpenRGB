@@ -30,6 +30,11 @@
         | CMH         | 10        |
         | CMN         | 10        |
         | CMT         | 12        |
+
+        Verified models:
+        Corsair Vengeance RS RGB DDR4
+        Corsair Vengeance RT RGB DDR4
+        Corsair Vengeance RGB DDR5
 \*-------------------------------------------------------------------*/
 
 RGBController_CorsairDominatorPlatinum::RGBController_CorsairDominatorPlatinum(CorsairDominatorPlatinumController* controller_ptr)

@@ -20,6 +20,9 @@
     @effects :white_check_mark:
     @detectors DetectPatriotViperControllers
     @comment
+        Verified models:
+        Patriot Viper RGB DDR4
+        Patriot Viper Steel RGB DDR4
 \*-------------------------------------------------------------------*/
 
 RGBController_PatriotViper::RGBController_PatriotViper(PatriotViperController* viper_ptr)

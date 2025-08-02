@@ -23,6 +23,21 @@
     @effects :white_check_mark:
     @detectors DetectENESMBusDRAMControllers,DetectENESMBusMotherboardControllers,DetectENESMBusGPUControllers
     @comment
+        Verified models:
+        ADATA XPG Spectrix D35G DDR4
+        ADATA XPG Spectrix D41 DDR4
+        ADATA XPG Spectrix D60G DDR4
+        ADATA XPG Lancer DDR5
+        fanxiang DDR4
+        gSkill Trident Z DDR4
+        gSkill Trident Z DDR5
+        Gigastone Game PRO DDR4
+        Gigastone Game Turbo DDR4
+        Lexar Ares DDR4
+        Mushkin Redline Lumina Black DDR4
+        Patriot Viper Venom DDR5
+        TeamGroup T-Force Delta DDR4
+        thermaltake ToughRAM DDR4
 \*-------------------------------------------------------------------*/
 
 RGBController_ENESMBus::RGBController_ENESMBus(ENESMBusController * controller_ptr)

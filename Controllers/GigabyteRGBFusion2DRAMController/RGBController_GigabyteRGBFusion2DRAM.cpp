@@ -20,6 +20,8 @@
     @effects :white_check_mark:
     @detectors DetectGigabyteRGBFusion2DRAMControllers
     @comment
+        Verified models:
+        Gigabyte Aorus RGB DDR4
 \*-------------------------------------------------------------------*/
 
 RGBController_RGBFusion2DRAM::RGBController_RGBFusion2DRAM(RGBFusion2DRAMController* controller_ptr)

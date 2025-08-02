@@ -80,8 +80,6 @@ void DetectHyperXDRAMControllers(i2c_smbus_interface* bus, std::vector<SPDWrappe
     {
         for(SPDWrapper *slot : slots)
         {
-            LOG_DEBUG("[%s] SPD check success", HYPERX_CONTROLLER_NAME);
-
             slots_valid |= (1 << (slot->index()));
 
             if(slot->manufacturer_data(0x06) == 0x01)
@@ -96,7 +94,7 @@ void DetectHyperXDRAMControllers(i2c_smbus_interface* bus, std::vector<SPDWrappe
             std::this_thread::sleep_for(1ms);
         }
 
-        LOG_DEBUG("[%s] slots_valid=%d fury_detected=%d pred_detected=%d",
+        LOG_DEBUG("[%s] slots_valid=%02x fury_detected=%d pred_detected=%d",
                   HYPERX_CONTROLLER_NAME, slots_valid, fury_detected, pred_detected);
 
         if(slots_valid != 0)
