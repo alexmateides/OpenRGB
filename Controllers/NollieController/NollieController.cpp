@@ -15,11 +15,12 @@
 
 using namespace std::chrono_literals;
 
-NollieController::NollieController(hid_device* dev_handle, const char* path, unsigned short pid)
+NollieController::NollieController(hid_device* dev_handle, const char* path, unsigned short pid, unsigned short vid)
 {
     dev            = dev_handle;
     location       = path;
     usb_pid        = pid;
+    usd_vid        = vid;
 }
 
 std::string NollieController::GetLocationString()
@@ -43,6 +44,11 @@ std::string NollieController::GetSerialString()
 unsigned short NollieController::GetUSBPID()
 {
     return(usb_pid);
+}
+
+unsigned short NollieController::GetUSBVID()
+{
+    return(usb_vid);
 }
 
 void NollieController::InitChLEDs(int *led_num_list,int ch_num)
@@ -135,6 +141,7 @@ void NollieController::SendPacketFS(unsigned char channel,unsigned char packet_i
     unsigned char   usb_buf[65];
     unsigned int    packet_interval;
     unsigned int    dev_pid = GetUSBPID();
+    unsigned int    dev_vid = GETUSBVID();
     switch(dev_pid)
     {
         case NOLLIE28_12_PID:
