@@ -174,9 +174,9 @@ keyboard_keymap_overlay_values corsair_k95_layout
         {   0,      0,      19,         124,        KEY_EN_MEDIA_PLAY_PAUSE,    KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
         {   0,      0,      20,         125,        KEY_EN_MEDIA_NEXT,          KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
         //upper row
-        {   0,      0,      1,          128,        "Profile",                  KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_ROW,         },
-        {   0,      0,      2,          113,        "Light",                    KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
-        {   0,      0,      3,          114,        "Lock",                     KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      4,          128,        "Profile",                  KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_ROW,         },
+        {   0,      0,      5,          113,        "Light",                    KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
+        {   0,      0,      6,          114,        "Lock",                     KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
         {   0,      0,      18,         102,        KEY_EN_MEDIA_MUTE,          KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
         //macro keys
         {   0,      1,      0,          131,        "G1",                       KEY_EN_UNUSED,              KEYBOARD_OPCODE_INSERT_SHIFT_RIGHT, },
@@ -1022,7 +1022,7 @@ static const corsair_v2_device k70_rgb_pro_v2_device =
 |                                                               |
 |   Zone "Keyboard"                                             |
 |       Matrix                                                  |
-|       8 Rows, 23 Columns                                      |
+|       8 Rows, 22 Columns                                      |
 \*-------------------------------------------------------------*/
 
 static const corsair_v2_zone k95_platinum_xt_zone =
@@ -1030,7 +1030,7 @@ static const corsair_v2_zone k95_platinum_xt_zone =
     ZONE_EN_KEYBOARD,
     ZONE_TYPE_MATRIX,
     8,
-    23
+    22
 };
 
 static const corsair_v2_device k95_platinum_xt_device =
@@ -1038,7 +1038,7 @@ static const corsair_v2_device k95_platinum_xt_device =
     CORSAIR_K95_PLATINUM_XT_PID,
     DEVICE_TYPE_KEYBOARD,
     8,
-    23,
+    22,
     {
         &k95_platinum_xt_zone,
         nullptr,
