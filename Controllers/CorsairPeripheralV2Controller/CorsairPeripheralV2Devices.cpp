@@ -1033,6 +1033,13 @@ static const corsair_v2_zone k95_platinum_xt_zone =
     22
 };
 
+/*--------------------------------------------------------------------------------*\
+| TODO: Add a "Top Bar" zone for the lights defined in the device layout           |
+| currently, a bug in the device controller causes linear zones to have            |
+| incorrect led values, this can be done once it's fixed:                          |
+| https://gitlab.com/CalcProgrammer1/OpenRGB/-/merge_requests/2951#note_2679300236 |
+\*--------------------------------------------------------------------------------*/
+
 static const corsair_v2_device k95_platinum_xt_device =
 {
     CORSAIR_K95_PLATINUM_XT_PID,
