@@ -5,7 +5,7 @@
 |                                                           |
 |   Aiden Vigue (acvigue)                       02 Mar 2025 |
 |   Adam Honse <calcprogrammer1@gmail.com>      01 Aug 2025 |
-|   Nikola Jurkovic                             11 Aug 2025 |
+|   Nikola Jurkovic (jurkovic.nikola)           11 Aug 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
@@ -56,7 +56,8 @@ void CorsairICueLinkController::GetControllerFirmware()
     | Get the firmware version                              |
     \*-----------------------------------------------------*/
     std::vector<unsigned char> firmware_data    = SendCommand(CORSAIR_ICUE_LINK_CMD_GET_FIRMWARE, { }, { });
-    version = {
+    version = 
+    {
         firmware_data[4],
         firmware_data[5],
         static_cast<unsigned short>(firmware_data[6] | (firmware_data[7] << 8))
@@ -107,7 +108,8 @@ void CorsairICueLinkController::GetControllerDevices()
         }
 
         // Dont process internal device due to duplication
-        if (device->internal == true) {
+        if (device->internal == true)
+        {
             pos += 8 + device_id_length;
             continue;
         }

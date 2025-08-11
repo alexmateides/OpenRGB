@@ -4,8 +4,7 @@
 |   Driver for Corsair iCue Link System Hub                 |
 |                                                           |
 |   Aiden Vigue (acvigue)                       02 Mar 2025 |
-|   Nikola Jurkovic (jurkovic.nikola)           28 Aug 2025 |
-|   Nikola Jurkovic                             11 Aug 2025 |
+|   Nikola Jurkovic (jurkovic.nikola)           11 Aug 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
