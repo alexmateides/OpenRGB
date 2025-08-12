@@ -61,32 +61,15 @@ RGBController_CorsairICueLink::~RGBController_CorsairICueLink()
     delete controller;
 }
 
-bool RGBController_CorsairICueLink::LcdInstalled(zone& lcd_zone)
-{
-    for(std::size_t zone_idx = 0; zone_idx < controller->GetEndpoints().size(); zone_idx++)
-    {
-        if (controller->GetEndpoints()[zone_idx]->type == 0x06)
-        {
-            lcd_zone.name       = controller->GetEndpoints()[zone_idx]->display_name;
-            lcd_zone.type       = ZONE_TYPE_LINEAR;
-            lcd_zone.leds_min   = controller->GetEndpoints()[zone_idx]->led_channels;
-            lcd_zone.leds_max   = lcd_zone.leds_min;
-            lcd_zone.leds_count = lcd_zone.leds_min;
-            return true;
-        }
-    }
-    return false;
-}
-
 void RGBController_CorsairICueLink::SetupZones()
 {
-    zone lcd_zone;
-    bool lcd_installed = LcdInstalled(lcd_zone);
     for(std::size_t zone_idx = 0; zone_idx < controller->GetEndpoints().size(); zone_idx++)
     {
-        if (controller->GetEndpoints()[zone_idx]->type == 0x06)
+        if(controller->GetEndpoints()[zone_idx]->type == 0x06)
         {
-            // We skip LCD processing here, since it's already processed at the beginning with LcdInstalled(zone& lcd_zone)
+            /*-----------------------------------------------------*\
+            | We skip LCD processing here                           |
+            \*-----------------------------------------------------*/
             continue;
         }
 
@@ -98,16 +81,23 @@ void RGBController_CorsairICueLink::SetupZones()
         new_zone.leds_count = new_zone.leds_min;
         zones.push_back(new_zone);
 
-        if (controller->GetEndpoints()[zone_idx]->type == 0x07 || controller->GetEndpoints()[zone_idx]->type == 0x11)
+        if(controller->GetEndpoints()[zone_idx]->type == 0x07 || controller->GetEndpoints()[zone_idx]->type == 0x11)
         {
-            // iCUE LINK AIO 'H' Series
-            // iCUE LINK AIO 'TITAN' Series
-            if (lcd_installed)
+            /*---------------------------------------------------------*\
+            | iCUE LINK AIO 'H' Series || iCUE LINK AIO 'TITAN' Series  |
+            \*---------------------------------------------------------*/
+            for(std::size_t lcd_idx = 0; lcd_idx < controller->GetEndpoints().size(); lcd_idx++)
             {
-                // iCUE LINK COOLER PUMP LCD
-                // ICUE Link System Hub is a serial-type device, and all devices need to follow serial path.
-                // If the LCD cap is installed, it has to be placed in zones after the pump.
-                zones.push_back(lcd_zone);
+                if(controller->GetEndpoints()[lcd_idx]->type == 0x06)
+                {
+                    zone lcd_zone;
+                    lcd_zone.name       = controller->GetEndpoints()[lcd_idx]->display_name;
+                    lcd_zone.type       = ZONE_TYPE_LINEAR;
+                    lcd_zone.leds_min   = controller->GetEndpoints()[lcd_idx]->led_channels;
+                    lcd_zone.leds_max   = lcd_zone.leds_min;
+                    lcd_zone.leds_count = lcd_zone.leds_min;
+                    zones.push_back(lcd_zone);
+                }
             }
         }
 

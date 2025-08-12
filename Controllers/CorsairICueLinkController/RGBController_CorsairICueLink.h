@@ -5,7 +5,6 @@
 |                                                           |
 |   Aiden Vigue (acvigue)                       02 Mar 2025 |
 |   Adam Honse <calcprogrammer1@gmail.com>      01 Aug 2025 |
-|   Nikola Jurkovic (jurkovic.nikola)           11 Aug 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
@@ -33,7 +32,6 @@ public:
     void UpdateSingleLED(int led);
 
     void DeviceUpdateMode();
-    bool LcdInstalled(zone& lcd_zone);
 
 private:
     CorsairICueLinkController*                          controller;

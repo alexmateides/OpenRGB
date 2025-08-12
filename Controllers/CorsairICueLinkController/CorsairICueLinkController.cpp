@@ -107,8 +107,10 @@ void CorsairICueLinkController::GetControllerDevices()
             continue;
         }
 
-        // Dont process internal device due to duplication
-        if (device->internal == true)
+        /*-------------------------------------------------*\
+        | Dont process internal device due to duplication   |
+        \*-------------------------------------------------*/
+        if(device->internal == true)
         {
             pos += 8 + device_id_length;
             continue;
@@ -293,14 +295,18 @@ void CorsairICueLinkController::Write(std::vector<unsigned char> endpoint, std::
 
     for(size_t i = 0; i < chunks.size(); i++)
     {
-        if (i == 0)
+        if(i == 0)
         {
-            // Initial color packet
+            /*-----------------------------------------------------*\
+            | Initial color packet                                  |
+            \*-----------------------------------------------------*/
             SendCommand(CORSAIR_ICUE_LINK_CMD_WRITE_COLOR, chunks[i], {});
         }
         else
         {
-            // Everything else follows 0x07, 0x00
+            /*-----------------------------------------------------*\
+            | Everything else follows 0x07, 0x00                    |
+            \*-----------------------------------------------------*/
             SendCommand(CORSAIR_ICUE_LINK_CMD_WRITE_COLOR_NEXT, chunks[i], {});
         }
     }
