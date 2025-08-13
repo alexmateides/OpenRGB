@@ -139,7 +139,7 @@ CorsairHydroPlatinumController::CorsairHydroPlatinumController(hid_device* dev_h
     dev                 = dev_handle;
     location            = path;
     name                = dev_name;
-    have_rgb_fan		= dev_rgb_fan;
+    have_rgb_fan        = dev_rgb_fan;
     guard_manager_ptr   = new DeviceGuardManager(new CorsairDeviceGuard());
 
     SendMagic(MAGIC_1, CORSAIR_HYDRO_PLATINUM_MAGIC_1);
