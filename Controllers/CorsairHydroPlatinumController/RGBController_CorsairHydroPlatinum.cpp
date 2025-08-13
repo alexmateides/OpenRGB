@@ -98,9 +98,9 @@ void RGBController_CorsairHydroPlatinum::SetupZones()
     leds.clear();
     colors.clear();
 
-    for (unsigned int zone_idx = 0; zone_idx < zones.size(); zone_idx++)
+    for(unsigned int zone_idx = 0; zone_idx < zones.size(); zone_idx++)
     {
-        for (unsigned int led_idx = 0; led_idx < zones[zone_idx].leds_count; led_idx++)
+        for(unsigned int led_idx = 0; led_idx < zones[zone_idx].leds_count; led_idx++)
         {
             led new_led;
             new_led.name = zones[zone_idx].name + " " + std::to_string(led_idx);;
