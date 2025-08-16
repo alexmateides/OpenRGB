@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| CorsairExternalHub.h                                    |
+| CorsairExternalHub.h                                      |
 |                                                           |
 |   User interface for 6 port Corsair external RGB Hub      |
 |                                                           |
