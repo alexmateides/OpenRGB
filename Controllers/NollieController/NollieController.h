@@ -22,7 +22,7 @@
 #define NOLLIE_HS_CH_LED_NUM       256
 #define NOLLIE_FS_CH_LED_NUM       525
 
-#define NOLLIE_OS2_VID             0x16D5
+#define NOLLIERGBOS_2_VID          0x16D5
 
 #define NOLLIE32_CHANNELS_NUM      32
 #define NOLLIE32_PID               0x4714
@@ -54,11 +54,11 @@
 class NollieController
 {
 public:
-    NollieController(hid_device* dev_handle, const char* path,  unsigned short pid, unsigned short vid);
+    NollieController(hid_device* dev_handle, const char* path,unsigned short vid,unsigned short pid);
     std::string     GetLocationString();
     std::string     GetSerialString();
-    unsigned short  GetUSBPID();
     unsigned short  GetUSBVID();
+    unsigned short  GetUSBPID();
     void            SetMos(bool mos);
     void            InitChLEDs(int *led_num_list,int ch_num);
     void            SendUpdate();
@@ -66,8 +66,8 @@ public:
 private:
     hid_device*     dev;
     std::string     location;
-    unsigned short  usb_pid;
     unsigned short  usb_vid;
+    unsigned short  usb_pid;
     void            SendPacket(unsigned char   channel,RGBColor * colors,unsigned int num_colors);
     void            SendPacketFS(unsigned char   channel,unsigned char packet_id,RGBColor * colors,unsigned int num_colors);
 };

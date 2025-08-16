@@ -15,12 +15,12 @@
 
 using namespace std::chrono_literals;
 
-NollieController::NollieController(hid_device* dev_handle, const char* path, unsigned short pid, unsigned short vid)
+NollieController::NollieController(hid_device* dev_handle, const char* path,unsigned short vid,unsigned short pid)
 {
     dev            = dev_handle;
     location       = path;
+    usb_vid        = vid;
     usb_pid        = pid;
-    usd_vid        = vid;
 }
 
 std::string NollieController::GetLocationString()
@@ -129,10 +129,22 @@ void NollieController::SendPacket(unsigned char channel,RGBColor* colors,unsigne
     /*-----------------------------------------------------*\
     | Send packet                                           |
     \*-----------------------------------------------------*/
-    hid_write(dev, usb_buf, 1025);
-    if(channel == NOLLIE32_FLAG1_CHANNEL || channel == NOLLIE32_FLAG2_CHANNEL)
+
+    if(channel == NOLLIE32_FLAG1_CHANNEL)
     {
+        hid_write(dev, usb_buf, 1025);
+        usb_buf[2] = 1;
         std::this_thread::sleep_for(std::chrono::milliseconds(8));
+    }
+    else if(channel == NOLLIE32_FLAG2_CHANNEL)
+    {
+        hid_write(dev, usb_buf, 1025);
+        usb_buf[2] = 2;
+        std::this_thread::sleep_for(std::chrono::milliseconds(8));
+    }
+    else
+    {
+        hid_write(dev, usb_buf, 1025);
     }
 }
 
@@ -141,7 +153,6 @@ void NollieController::SendPacketFS(unsigned char channel,unsigned char packet_i
     unsigned char   usb_buf[65];
     unsigned int    packet_interval;
     unsigned int    dev_pid = GetUSBPID();
-    unsigned int    dev_vid = GETUSBVID();
     switch(dev_pid)
     {
         case NOLLIE28_12_PID:
