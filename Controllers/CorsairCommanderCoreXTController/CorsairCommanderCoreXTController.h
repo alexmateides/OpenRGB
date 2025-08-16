@@ -17,6 +17,8 @@
 
 #include "DeviceGuardManager.h"
 #include "RGBController.h"
+#include "SettingsManager.h"
+#include "ResourceManager.h"
 
 #define CORSAIR_COMMANDER_CORE_XT_PACKET_SIZE               385
 #define CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER             2
@@ -65,6 +67,7 @@ struct LedDevice
     std::string     display_name    = "Unknown";
     unsigned char   led_channels    = 0;
     unsigned char   device_command  = 0;
+    bool            hub_device      = false;
 };
 
 class CorsairCommanderCoreXTController
@@ -103,4 +106,5 @@ private:
     void                                    WriteColor(std::vector<unsigned char> data_type, std::vector<unsigned char> data);
     std::vector<unsigned char>              Transfer(std::vector<unsigned char> command, std::vector<unsigned char> data, bool dev_timeout = false);
     std::vector<std::vector<unsigned char>> ProcessRgbPacketData(const std::vector<unsigned char>& data,size_t max_chunk_size);
+    json                                    external_hub;
 };

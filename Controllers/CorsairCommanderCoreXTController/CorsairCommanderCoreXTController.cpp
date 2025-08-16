@@ -24,6 +24,7 @@ CorsairCommanderCoreXTController::CorsairCommanderCoreXTController(hid_device* d
     location            = dev_path;
     name                = dev_name;
     serial              = StringUtils::wstring_to_string(dev_serial);
+    external_hub        = ResourceManager::get()->GetSettingsManager()->GetSettings("CorsairExternalHub");
 
     guard_manager_ptr   = new DeviceGuardManager(new CorsairDeviceGuard());
 
@@ -144,6 +145,29 @@ void CorsairCommanderCoreXTController::GetControllerDevices()
 {
     devices.clear();
 
+    /*-----------------------------------------------------------------------------------------------------------------------------*\
+    | The hub is processed first, as when enabled, the RGB packet is the first item in the array, preceding the internal RGB ports. |
+    \*-----------------------------------------------------------------------------------------------------------------------------*/
+    if(external_hub["devices"].size() > 0)
+    {
+        if(external_hub["devices"][0].contains("device_amount") &&
+            external_hub["devices"][0].contains("device_command") &&
+            external_hub["devices"][0].contains("device_led_channels") &&
+            external_hub["devices"][0].contains("device_display_name"))
+        {
+            unsigned char device_amount         = external_hub["devices"][0]["device_amount"].get<unsigned char>();
+            unsigned char device_command        = external_hub["devices"][0]["device_command"].get<unsigned char>();
+            unsigned char device_led_channels   = external_hub["devices"][0]["device_led_channels"].get<unsigned char>();
+            std::string device_display_name     = external_hub["devices"][0]["device_display_name"];
+
+            for(int i = 0; i < device_amount; i++)
+            {
+                LedDevice device                = { device_display_name, device_led_channels, device_command, true };
+                devices.push_back(device);
+            }
+        }
+    }
+
     std::vector<unsigned char> buffer = Read(CORSAIR_COMMANDER_CORE_XT_DATA_TYPE_RGB_PORT);
 
     /*---------------------------------------------------------------------*\
@@ -251,10 +275,25 @@ void CorsairCommanderCoreXTController::ActivatePhysicalPorts()
 
     buffer.push_back(0x07);
 
-    /*-----------------------------------------------------*\
-    | Disable external RGB port for now                     |
-    \*-----------------------------------------------------*/
-    buffer.push_back(CORSAIR_COMMANDER_CORE_XT_DISABLE_PORT);
+    if(external_hub["devices"].size() > 0)
+    {
+        if(external_hub["devices"][0].contains("device_amount"))
+        {
+            /*---------------------------------------------------------------------*\
+            | Hub activation is performed based on the number of devices configured |
+            \*---------------------------------------------------------------------*/
+            unsigned char device_amount = external_hub["devices"][0]["device_amount"].get<unsigned char>();
+            buffer.push_back(device_amount);
+        }
+        else
+        {
+            buffer.push_back(CORSAIR_COMMANDER_CORE_XT_DISABLE_PORT);
+        }
+    }
+    else
+    {
+        buffer.push_back(CORSAIR_COMMANDER_CORE_XT_DISABLE_PORT);
+    }
 
     for(std::size_t zone_idx = 0; zone_idx < devices.size(); zone_idx++)
     {
@@ -264,8 +303,18 @@ void CorsairCommanderCoreXTController::ActivatePhysicalPorts()
             /*-----------------------------------------------------*\
             | Activate port                                         |
             \*-----------------------------------------------------*/
-            buffer.push_back(CORSAIR_COMMANDER_CORE_XT_ENABLE_PORT);
-            buffer.push_back(device.device_command);
+            if(device.hub_device)
+            {
+                /*-----------------------------------------------------*\
+                | Hub device uses single port indetification at start   |
+                \*-----------------------------------------------------*/
+                buffer.push_back(device.device_command);
+            }
+            else
+            {
+                buffer.push_back(CORSAIR_COMMANDER_CORE_XT_ENABLE_PORT);
+                buffer.push_back(device.device_command);
+            }
         }
         else
         {
