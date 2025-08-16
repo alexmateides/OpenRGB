@@ -12,7 +12,6 @@
 #include <cstring>
 #include <LogManager.h>
 #include "StringUtils.h"
-#include <LogManager.h>
 
 #include "CorsairDeviceGuard.h"
 #include "CorsairCommanderCoreXTController.h"
@@ -62,7 +61,7 @@ CorsairCommanderCoreXTController::CorsairCommanderCoreXTController(hid_device* d
 CorsairCommanderCoreXTController::~CorsairCommanderCoreXTController()
 {
     /*-----------------------------------------------------*\
-    | Close color endpoint                                   |
+    | Close color endpoint                                  |
     \*-----------------------------------------------------*/
     Transfer(CORSAIR_COMMANDER_CORE_XT_CMD_CLOSE_COLOR_ENDPOINT, { });
 
@@ -112,7 +111,7 @@ void CorsairCommanderCoreXTController::UpdateLights(RGBColor* colors, std::size_
     color_data.resize(num_colors * 3);
 
     unsigned char* ptr = color_data.data();
-    for (std::size_t i = 0; i < num_colors; i++)
+    for(std::size_t i = 0; i < num_colors; i++)
     {
         *ptr++ = RGBGetRValue(colors[i]);
         *ptr++ = RGBGetGValue(colors[i]);
@@ -517,7 +516,7 @@ std::vector<std::vector<unsigned char>> CorsairCommanderCoreXTController::Proces
     std::vector<std::vector<unsigned char>> buffer;
     size_t offset = 0;
 
-    while (offset < data.size())
+    while(offset < data.size())
     {
         size_t chunk_size = std::min(max_chunk_size, data.size() - offset);
         buffer.emplace_back(data.begin() + offset, data.begin() + offset + chunk_size);
