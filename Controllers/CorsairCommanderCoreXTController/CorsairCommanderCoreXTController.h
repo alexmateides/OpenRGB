@@ -48,6 +48,7 @@
 \*-----------------------------------------------------*/
 #define CORSAIR_COMMANDER_CORE_XT_MODE_SET_COLOR            {0x22}
 #define CORSAIR_COMMANDER_CORE_XT_MODE_WRITE_CONFIG         {0x1E, 0x00}
+#define CORSAIR_COMMANDER_CORE_XT_MODE_WRITE_LED_CONFIG     {0x1D, 0x00}
 
 /*-----------------------------------------------------*\
 | Data types                                            |
@@ -55,6 +56,8 @@
 #define CORSAIR_COMMANDER_CORE_XT_DATA_TYPE_RGB_PORT        {0x20}
 #define CORSAIR_COMMANDER_CORE_XT_DATA_TYPE_SET_COLOR       {0x12, 0x00}
 #define CORSAIR_COMMANDER_CORE_XT_DATA_TYPE_PORT_STATE      {0x0D, 0x00}
+#define CORSAIR_COMMANDER_CORE_XT_DATA_TYPE_LED_AMOUNT      {0x0C, 0x00}
+
 
 /*-----------------------------------------------------*\
 | Port status                                           |
@@ -68,6 +71,7 @@ struct LedDevice
     unsigned char   led_channels    = 0;
     unsigned char   device_command  = 0;
     bool            hub_device      = false;
+    bool            hub_fan         = false;
 };
 
 class CorsairCommanderCoreXTController

@@ -8,7 +8,7 @@
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
-
+#include <LogManager.h>
 #include "CorsairExternalHub.h"
 #include "ui_CorsairExternalHub.h"
 #include "nlohmann/json.hpp"
@@ -19,27 +19,38 @@ CorsairExternalHub::CorsairExternalHub(QWidget *parent) :
     BaseManualDeviceEntry(parent),
     ui(new Ui::CorsairExternalHub)
 {
+    qRegisterMetaType<device_definition>("device_definition");
+
     ui->setupUi(this);
 
-    /*-----------------------------------------------------*\
-    | Device name, <device command, led channels>           |
-    \*-----------------------------------------------------*/
-    ui->DeviceComboBox->addItem("ML PRO RGB Series Fan",    QVariant::fromValue(QPair<int,int>(3, 4)));
-    ui->DeviceComboBox->addItem("8-LED Series Fan",         QVariant::fromValue(QPair<int,int>(5, 8)));
-    ui->DeviceComboBox->addItem("RGB Led Strip",            QVariant::fromValue(QPair<int,int>(1, 10)));
-    ui->DeviceComboBox->addItem("HD RGB Series Fan",        QVariant::fromValue(QPair<int,int>(4, 12)));
-    ui->DeviceComboBox->addItem("LL RGB Series Fan",        QVariant::fromValue(QPair<int,int>(2, 16)));
-    ui->DeviceComboBox->addItem("QL RGB Series Fan",        QVariant::fromValue(QPair<int,int>(6, 34)));
+    /*---------------------------------------------------------*\
+    | Connect event listener                                    |
+    \*---------------------------------------------------------*/
+    connect(
+        ui->DeviceComboBox,
+        QOverload<int>::of(&QComboBox::currentIndexChanged),
+        this,
+        &CorsairExternalHub::onDeviceComboBoxChanged
+    );
 
-    /*-----------------------------------------------------*\
-    | Hub can host up to 6 devices                          |
-    \*-----------------------------------------------------*/
-    ui->AmountComboBox->addItem("1", QVariant(1));
-    ui->AmountComboBox->addItem("2", QVariant(2));
-    ui->AmountComboBox->addItem("3", QVariant(3));
-    ui->AmountComboBox->addItem("4", QVariant(4));
-    ui->AmountComboBox->addItem("5", QVariant(5));
-    ui->AmountComboBox->addItem("6", QVariant(6));
+    /*---------------------------------------------------------*\
+    | Device name, <index, device command, led channels, type>  |
+    \*---------------------------------------------------------*/
+    for(int i = 0; i < HUB_DEVICE_COUNT; i++)
+    {
+        const hub_device &dev   = hub_devices[i];
+        ui->DeviceComboBox->addItem(dev.device_name, QVariant::fromValue(dev.values));
+    }
+
+    /*---------------------------------------------------------*\
+    | Hub can host up to 9 defined devices                      |
+    \*---------------------------------------------------------*/
+    char buffer[4];
+    for(int i = 1; i <= HUB_MAX_AMOUNT; i++)
+    {
+        snprintf(buffer, sizeof(buffer), "%d", i);
+        ui->AmountComboBox->addItem(buffer, QVariant(i));
+    }
 }
 
 CorsairExternalHub::~CorsairExternalHub()
@@ -55,27 +66,53 @@ void CorsairExternalHub::changeEvent(QEvent *event)
     }
 }
 
+void CorsairExternalHub::onDeviceComboBoxChanged(int index)
+{
+    if(index < 0 || index >= ui->DeviceComboBox->count())
+    {
+        LOG_WARNING("[CorsairExternalHub] Invalid index %d for maximum size of %d", index, ui->DeviceComboBox->count());
+        return;
+    }
+
+    device_definition dev = ui->DeviceComboBox->itemData(index).value<device_definition>();
+
+    /*---------------------------------------------------------*\
+    | Clear element                                             |
+    \*---------------------------------------------------------*/
+    ui->AmountComboBox->clear();
+
+    /*---------------------------------------------------------*\
+    | Add maximum amount                                        |
+    \*---------------------------------------------------------*/
+    char buffer[4];
+    for(int i = 1; i <= dev.device_max_amount; i++)
+    {
+        snprintf(buffer, sizeof(buffer), "%d", i);
+        ui->AmountComboBox->addItem(buffer, QVariant(i));
+    }
+}
+
 void CorsairExternalHub::loadFromSettings(const json& data)
 {
-    if(data.contains("device_command"))
+    if(data.contains("device_index"))
     {
-        int device_command = data["device_command"].get<int>();
+        int device_index = data["device_index"].get<int>();
         int index = -1;
 
         for(int i = 0; i < ui->DeviceComboBox->count(); i++)
         {
-            QPair<int,int> pair = ui->DeviceComboBox->itemData(i).value<QPair<int,int>>();
-            if(pair.first == device_command)
+            device_definition pair = ui->DeviceComboBox->itemData(i).value<device_definition>();
+            if(pair.device_index == device_index)
             {
                 index = i;
                 break;
             }
         }
 
-        if (index != -1) {
+        if(index != -1)
+        {
             ui->DeviceComboBox->setCurrentIndex(index);
         }
-
     }
 
     if(data.contains("device_amount"))
@@ -93,9 +130,11 @@ json CorsairExternalHub::saveSettings()
 {
     json result;
 
-    QPair<int,int> data             = ui->DeviceComboBox->currentData().value<QPair<int,int>>();
-    result["device_command"]        = data.first;
-    result["device_led_channels"]   = data.second;
+    device_definition data          = ui->DeviceComboBox->currentData().value<device_definition>();
+    result["device_index"]          = data.device_index;
+    result["device_command"]        = data.device_command;
+    result["device_led_channels"]   = data.device_led_channels;
+    result["device_is_fan"]         = data.device_is_fan;
     result["device_display_name"]   = ui->DeviceComboBox->currentText().toStdString();
     result["device_amount"]         = ui->AmountComboBox->currentData().toInt();
 

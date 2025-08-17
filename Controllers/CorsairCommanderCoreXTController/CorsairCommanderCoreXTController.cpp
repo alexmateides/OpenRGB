@@ -150,19 +150,22 @@ void CorsairCommanderCoreXTController::GetControllerDevices()
     \*-----------------------------------------------------------------------------------------------------------------------------*/
     if(external_hub["devices"].size() > 0)
     {
-        if(external_hub["devices"][0].contains("device_amount") &&
-            external_hub["devices"][0].contains("device_command") &&
-            external_hub["devices"][0].contains("device_led_channels") &&
-            external_hub["devices"][0].contains("device_display_name"))
+        unsigned char device_idx = 0;
+
+        if(external_hub["devices"][device_idx].contains("device_amount") &&
+            external_hub["devices"][device_idx].contains("device_command") &&
+            external_hub["devices"][device_idx].contains("device_led_channels") &&
+            external_hub["devices"][device_idx].contains("device_display_name"))
         {
-            unsigned char device_amount         = external_hub["devices"][0]["device_amount"].get<unsigned char>();
-            unsigned char device_command        = external_hub["devices"][0]["device_command"].get<unsigned char>();
-            unsigned char device_led_channels   = external_hub["devices"][0]["device_led_channels"].get<unsigned char>();
-            std::string device_display_name     = external_hub["devices"][0]["device_display_name"];
+            unsigned char device_amount         = external_hub["devices"][device_idx]["device_amount"].get<unsigned char>();
+            unsigned char device_command        = external_hub["devices"][device_idx]["device_command"].get<unsigned char>();
+            unsigned char device_led_channels   = external_hub["devices"][device_idx]["device_led_channels"].get<unsigned char>();
+            std::string device_display_name     = external_hub["devices"][device_idx]["device_display_name"];
+            bool device_is_fan                  = external_hub["devices"][device_idx]["device_is_fan"].get<bool>();
 
             for(int i = 0; i < device_amount; i++)
             {
-                LedDevice device                = { device_display_name, device_led_channels, device_command, true };
+                LedDevice device                = { device_display_name, device_led_channels, device_command, true, device_is_fan };
                 devices.push_back(device);
             }
         }
@@ -271,19 +274,38 @@ void CorsairCommanderCoreXTController::InitializePhysicalPorts()
 
 void CorsairCommanderCoreXTController::ActivatePhysicalPorts()
 {
-    std::vector<unsigned char> buffer;
+    unsigned char led_channels  = 0;
 
-    buffer.push_back(0x07);
+    std::vector<unsigned char> buffer;
+    buffer.push_back(CORSAIR_COMMANDER_CORE_XT_PORT_COUNT + 1);
 
     if(external_hub["devices"].size() > 0)
     {
-        if(external_hub["devices"][0].contains("device_amount"))
+        unsigned char device_idx = 0;
+
+        if(external_hub["devices"][device_idx].contains("device_amount"))
         {
             /*---------------------------------------------------------------------*\
             | Hub activation is performed based on the number of devices configured |
             \*---------------------------------------------------------------------*/
-            unsigned char device_amount = external_hub["devices"][0]["device_amount"].get<unsigned char>();
-            buffer.push_back(device_amount);
+            unsigned char device_command    = external_hub["devices"][device_idx]["device_command"].get<unsigned char>();
+            bool device_is_fan              = external_hub["devices"][device_idx]["device_is_fan"].get<bool>();
+            if(device_is_fan)
+            {
+                /*-----------------------------------------------------*\
+                | Fan device require amount                             |
+                \*-----------------------------------------------------*/
+                unsigned char device_amount = external_hub["devices"][device_idx]["device_amount"].get<unsigned char>();
+                buffer.push_back(device_amount);
+            }
+            else
+            {
+                /*-----------------------------------------------------*\
+                | Everything else is just 0x01, 0x01                    |
+                \*-----------------------------------------------------*/
+                buffer.push_back(CORSAIR_COMMANDER_CORE_XT_ENABLE_PORT);
+                buffer.push_back(device_command);
+            }
         }
         else
         {
@@ -301,17 +323,30 @@ void CorsairCommanderCoreXTController::ActivatePhysicalPorts()
         if(device.led_channels > 0)
         {
             /*-----------------------------------------------------*\
-            | Activate port                                         |
+            | Hub external port                                     |
             \*-----------------------------------------------------*/
             if(device.hub_device)
             {
-                /*-----------------------------------------------------*\
-                | Hub device uses single port indetification at start   |
-                \*-----------------------------------------------------*/
-                buffer.push_back(device.device_command);
+                if(device.hub_fan)
+                {
+                    /*---------------------------------------------------------*\
+                    | Hub fan device uses single port indetification at start   |
+                    \*---------------------------------------------------------*/
+                    buffer.push_back(device.device_command);
+                }
+                else
+                {
+                    /*-------------------------------------------------------------------------------------*\
+                    | Non-fan devices are not appended to the buffer. We only count amount of LED channels  |
+                    \*-------------------------------------------------------------------------------------*/
+                    led_channels += device.led_channels;
+                }
             }
             else
             {
+                /*-----------------------------------------------------*\
+                | Hub internal ports                                    |
+                \*-----------------------------------------------------*/
                 buffer.push_back(CORSAIR_COMMANDER_CORE_XT_ENABLE_PORT);
                 buffer.push_back(device.device_command);
             }
@@ -326,14 +361,37 @@ void CorsairCommanderCoreXTController::ActivatePhysicalPorts()
     }
 
     /*-----------------------------------------------------*\
-    | Write data to the device                              |
+    | Write config data to the device                       |
     \*-----------------------------------------------------*/
-    Write
-    (
+    Write(
         CORSAIR_COMMANDER_CORE_XT_MODE_WRITE_CONFIG,
         CORSAIR_COMMANDER_CORE_XT_DATA_TYPE_PORT_STATE,
         buffer
     );
+
+    /*-----------------------------------------------------*\
+    | If we have non-fan devices, write proper LED amount   |
+    \*-----------------------------------------------------*/
+    if(led_channels > 0)
+    {
+        buffer.clear();
+
+        /*-----------------------------------------------------*\
+        | 2 for LED data, 13 are empty                          |
+        \*-----------------------------------------------------*/
+        buffer.push_back(CORSAIR_COMMANDER_CORE_XT_PORT_COUNT + 1);
+        buffer.push_back(led_channels);
+        for(int i = 0; i < 13; i++)
+        {
+            buffer.push_back(0);
+        }
+
+        Write(
+            CORSAIR_COMMANDER_CORE_XT_MODE_WRITE_LED_CONFIG,
+            CORSAIR_COMMANDER_CORE_XT_DATA_TYPE_LED_AMOUNT,
+            buffer
+        );
+    }
 
     /*-----------------------------------------------------*\
     | Wait for 500ms for activation to finish               |
@@ -393,8 +451,7 @@ void CorsairCommanderCoreXTController::Write(std::vector<unsigned char> endpoint
     /*-----------------------------------------------------*\
     | data_type                                             |
     \*-----------------------------------------------------*/
-    memcpy
-    (
+    memcpy(
         buffer.data() + (CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER + 2),
         data_type.data(),
         data_type.size()
@@ -403,8 +460,7 @@ void CorsairCommanderCoreXTController::Write(std::vector<unsigned char> endpoint
     /*-----------------------------------------------------*\
     | data                                                  |
     \*-----------------------------------------------------*/
-    memcpy
-    (
+    memcpy(
         buffer.data() + (CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER + 2) + data_type.size(),
         data.data(),
         data.size()
@@ -466,8 +522,7 @@ void CorsairCommanderCoreXTController::WriteColor(std::vector<unsigned char> dat
     /*-----------------------------------------------------*\
     | data_type                                             |
     \*-----------------------------------------------------*/
-    memcpy
-    (
+    memcpy(
         buffer.data() + (CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER + 2),
         data_type.data(),
         data_type.size()
@@ -476,8 +531,7 @@ void CorsairCommanderCoreXTController::WriteColor(std::vector<unsigned char> dat
     /*-----------------------------------------------------*\
     | data                                                  |
     \*-----------------------------------------------------*/
-    memcpy
-    (
+    memcpy(
         buffer.data() + (CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER + 2) + data_type.size(),
         data.data(),
         data.size()
@@ -512,8 +566,7 @@ std::vector<unsigned char> CorsairCommanderCoreXTController::Transfer(std::vecto
 
     buffer[1] = 0x08;
 
-    memcpy
-    (
+    memcpy(
         buffer.data() + CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER,
         command.data(),
         command.size()
@@ -521,8 +574,7 @@ std::vector<unsigned char> CorsairCommanderCoreXTController::Transfer(std::vecto
 
     if(!data.empty())
     {
-        memcpy
-        (
+        memcpy(
             buffer.data() + CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER + command.size(),
             data.data(),
             data.size()
@@ -535,8 +587,7 @@ std::vector<unsigned char> CorsairCommanderCoreXTController::Transfer(std::vecto
 
     if(dev_timeout)
     {
-        read_size = hid_read_timeout
-        (
+        read_size = hid_read_timeout(
             dev,
             buffer.data(),
             CORSAIR_COMMANDER_CORE_XT_PACKET_SIZE - 1,
