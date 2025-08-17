@@ -106,9 +106,9 @@ private:
     void                                    ActivatePhysicalPorts();
 
     std::vector<unsigned char>              Read(std::vector<unsigned char> data_type);
-    void                                    Write(std::vector<unsigned char> command, std::vector<unsigned char> data_type, std::vector<unsigned char> data);
-    void                                    WriteColor(std::vector<unsigned char> data_type, std::vector<unsigned char> data);
+    void                                    Write(std::vector<unsigned char> endpoint, std::vector<unsigned char> data_type, std::vector<unsigned char> data);
+    void                                    WriteColor(unsigned char* data_type, unsigned char data_type_size, unsigned char* data, std::size_t data_size);
     std::vector<unsigned char>              Transfer(std::vector<unsigned char> command, std::vector<unsigned char> data, bool dev_timeout = false);
-    std::vector<std::vector<unsigned char>> ProcessRgbPacketData(const std::vector<unsigned char>& data,size_t max_chunk_size);
+    std::vector<std::vector<unsigned char>> ProcessRgbPacketData(const std::vector<unsigned char>& data, unsigned short max_chunk_size);
     json                                    external_hub;
 };

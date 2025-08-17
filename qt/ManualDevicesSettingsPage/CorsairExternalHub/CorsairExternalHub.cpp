@@ -23,9 +23,9 @@ CorsairExternalHub::CorsairExternalHub(QWidget *parent) :
 
     ui->setupUi(this);
 
-    /*---------------------------------------------------------*\
-    | Connect event listener                                    |
-    \*---------------------------------------------------------*/
+    /*---------------------------------------------------------------------*\
+    | Connect event listener                                                |
+    \*---------------------------------------------------------------------*/
     connect(
         ui->DeviceComboBox,
         QOverload<int>::of(&QComboBox::currentIndexChanged),
@@ -33,18 +33,18 @@ CorsairExternalHub::CorsairExternalHub(QWidget *parent) :
         &CorsairExternalHub::onDeviceComboBoxChanged
     );
 
-    /*---------------------------------------------------------*\
-    | Device name, <index, device command, led channels, type>  |
-    \*---------------------------------------------------------*/
+    /*---------------------------------------------------------------------*\
+    | Device name, <index, device command, led channels, max amount, fan>   |
+    \*---------------------------------------------------------------------*/
     for(int i = 0; i < HUB_DEVICE_COUNT; i++)
     {
         const hub_device &dev   = hub_devices[i];
         ui->DeviceComboBox->addItem(dev.device_name, QVariant::fromValue(dev.values));
     }
 
-    /*---------------------------------------------------------*\
-    | Hub can host up to 9 defined devices                      |
-    \*---------------------------------------------------------*/
+    /*---------------------------------------------------------------------*\
+    | Hub can host up to 9 defined devices                                  |
+    \*---------------------------------------------------------------------*/
     char buffer[4];
     for(int i = 1; i <= HUB_MAX_AMOUNT; i++)
     {

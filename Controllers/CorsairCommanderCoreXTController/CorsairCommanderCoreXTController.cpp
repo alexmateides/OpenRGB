@@ -108,18 +108,18 @@ void CorsairCommanderCoreXTController::UpdateLights(RGBColor* colors, std::size_
     /*-----------------------------------------------------*\
     | Send color buffer, R,G,B                              |
     \*-----------------------------------------------------*/
-    std::vector<unsigned char> color_data;
-    color_data.resize(num_colors * 3);
+    unsigned char color_data[num_colors * 3];
+    std::size_t offset = 0;
 
-    unsigned char* ptr = color_data.data();
     for(std::size_t i = 0; i < num_colors; i++)
     {
-        *ptr++ = RGBGetRValue(colors[i]);
-        *ptr++ = RGBGetGValue(colors[i]);
-        *ptr++ = RGBGetBValue(colors[i]);
+        color_data[offset++] = RGBGetRValue(colors[i]);
+        color_data[offset++] = RGBGetGValue(colors[i]);
+        color_data[offset++] = RGBGetBValue(colors[i]);
     }
 
-    WriteColor(CORSAIR_COMMANDER_CORE_XT_DATA_TYPE_SET_COLOR, color_data);
+    unsigned char data_type_color[2] = CORSAIR_COMMANDER_CORE_XT_DATA_TYPE_SET_COLOR;
+    WriteColor(data_type_color, 2, color_data, offset);
 }
 
 void CorsairCommanderCoreXTController::Keepalive()
@@ -150,6 +150,9 @@ void CorsairCommanderCoreXTController::GetControllerDevices()
     \*-----------------------------------------------------------------------------------------------------------------------------*/
     if(external_hub["devices"].size() > 0)
     {
+        /*-----------------------------------------------------*\
+        | Default to 0 due to single external RGB port          |
+        \*-----------------------------------------------------*/
         unsigned char device_idx = 0;
 
         if(external_hub["devices"][device_idx].contains("device_amount") &&
@@ -207,10 +210,6 @@ void CorsairCommanderCoreXTController::GetControllerDevices()
                     case 8:
                         device_name             = "8-LED Series Fan";
                         device_command          = 5;
-                        break;
-                    case 10:
-                        device_name             = "RGB Led Strip";
-                        device_command          = 1;
                         break;
                     case 12:
                         device_name             = "HD RGB Series Fan";
@@ -329,16 +328,16 @@ void CorsairCommanderCoreXTController::ActivatePhysicalPorts()
             {
                 if(device.hub_fan)
                 {
-                    /*---------------------------------------------------------*\
-                    | Hub fan device uses single port indetification at start   |
-                    \*---------------------------------------------------------*/
+                    /*-----------------------------------------------------*\
+                    | Fan devices are using device command                  |
+                    \*-----------------------------------------------------*/
                     buffer.push_back(device.device_command);
                 }
                 else
                 {
-                    /*-------------------------------------------------------------------------------------*\
-                    | Non-fan devices are not appended to the buffer. We only count amount of LED channels  |
-                    \*-------------------------------------------------------------------------------------*/
+                    /*-----------------------------------------------------*\
+                    | Non-fan devices are not appended to the buffer.       |
+                    \*-----------------------------------------------------*/
                     led_channels += device.led_channels;
                 }
             }
@@ -375,16 +374,10 @@ void CorsairCommanderCoreXTController::ActivatePhysicalPorts()
     if(led_channels > 0)
     {
         buffer.clear();
+        buffer.resize(15, 0);
 
-        /*-----------------------------------------------------*\
-        | 2 for LED data, 13 are empty                          |
-        \*-----------------------------------------------------*/
-        buffer.push_back(CORSAIR_COMMANDER_CORE_XT_PORT_COUNT + 1);
-        buffer.push_back(led_channels);
-        for(int i = 0; i < 13; i++)
-        {
-            buffer.push_back(0);
-        }
+        buffer[0] = CORSAIR_COMMANDER_CORE_XT_PORT_COUNT + 1;
+        buffer[1] = led_channels;
 
         Write(
             CORSAIR_COMMANDER_CORE_XT_MODE_WRITE_LED_CONFIG,
@@ -497,19 +490,19 @@ void CorsairCommanderCoreXTController::Write(std::vector<unsigned char> endpoint
     Transfer(CORSAIR_COMMANDER_CORE_XT_CMD_FLUSH, { });
 }
 
-void CorsairCommanderCoreXTController::WriteColor(std::vector<unsigned char> data_type, std::vector<unsigned char> data)
+void CorsairCommanderCoreXTController::WriteColor(unsigned char* data_type, unsigned char data_type_size, unsigned char* data, std::size_t data_size)
 {
     DeviceGuardLock lock = guard_manager_ptr->AwaitExclusiveAccess();
 
     std::vector<unsigned char> buffer
     (
-        data_type.size() + data.size() + (CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER + 2)
+        data_type_size + data_size + (CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER + 2)
     );
 
     /*-----------------------------------------------------*\
     | Write data length in little-endian                    |
     \*-----------------------------------------------------*/
-    unsigned short data_len = static_cast<unsigned short>(data.size() + 2);
+    unsigned short data_len = data_size + 2;
     buffer[0] = static_cast<unsigned char>(data_len & 0xFF);
     buffer[1] = static_cast<unsigned char>((data_len >> 8) & 0xFF);
 
@@ -524,17 +517,17 @@ void CorsairCommanderCoreXTController::WriteColor(std::vector<unsigned char> dat
     \*-----------------------------------------------------*/
     memcpy(
         buffer.data() + (CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER + 2),
-        data_type.data(),
-        data_type.size()
+        data_type,
+        data_type_size
     );
 
     /*-----------------------------------------------------*\
     | data                                                  |
     \*-----------------------------------------------------*/
     memcpy(
-        buffer.data() + (CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER + 2) + data_type.size(),
-        data.data(),
-        data.size()
+        buffer.data() + (CORSAIR_COMMANDER_CORE_XT_PACKET_HEADER + 2) + data_type_size,
+        data,
+        data_len
     );
 
     std::vector<std::vector<unsigned char>> chunks = ProcessRgbPacketData(buffer, CORSAIR_COMMANDER_CORE_XT_MAX_SIZE_PER_PACKET);
@@ -611,14 +604,14 @@ std::vector<unsigned char> CorsairCommanderCoreXTController::Transfer(std::vecto
     return buffer;
 }
 
-std::vector<std::vector<unsigned char>> CorsairCommanderCoreXTController::ProcessRgbPacketData(const std::vector<unsigned char>& data, size_t max_chunk_size)
+std::vector<std::vector<unsigned char>> CorsairCommanderCoreXTController::ProcessRgbPacketData(const std::vector<unsigned char>& data, unsigned short max_chunk_size)
 {
     std::vector<std::vector<unsigned char>> buffer;
     size_t offset = 0;
 
     while(offset < data.size())
     {
-        size_t chunk_size = std::min(max_chunk_size, data.size() - offset);
+        size_t chunk_size = std::min(static_cast<size_t>(max_chunk_size), data.size() - offset);
         buffer.emplace_back(data.begin() + offset, data.begin() + offset + chunk_size);
         offset += chunk_size;
     }
