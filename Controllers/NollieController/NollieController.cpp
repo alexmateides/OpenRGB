@@ -115,16 +115,14 @@ void NollieController::SendPacket(unsigned char channel,RGBColor* colors,unsigne
     usb_buf[2] = 0;
     usb_buf[3] = num_colors / 256;
     usb_buf[4] = num_colors % 256;
-    if(!num_colors)
+    if(num_colors)
     {
-        hid_write(dev, usb_buf, 1025);
-        return;
-    }
-    for(unsigned int color_idx = 0; color_idx < num_colors; color_idx++)
-    {
-        usb_buf[0x05 + (color_idx * 3)] = RGBGetGValue(colors[color_idx]);
-        usb_buf[0x06 + (color_idx * 3)] = RGBGetRValue(colors[color_idx]);
-        usb_buf[0x07 + (color_idx * 3)] = RGBGetBValue(colors[color_idx]);
+        for(unsigned int color_idx = 0; color_idx < num_colors; color_idx++)
+        {
+            usb_buf[0x05 + (color_idx * 3)] = RGBGetGValue(colors[color_idx]);
+            usb_buf[0x06 + (color_idx * 3)] = RGBGetRValue(colors[color_idx]);
+            usb_buf[0x07 + (color_idx * 3)] = RGBGetBValue(colors[color_idx]);
+        }
     }
     /*-----------------------------------------------------*\
     | Send packet                                           |
@@ -132,14 +130,14 @@ void NollieController::SendPacket(unsigned char channel,RGBColor* colors,unsigne
 
     if(channel == NOLLIE32_FLAG1_CHANNEL)
     {
-        hid_write(dev, usb_buf, 1025);
         usb_buf[2] = 1;
+        hid_write(dev, usb_buf, 1025);
         std::this_thread::sleep_for(std::chrono::milliseconds(8));
     }
     else if(channel == NOLLIE32_FLAG2_CHANNEL)
     {
-        hid_write(dev, usb_buf, 1025);
         usb_buf[2] = 2;
+        hid_write(dev, usb_buf, 1025);
         std::this_thread::sleep_for(std::chrono::milliseconds(8));
     }
     else
