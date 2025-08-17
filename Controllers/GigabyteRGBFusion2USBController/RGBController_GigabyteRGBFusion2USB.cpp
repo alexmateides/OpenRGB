@@ -199,14 +199,14 @@ RGBController_RGBFusion2USB::RGBController_RGBFusion2USB(RGBFusion2USBController
     Static.color_mode           = MODE_COLORS_MODE_SPECIFIC;
     Static.colors.resize(1);
     modes.push_back(Static);
-
+    
     mode Breathing;
     Breathing.name              = "Breathing";
     Breathing.value             = EFFECT_PULSE;
     Breathing.flags             = MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_HAS_SPEED | MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_RANDOM_COLOR;
     Breathing.brightness_min    = RGBFUSION2_BRIGHTNESS_MIN;
-    Breathing.brightness_max    = RGBFUSION2_BRIGHTNESS_MAX;
-    Breathing.brightness        = RGBFUSION2_BRIGHTNESS_MAX;
+    Breathing.brightness_max    = 100;          // Set 100 max due to controller quirks
+    Breathing.brightness        = 100;          // Match default to above
     Breathing.speed_min         = 9;
     Breathing.speed_max         = 0;
     Breathing.speed             = 4;
