@@ -191,11 +191,9 @@ RGBController_XPGSummoner::RGBController_XPGSummoner(XPGSummonerController *cont
     name         = controller->GetNameString();
     vendor       = "XPG";
     description  = "XPG Summoner Keyboard Device";
-    version      = "1.0";
     location     = controller->GetLocationString();
     serial       = controller->GetSerialString();
     type         = DEVICE_TYPE_KEYBOARD;
-    flags        = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_SPEED;
 
     mode Direct;
     Direct.name        = "Direct";

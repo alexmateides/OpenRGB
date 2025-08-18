@@ -26,7 +26,7 @@ void DetectXPGSummonerControllers(hid_device_info *info, const std::string &name
 {
     hid_device *dev = hid_open_path(info->path);
 
-    if (dev)
+    if(dev)
     {
         XPGSummonerController *controller = new XPGSummonerController(dev, info->path, info->product_id, name);
         RGBController_XPGSummoner *rgb_controller = new RGBController_XPGSummoner(controller);
