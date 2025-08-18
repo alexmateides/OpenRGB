@@ -54,7 +54,7 @@
 class NollieController
 {
 public:
-    NollieController(hid_device* dev_handle, const char* path, unsigned short vid, unsigned short pid);
+    NollieController(hid_device* dev_handle, const char* path, unsigned short vid, unsigned short pid, std::string dev_name);
 
     std::string     GetLocationString();
     std::string     GetNameString();
@@ -70,6 +70,7 @@ public:
 private:
     hid_device*     dev;
     std::string     location;
+    std::string     name;
     unsigned short  usb_vid;
     unsigned short  usb_pid;
 

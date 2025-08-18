@@ -15,10 +15,11 @@
 
 using namespace std::chrono_literals;
 
-NollieController::NollieController(hid_device* dev_handle, const char* path, unsigned short vid, unsigned short pid)
+NollieController::NollieController(hid_device* dev_handle, const char* path, unsigned short vid, unsigned short pid, std::string dev_name)
 {
     dev         = dev_handle;
     location    = path;
+    name        = dev_name;
     usb_vid     = vid;
     usb_pid     = pid;
 }
@@ -26,6 +27,11 @@ NollieController::NollieController(hid_device* dev_handle, const char* path, uns
 std::string NollieController::GetLocationString()
 {
     return("HID: " + location);
+}
+
+std::string NollieController::GetNameString()
+{
+    return(name);
 }
 
 std::string NollieController::GetSerialString()

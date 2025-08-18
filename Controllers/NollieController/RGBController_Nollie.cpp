@@ -28,7 +28,7 @@ RGBController_Nollie::RGBController_Nollie(NollieController* controller_ptr)
 {
     controller          = controller_ptr;
 
-    name                = "Nollie Device";
+    name                = controller->GetNameString();
     vendor              = "Nollie";
     description         = "Nollie Controller Device";
     type                = DEVICE_TYPE_LEDSTRIP;
