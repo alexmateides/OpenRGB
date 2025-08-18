@@ -353,9 +353,11 @@ void CorsairCommanderCoreXTController::ActivatePhysicalPorts()
         else
         {
             /*-----------------------------------------------------*\
-            | Port is disabled                                      |
+            | Port is not detected, default to 34 LEDs              |
+            | ARGB adapters, JST adapters that cant be detected     |
             \*-----------------------------------------------------*/
-            buffer.push_back(CORSAIR_COMMANDER_CORE_XT_DISABLE_PORT);
+            buffer.push_back(CORSAIR_COMMANDER_CORE_XT_ENABLE_PORT);
+            buffer.push_back(0x06);
         }
     }
 

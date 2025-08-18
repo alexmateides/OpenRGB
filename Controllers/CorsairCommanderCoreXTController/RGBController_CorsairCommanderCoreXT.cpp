@@ -60,39 +60,62 @@ RGBController_CorsairCommanderCoreXT::~RGBController_CorsairCommanderCoreXT()
 
 void RGBController_CorsairCommanderCoreXT::SetupZones()
 {
+    zones.clear();
+    leds.clear();
+
+    unsigned char external_ports = 0;
     for(std::size_t zone_idx = 0; zone_idx < controller->GetDevices().size(); zone_idx++)
     {
+        zone new_zone;
         LedDevice device = controller->GetDevices()[zone_idx];
+        if(device.hub_device)
+        {
+            external_ports++;
+        }
 
         if(device.led_channels > 0)
         {
-            zone new_zone;
             new_zone.name       = device.display_name;
             new_zone.type       = ZONE_TYPE_LINEAR;
             new_zone.leds_min   = device.led_channels;
             new_zone.leds_max   = new_zone.leds_min;
             new_zone.leds_count = new_zone.leds_min;
+        }
+        else
+        {
+            new_zone.name       = "RGB Port " + std::to_string((zone_idx + 1) - external_ports);
+            new_zone.type       = ZONE_TYPE_LINEAR;
+            new_zone.leds_min   = 0;
+            new_zone.leds_max   = 34;
+            new_zone.leds_count = 0;
+        }
 
-            zones.push_back(new_zone);
+        zones.push_back(new_zone);
 
-            for(unsigned int led_idx = 0; led_idx < new_zone.leds_count; led_idx++)
-            {
-                led new_led;
-                new_led.name = "LED " + std::to_string(led_idx + 1);
+        for(unsigned int led_idx = 0; led_idx < new_zone.leds_count; led_idx++)
+        {
+            led new_led;
+            new_led.name = "LED " + std::to_string(led_idx + 1);
 
-                leds.push_back(new_led);
-            }
+            leds.push_back(new_led);
         }
     }
 
     SetupColors();
 }
 
-void RGBController_CorsairCommanderCoreXT::ResizeZone(int /*zone*/, int /*new_size*/)
+void RGBController_CorsairCommanderCoreXT::ResizeZone(int zone, int new_size)
 {
-    /*-----------------------------------------------------*\
-    | Device does not support resizing zones                |
-    \*-----------------------------------------------------*/
+    if((size_t) zone >= zones.size())
+    {
+        return;
+    }
+
+    if(((unsigned int)new_size >= zones[zone].leds_min) && ((unsigned int)new_size <= zones[zone].leds_max))
+    {
+        zones[zone].leds_count = new_size;
+        SetupColors();
+    }
 }
 
 void RGBController_CorsairCommanderCoreXT::DeviceUpdateLEDs()
