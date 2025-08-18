@@ -34,4 +34,4 @@ void DetectXPGSummonerControllers(hid_device_info *info, const std::string &name
     }
 } /* DetectXPGSummonerControllers() */
 
-REGISTER_HID_DETECTOR_IPU("XPG Summoner Gaming Keyboard", DetectXPGSummonerControllers, XPG_VID, XPG_SUMMONER_PID, 2, 0xff01, 0x0001);
+REGISTER_HID_DETECTOR_IPU("XPG Summoner Gaming Keyboard", DetectXPGSummonerControllers, XPG_VID, XPG_SUMMONER_PID, 2, 0xFF01, 0x0001);

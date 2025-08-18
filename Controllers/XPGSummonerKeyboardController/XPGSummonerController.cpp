@@ -15,10 +15,10 @@
 
 XPGSummonerController::XPGSummonerController(hid_device *dev_handle, const char *path, const unsigned short pid, std::string dev_name)
 {
-    dev = dev_handle;
+    dev      = dev_handle;
     location = path;
-    name = dev_name;
-    usb_pid = pid;
+    name     = dev_name;
+    usb_pid  = pid;
 
     SendInitialize();
 }
@@ -30,12 +30,12 @@ XPGSummonerController::~XPGSummonerController()
 
 std::string XPGSummonerController::GetLocationString()
 {
-    return ("HID: " + location);
+    return("HID: " + location);
 }
 
 std::string XPGSummonerController::GetNameString()
 {
-    return (name);
+    return(name);
 }
 
 std::string XPGSummonerController::GetSerialString()
@@ -43,35 +43,34 @@ std::string XPGSummonerController::GetSerialString()
     wchar_t serial_string[128];
     int ret = hid_get_serial_number_string(dev, serial_string, 128);
 
-    if (ret != 0)
+    if(ret != 0)
     {
-        return ("");
+        return("");
     }
 
-    return (StringUtils::wstring_to_string(serial_string));
+    return(StringUtils::wstring_to_string(serial_string));
 }
 
 unsigned short XPGSummonerController::GetUSBPID()
 {
-    return (usb_pid);
+    return(usb_pid);
 }
 
 void XPGSummonerController::SendColors(unsigned char *color_data, unsigned int color_data_size)
 {
-    const int leds_count = 126;
-    const int bytes_per_led = 4;
-    const int total_bytes = leds_count * bytes_per_led;
-    const int block_size = 256;
+    const int leds_count     = 126;
+    const int bytes_per_led  = 4;
+    const int total_bytes    = leds_count * bytes_per_led;
+    const int block_size     = 256;
 
     SendInitialize();
-
     SendInitializeColorPacket();
 
     int zones = (total_bytes + block_size - 1) / block_size;
 
-    for (int zone = 0; zone < zones; zone++)
+    for(int zone = 0; zone < zones; zone++)
     {
-        int offset = zone * block_size;
+        int offset    = zone * block_size;
         int remaining = total_bytes - offset;
         color_data_size = (remaining > block_size) ? block_size : remaining;
 
