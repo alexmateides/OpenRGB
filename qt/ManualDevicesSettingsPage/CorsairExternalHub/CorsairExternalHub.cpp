@@ -9,6 +9,9 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 #include <LogManager.h>
+#include "ResourceManager.h"
+#include "RGBController.h"
+
 #include "CorsairExternalHub.h"
 #include "ui_CorsairExternalHub.h"
 #include "nlohmann/json.hpp"
@@ -50,6 +53,19 @@ CorsairExternalHub::CorsairExternalHub(QWidget *parent) :
     {
         snprintf(buffer, sizeof(buffer), "%d", i);
         ui->AmountComboBox->addItem(buffer, QVariant(i));
+    }
+
+    /*---------------------------------------------------------------------*\
+    | Bind hub to specific controller                                       |
+    \*---------------------------------------------------------------------*/
+    std::vector<RGBController*> controllers = ResourceManager::get()->GetRGBControllers();
+    for(unsigned int controller_idx = 0; controller_idx < controllers.size(); controller_idx++)
+    {
+        RGBController* controller = controllers[controller_idx];
+        if(controller->GetName() == "Corsair Commander Core XT")
+        {
+            ui->ControllerComboBox->addItem(controller->GetName().c_str(), QVariant(controller->GetSerial().c_str()));
+        }
     }
 }
 
@@ -117,11 +133,21 @@ void CorsairExternalHub::loadFromSettings(const json& data)
 
     if(data.contains("device_amount"))
     {
-        int deviceAmountId = data["device_amount"].get<int>();
-        int index = ui->AmountComboBox->findData(deviceAmountId);
+        int device_amount_id = data["device_amount"].get<int>();
+        int index = ui->AmountComboBox->findData(device_amount_id);
         if(index != -1)
         {
             ui->AmountComboBox->setCurrentIndex(index);
+        }
+    }
+
+    if(data.contains("device_controller"))
+    {
+        std::string device_controller = data["device_controller"].get<std::string>();
+        int index = ui->ControllerComboBox->findData(QString::fromStdString(device_controller));
+        if(index != -1)
+        {
+            ui->ControllerComboBox->setCurrentIndex(index);
         }
     }
 }
@@ -137,6 +163,7 @@ json CorsairExternalHub::saveSettings()
     result["device_is_fan"]         = data.device_is_fan;
     result["device_display_name"]   = ui->DeviceComboBox->currentText().toStdString();
     result["device_amount"]         = ui->AmountComboBox->currentData().toInt();
+    result["device_controller"]     = ui->ControllerComboBox->currentData().toString().toStdString();
 
     return result;
 }

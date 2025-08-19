@@ -26,6 +26,9 @@
       <string>Corsair External Hub</string>
      </property>
      <layout class="QGridLayout" name="gridLayout_2">
+      <item row="2" column="1">
+       <widget class="QComboBox" name="ControllerComboBox"/>
+      </item>
       <item row="1" column="1">
        <widget class="QComboBox" name="AmountComboBox"/>
       </item>
@@ -33,16 +36,23 @@
        <widget class="QComboBox" name="DeviceComboBox"/>
       </item>
       <item row="0" column="0">
-       <widget class="QLabel" name="TypeLabel">
+       <widget class="QLabel" name="DeviceLabel">
         <property name="text">
          <string>Device:</string>
         </property>
        </widget>
       </item>
       <item row="1" column="0">
-       <widget class="QLabel" name="LayoutLabel">
+       <widget class="QLabel" name="AmountLabel">
         <property name="text">
          <string>Amount:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="ControllerLabel">
+        <property name="text">
+         <string>Controller:</string>
         </property>
        </widget>
       </item>

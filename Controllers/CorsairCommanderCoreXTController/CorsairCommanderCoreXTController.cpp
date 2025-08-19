@@ -150,26 +150,28 @@ void CorsairCommanderCoreXTController::GetControllerDevices()
     \*-----------------------------------------------------------------------------------------------------------------------------*/
     if(external_hub["devices"].size() > 0)
     {
-        /*-----------------------------------------------------*\
-        | Default to 0 due to single external RGB port          |
-        \*-----------------------------------------------------*/
-        unsigned char device_idx = 0;
-
-        if(external_hub["devices"][device_idx].contains("device_amount") &&
-            external_hub["devices"][device_idx].contains("device_command") &&
-            external_hub["devices"][device_idx].contains("device_led_channels") &&
-            external_hub["devices"][device_idx].contains("device_display_name"))
+        for(unsigned int external_hub_idx = 0; external_hub_idx < external_hub["devices"].size(); external_hub_idx++)
         {
-            unsigned char device_amount         = external_hub["devices"][device_idx]["device_amount"].get<unsigned char>();
-            unsigned char device_command        = external_hub["devices"][device_idx]["device_command"].get<unsigned char>();
-            unsigned char device_led_channels   = external_hub["devices"][device_idx]["device_led_channels"].get<unsigned char>();
-            std::string device_display_name     = external_hub["devices"][device_idx]["device_display_name"];
-            bool device_is_fan                  = external_hub["devices"][device_idx]["device_is_fan"].get<bool>();
-
-            for(int i = 0; i < device_amount; i++)
+            json hub_data = external_hub["devices"][external_hub_idx];
+            if(hub_data.contains("device_controller") && hub_data["device_controller"].get<std::string>() == serial)
             {
-                LedDevice device                = { device_display_name, device_led_channels, device_command, true, device_is_fan };
-                devices.push_back(device);
+                if(hub_data.contains("device_amount") &&
+                hub_data.contains("device_command") &&
+                hub_data.contains("device_led_channels") &&
+                hub_data.contains("device_display_name"))
+                {
+                    unsigned char device_amount         = hub_data["device_amount"].get<unsigned char>();
+                    unsigned char device_command        = hub_data["device_command"].get<unsigned char>();
+                    unsigned char device_led_channels   = hub_data["device_led_channels"].get<unsigned char>();
+                    std::string device_display_name     = hub_data["device_display_name"];
+                    bool device_is_fan                  = hub_data["device_is_fan"].get<bool>();
+
+                    for(int i = 0; i < device_amount; i++)
+                    {
+                        LedDevice device                = { device_display_name, device_led_channels, device_command, true, device_is_fan };
+                        devices.push_back(device);
+                    }
+                }
             }
         }
     }
