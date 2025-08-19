@@ -32,6 +32,14 @@
 #define CORSAIR_QL_FAN_ZONE_OFFSET                  102
 #define CORSAIR_COMMANDER_CORE_NUM_CHANNELS         6
 
+#define CORSAIR_COMMANDER_CORE_PID                  0x0C1C
+#define CORSAIR_COMMANDER_CORE2_PID                 0x0C32
+#define CORSAIR_COMMANDER_CORE3_PID                 0x0C1D
+#define CORSAIR_COMMANDER_CORE4_PID                 0x0C3C
+#define CORSAIR_COMMANDER_CORE5_PID                 0x0C3D
+#define CORSAIR_COMMANDER_CORE6_PID                 0x0C3E
+#define CORSAIR_COMMANDER_CORE_XT_PID               0x0C2A
+
 enum
 {
     CORSAIR_COMMANDER_CORE_MODE_DIRECT          = 0x00,
@@ -56,7 +64,7 @@ public:
                 );
 
     void        KeepaliveThread();
-    void        SetFanMode(bool external_rgb_port = false);
+    void        SetFanMode();
     void        SetLedAmount(int led_amount);
 
 private:

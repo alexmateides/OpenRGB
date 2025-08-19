@@ -60,7 +60,7 @@ RGBController_CorsairCommanderCore::RGBController_CorsairCommanderCore(CorsairCo
     type        = DEVICE_TYPE_COOLER;
     location    = controller->GetLocationString();
 
-    if(controller->GetPidInt() == 0x0C2A)
+    if(controller->GetPidInt() == CORSAIR_COMMANDER_CORE_XT_PID)
     {
         description = "Corsair Commander Core XT";
     }
@@ -92,14 +92,13 @@ void RGBController_CorsairCommanderCore::SetupZones()
 
     std::vector<unsigned short int> led_count = controller->GetLedCounts();
     zones.resize(7);
-    if(controller->GetPidInt() == 0x0C2A)
+    if(controller->GetPidInt() == CORSAIR_COMMANDER_CORE_XT_PID)
     {
         zones[0].name                   = "External RGB Port";
         zones[0].type                   = ZONE_TYPE_LINEAR;
         zones[0].leds_min               = zones[0].leds_min;
         zones[0].leds_max               = 204;
         zones[0].leds_count             = zones[0].leds_count;
-        zones[0].segments               = zones[0].segments;
     }
     else
     {
@@ -163,16 +162,15 @@ void RGBController_CorsairCommanderCore::ResizeZone(int zone, int new_size)
     if(((unsigned int)new_size >= zones[zone].leds_min) && ((unsigned int)new_size <= zones[zone].leds_max))
     {
         zones[zone].leds_count = new_size;
-        if(zone == 0 && controller->GetPidInt() == 0x0C2A)
+        if(zone == 0 && controller->GetPidInt() == CORSAIR_COMMANDER_CORE_XT_PID)
         {
             if(new_size > 0)
             {
-                controller->SetFanMode(true);
                 controller->SetLedAmount(new_size);
             }
             else
             {
-                controller->SetFanMode();
+                controller->SetLedAmount(0);
             }
         }
         SetupZones();

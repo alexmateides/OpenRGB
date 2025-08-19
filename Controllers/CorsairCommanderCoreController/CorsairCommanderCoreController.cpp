@@ -30,12 +30,12 @@ CorsairCommanderCoreController::CorsairCommanderCoreController(hid_device* dev_h
     this->pid               = pid;
     guard_manager_ptr       = new DeviceGuardManager(new CorsairDeviceGuard());
 
-    if(pid == 0x0C32)
+    if(pid == CORSAIR_COMMANDER_CORE2_PID)
     {
         packet_size         = CORSAIR_COMMANDER_CORE_PACKET_SIZE_V3;
         command_res_size    = packet_size - 4;
     }
-    else if(pid == 0x0C2A)
+    else if(pid == CORSAIR_COMMANDER_CORE_XT_PID)
     {
         /*-----------------------------------------------------*\
         | Commander Core XT                                     |
@@ -92,7 +92,7 @@ void CorsairCommanderCoreController::InitController()
     version[2] = res[2];
     delete[] res;
 
-    if(pid == 0x0C1C && version[0] == 1)
+    if(pid == CORSAIR_COMMANDER_CORE_PID && version[0] == 1)
     {
         packet_size = CORSAIR_COMMANDER_CORE_PACKET_SIZE_V1;
         command_res_size = packet_size - 4;
@@ -351,7 +351,7 @@ void CorsairCommanderCoreController::SetDirectColor
         int channel_idx         = 0;
         int packet_len          = CORSAIR_COMMANDER_CORE_RGB_DATA_LENGTH;
 
-        if(pid == 0x0C2A)
+        if(pid == CORSAIR_COMMANDER_CORE_XT_PID)
         {
             packet_len          = CORSAIR_COMMANDER_CORE_XT_RGB_DATA_LENGTH;
         }
@@ -394,7 +394,7 @@ void CorsairCommanderCoreController::SetDirectColor
     }
 }
 
-void CorsairCommanderCoreController::SetFanMode(bool external_rgb_port)
+void CorsairCommanderCoreController::SetFanMode()
 {
     controller_ready    = 0;
     DeviceGuardLock _   = guard_manager_ptr->AwaitExclusiveAccess();
@@ -415,28 +415,13 @@ void CorsairCommanderCoreController::SetFanMode(bool external_rgb_port)
     memset(buf, 0x00, 15);
 
     buf[0]              = 0x07;
-    if(pid == 0x0C2A)
+    if(pid == CORSAIR_COMMANDER_CORE_XT_PID)
     {
         /*-----------------------------------------------------*\
         | Commander Core XT external RGB port                   |
         \*-----------------------------------------------------*/
-        buf[1]          = 0x00;
-        if(external_rgb_port)
-        {
-            /*-----------------------------------------------------*\
-            | Enable external port                                  |
-            \*-----------------------------------------------------*/
-            buf[1]      = 0x01;
-            buf[2]      = 0x01;
-        }
-        else
-        {
-            /*-----------------------------------------------------*\
-            | Shift packet start position and maximum index         |
-            \*-----------------------------------------------------*/
-            index       = 2;
-            max_index   = 14;
-        }
+        buf[1]      = 0x01;
+        buf[2]      = 0x01;
     }
     else
     {
