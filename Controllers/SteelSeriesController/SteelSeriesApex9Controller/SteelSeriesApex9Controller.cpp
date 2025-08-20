@@ -100,9 +100,6 @@ std::string SteelSeriesApex9Controller::GetSerial()
     case APEX_9_MINI:
         return_string = "64837";
         break;
-    case APEX_PRO_GEN2_TKL:
-        return_string = "64865";
-        break;
     default:
         return_string = "";
     }

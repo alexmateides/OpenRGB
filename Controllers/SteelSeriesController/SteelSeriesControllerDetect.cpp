@@ -115,8 +115,6 @@
 #define STEELSERIES_APEX_PRO_PID                        0x1610
 #define STEELSERIES_APEX_PRO_TKL_PID                    0x1614
 #define STEELSERIES_APEX_PRO_TKL_2023_PID               0x1628
-#define STEELSERIES_APEX_PRO_TKL_WIRELESS_2023_1_PID    0x1630
-#define STEELSERIES_APEX_PRO_TKL_WIRELESS_2023_2_PID    0x1632
 #define STEELSERIES_APEX_M750_PID                       0x0616
 #define STEELSERIES_APEX_OG_PID                         0x1202
 #define STEELSERIES_APEX_350_PID                        0x1206
@@ -270,11 +268,6 @@ void DetectSteelSeriesApex9TKL(hid_device_info* info, const std::string& name)
 void DetectSteelSeriesApex9Mini(hid_device_info* info, const std::string& name)
 {
     DetectSteelSeriesApex9(info, name, APEX_9_MINI);
-}
-
-void DetectSteelSeriesApexProGen2TKL(hid_device_info* info, const std::string& name)
-{
-    DetectSteelSeriesApex9(info, name, APEX_PRO_GEN2_TKL);
 }
 
 void DetectSteelSeriesApexM(hid_device_info* info, const std::string& name)
@@ -510,8 +503,6 @@ REGISTER_HID_DETECTOR_I  ("SteelSeries Apex 9 Mini",                        Dete
 REGISTER_HID_DETECTOR_I  ("SteelSeries Apex Pro",                           DetectSteelSeriesApex,          STEELSERIES_VID, STEELSERIES_APEX_PRO_PID,                  	1  );
 REGISTER_HID_DETECTOR_I  ("SteelSeries Apex Pro TKL",                       DetectSteelSeriesApex,          STEELSERIES_VID, STEELSERIES_APEX_PRO_TKL_PID,              	1  );
 REGISTER_HID_DETECTOR_I  ("SteelSeries Apex Pro TKL 2023",                  DetectSteelSeriesApex,          STEELSERIES_VID, STEELSERIES_APEX_PRO_TKL_2023_PID,          	1  );
-//REGISTER_HID_DETECTOR_I  ("SteelSeries Apex Pro TKL Wireless 2023",         DetectSteelSeriesApex,STEELSERIES_VID, STEELSERIES_APEX_PRO_TKL_WIRELESS_2023_1_PID,  1  );
-//REGISTER_HID_DETECTOR_I  ("SteelSeries Apex Pro TKL Wireless 2023",         DetectSteelSeriesApex,STEELSERIES_VID, STEELSERIES_APEX_PRO_TKL_WIRELESS_2023_2_PID,  1  );
 REGISTER_HID_DETECTOR_I  ("SteelSeries Apex M750",                          DetectSteelSeriesApexM,         STEELSERIES_VID, STEELSERIES_APEX_M750_PID,                 	2  );
 REGISTER_HID_DETECTOR_I  ("SteelSeries Apex (OG)/Apex Fnatic",              DetectSteelSeriesApexOld,       STEELSERIES_VID, STEELSERIES_APEX_OG_PID,                   	0  );
 REGISTER_HID_DETECTOR_I  ("SteelSeries Apex 350",                           DetectSteelSeriesApexOld,       STEELSERIES_VID, STEELSERIES_APEX_350_PID,                      0  );
