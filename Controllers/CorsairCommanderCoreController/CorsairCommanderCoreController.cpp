@@ -402,8 +402,6 @@ void CorsairCommanderCoreController::SetFanMode()
     /*--------------------------------------------------------------------------------------------------*\
     | Force controller to 6 QL fan mode to expose maximum number of LEDs per rgb port (34 LEDs per port) |
     \*--------------------------------------------------------------------------------------------------*/
-    unsigned int index          = 3;
-    unsigned int max_index      = 15;
     unsigned char endpoint[2]   = {0x1E, 0x00};
     unsigned char data_type[2]  = {0x0D, 0x00};
 
@@ -435,7 +433,7 @@ void CorsairCommanderCoreController::SetFanMode()
     /*-----------------------------------------------------*\
     | SET fan modes                                         |
     \*-----------------------------------------------------*/
-    for(unsigned int i = index; i < max_index; i = i + 2)
+    for(unsigned int i = 3; i < 15; i = i + 2)
     {
         buf[i]          = 0x01;
         buf[i + 1]      = 0x06;

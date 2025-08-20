@@ -19,17 +19,6 @@
 \*-----------------------------------------------------*/
 #define CORSAIR_VID                         0x1B1C
 
-/*-----------------------------------------------------*\
-| Commander Core product IDs                            |
-\*-----------------------------------------------------*/
-#define CORSAIR_COMMANDER_CORE_PID          0x0C1C
-#define CORSAIR_COMMANDER_CORE2_PID         0x0C32
-#define CORSAIR_COMMANDER_CORE3_PID         0x0C1D
-#define CORSAIR_COMMANDER_CORE4_PID         0x0C3C
-#define CORSAIR_COMMANDER_CORE5_PID         0x0C3D
-#define CORSAIR_COMMANDER_CORE6_PID         0x0C3E
-#define CORSAIR_COMMANDER_CORE_XT_PID       0x0C2A
-
 /******************************************************************************************\
 *                                                                                          *
 *   DetectCorsairCommanderCoreControllers                                                  *
