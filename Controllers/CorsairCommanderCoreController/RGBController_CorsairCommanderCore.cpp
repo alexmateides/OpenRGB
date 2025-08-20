@@ -164,14 +164,7 @@ void RGBController_CorsairCommanderCore::ResizeZone(int zone, int new_size)
         zones[zone].leds_count = new_size;
         if(zone == 0 && controller->GetPidInt() == CORSAIR_COMMANDER_CORE_XT_PID)
         {
-            if(new_size > 0)
-            {
-                controller->SetLedAmount(new_size);
-            }
-            else
-            {
-                controller->SetLedAmount(0);
-            }
+            controller->SetLedAmount(new_size);
         }
         SetupZones();
     }
