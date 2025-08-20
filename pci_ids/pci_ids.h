@@ -247,6 +247,7 @@
 #define ASUS_ROG_STRIX_RTX_3070_OC                      0x87B8
 #define ASUS_ROG_STRIX_RTX_3070_O8G_GAMING              0x87B9
 #define ASUS_ROG_STRIX_RTX_3070_O8G_WHITE               0x87E0
+#define ASUS_ROG_STRIX_RTX_3070_8G_V2_GAMING            0x882D
 #define ASUS_ROG_STRIX_RTX_3070_O8G_V2_GAMING           0x882C
 #define ASUS_ROG_STRIX_RTX_3070_O8G_V2_WHITE            0x8832
 #define ASUS_KO_RTX_3070_O8G_GAMING                     0x8842
@@ -356,6 +357,8 @@
 #define ASUS_ROG_ASTRAL_RTX_5080_O16G_GAMING            0x89DE
 #define ASUS_ROG_ASTRAL_RTX_5080_16G_GAMING             0x89DF
 #define ASUS_ROG_ASTRAL_RTX_5090_O32G_GAMING            0x89E3
+#define ASUS_ROG_ASTRAL_RTX_5090_O32G_GAMING_BTF        0x8A3C
+#define ASUS_ROG_ASTRAL_RTX_5090_O32G_GAMING_WHITE      0x8A2E
 #define ASUS_ROG_ASTRAL_LC_RTX_5090_O32G_GAMING         0x89EC
 #define ASUS_TUF_RTX_5090_O32G_GAMING                   0x89EE
 #define ASUS_TUF_RTX_5090_32G_GAMING                    0x89EF
@@ -480,6 +483,7 @@
 #define EVGA_RTX3070_XC3_ULTRA_GAMING_LHR_SUB_DEV       0x4455
 #define EVGA_RTX3070_FTW3_ULTRA_SUB_DEV                 0x3767
 #define EVGA_RTX3070_FTW3_ULTRA_LHR_SUB_DEV             0x4767
+#define EVGA_RTX3070_FTW3_ULTRA_LHR_ALT_SUB_DEV         0x4467
 #define EVGA_RTX3070TI_XC3_GAMING_SUB_DEV               0x3783
 #define EVGA_RTX3070TI_XC3_ULTRA_SUB_DEV                0x3785
 #define EVGA_RTX3070TI_XC3_ULTRA_V2_SUB_DEV             0x3485
@@ -820,9 +824,13 @@
 #define PNY_RTX_4080_XLR8_VERTO_SUB_DEV                 0x13BB
 #define PNY_RTX_4080_XLR8_VERTO_EPIC_X_SUB_DEV          0x13BC
 #define PNY_RTX_4080S_XLR8_VERTO_SUB_DEV                0x1418
+#define PNY_RTX_4090_XLR8_VERTO_EPIC_X_SUB_DEV          0x13AD
 #define PNY_RTX_4090_XLR8_VERTO_SUB_DEV                 0x13AE
 #define PNY_RTX_4090_VERTO_EPIC_X_SUB_DEV               0x13D8
 #define PNY_RTX_4090_VERTO_EPIC_X_OC_SUB_DEV            0x13D9
+#define PNY_RTX_5070TI_ARGB_EPIC_X_OC_SUB_DEV           0x143A
+#define PNY_RTX_5080_ARGB_EPIC_X_OC_SUB_DEV             0x1435
+#define PNY_RTX_5090_ARGB_EPIC_X_OC_SUB_DEV             0x1446
 
 /*-----------------------------------------------------*\
 | Palit Sub-Device IDs                                  |

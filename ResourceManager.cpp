@@ -232,7 +232,7 @@ void ResourceManager::RegisterRGBController(RGBController *rgb_controller)
     rgb_controller->flags &= ~CONTROLLER_FLAG_REMOTE;
     rgb_controller->flags |= CONTROLLER_FLAG_LOCAL;
 
-    LOG_INFO("[%s] Registering RGB controller", rgb_controller->name.c_str());
+    LOG_INFO("[%s] Registering RGB controller", rgb_controller->GetName().c_str());
     rgb_controllers_hw.push_back(rgb_controller);
 
     /*-----------------------------------------------------*\
@@ -264,7 +264,7 @@ void ResourceManager::RegisterRGBController(RGBController *rgb_controller)
 
 void ResourceManager::UnregisterRGBController(RGBController* rgb_controller)
 {
-    LOG_INFO("[%s] Unregistering RGB controller", rgb_controller->name.c_str());
+    LOG_INFO("[%s] Unregistering RGB controller", rgb_controller->GetName().c_str());
 
     /*-----------------------------------------------------*\
     | Clear callbacks from the controller before removal    |
@@ -1260,7 +1260,7 @@ void ResourceManager::DetectDevicesCoroutine()
                         DetectionProgressChanged();
 
                         std::vector<SPDWrapper*> matching_slots = slots_with_jedec(slots, i2c_dimm_device_detectors[i2c_detector_idx].jedec_id);
-                        i2c_dimm_device_detectors[i2c_detector_idx].function(busses[bus], matching_slots);
+                        i2c_dimm_device_detectors[i2c_detector_idx].function(busses[bus], matching_slots, i2c_dimm_device_detectors[i2c_detector_idx].name);
                     }
 
                     LOG_TRACE("[%s] detection end", detection_string);

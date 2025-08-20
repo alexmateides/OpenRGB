@@ -4,6 +4,7 @@
 |   Driver for Corsair Commander Core                       |
 |                                                           |
 |   Jeff P.                                                 |
+|   Nikola Jurkovic (jurkovic.nikola)           14 Aug 2025 |
 |                                                           |
 |   This file is part of the OpenRGB project                |
 |   SPDX-License-Identifier: GPL-2.0-only                   |
@@ -33,12 +34,13 @@ enum
 class CorsairCommanderCoreController
 {
 public:
-    CorsairCommanderCoreController(hid_device* dev_handle, const char* path, int pid);
+    CorsairCommanderCoreController(hid_device* dev_handle, const char* path, int pid, std::string dev_name);
     ~CorsairCommanderCoreController();
 
     std::string GetFirmwareString();
     std::vector<unsigned short int> GetLedCounts();
     std::string GetLocationString();
+    std::string GetNameString();
 
     void        SetDirectColor
                 (
@@ -57,6 +59,7 @@ private:
     std::string                                         location;
     std::vector<RGBColor>                               lastcolors;
     std::vector<zone>                                   lastzones;
+    std::string                                         name;
     unsigned short int                                  version[3] = {0, 0, 0};
     int                                                 packet_size;
     int                                                 command_res_size;
@@ -64,7 +67,7 @@ private:
     std::chrono::time_point<std::chrono::steady_clock>  last_commit_time;
     DeviceGuardManager*                                 guard_manager_ptr;
 
-    void        SendCommand(unsigned char command[2], unsigned char data[], unsigned short int data_len, unsigned char res[]);
+    void        SendCommand(unsigned char command[2], unsigned char data[], unsigned short int data_len, unsigned char res[], bool dev_read = true);
     void        WriteData(unsigned char endpoint[2], unsigned char data_type[2], unsigned char data[], unsigned short int data_len);
     void        ReadData(unsigned char endpoint[2], unsigned char data[]);
 

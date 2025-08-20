@@ -24,7 +24,7 @@ enum
 class SteelSeriesApex9Controller : public SteelSeriesApexBaseController
 {
 public:
-    SteelSeriesApex9Controller(hid_device* dev_handle, steelseries_type type, const char* path);
+    SteelSeriesApex9Controller(hid_device* dev_handle, steelseries_type type, const char* path, std::string dev_name);
     ~SteelSeriesApex9Controller();
 
     void SetMode
@@ -35,8 +35,8 @@ public:
 
     void SetLEDsDirect(std::vector<RGBColor> colors);
 
-    std::string GetSerialString() override;
-    std::string GetVersionString() override;
+    std::string GetSerial() override;
+    std::string GetVersion() override;
 
 private:
 

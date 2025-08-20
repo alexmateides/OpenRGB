@@ -25,10 +25,11 @@ static unsigned int keys[] = {0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x
                               0x59, 0x5A, 0x5B, 0x5C, 0x5D, 0x5E, 0x5F, 0x60, 0x61, 0x62,
                               0x63 };
 
-SteelSeriesApex9Controller::SteelSeriesApex9Controller(hid_device* dev_handle, steelseries_type type, const char* path)
+SteelSeriesApex9Controller::SteelSeriesApex9Controller(hid_device* dev_handle, steelseries_type type, const char* path, std::string dev_name) : SteelSeriesApexBaseController(dev_handle, path, dev_name)
 {
     dev         = dev_handle;
     location    = path;
+    name        = dev_name;
     proto_type  = type;
 }
 
@@ -87,7 +88,7 @@ void SteelSeriesApex9Controller::SetLEDsDirect(std::vector<RGBColor> colors)
 
 }
 
-std::string SteelSeriesApex9Controller::GetSerialString()
+std::string SteelSeriesApex9Controller::GetSerial()
 {
     std::string return_string = "";
 
@@ -109,7 +110,7 @@ std::string SteelSeriesApex9Controller::GetSerialString()
     return(return_string);
 }
 
-std::string SteelSeriesApex9Controller::GetVersionString()
+std::string SteelSeriesApex9Controller::GetVersion()
 {
     std::string return_string = "To be implemented";
 
