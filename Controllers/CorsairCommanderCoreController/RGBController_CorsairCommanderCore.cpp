@@ -55,16 +55,10 @@ RGBController_CorsairCommanderCore::RGBController_CorsairCommanderCore(CorsairCo
 
     name        = controller->GetNameString();
     vendor      = "Corsair";
-    description = "Corsair Commander Core";
+    description = "Corsair Commander Core Device";
     version     = controller->GetFirmwareString();
     type        = DEVICE_TYPE_COOLER;
     location    = controller->GetLocationString();
-
-    if(controller->GetPidInt() == CORSAIR_COMMANDER_CORE_XT_PID)
-    {
-        description = "Corsair Commander Core XT";
-    }
-
     SetupZones();
 
     mode Direct;
