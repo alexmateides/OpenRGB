@@ -47,7 +47,7 @@ static unsigned int matrix_map[6][21] =
 \*---------------------------------------------------------*/
 const char *zone_names[] =
     {
-        ZONE_EN_KEYBOARD,
+        ZONE_EN_KEYBOARD
     };
 
 zone_type zone_types[] =
@@ -57,13 +57,13 @@ zone_type zone_types[] =
 
 const unsigned int zone_sizes[] =
     {
-        LED_COUNT,
+        LED_COUNT
     };
 
 /*---------------------------------------------------------*\
 | led_names: LED names                                     |
 \*---------------------------------------------------------*/
-static const char *led_names[] = 
+static const char *led_names[] =
     {
         KEY_EN_ESCAPE,          // Esc
         KEY_EN_F1,              // F1
@@ -115,7 +115,7 @@ static const char *led_names[] =
         KEY_EN_P,               // P
         KEY_EN_LEFT_BRACKET,    // [
         KEY_EN_RIGHT_BRACKET,   // ]
-        KEY_EN_ANSI_BACK_SLASH, //
+        KEY_EN_ANSI_BACK_SLASH, // Backslash
         KEY_EN_DELETE,          // Del
         KEY_EN_END,             // End
         KEY_EN_PAGE_DOWN,       // PgDn
@@ -159,7 +159,7 @@ static const char *led_names[] =
         KEY_EN_LEFT_CONTROL,    // Ctrl
         KEY_EN_LEFT_WINDOWS,    // Win
         KEY_EN_LEFT_ALT,        // Alt
-        KEY_EN_SPACE,           // Espacio
+        KEY_EN_SPACE,           // Space
         KEY_EN_RIGHT_ALT,       // AltGr
         KEY_EN_RIGHT_FUNCTION,  // Fn
         KEY_EN_MENU,            // Menu
@@ -175,7 +175,7 @@ static const char *led_names[] =
     @name XPG Summoner Keyboard
     @category Keyboard
     @type USB
-    @save :white_check_mark:
+    @save :x:
     @direct :white_check_mark:
     @effects :white_check_mark:
     @detectors DetectXPGSummonerControllers
@@ -186,87 +186,93 @@ static const char *led_names[] =
 | RGBController_XPGSummoner constructor                    |
 \*---------------------------------------------------------*/
 RGBController_XPGSummoner::RGBController_XPGSummoner(XPGSummonerController *controller_ptr)
-{
-    controller   = controller_ptr;
-    name         = controller->GetNameString();
-    vendor       = "XPG";
-    description  = "XPG Summoner Keyboard Device";
-    location     = controller->GetLocationString();
-    serial       = controller->GetSerialString();
-    type         = DEVICE_TYPE_KEYBOARD;
+    {
+        controller   = controller_ptr;
+        name         = controller->GetNameString();
+        vendor       = "XPG";
+        description  = "XPG Summoner Keyboard Device";
+        location     = controller->GetLocationString();
+        serial       = controller->GetSerialString();
+        type         = DEVICE_TYPE_KEYBOARD;
 
-    mode Direct;
-    Direct.name        = "Direct";
-    Direct.value       = XPG_SUMMONER_MODE_DIRECT;
-    Direct.flags       = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_BRIGHTNESS;
-    Direct.color_mode  = MODE_COLORS_PER_LED;
-    modes.push_back(Direct);
+        mode Direct;
+        Direct.name        = "Direct";
+        Direct.value       = XPG_SUMMONER_MODE_DIRECT;
+        Direct.flags       = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_BRIGHTNESS;
+        Direct.color_mode  = MODE_COLORS_PER_LED;
+        modes.push_back(Direct);
 
-    mode Static;
-    Static.name        = "Static";
-    Static.value       = XPG_SUMMONER_MODE_STATIC;
-    Static.flags       = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_MANUAL_SAVE;
-    Static.colors_min  = 1;
-    Static.colors_max  = 1;
-    Static.color_mode  = MODE_COLORS_MODE_SPECIFIC;
-    Static.colors.resize(1);
-    modes.push_back(Static);
+        mode Static;
+        Static.name        = "Static";
+        Static.value       = XPG_SUMMONER_MODE_STATIC;
+        Static.flags       = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_MANUAL_SAVE;
+        Static.colors_min  = 1;
+        Static.colors_max  = 1;
+        Static.color_mode  = MODE_COLORS_MODE_SPECIFIC;
+        Static.colors[0]   = 0xFF0000;
+        Static.colors.resize(1);
 
-    mode Stars;
-    Stars.name         = "Stars";
-    Stars.value        = XPG_SUMMONER_MODE_STARS;
-    Stars.flags        = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_MANUAL_SAVE;
-    Stars.colors_min   = 1;
-    Stars.colors_max   = 1;
-    Stars.color_mode   = MODE_COLORS_MODE_SPECIFIC;
-    Stars.colors.resize(1);
-    modes.push_back(Stars);
+        modes.push_back(Static);
 
-    mode Off;
-    Off.name           = "Off";
-    Off.value          = XPG_SUMMONER_MODE_OFF;
-    Off.flags          = 0;
-    Off.color_mode     = MODE_COLORS_NONE;
-    modes.push_back(Off);
+        mode Stars;
+        Stars.name         = "Stars";
+        Stars.value        = XPG_SUMMONER_MODE_STARS;
+        Stars.flags        = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_MANUAL_SAVE;
+        Stars.colors_min   = 1;
+        Stars.colors_max   = 1;
+        Stars.color_mode   = MODE_COLORS_MODE_SPECIFIC;
+        Stars.colors[0]    = 0xFF0000; // Default color for stars
+        Stars.colors.resize(1);
+        modes.push_back(Stars);
 
-    SetupZones();
-}
+
+        mode Off;
+        Off.name           = "Off";
+        Off.value          = XPG_SUMMONER_MODE_OFF;
+        Off.flags          = 0;
+        Off.color_mode     = MODE_COLORS_NONE;
+        modes.push_back(Off);
+
+        SetupZones();
+    }
 
 /*---------------------------------------------------------*\
 | Destructor                                               |
 \*---------------------------------------------------------*/
 RGBController_XPGSummoner::~RGBController_XPGSummoner()
-{
-    for(unsigned int zone_index = 0; zone_index < zones.size(); zone_index++)
     {
-        if(zones[zone_index].matrix_map != NULL)
+        for(unsigned int zone_index = 0; zone_index < zones.size(); zone_index++)
         {
-            delete zones[zone_index].matrix_map;
+            if(zones[zone_index].matrix_map != NULL)
+            {
+                delete zones[zone_index].matrix_map;
+            }
         }
+        delete controller;
     }
-    delete controller;
-}
 
 /*---------------------------------------------------------*\
 | SetupZones: Initializes zones and LEDs                   |
 \*---------------------------------------------------------*/
 void RGBController_XPGSummoner::SetupZones()
-{
-    leds.clear();
-    colors.clear();
-
-    unsigned int total_led_count = 0;
-    zones.clear();
-    for(unsigned int zone_idx = 0; zone_idx < 1; zone_idx++)
     {
-        zone new_zone;
-        new_zone.name      = zone_names[zone_idx];
-        new_zone.type      = zone_types[zone_idx];
-        new_zone.leds_min  = zone_sizes[zone_idx];
-        new_zone.leds_max  = zone_sizes[zone_idx];
-        new_zone.leds_count= zone_sizes[zone_idx];
+        leds.clear();
+        colors.clear();
+        zones.clear();
 
-        if(zone_types[zone_idx] == ZONE_TYPE_MATRIX)
+
+        leds.reserve(LED_COUNT);
+        colors.reserve(LED_COUNT);
+        zones.reserve(1);
+
+        zone new_zone;
+        new_zone.name      = zone_names[0];
+        new_zone.type      = zone_types[0];
+        new_zone.leds_min  = zone_sizes[0];
+        new_zone.leds_max  = zone_sizes[0];
+        new_zone.leds_count= zone_sizes[0];
+
+        if(new_zone.type == ZONE_TYPE_MATRIX)
         {
             new_zone.matrix_map = new matrix_map_type;
             new_zone.matrix_map->height = 6;
@@ -277,156 +283,150 @@ void RGBController_XPGSummoner::SetupZones()
         {
             new_zone.matrix_map = NULL;
         }
-
         zones.push_back(new_zone);
-        total_led_count += zone_sizes[zone_idx];
-    }
 
-    int rows = 6;
-    int cols = 21;
-    size_t linear_idx = 0;
-    for(int row = 0; row < rows; ++row)
-    {
-        for(int col = 0; col < cols; ++col)
+        size_t linear_idx = 0;
+        for(int row = 0; row < 6; ++row)
         {
-            unsigned int led_id = matrix_map[row][col];
-            if(led_id == NA)
+            for(int col = 0; col < 21; ++col)
             {
-                continue;
+                unsigned int led_id = matrix_map[row][col];
+                if(led_id == NA)
+                    continue;
+                led new_led;
+                new_led.name  = led_names[linear_idx];
+                new_led.value = led_id;
+                leds.push_back(new_led);
+                ++linear_idx;
             }
-
-            led new_led;
-            new_led.name  = led_names[linear_idx];
-            new_led.value = led_id;
-            leds.push_back(new_led);
-            colors.push_back(0x000000);
-
-            ++linear_idx;
         }
-    }
+        colors.assign(LED_COUNT, 0xFF0000);
 
-    SetupColors();
-}
+        SetupColors();
+    }
 
 /*---------------------------------------------------------*\
 | ResizeZone: Not supported for this device                 |
 \*---------------------------------------------------------*/
 void RGBController_XPGSummoner::ResizeZone(int /*zone*/, int /*new_size*/)
-{
-    // This device does not support resizing zones
-}
+    {
+        // This device does not support resizing zones
+    }
 
 /*---------------------------------------------------------*\
 | DeviceUpdateLEDs: Updates LED colors                      |
 \*---------------------------------------------------------*/
 void RGBController_XPGSummoner::DeviceUpdateLEDs()
-{
-    const unsigned char brightness = 72;
-    const unsigned int frame_buf_length = 126 * 4;
-    unsigned char frame_buf[frame_buf_length] = {0};
-
-    for(std::size_t led_idx = 0; led_idx < leds.size(); led_idx++)
     {
-        if(leds[led_idx].value == NA)
-            continue;
-        if(modes[active_mode].color_mode == MODE_COLORS_PER_LED)
+        const unsigned char brightness            = 0x64;
+        const unsigned int frame_buf_length       = 126 * 4;
+        unsigned char frame_buf[frame_buf_length] = {0};
+
+        for(std::size_t led_idx = 0; led_idx < leds.size(); led_idx++)
         {
-            std::size_t real_idx = leds[led_idx].value;
-            frame_buf[(real_idx * 4) + 0] = brightness;
-            frame_buf[(real_idx * 4) + 1] = RGBGetRValue(colors[led_idx]);
-            frame_buf[(real_idx * 4) + 2] = RGBGetGValue(colors[led_idx]);
-            frame_buf[(real_idx * 4) + 3] = RGBGetBValue(colors[led_idx]);
-        }
-        else if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC && modes[active_mode].value == XPG_SUMMONER_MODE_STATIC)
-        {
-            std::size_t real_idx = leds[led_idx].value;
-            frame_buf[(real_idx * 4) + 0] = brightness;
-            frame_buf[(real_idx * 4) + 1] = RGBGetRValue(modes[active_mode].colors[0]);
-            frame_buf[(real_idx * 4) + 2] = RGBGetGValue(modes[active_mode].colors[0]);
-            frame_buf[(real_idx * 4) + 3] = RGBGetBValue(modes[active_mode].colors[0]);
-        }
-        else if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC && modes[active_mode].value == XPG_SUMMONER_MODE_STARS)
-        {
-            // Turn off all LEDs
-            for(std::size_t i = 0; i < leds.size(); ++i)
+            if(leds[led_idx].value == NA)
+                continue;
+            if(modes[active_mode].color_mode == MODE_COLORS_PER_LED)
             {
-                std::size_t real_idx = leds[i].value;
+                std::size_t real_idx = leds[led_idx].value;
+                frame_buf[(real_idx * 4) + 0] = brightness;
+                frame_buf[(real_idx * 4) + 1] = RGBGetRValue(colors[led_idx]);
+                frame_buf[(real_idx * 4) + 2] = RGBGetGValue(colors[led_idx]);
+                frame_buf[(real_idx * 4) + 3] = RGBGetBValue(colors[led_idx]);
+
+            }
+            else if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC && modes[active_mode].value == XPG_SUMMONER_MODE_STATIC)
+            {
+                std::size_t real_idx = leds[led_idx].value;
+                frame_buf[(real_idx * 4) + 0] = brightness;
+                frame_buf[(real_idx * 4) + 1] = RGBGetRValue(modes[active_mode].colors[0]);
+                frame_buf[(real_idx * 4) + 2] = RGBGetGValue(modes[active_mode].colors[0]);
+                frame_buf[(real_idx * 4) + 3] = RGBGetBValue(modes[active_mode].colors[0]);
+            }
+            else if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC && modes[active_mode].value == XPG_SUMMONER_MODE_STARS)
+            {
+                for(std::size_t i = 0; i < leds.size(); ++i)
+                {
+                    std::size_t real_idx = leds[i].value;
+                    frame_buf[(real_idx * 4) + 0] = 0;
+                    frame_buf[(real_idx * 4) + 1] = 0;
+                    frame_buf[(real_idx * 4) + 2] = 0;
+                    frame_buf[(real_idx * 4) + 3] = 0;
+                }
+                controller->SendColors(frame_buf, sizeof(frame_buf));
+
+                // Select a random central LED in the physical matrix
+                int rows                = 6;
+                int cols                = 21;
+                int center_row          = rand() % rows;
+                int center_col          = rand() % cols;
+                unsigned int center_led = matrix_map[center_row][center_col];
+
+                if(center_led != NA)
+                {
+                    frame_buf[(center_led * 4) + 0] = brightness;
+                    frame_buf[(center_led * 4) + 1] = RGBGetRValue(modes[active_mode].colors[0]);
+                    frame_buf[(center_led * 4) + 2] = RGBGetGValue(modes[active_mode].colors[0]);
+                    frame_buf[(center_led * 4) + 3] = RGBGetBValue(modes[active_mode].colors[0]);
+                }
+
+                // Neighbors (fade effect)
+                unsigned char fade_brightness = 36;
+                int neighbor_offsets[4][2]    = { {0, -1}, {0, +1}, {-1, 0}, {+1, 0} };
+
+                for(int k = 0; k < 4; ++k)
+                {
+                    int n_row = center_row + neighbor_offsets[k][0];
+                    int n_col = center_col + neighbor_offsets[k][1];
+                    if(n_row >= 0 && n_row < rows && n_col >= 0 && n_col < cols)
+                    {
+                        unsigned int neighbor_led = matrix_map[n_row][n_col];
+                        if(neighbor_led != NA)
+                        {
+                            frame_buf[(neighbor_led * 4) + 0] = fade_brightness;
+                            frame_buf[(neighbor_led * 4) + 1] = RGBGetRValue(modes[active_mode].colors[0]);
+                            frame_buf[(neighbor_led * 4) + 2] = RGBGetGValue(modes[active_mode].colors[0]);
+                            frame_buf[(neighbor_led * 4) + 3] = RGBGetBValue(modes[active_mode].colors[0]);
+                        }
+                    }
+                }
+                controller->SendColors(frame_buf, sizeof(frame_buf));
+                std::this_thread::sleep_for(std::chrono::milliseconds(200));
+            }
+            else if(modes[active_mode].color_mode == MODE_COLORS_NONE)
+            {
+                std::size_t real_idx = leds[led_idx].value;
                 frame_buf[(real_idx * 4) + 0] = 0;
                 frame_buf[(real_idx * 4) + 1] = 0;
                 frame_buf[(real_idx * 4) + 2] = 0;
                 frame_buf[(real_idx * 4) + 3] = 0;
             }
-            controller->SendColors(frame_buf, sizeof(frame_buf));
 
-            // Select a random central LED in the physical matrix
-            int rows = 6;
-            int cols = 21;
-            int center_row = rand() % rows;
-            int center_col = rand() % cols;
-            unsigned int center_led = matrix_map[center_row][center_col];
-
-            if(center_led != NA)
-            {
-                frame_buf[(center_led * 4) + 0] = brightness;
-                frame_buf[(center_led * 4) + 1] = RGBGetRValue(modes[active_mode].colors[0]);
-                frame_buf[(center_led * 4) + 2] = RGBGetGValue(modes[active_mode].colors[0]);
-                frame_buf[(center_led * 4) + 3] = RGBGetBValue(modes[active_mode].colors[0]);
-            }
-
-            // Neighbors (fade effect)
-            unsigned char fade_brightness = 36;
-            int neighbor_offsets[4][2] = { {0, -1}, {0, +1}, {-1, 0}, {+1, 0} };
-            for(int k = 0; k < 4; ++k)
-            {
-                int n_row = center_row + neighbor_offsets[k][0];
-                int n_col = center_col + neighbor_offsets[k][1];
-                if(n_row >= 0 && n_row < rows && n_col >= 0 && n_col < cols)
-                {
-                    unsigned int neighbor_led = matrix_map[n_row][n_col];
-                    if(neighbor_led != NA)
-                    {
-                        frame_buf[(neighbor_led * 4) + 0] = fade_brightness;
-                        frame_buf[(neighbor_led * 4) + 1] = RGBGetRValue(modes[active_mode].colors[0]);
-                        frame_buf[(neighbor_led * 4) + 2] = RGBGetGValue(modes[active_mode].colors[0]);
-                        frame_buf[(neighbor_led * 4) + 3] = RGBGetBValue(modes[active_mode].colors[0]);
-                    }
-                }
-            }
-            controller->SendColors(frame_buf, sizeof(frame_buf));
-            std::this_thread::sleep_for(std::chrono::milliseconds(200));
         }
-        else if(modes[active_mode].color_mode == MODE_COLORS_NONE)
-        {
-            std::size_t real_idx = leds[led_idx].value;
-            frame_buf[(real_idx * 4) + 0] = 0;
-            frame_buf[(real_idx * 4) + 1] = 0;
-            frame_buf[(real_idx * 4) + 2] = 0;
-            frame_buf[(real_idx * 4) + 3] = 0;
-        }
+        controller->SendColors(frame_buf, sizeof(frame_buf));
     }
-    controller->SendColors(frame_buf, sizeof(frame_buf));
-}
 
 /*---------------------------------------------------------*\
 | UpdateZoneLEDs: Updates all LEDs in a zone                |
 \*---------------------------------------------------------*/
 void RGBController_XPGSummoner::UpdateZoneLEDs(int /*zone*/)
-{
-    DeviceUpdateLEDs();
-}
+    {
+        DeviceUpdateLEDs();
+    }
 
 /*---------------------------------------------------------*\
 | UpdateSingleLED: Updates a single LED                     |
 \*---------------------------------------------------------*/
 void RGBController_XPGSummoner::UpdateSingleLED(int /*led*/)
-{
-    DeviceUpdateLEDs();
-}
+    {
+        DeviceUpdateLEDs();
+    }
 
 /*---------------------------------------------------------*\
 | DeviceUpdateMode: Updates device mode                     |
 \*---------------------------------------------------------*/
 void RGBController_XPGSummoner::DeviceUpdateMode()
-{
-    DeviceUpdateLEDs();
-}
+    {
+        DeviceUpdateLEDs();
+    }
+
