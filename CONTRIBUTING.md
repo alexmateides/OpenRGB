@@ -76,6 +76,6 @@ In order to translate a file, you need to [fork](https://gitlab.com/CalcProgramm
 
 ## Author 
 
-Adam House
+Adam Honse
 
 Original creator and maintainer of OpenRGB, responsible for the overall architecture, device support, and project direction. Contributions include both core functionality and user interface design. For questions or guidance regarding development practices or merge requests, Adam is the primary contact via the OpenRGB GitLab.
