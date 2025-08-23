@@ -198,18 +198,19 @@ RGBController_XPGSummoner::RGBController_XPGSummoner(XPGSummonerController *cont
         mode Direct;
         Direct.name        = "Direct";
         Direct.value       = XPG_SUMMONER_MODE_DIRECT;
-        Direct.flags       = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_BRIGHTNESS;
+        Direct.flags       = MODE_FLAG_HAS_PER_LED_COLOR;
         Direct.color_mode  = MODE_COLORS_PER_LED;
         modes.push_back(Direct);
 
         mode Static;
         Static.name        = "Static";
         Static.value       = XPG_SUMMONER_MODE_STATIC;
-        Static.flags       = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_MANUAL_SAVE;
+        Static.flags       = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS;
         Static.colors_min  = 1;
         Static.colors_max  = 1;
+        Static.brightness_min = 5;
+        Static.brightness_max = 64;
         Static.color_mode  = MODE_COLORS_MODE_SPECIFIC;
-        Static.colors[0]   = 0xFF0000;
         Static.colors.resize(1);
 
         modes.push_back(Static);
@@ -217,11 +218,10 @@ RGBController_XPGSummoner::RGBController_XPGSummoner(XPGSummonerController *cont
         mode Stars;
         Stars.name         = "Stars";
         Stars.value        = XPG_SUMMONER_MODE_STARS;
-        Stars.flags        = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_MANUAL_SAVE;
+        Stars.flags        = MODE_FLAG_HAS_MODE_SPECIFIC_COLOR;
         Stars.colors_min   = 1;
         Stars.colors_max   = 1;
         Stars.color_mode   = MODE_COLORS_MODE_SPECIFIC;
-        Stars.colors[0]    = 0xFF0000; // Default color for stars
         Stars.colors.resize(1);
         modes.push_back(Stars);
 
@@ -300,7 +300,7 @@ void RGBController_XPGSummoner::SetupZones()
                 ++linear_idx;
             }
         }
-        colors.assign(LED_COUNT, 0xFF0000);
+        colors.assign(LED_COUNT, 0x000000);
 
         SetupColors();
     }
@@ -338,7 +338,7 @@ void RGBController_XPGSummoner::DeviceUpdateLEDs()
             else if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC && modes[active_mode].value == XPG_SUMMONER_MODE_STATIC)
             {
                 std::size_t real_idx = leds[led_idx].value;
-                frame_buf[(real_idx * 4) + 0] = brightness;
+                frame_buf[(real_idx * 4) + 0] = modes[active_mode].brightness;
                 frame_buf[(real_idx * 4) + 1] = RGBGetRValue(modes[active_mode].colors[0]);
                 frame_buf[(real_idx * 4) + 2] = RGBGetGValue(modes[active_mode].colors[0]);
                 frame_buf[(real_idx * 4) + 3] = RGBGetBValue(modes[active_mode].colors[0]);
@@ -371,7 +371,7 @@ void RGBController_XPGSummoner::DeviceUpdateLEDs()
                 }
 
                 // Neighbors (fade effect)
-                unsigned char fade_brightness = 36;
+                unsigned char fade_brightness = 0x32;
                 int neighbor_offsets[4][2]    = { {0, -1}, {0, +1}, {-1, 0}, {+1, 0} };
 
                 for(int k = 0; k < 4; ++k)
