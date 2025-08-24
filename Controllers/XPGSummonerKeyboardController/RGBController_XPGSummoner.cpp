@@ -375,7 +375,7 @@ void RGBController_XPGSummoner::DeviceUpdateLEDs()
             int neighbor_offsets[4][2]    = { {0, -1}, {0, +1}, {-1, 0}, {+1, 0} };
 
             for(int k = 0; k < 4; ++k)
-                {
+            {
                 int n_row = center_row + neighbor_offsets[k][0];
                 int n_col = center_col + neighbor_offsets[k][1];
                 if(n_row >= 0 && n_row < rows && n_col >= 0 && n_col < cols)
@@ -411,7 +411,7 @@ void RGBController_XPGSummoner::DeviceUpdateLEDs()
 \*---------------------------------------------------------*/
 void RGBController_XPGSummoner::UpdateZoneLEDs(int /*zone*/)
 {
-        DeviceUpdateLEDs();
+    DeviceUpdateLEDs();
 }
 
 /*---------------------------------------------------------*\
@@ -419,7 +419,7 @@ void RGBController_XPGSummoner::UpdateZoneLEDs(int /*zone*/)
 \*---------------------------------------------------------*/
 void RGBController_XPGSummoner::UpdateSingleLED(int /*led*/)
 {
-        DeviceUpdateLEDs();
+    DeviceUpdateLEDs();
 }
 
 /*---------------------------------------------------------*\
@@ -427,6 +427,6 @@ void RGBController_XPGSummoner::UpdateSingleLED(int /*led*/)
 \*---------------------------------------------------------*/
 void RGBController_XPGSummoner::DeviceUpdateMode()
 {
-        DeviceUpdateLEDs();
+    DeviceUpdateLEDs();
 }
 

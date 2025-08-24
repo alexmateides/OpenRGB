@@ -35,7 +35,6 @@ enum
 
 class XPGSummonerController
 {
-
 public:
     XPGSummonerController(hid_device *dev_handle, const char *path, const unsigned short pid, std::string dev_name);
     ~XPGSummonerController();
