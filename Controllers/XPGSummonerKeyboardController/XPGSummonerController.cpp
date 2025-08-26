@@ -111,9 +111,9 @@ void XPGSummonerController::SendTerminateColorPacket()
 {
     /*-------------------------------*\
     | Set up Terminate Color packet   |
-    | This packet is used to stop      |
-    | any active color effects on the  |
-    | keyboard.                        |
+    | This packet is used to stop     |
+    | any active color effects on the |
+    | keyboard.                       |
     \*-------------------------------*/
     unsigned char terminate_buf[265] =
     {
