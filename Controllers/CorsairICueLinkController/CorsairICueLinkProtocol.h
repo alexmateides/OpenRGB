@@ -53,7 +53,7 @@ static const CorsairICueLinkDevice known_devices[] =
             { "Front Outer Ring",   ZONE_TYPE_LINEAR,   0,  12  },
             { "Back Outer Ring",    ZONE_TYPE_LINEAR,   12, 12  },
             { "Front Inner Ring",   ZONE_TYPE_LINEAR,   24, 6   },
-            { "Back Outer Ring",    ZONE_TYPE_LINEAR,   30, 4   }
+            { "Back Inner Ring",    ZONE_TYPE_LINEAR,   30, 4   }
         }
     },
     { 0x0F, 0x00, "iCUE LINK RX RGB",               8           },
