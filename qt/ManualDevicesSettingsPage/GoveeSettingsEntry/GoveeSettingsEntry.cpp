@@ -12,9 +12,8 @@
 #include "GoveeSettingsEntry.h"
 #include "ui_GoveeSettingsEntry.h"
 
-GoveeSettingsEntry::GoveeSettingsEntry(QWidget *parent) :
-    BaseManualDeviceEntry(parent),
-    ui(new Ui::GoveeSettingsEntry)
+GoveeSettingsEntry::GoveeSettingsEntry(QWidget *parent) : BaseManualDeviceEntry(parent),
+                                                          ui(new Ui::GoveeSettingsEntry)
 {
     ui->setupUi(this);
 }
@@ -26,17 +25,21 @@ GoveeSettingsEntry::~GoveeSettingsEntry()
 
 void GoveeSettingsEntry::changeEvent(QEvent *event)
 {
-    if(event->type() == QEvent::LanguageChange)
+    if (event->type() == QEvent::LanguageChange)
     {
         ui->retranslateUi(this);
     }
 }
 
-void GoveeSettingsEntry::loadFromSettings(const json& data)
+void GoveeSettingsEntry::loadFromSettings(const json &data)
 {
-    if(data.contains("ip"))
+    if (data.contains("ip"))
     {
         ui->IPEdit->setText(QString::fromStdString(data["ip"]));
+    }
+    if (data.contains("leds"))
+    {
+        ui->LEDsSpin->setValue(static_cast<int>(data["leds"]));
     }
 }
 
@@ -44,6 +47,7 @@ json GoveeSettingsEntry::saveSettings()
 {
     json result;
     result["ip"] = ui->IPEdit->text().toStdString();
+    result["leds"] = ui->LEDsSpin->value();
     return result;
 }
 
@@ -53,9 +57,9 @@ bool GoveeSettingsEntry::isDataValid()
     return true;
 }
 
-static BaseManualDeviceEntry* SpawnGoveeSettingsEntry(const json& data)
+static BaseManualDeviceEntry *SpawnGoveeSettingsEntry(const json &data)
 {
-    GoveeSettingsEntry* entry = new GoveeSettingsEntry;
+    GoveeSettingsEntry *entry = new GoveeSettingsEntry;
     entry->loadFromSettings(data);
     return entry;
 }

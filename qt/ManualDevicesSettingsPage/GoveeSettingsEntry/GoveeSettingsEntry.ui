@@ -36,6 +36,26 @@
       <item row="0" column="1">
        <widget class="QLineEdit" name="IPEdit"/>
       </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="LEDsLabel">
+        <property name="text">
+         <string>LEDs:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="LEDsSpin">
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>255</number>
+        </property>
+        <property name="value">
+         <number>20</number>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </item>

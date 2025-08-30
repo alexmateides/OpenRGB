@@ -28,7 +28,7 @@
 
 void DetectGoveeControllers()
 {
-    json                    govee_settings;
+    json govee_settings;
 
     /*-----------------------------------------------------*\
     | Get Govee settings from settings manager              |
@@ -38,11 +38,11 @@ void DetectGoveeControllers()
     /*-----------------------------------------------------*\
     | If the Govee settings contains devices, process       |
     \*-----------------------------------------------------*/
-    if(govee_settings.contains("devices"))
+    if (govee_settings.contains("devices"))
     {
         GoveeController::ReceiveThreadRun = false;
 
-        if(govee_settings["devices"].size() > 0)
+        if (govee_settings["devices"].size() > 0)
         {
             /*---------------------------------------------*\
             | Open a UDP client sending to and receiving    |
@@ -60,14 +60,20 @@ void DetectGoveeControllers()
             GoveeController::ReceiveThread = new std::thread(&GoveeController::ReceiveBroadcastThreadFunction);
         }
 
-        for(unsigned int device_idx = 0; device_idx < govee_settings["devices"].size(); device_idx++)
+        for (unsigned int device_idx = 0; device_idx < govee_settings["devices"].size(); device_idx++)
         {
-            if(govee_settings["devices"][device_idx].contains("ip"))
+            if (govee_settings["devices"][device_idx].contains("ip"))
             {
-                std::string govee_ip  = govee_settings["devices"][device_idx]["ip"];
+                std::string govee_ip = govee_settings["devices"][device_idx]["ip"];
 
-                GoveeController*     controller     = new GoveeController(govee_ip);
-                RGBController_Govee* rgb_controller = new RGBController_Govee(controller);
+                GoveeController *controller = new GoveeController(govee_ip);
+                RGBController_Govee *rgb_controller = new RGBController_Govee(controller);
+
+                if (govee_settings["devices"][device_idx].contains("leds"))
+                {
+                    int leds = std::max(1, std::min(255, (int)govee_settings["devices"][device_idx]["leds"]));
+                    rgb_controller->ResizeZone(0, leds);
+                }
 
                 ResourceManager::get()->RegisterRGBController(rgb_controller);
             }
@@ -78,7 +84,7 @@ void DetectGoveeControllers()
         | receiver thread is no longer needed and can be    |
         | shut down                                         |
         \*-------------------------------------------------*/
-        if(GoveeController::ReceiveThreadRun)
+        if (GoveeController::ReceiveThreadRun)
         {
             GoveeController::ReceiveThreadRun = false;
             GoveeController::ReceiveThread->join();
@@ -87,6 +93,6 @@ void DetectGoveeControllers()
         }
     }
 
-}   /* DetectGoveeControllers() */
+} /* DetectGoveeControllers() */
 
 REGISTER_DETECTOR("Govee", DetectGoveeControllers);
