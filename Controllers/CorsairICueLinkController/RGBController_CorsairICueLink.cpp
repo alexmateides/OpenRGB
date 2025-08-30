@@ -76,9 +76,10 @@ void RGBController_CorsairICueLink::SetupZones()
         zone new_zone;
         new_zone.name       = controller->GetEndpoints()[zone_idx]->display_name;
         new_zone.type       = ZONE_TYPE_LINEAR;
-        new_zone.leds_min   = 0;
-        new_zone.leds_max   = controller->GetEndpoints()[zone_idx]->led_channels;
-        new_zone.leds_count = controller->GetEndpoints()[zone_idx]->led_channels;
+        new_zone.leds_min   = controller->GetEndpoints()[zone_idx]->led_channels;
+        new_zone.leds_max   = new_zone.leds_min;
+        new_zone.leds_count = new_zone.leds_min;
+        new_zone.segments   = controller->GetEndpoints()[zone_idx]->segments;
         zones.push_back(new_zone);
 
         if(controller->GetEndpoints()[zone_idx]->type == 0x07 || controller->GetEndpoints()[zone_idx]->type == 0x11)

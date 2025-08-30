@@ -28,14 +28,17 @@ CorsairICueLinkController::CorsairICueLinkController(hid_device* dev_handle, con
 
     guard_manager_ptr       = new DeviceGuardManager(new CorsairDeviceGuard());
 
-    GetControllerFirmware();        // Firmware
-    SetControllerSoftwareMode();    // Software mode
-    GetControllerDevices();         // Get connected devices
+    /*-----------------------------------------------------*\
+    | Initialize controller                                 |
+    \*-----------------------------------------------------*/
+    GetControllerFirmware();
+    SetControllerSoftwareMode();
+    GetControllerDevices();
 }
 
 CorsairICueLinkController::~CorsairICueLinkController()
 {
-    SetControllerHardwareMode();    // Release device back to hardware mode
+    SetControllerHardwareMode();
     hid_close(dev);
     delete guard_manager_ptr;
 }
@@ -56,7 +59,7 @@ void CorsairICueLinkController::GetControllerFirmware()
     | Get the firmware version                              |
     \*-----------------------------------------------------*/
     std::vector<unsigned char> firmware_data    = SendCommand(CORSAIR_ICUE_LINK_CMD_GET_FIRMWARE, { }, { });
-    version = 
+    version =
     {
         firmware_data[4],
         firmware_data[5],
@@ -104,15 +107,6 @@ void CorsairICueLinkController::GetControllerDevices()
         {
             pos += 8 + device_id_length;
             LOG_WARNING("[CorsairICueLinkController] Unknown device type: 0x%02x, model: 0x%02x", type, model);
-            continue;
-        }
-
-        /*-------------------------------------------------*\
-        | Dont process internal device due to duplication   |
-        \*-------------------------------------------------*/
-        if(device->internal == true)
-        {
-            pos += 8 + device_id_length;
             continue;
         }
 
@@ -201,7 +195,7 @@ std::vector<std::vector<unsigned char>> CorsairICueLinkController::ProcessMultiC
 std::vector<unsigned char> CorsairICueLinkController::SendCommand(std::vector<unsigned char> command, std::vector<unsigned char> data, std::vector<unsigned char> waitForDataType)
 {
     DeviceGuardLock lock = guard_manager_ptr->AwaitExclusiveAccess();
-    
+
     std::vector<unsigned char> write_buf(CORSAIR_ICUE_LINK_BUFFER_WRITE_LENGTH);
     write_buf[2] = 0x01;
 
