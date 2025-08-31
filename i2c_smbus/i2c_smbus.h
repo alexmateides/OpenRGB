@@ -26,7 +26,7 @@ typedef int             s32;
 #ifdef _WIN32
 
 //Data for SMBus Messages
-#define I2C_SMBUS_BLOCK_MAX     32
+#define I2C_SMBUS_BLOCK_MAX     64
 
 union i2c_smbus_data
 {
@@ -46,7 +46,7 @@ union i2c_smbus_data
 #if defined(__APPLE__) || defined(__FreeBSD__)
 
 //Data for SMBus Messages
-#define I2C_SMBUS_BLOCK_MAX     32
+#define I2C_SMBUS_BLOCK_MAX     64
 
 union i2c_smbus_data
 {
