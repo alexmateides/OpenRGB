@@ -16,13 +16,13 @@
 
 RGBController_PowerColorRedDevilV2::RGBController_PowerColorRedDevilV2(PowerColorRedDevilV2Controller* controller_ptr)
 {
-    controller                      = controller_ptr;
+    controller                          = controller_ptr;
 
-    name                            = controller->GetDeviceName();
-    vendor                          = "PowerColor";
-    description                     = "PowerColor Red Devil V2 GPU Device";
-    location                        = controller->GetDeviceLocation();
-    type                            = DEVICE_TYPE_GPU;
+    name                                = controller->GetDeviceName();
+    vendor                              = "PowerColor";
+    description                         = "PowerColor Red Devil V2 GPU Device";
+    location                            = controller->GetDeviceLocation();
+    type                                = DEVICE_TYPE_GPU;
 
     mode Off;
     Off.name                            = "Off";

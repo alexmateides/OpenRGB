@@ -72,23 +72,25 @@ red_devil_v2_mode PowerColorRedDevilV2Controller::GetMode()
 
     RegisterRead(RED_DEVIL_V2_READ_REG_MODE, data);
 
-    mode.mode = data[0];
+    mode.mode       = data[0];
     mode.brightness = data[1];
-    mode.speed = data[2];
+    mode.speed      = data[2];
 
     return mode;
 }
 
 void PowerColorRedDevilV2Controller::SetMode(red_devil_v2_mode mode)
 {
-    if (mode.mode == RED_DEVIL_V2_MODE_SYNC) {
+    if (mode.mode == RED_DEVIL_V2_MODE_SYNC)
+    {
         SetSync(true);
         return;
     }
 
     SetSync(false);
 
-    unsigned char data[3] = {
+    unsigned char data[3] =
+    {
         mode.mode,
         mode.brightness,
         mode.speed
@@ -100,9 +102,10 @@ void PowerColorRedDevilV2Controller::SetMode(red_devil_v2_mode mode)
 RGBColor PowerColorRedDevilV2Controller::GetLedColor(int led)
 {
     /*------------------------------------------------------------------*\
-    | On overflow read the firs LED                                      |
+    | On overflow read the first LED                                      |
     \*------------------------------------------------------------------*/
-    if (led >= RED_DEVIL_V2_NUM_LEDS) {
+    if (led >= RED_DEVIL_V2_NUM_LEDS)
+    {
         led = 0;
     }
 
@@ -117,11 +120,13 @@ void PowerColorRedDevilV2Controller::SetLedColor(int led, RGBColor color)
     /*------------------------------------------------------------------*\
     | Skip writing to invalid LEDs                                       |
     \*------------------------------------------------------------------*/
-    if (led >= RED_DEVIL_V2_NUM_LEDS) {
+    if (led >= RED_DEVIL_V2_NUM_LEDS)
+    {
         return;
     }
 
-    unsigned char data[3] = {
+    unsigned char data[3] =
+    {
         (unsigned char) RGBGetRValue(color),
         (unsigned char) RGBGetGValue(color),
         (unsigned char) RGBGetBValue(color)
@@ -132,7 +137,8 @@ void PowerColorRedDevilV2Controller::SetLedColor(int led, RGBColor color)
 
 void PowerColorRedDevilV2Controller::SetLedColorAll(RGBColor color)
 {
-    unsigned char data[3] = {
+    unsigned char data[3] =
+    {
         (unsigned char) RGBGetRValue(color),
         (unsigned char) RGBGetGValue(color),
         (unsigned char) RGBGetBValue(color)
