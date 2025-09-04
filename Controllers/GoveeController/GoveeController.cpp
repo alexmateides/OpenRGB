@@ -21,12 +21,12 @@ base64::byte CalculateXorChecksum(std::vector<base64::byte> packet)
 {
     base64::byte checksum = 0;
 
-    for (unsigned int i = 0; i < packet.size(); i++)
+    for(unsigned int i = 0; i < packet.size(); i++)
     {
         checksum ^= packet[i];
     }
 
-    return (checksum);
+    return(checksum);
 }
 
 GoveeController::GoveeController(std::string ip)
@@ -34,7 +34,7 @@ GoveeController::GoveeController(std::string ip)
     /*-----------------------------------------------------*\
     | Fill in location string with device's IP address      |
     \*-----------------------------------------------------*/
-    ip_address = ip;
+    ip_address  = ip;
 
     /*-----------------------------------------------------*\
     | Register callback for receiving broadcasts            |
@@ -51,9 +51,9 @@ GoveeController::GoveeController(std::string ip)
     /*-----------------------------------------------------*\
     | Wait up to 5s for device information to be received   |
     \*-----------------------------------------------------*/
-    for (unsigned int wait_count = 0; wait_count < 500; wait_count++)
+    for(unsigned int wait_count = 0; wait_count < 500; wait_count++)
     {
-        if (broadcast_received)
+        if(broadcast_received)
         {
             break;
         }
@@ -75,25 +75,25 @@ GoveeController::~GoveeController()
 
 std::string GoveeController::GetLocation()
 {
-    return ("IP: " + ip_address);
+    return("IP: " + ip_address);
 }
 
 std::string GoveeController::GetSku()
 {
-    return (sku);
+    return(sku);
 }
 
 std::string GoveeController::GetVersion()
 {
-    return ("BLE Hardware Version: " + bleVersionHard + "\r\n" +
-            "BLE Software Version: " + bleVersionSoft + "\r\n" +
-            "WiFi Hardware Version: " + wifiVersionHard + "\r\n" +
-            "WiFI Software Version: " + wifiVersionSoft + "\r\n");
+    return("BLE Hardware Version: "  + bleVersionHard  + "\r\n" +
+           "BLE Software Version: "  + bleVersionSoft  + "\r\n" +
+           "WiFi Hardware Version: " + wifiVersionHard + "\r\n" +
+           "WiFI Software Version: " + wifiVersionSoft + "\r\n");
 }
 
-void GoveeController::ReceiveBroadcast(char *recv_buf, int size)
+void GoveeController::ReceiveBroadcast(char* recv_buf, int size)
 {
-    if (broadcast_received)
+    if(broadcast_received)
     {
         return;
     }
@@ -111,7 +111,7 @@ void GoveeController::ReceiveBroadcast(char *recv_buf, int size)
     /*-----------------------------------------------------*\
     | Check if the response contains the method name        |
     \*-----------------------------------------------------*/
-    if (response.contains("msg"))
+    if(response.contains("msg"))
     {
         /*-------------------------------------------------*\
         | Handle responses for scan command                 |
@@ -119,37 +119,37 @@ void GoveeController::ReceiveBroadcast(char *recv_buf, int size)
         | object containing a data member with ip, device,  |
         | sku, among others.                                |
         \*-------------------------------------------------*/
-        if (response["msg"].contains("cmd"))
+        if(response["msg"].contains("cmd"))
         {
-            if (response["msg"]["cmd"] == "scan")
+            if(response["msg"]["cmd"] == "scan")
             {
-                if (response["msg"].contains("data"))
+                if(response["msg"].contains("data"))
                 {
-                    if (response["msg"]["data"].contains("ip"))
+                    if(response["msg"]["data"].contains("ip"))
                     {
-                        if (response["msg"]["data"]["ip"] == ip_address)
+                        if(response["msg"]["data"]["ip"] == ip_address)
                         {
-                            if (response["msg"]["data"].contains("sku"))
+                            if(response["msg"]["data"].contains("sku"))
                             {
                                 sku = response["msg"]["data"]["sku"];
                             }
 
-                            if (response["msg"]["data"].contains("bleVersionHard"))
+                            if(response["msg"]["data"].contains("bleVersionHard"))
                             {
                                 bleVersionHard = response["msg"]["data"]["bleVersionHard"];
                             }
 
-                            if (response["msg"]["data"].contains("bleVersionSoft"))
+                            if(response["msg"]["data"].contains("bleVersionSoft"))
                             {
                                 bleVersionSoft = response["msg"]["data"]["bleVersionSoft"];
                             }
 
-                            if (response["msg"]["data"].contains("wifiVersionHard"))
+                            if(response["msg"]["data"].contains("wifiVersionHard"))
                             {
                                 wifiVersionHard = response["msg"]["data"]["wifiVersionHard"];
                             }
 
-                            if (response["msg"]["data"].contains("wifiVersionSoft"))
+                            if(response["msg"]["data"].contains("wifiVersionSoft"))
                             {
                                 wifiVersionSoft = response["msg"]["data"]["wifiVersionSoft"];
                             }
@@ -167,24 +167,24 @@ void GoveeController::SetColor(unsigned char red, unsigned char green, unsigned 
 {
     json command;
 
-    command["msg"]["cmd"] = "colorwc";
-    command["msg"]["data"]["color"]["r"] = red;
-    command["msg"]["data"]["color"]["g"] = green;
-    command["msg"]["data"]["color"]["b"] = blue;
-    command["msg"]["data"]["colorTemInKelvin"] = "0";
+    command["msg"]["cmd"]                       = "colorwc";
+    command["msg"]["data"]["color"]["r"]        = red;
+    command["msg"]["data"]["color"]["g"]        = green;
+    command["msg"]["data"]["color"]["b"]        = blue;
+    command["msg"]["data"]["colorTemInKelvin"]  = "0";
 
     /*-----------------------------------------------------*\
     | Convert the JSON object to a string and write it      |
     \*-----------------------------------------------------*/
-    std::string command_str = command.dump();
+    std::string command_str                     = command.dump();
 
     port.udp_write((char *)command_str.c_str(), (int)command_str.length() + 1);
 }
 
-void GoveeController::SendRazerData(RGBColor *colors, unsigned int size)
+void GoveeController::SendRazerData(RGBColor* colors, unsigned int size)
 {
     // Do not send an empty frame (this was producing length=2, count=0)
-    if (size == 0)
+    if(size == 0)
     {
         return;
     }
@@ -203,7 +203,7 @@ void GoveeController::SendRazerData(RGBColor *colors, unsigned int size)
     pkt.push_back(0x01);                                                 // gradient_off = 1
     pkt.push_back(static_cast<base64::byte>(count));                     // led_count
 
-    for (std::size_t led_idx = 0; led_idx < count; led_idx++)
+    for(std::size_t led_idx = 0; led_idx < count; led_idx++)
     {
         pkt.push_back(RGBGetRValue(colors[led_idx]));
         pkt.push_back(RGBGetGValue(colors[led_idx]));
@@ -213,45 +213,45 @@ void GoveeController::SendRazerData(RGBColor *colors, unsigned int size)
     pkt.push_back(CalculateXorChecksum(pkt));
 
     json command;
-    command["msg"]["cmd"] = "razer";
-    command["msg"]["data"]["pt"] = base64::encode(pkt);
+    command["msg"]["cmd"]                       = "razer";
+    command["msg"]["data"]["pt"]                = base64::encode(pkt);
 
     /*-----------------------------------------------------*\
     | Convert the JSON object to a string and write it      |
     \*-----------------------------------------------------*/
-    std::string command_str = command.dump();
+    std::string command_str                     = command.dump();
 
     port.udp_write((char *)command_str.c_str(), (int)command_str.length() + 1);
 }
 
 void GoveeController::SendRazerDisable()
 {
-    const std::vector<base64::byte> pkt = {0xBB, 0x00, 0x01, 0xB1, 0x00, 0x0B};
+    const std::vector<base64::byte> pkt = { 0xBB, 0x00, 0x01, 0xB1, 0x00, 0x0B };
     json command;
 
-    command["msg"]["cmd"] = "razer";
-    command["msg"]["data"]["pt"] = base64::encode(pkt);
+    command["msg"]["cmd"]                       = "razer";
+    command["msg"]["data"]["pt"]                = base64::encode(pkt);
 
     /*-----------------------------------------------------*\
     | Convert the JSON object to a string and write it      |
     \*-----------------------------------------------------*/
-    std::string command_str = command.dump();
+    std::string command_str                     = command.dump();
 
     port.udp_write((char *)command_str.c_str(), (int)command_str.length() + 1);
 }
 
 void GoveeController::SendRazerEnable()
 {
-    const std::vector<base64::byte> pkt = {0xBB, 0x00, 0x01, 0xB1, 0x01, 0x0A};
+    const std::vector<base64::byte> pkt = { 0xBB, 0x00, 0x01, 0xB1, 0x01, 0x0A };
     json command;
 
-    command["msg"]["cmd"] = "razer";
-    command["msg"]["data"]["pt"] = base64::encode(pkt);
+    command["msg"]["cmd"]                       = "razer";
+    command["msg"]["data"]["pt"]                = base64::encode(pkt);
 
     /*-----------------------------------------------------*\
     | Convert the JSON object to a string and write it      |
     \*-----------------------------------------------------*/
-    std::string command_str = command.dump();
+    std::string command_str                     = command.dump();
 
     port.udp_write((char *)command_str.c_str(), (int)command_str.length() + 1);
 }
@@ -260,14 +260,14 @@ void GoveeController::SendScan()
 {
     json command;
 
-    command["msg"]["cmd"] = "scan";
+    command["msg"]["cmd"]                       = "scan";
     // Matches what Govee devices commonly accept for LAN scan
-    command["msg"]["data"]["account_topic"] = "reserve";
+    command["msg"]["data"]["account_topic"]     = "reserve";
 
     /*-----------------------------------------------------*\
     | Convert the JSON object to a string and write it      |
     \*-----------------------------------------------------*/
-    std::string command_str = command.dump();
+    std::string command_str                     = command.dump();
 
     broadcast_port.udp_write((char *)command_str.c_str(), (int)command_str.length() + 1);
 }
@@ -275,10 +275,10 @@ void GoveeController::SendScan()
 /*---------------------------------------------------------*\
 | Static class members for shared broadcast receiver        |
 \*---------------------------------------------------------*/
-net_port GoveeController::broadcast_port;
-std::vector<GoveeController *> GoveeController::callbacks;
-std::thread *GoveeController::ReceiveThread;
-std::atomic<bool> GoveeController::ReceiveThreadRun;
+net_port                        GoveeController::broadcast_port;
+std::vector<GoveeController*>   GoveeController::callbacks;
+std::thread*                    GoveeController::ReceiveThread;
+std::atomic<bool>               GoveeController::ReceiveThreadRun;
 
 void GoveeController::ReceiveBroadcastThreadFunction()
 {
@@ -286,7 +286,7 @@ void GoveeController::ReceiveBroadcastThreadFunction()
 
     broadcast_port.set_receive_timeout(1, 0);
 
-    while (ReceiveThreadRun.load())
+    while(ReceiveThreadRun.load())
     {
         /*-------------------------------------------------*\
         | Receive up to 1024 bytes from the device with a   |
@@ -307,11 +307,11 @@ void GoveeController::ReceiveBroadcastThreadFunction()
         | are ever needed, receives should be filtered by   |
         | IP address                                        |
         \*-------------------------------------------------*/
-        if (size > 0)
+        if(size > 0)
         {
-            for (std::size_t callback_idx = 0; callback_idx < callbacks.size(); callback_idx++)
+            for(std::size_t callback_idx = 0; callback_idx < callbacks.size(); callback_idx++)
             {
-                GoveeController *controller = callbacks[callback_idx];
+                GoveeController* controller = callbacks[callback_idx];
 
                 controller->ReceiveBroadcast(recv_buf, size);
             }
@@ -319,16 +319,16 @@ void GoveeController::ReceiveBroadcastThreadFunction()
     }
 }
 
-void GoveeController::RegisterReceiveBroadcastCallback(GoveeController *controller_ptr)
+void GoveeController::RegisterReceiveBroadcastCallback(GoveeController* controller_ptr)
 {
     callbacks.push_back(controller_ptr);
 }
 
-void GoveeController::UnregisterReceiveBroadcastCallback(GoveeController *controller_ptr)
+void GoveeController::UnregisterReceiveBroadcastCallback(GoveeController* controller_ptr)
 {
-    for (std::size_t callback_idx = 0; callback_idx < callbacks.size(); callback_idx++)
+    for(std::size_t callback_idx = 0; callback_idx < callbacks.size(); callback_idx++)
     {
-        if (callbacks[callback_idx] == controller_ptr)
+        if(callbacks[callback_idx] == controller_ptr)
         {
             callbacks.erase(callbacks.begin() + callback_idx);
             break;
