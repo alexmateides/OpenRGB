@@ -32,7 +32,7 @@ RGBController_PowerColorRedDevilV2::RGBController_PowerColorRedDevilV2(PowerColo
     modes.push_back(Off);
 
     mode Static;
-    Static.name                         = "Static";
+    Static.name                         = "Custom";
     Static.value                        = RED_DEVIL_V2_MODE_STATIC;
     Static.flags                        = MODE_FLAG_HAS_PER_LED_COLOR | MODE_FLAG_HAS_BRIGHTNESS | MODE_FLAG_AUTOMATIC_SAVE;
     Static.color_mode                   = MODE_COLORS_PER_LED;
@@ -217,28 +217,28 @@ void RGBController_PowerColorRedDevilV2::SetupZones()
     /*------------------------------------------------------------------*\
     | Create the LEDs for each zone                                      |
     \*------------------------------------------------------------------*/
-    for (unsigned int i = 0; i < stripe1.leds_count; i++)
+    for(unsigned int i = 0; i < stripe1.leds_count; i++)
     {
         led new_led;
         new_led.name = stripe1.name + " " + std::to_string(i+1);
         leds.push_back(new_led);
     }
 
-    for (unsigned int i = 0; i < stripe2.leds_count; i++)
+    for(unsigned int i = 0; i < stripe2.leds_count; i++)
     {
         led new_led;
         new_led.name = stripe2.name + " " + std::to_string(i+1);
         leds.push_back(new_led);
     }
 
-    for (unsigned int i = 0; i < hellstone.leds_count; i++)
+    for(unsigned int i = 0; i < hellstone.leds_count; i++)
     {
         led new_led;
         new_led.name = hellstone.name + " " + std::to_string(i+1);
         leds.push_back(new_led);
     }
 
-    for (unsigned int i = 0; i < devil.leds_count; i++)
+    for(unsigned int i = 0; i < devil.leds_count; i++)
     {
         led new_led;
         new_led.name = devil.name + " " + std::to_string(i+1);
@@ -262,9 +262,9 @@ void RGBController_PowerColorRedDevilV2::DeviceUpdateLEDs()
     | single register write instead of writing to each LED      |
     \*---------------------------------------------------------*/
     bool all_same = true;
-    for (int i = 1; i < colors.size(); i++)
+    for(int i = 1; i < colors.size(); i++)
     {
-        if (colors[i-1] != colors[i])
+        if(colors[i-1] != colors[i])
         {
             all_same = false;
             break;
@@ -274,7 +274,7 @@ void RGBController_PowerColorRedDevilV2::DeviceUpdateLEDs()
     /*---------------------------------------------------------*\
     | Do single register write to set all                       |
     \*---------------------------------------------------------*/
-    if (all_same)
+    if(all_same)
     {
         RGBColor color = colors[0];
         controller->SetLedColorAll(color);
@@ -285,9 +285,9 @@ void RGBController_PowerColorRedDevilV2::DeviceUpdateLEDs()
         | Since writing to each LED is slow check which colors have |
         | changed and only write those instead                      |
         \*---------------------------------------------------------*/
-        for (int i = 0; i < colors.size(); i++)
+        for(int i = 0; i < colors.size(); i++)
         {
-            if (colors[i] != colors_copy[i])
+            if(colors[i] != colors_copy[i])
             {
                 controller->SetLedColor(i, colors[i]);
             }
@@ -313,19 +313,19 @@ void RGBController_PowerColorRedDevilV2::UpdateSingleLED(int)
 void RGBController_PowerColorRedDevilV2::DeviceUpdateMode()
 {
     red_devil_v2_mode mode;
-    mode.mode = (unsigned char)modes[active_mode].value;
+    mode.mode       = (unsigned char)modes[active_mode].value;
     mode.brightness = (unsigned char)modes[active_mode].brightness;
-    mode.speed = (unsigned char)modes[active_mode].speed;
+    mode.speed      = (unsigned char)modes[active_mode].speed;
 
     controller->SetMode(mode);
 }
 
 void RGBController_PowerColorRedDevilV2::ReadConfig()
 {
-    red_devil_v2_mode mode = controller->GetMode();
-    bool sync = controller->GetSync();
+    red_devil_v2_mode mode  = controller->GetMode();
+    bool sync               = controller->GetSync();
 
-    for (int i = 0; i < colors.size(); i++)
+    for(int i = 0; i < colors.size(); i++)
     {
         colors[i] = controller->GetLedColor(i);
     }
@@ -334,11 +334,11 @@ void RGBController_PowerColorRedDevilV2::ReadConfig()
     | Since Sync is not actually "a mode" it needs special      |
     | handling                                                  |
     \*---------------------------------------------------------*/
-    if (sync)
+    if(sync)
     {
         active_mode = 10;
     }
-    else if (mode.mode < modes.size() - 1)
+    else if(mode.mode < modes.size() - 1)
     {
         /*---------------------------------------------------------*\
         | Mode ordering is important, keep them in order            |
@@ -346,6 +346,6 @@ void RGBController_PowerColorRedDevilV2::ReadConfig()
         active_mode = mode.mode;
     }
 
-    modes[active_mode].brightness = mode.brightness;
-    modes[active_mode].speed = mode.speed;
+    modes[active_mode].brightness   = mode.brightness;
+    modes[active_mode].speed        = mode.speed;
 }

@@ -50,7 +50,7 @@ bool PowerColorRedDevilV2Controller::GetSync()
 
 void PowerColorRedDevilV2Controller::SetSync(bool sync)
 {
-    if (sync)
+    if(sync)
     {
         unsigned char data[3] = {0x01, 0x01, 0x01};
         RegisterWrite(RED_DEVIL_V2_WRITE_REG_SYNC, data);
@@ -81,7 +81,7 @@ red_devil_v2_mode PowerColorRedDevilV2Controller::GetMode()
 
 void PowerColorRedDevilV2Controller::SetMode(red_devil_v2_mode mode)
 {
-    if (mode.mode == RED_DEVIL_V2_MODE_SYNC)
+    if(mode.mode == RED_DEVIL_V2_MODE_SYNC)
     {
         SetSync(true);
         return;
@@ -104,7 +104,7 @@ RGBColor PowerColorRedDevilV2Controller::GetLedColor(int led)
     /*------------------------------------------------------------------*\
     | On overflow read the first LED                                      |
     \*------------------------------------------------------------------*/
-    if (led >= RED_DEVIL_V2_NUM_LEDS)
+    if(led >= RED_DEVIL_V2_NUM_LEDS)
     {
         led = 0;
     }
@@ -120,7 +120,7 @@ void PowerColorRedDevilV2Controller::SetLedColor(int led, RGBColor color)
     /*------------------------------------------------------------------*\
     | Skip writing to invalid LEDs                                       |
     \*------------------------------------------------------------------*/
-    if (led >= RED_DEVIL_V2_NUM_LEDS)
+    if(led >= RED_DEVIL_V2_NUM_LEDS)
     {
         return;
     }
