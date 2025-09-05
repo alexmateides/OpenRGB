@@ -46,7 +46,8 @@ enum
     RED_DEVIL_V1_REG_MODE_COLOR      = 0x0F,
     RED_DEVIL_V1_REG_UNKNOWN_1       = 0x10,     // Never seen writes to this, reads 0x01 0x05 0x00. Maybe Version?
     RED_DEVIL_V1_REG_UNKNOWN_2       = 0x11,     // DevilZone writes to this sometimes. No observable change
-    RED_DEVIL_V1_REG_MB_SYNC         = 0x12      // Unused on NAVI 1X cards. Disables controller and allows LEDs to be controlled by external source via ARGB header
+    RED_DEVIL_V1_REG_MB_SYNC         = 0x12,     // Unused on NAVI 1X cards. Disables controller and allows LEDs to be controlled by external source via ARGB header
+    RED_DEVIL_V1_REG_MAGIC           = 0x90
 };
 
 enum
