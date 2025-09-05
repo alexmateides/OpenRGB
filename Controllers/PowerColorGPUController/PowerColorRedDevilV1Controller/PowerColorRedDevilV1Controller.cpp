@@ -48,7 +48,7 @@ std::string PowerColorRedDevilV1Controller::GetDeviceName()
 
 void PowerColorRedDevilV1Controller::SetLEDColor(int led, RGBColor color)
 {
-    if(led > RED_DEVIL_GPU_LED_MAX_COUNT)
+    if(led > RED_DEVIL_V1_LED_MAX_COUNT)
     {
         return;
     }
@@ -60,18 +60,18 @@ void PowerColorRedDevilV1Controller::SetLEDColor(int led, RGBColor color)
         (unsigned char)RGBGetBValue(color),
     };
 
-    RegisterWrite(RED_DEVIL_GPU_REG_LED_1 + led, data);
+    RegisterWrite(RED_DEVIL_V1_REG_LED_1 + led, data);
 }
 
 RGBColor PowerColorRedDevilV1Controller::GetLEDColor(int led)
 {
-    if(led > RED_DEVIL_GPU_LED_MAX_COUNT)
+    if(led > RED_DEVIL_V1_LED_MAX_COUNT)
     {
         return RGBColor(0);
     }
 
     unsigned char data[3] = {0};
-    RegisterRead(RED_DEVIL_GPU_REG_LED_1 + RED_DEVIL_GPU_READ_OFFSET, data);
+    RegisterRead(RED_DEVIL_V1_REG_LED_1 + RED_DEVIL_V1_READ_OFFSET, data);
     return ToRGBColor(data[0], data[1], data[2]);
 }
 
@@ -84,7 +84,7 @@ void PowerColorRedDevilV1Controller::SetLEDColorAll(RGBColor color)
         (unsigned char)RGBGetBValue(color),
     };
 
-    RegisterWrite(RED_DEVIL_GPU_REG_LED_ALL, data);
+    RegisterWrite(RED_DEVIL_V1_REG_LED_ALL, data);
 }
 
 void PowerColorRedDevilV1Controller::SetModeColor(RGBColor color)
@@ -96,42 +96,42 @@ void PowerColorRedDevilV1Controller::SetModeColor(RGBColor color)
         (unsigned char)RGBGetBValue(color),
     };
 
-    RegisterWrite(RED_DEVIL_GPU_REG_MODE_COLOR, data);
+    RegisterWrite(RED_DEVIL_V1_REG_MODE_COLOR, data);
 }
 
 RGBColor PowerColorRedDevilV1Controller::GetModeColor()
 {
     unsigned char data[3] = {0};
-    RegisterRead(RED_DEVIL_GPU_REG_MODE_COLOR + RED_DEVIL_GPU_READ_OFFSET, data);
+    RegisterRead(RED_DEVIL_V1_REG_MODE_COLOR + RED_DEVIL_V1_READ_OFFSET, data);
     return ToRGBColor(data[0], data[1], data[2]);
 }
 
-void PowerColorRedDevilV1Controller::SetMode(red_devil_mode_config config)
+void PowerColorRedDevilV1Controller::SetMode(red_devil_v1_mode config)
 {
-    if(config.mode == RED_DEVIL_GPU_MODE_MB_SYNC)
+    if(config.mode == RED_DEVIL_V1_MODE_MB_SYNC)
     {
         unsigned char data[3] = {1, 0, 1};
-        RegisterWrite(RED_DEVIL_GPU_REG_MB_SYNC, data);
+        RegisterWrite(RED_DEVIL_V1_REG_MB_SYNC, data);
     }
     else
     {
         unsigned char data[3] = {0};
-        RegisterWrite(RED_DEVIL_GPU_REG_MB_SYNC, data);
-        RegisterWrite(RED_DEVIL_GPU_REG_MODE, (unsigned char *)&config);
+        RegisterWrite(RED_DEVIL_V1_REG_MB_SYNC, data);
+        RegisterWrite(RED_DEVIL_V1_REG_MODE, (unsigned char *)&config);
     }
 }
 
-red_devil_mode_config PowerColorRedDevilV1Controller::GetMode()
+red_devil_v1_mode PowerColorRedDevilV1Controller::GetMode()
 {
     unsigned char data[3] = {0};
-    RegisterRead(RED_DEVIL_GPU_REG_MB_SYNC + RED_DEVIL_GPU_READ_OFFSET, data);
+    RegisterRead(RED_DEVIL_V1_REG_MB_SYNC + RED_DEVIL_V1_READ_OFFSET, data);
     if(data[0] != 0 && this->has_sync_mode)
     {
-        return red_devil_mode_config{RED_DEVIL_GPU_MODE_MB_SYNC, 0, 0};
+        return red_devil_v1_mode{RED_DEVIL_V1_MODE_MB_SYNC, 0, 0};
     }
 
-    RegisterRead(RED_DEVIL_GPU_REG_MODE + RED_DEVIL_GPU_READ_OFFSET, data);
-    return red_devil_mode_config{data[0], data[1], data[2]};
+    RegisterRead(RED_DEVIL_V1_REG_MODE + RED_DEVIL_V1_READ_OFFSET, data);
+    return red_devil_v1_mode{data[0], data[1], data[2]};
 }
 
 int PowerColorRedDevilV1Controller::RegisterRead(unsigned char reg, unsigned char *data)
