@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| PowerColorRedDevilGPUController.h                         |
+| PowerColorRedDevilV1Controller.h                         |
 |                                                           |
 |   Driver for PowerColor Red Devil GPU                     |
 |                                                           |
@@ -18,7 +18,7 @@
 #define RED_DEVIL_GPU_READ_OFFSET 0x80
 #define RED_DEVIL_GPU_LED_MAX_COUNT 12
 
-typedef unsigned char red_devil_dev_id;
+typedef unsigned char red_devil_v1_dev_id;
 
 struct red_devil_mode_config
 {
@@ -77,11 +77,11 @@ enum
     RED_DEVIL_GPU_SPEED_FASTEST       = 0x00
 };
 
-class RedDevilGPUController
+class PowerColorRedDevilV1Controller
 {
 public:
-    RedDevilGPUController(i2c_smbus_interface* bus, red_devil_dev_id dev, std::string dev_name);
-    ~RedDevilGPUController();
+    PowerColorRedDevilV1Controller(i2c_smbus_interface* bus, red_devil_v1_dev_id dev, std::string dev_name);
+    ~PowerColorRedDevilV1Controller();
 
     std::string             GetDeviceLocation();
     std::string             GetDeviceName();
@@ -104,6 +104,6 @@ public:
 
 private:
     i2c_smbus_interface*    bus;
-    red_devil_dev_id        dev;
+    red_devil_v1_dev_id     dev;
     std::string             name;
 };

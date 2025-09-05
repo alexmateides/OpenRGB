@@ -1,5 +1,5 @@
 /*---------------------------------------------------------*\
-| RGBController_PowerColorRedDevilGPU.cpp                   |
+| RGBController_PowerColorRedDevilV1.cpp                    |
 |                                                           |
 |   Driver for PowerColor Red Devil GPU                     |
 |                                                           |
@@ -9,9 +9,9 @@
 |   SPDX-License-Identifier: GPL-2.0-only                   |
 \*---------------------------------------------------------*/
 
-#include "RGBController_PowerColorRedDevilGPU.h"
+#include "RGBController_PowerColorRedDevilV1.h"
 
-RGBController_RedDevilGPU::RGBController_RedDevilGPU(RedDevilGPUController* controller_ptr)
+RGBController_PowerColorRedDevilV1::RGBController_PowerColorRedDevilV1(PowerColorRedDevilV1Controller* controller_ptr)
 {
     controller                  = controller_ptr;
 
@@ -180,12 +180,12 @@ RGBController_RedDevilGPU::RGBController_RedDevilGPU(RedDevilGPUController* cont
     }
 }
 
-RGBController_RedDevilGPU::~RGBController_RedDevilGPU()
+RGBController_PowerColorRedDevilV1::~RGBController_PowerColorRedDevilV1()
 {
     delete controller;
 }
 
-void RGBController_RedDevilGPU::SetupZones()
+void RGBController_PowerColorRedDevilV1::SetupZones()
 {
     /*---------------------------------------------------------*\
     | Set up zone                                               |
@@ -212,29 +212,29 @@ void RGBController_RedDevilGPU::SetupZones()
     SetupColors();
 }
 
-void RGBController_RedDevilGPU::ResizeZone(int /*zone*/, int /*new_size*/)
+void RGBController_PowerColorRedDevilV1::ResizeZone(int /*zone*/, int /*new_size*/)
 {
     /*---------------------------------------------------------*\
     | This device does not support resizing zones               |
     \*---------------------------------------------------------*/
 }
 
-void RGBController_RedDevilGPU::DeviceUpdateLEDs()
+void RGBController_PowerColorRedDevilV1::DeviceUpdateLEDs()
 {
     controller->SetLEDColorAll(colors[0]);
 }
 
-void RGBController_RedDevilGPU::UpdateZoneLEDs(int /*zone*/)
+void RGBController_PowerColorRedDevilV1::UpdateZoneLEDs(int /*zone*/)
 {
     DeviceUpdateLEDs();
 }
 
-void RGBController_RedDevilGPU::UpdateSingleLED(int led)
+void RGBController_PowerColorRedDevilV1::UpdateSingleLED(int led)
 {
     controller->SetLEDColor(led, colors[led]);
 }
 
-void RGBController_RedDevilGPU::DeviceUpdateMode()
+void RGBController_PowerColorRedDevilV1::DeviceUpdateMode()
 {
     if(modes[active_mode].color_mode == MODE_COLORS_MODE_SPECIFIC)
     {
