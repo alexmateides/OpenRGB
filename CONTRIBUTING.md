@@ -72,3 +72,10 @@ OpenRGB is written in C++, uses the Qt framework for UI, and uses the QMake buil
 
 Translation files are located in [`OpenRGB/qt/i18n/`](https://gitlab.com/CalcProgrammer1/OpenRGB/-/tree/master/qt/i18n), where languages are formatted using ISO 639-1 format: `OpenRGB_xx_XX.ts` — `xx_XX` representing the language code.
 In order to translate a file, you need to [fork](https://gitlab.com/CalcProgrammer1/OpenRGB/-/forks/new) the project, create a new file for your language with `lupdate` (or edit an exisiting one), edit the file with `qtlinguist`, commit, push, and create a merge request.
+
+
+## Author 
+
+Adam Honse
+
+Original creator and maintainer of OpenRGB, responsible for the overall architecture, device support, and project direction. Contributions include both core functionality and user interface design. For questions or guidance regarding development practices or merge requests, Adam is the primary contact via the OpenRGB GitLab.
