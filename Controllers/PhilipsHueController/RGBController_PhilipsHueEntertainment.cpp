@@ -91,13 +91,6 @@ void RGBController_PhilipsHueEntertainment::SetupZones()
     SetupColors();
 }
 
-void RGBController_PhilipsHueEntertainment::ResizeZone(int /*zone*/, int /*new_size*/)
-{
-    /*---------------------------------------------------------*\
-    | This device does not support resizing zones               |
-    \*---------------------------------------------------------*/
-}
-
 void RGBController_PhilipsHueEntertainment::DeviceUpdateLEDs()
 {
     last_update_time = std::chrono::steady_clock::now();
@@ -108,12 +101,12 @@ void RGBController_PhilipsHueEntertainment::DeviceUpdateLEDs()
     }
 }
 
-void RGBController_PhilipsHueEntertainment::UpdateZoneLEDs(int /*zone*/)
+void RGBController_PhilipsHueEntertainment::DeviceUpdateZoneLEDs(int /*zone*/)
 {
     DeviceUpdateLEDs();
 }
 
-void RGBController_PhilipsHueEntertainment::UpdateSingleLED(int /*led*/)
+void RGBController_PhilipsHueEntertainment::DeviceUpdateSingleLED(int /*led*/)
 {
     DeviceUpdateLEDs();
 }

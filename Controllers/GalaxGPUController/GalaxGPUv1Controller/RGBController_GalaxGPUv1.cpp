@@ -135,13 +135,6 @@ void RGBController_GalaxGPUv1::SetupZones()
     colors[0] = ToRGBColor(red, grn, blu);
 }
 
-void RGBController_GalaxGPUv1::ResizeZone(int /*zone*/, int /*new_size*/)
-{
-    /*---------------------------------------------------------*\
-    | This device does not support resizing zones               |
-    \*---------------------------------------------------------*/
-}
-
 void RGBController_GalaxGPUv1::DeviceUpdateLEDs()
 {
     for(std::size_t led = 0; led < colors.size(); led++)
@@ -161,12 +154,12 @@ void RGBController_GalaxGPUv1::DeviceUpdateLEDs()
     }
 }
 
-void RGBController_GalaxGPUv1::UpdateZoneLEDs(int /*zone*/)
+void RGBController_GalaxGPUv1::DeviceUpdateZoneLEDs(int /*zone*/)
 {
     DeviceUpdateLEDs();
 }
 
-void RGBController_GalaxGPUv1::UpdateSingleLED(int /*led*/)
+void RGBController_GalaxGPUv1::DeviceUpdateSingleLED(int /*led*/)
 {
     DeviceUpdateLEDs();
 }
