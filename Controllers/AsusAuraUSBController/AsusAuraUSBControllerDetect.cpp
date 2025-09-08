@@ -79,6 +79,7 @@
 #define AURA_TUF_K3_GAMING_PID                              0x194B
 #define AURA_TUF_K5_GAMING_PID                              0x1899
 #define AURA_TUF_K7_GAMING_PID                              0x18AA
+#define AURA_TUF_K3_GENII_MIKU_EDITION_PID                  0x1C5E
 
 /*-----------------------------------------------------------------*\
 |  MICE - defined in AsusAuraMouseDevices.h                         |
@@ -373,6 +374,7 @@ REGISTER_HID_DETECTOR_IP("ASUS TUF Gaming K1",                              Dete
 REGISTER_HID_DETECTOR_IP("ASUS TUF Gaming K3",                              DetectAsusAuraTUFUSBKeyboard,   AURA_USB_VID, AURA_TUF_K3_GAMING_PID,                           1,  0xFF00);
 REGISTER_HID_DETECTOR_IP("ASUS TUF Gaming K5",                              DetectAsusAuraTUFUSBKeyboard,   AURA_USB_VID, AURA_TUF_K5_GAMING_PID,                           2,  0xFF00);
 REGISTER_HID_DETECTOR_IP("ASUS TUF Gaming K7",                              DetectAsusAuraTUFUSBKeyboard,   AURA_USB_VID, AURA_TUF_K7_GAMING_PID,                           1,  0xFF00);
+REGISTER_HID_DETECTOR_IP("ASUS TUF Gaming K3 GEN II MIKU EDITION",          DetectAsusAuraTUFUSBKeyboard,   AURA_USB_VID, AURA_TUF_K3_GENII_MIKU_EDITION_PID,               1,  0xFF00);
 
 /*-----------------------------------------------------------------*\
 |  MICE                                                             |
