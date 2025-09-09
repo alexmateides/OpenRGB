@@ -183,25 +183,37 @@ void GoveeController::SetColor(unsigned char red, unsigned char green, unsigned 
 
 void GoveeController::SendRazerData(RGBColor* colors, unsigned int size)
 {
-    // Do not send an empty frame (this was producing length=2, count=0)
+    /*-----------------------------------------------------*\
+    | Do not send an empty frame (this was producing        |
+    | length=2, count=0)                                    |
+    \*-----------------------------------------------------*/
     if(size == 0)
     {
         return;
     }
 
-    // PT payload: BB [len_hi] [len_lo] B0 [gradient_off=1] [led_count] (RGB * N) [xor]
-    // length = 2 + 3*N  (bytes after 0xB0: gradient_off + led_count + RGB*count)
+    /*-----------------------------------------------------*\
+    | PT payload: BB [len_hi] [len_lo] B0 [gradient_off=1]  |
+    | [led_count] (RGB * N) [xor]                           |
+    | length = 2 + 3*N  (bytes after 0xB0: gradient_off +   |
+    | led_count + RGB*count)                                |
+    \*-----------------------------------------------------*/
     const unsigned int count = std::min(size, 255u);
     const unsigned int payload_len = 2 + (3 * count);
 
+    /*-----------------------------------------------------*\
+    | Create buffer with fixed size and fill sequentially   |
+    \*-----------------------------------------------------*/
+
     std::vector<base64::byte> pkt;
     pkt.reserve(7 + (3 * count));
+
     pkt.push_back(0xBB);
-    pkt.push_back(static_cast<base64::byte>((payload_len >> 8) & 0xFF)); // len_hi
-    pkt.push_back(static_cast<base64::byte>(payload_len & 0xFF));        // len_lo
-    pkt.push_back(0xB0);                                                 // subcommand
-    pkt.push_back(0x01);                                                 // gradient_off = 1
-    pkt.push_back(static_cast<base64::byte>(count));                     // led_count
+    pkt.push_back(static_cast<base64::byte>((payload_len >> 8) & 0xFF)); /* len_hi */
+    pkt.push_back(static_cast<base64::byte>(payload_len & 0xFF));        /* len_lo */
+    pkt.push_back(0xB0);                                                 /* subcommand */
+    pkt.push_back(0x01);                                                 /* gradient_off = 1 */
+    pkt.push_back(static_cast<base64::byte>(count));                     /* led_count */
 
     for(std::size_t led_idx = 0; led_idx < count; led_idx++)
     {
@@ -261,7 +273,10 @@ void GoveeController::SendScan()
     json command;
 
     command["msg"]["cmd"]                       = "scan";
-    // Matches what Govee devices commonly accept for LAN scan
+    /*-----------------------------------------------------*\
+    | Matches what Govee devices commonly accept for LAN    |
+    | scan                                                  |
+    \*-----------------------------------------------------*/
     command["msg"]["data"]["account_topic"]     = "reserve";
 
     /*-----------------------------------------------------*\

@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <map>
+#include <string>
 #include "RGBController_Govee.h"
 
 using namespace std::chrono_literals;
@@ -67,30 +68,44 @@ RGBController_Govee::~RGBController_Govee()
 void RGBController_Govee::SetupZones()
 {
     unsigned int led_count = 0;
-    auto it = govee_led_counts.find(controller->GetSku());
+    std::map<std::string, unsigned int>::iterator it = govee_led_counts.find(controller->GetSku());
     if(it != govee_led_counts.end())
     {
         led_count = it->second;
     }
-    // Fallback so Direct mode is usable even if SKU isn't in the table
+    /*-----------------------------------------------------*\
+    | Fallback so Direct mode is usable even if SKU isn't  |
+    | in the table                                         |
+    \*-----------------------------------------------------*/
     if(led_count == 0)
     {
-        led_count = 20; // safe default; user can resize in UI
+        led_count = 20; /* safe default; user can resize in UI */
     }
 
     zone strip;
     strip.name          = "Govee Strip";
     strip.type          = ZONE_TYPE_LINEAR;
     strip.leds_count    = led_count;
-    strip.leds_min      = 1;
-    strip.leds_max      = 255;
+    /*-----------------------------------------------------*\
+    | Only make resizable for unknown SKUs                 |
+    \*-----------------------------------------------------*/
+    if(govee_led_counts.find(controller->GetSku()) == govee_led_counts.end())
+    {
+        strip.leds_min      = 1;
+        strip.leds_max      = 255;
+    }
+    else
+    {
+        strip.leds_min      = led_count;
+        strip.leds_max      = led_count;
+    }
     strip.matrix_map    = NULL;
     zones.push_back(strip);
 
     for(std::size_t led_idx = 0; led_idx < strip.leds_count; led_idx++)
     {
         led strip_led;
-        strip_led.name      = "Govee LED";
+        strip_led.name      = "Govee LED " + std::to_string(led_idx);
         leds.push_back(strip_led);
     }
 
@@ -113,11 +128,11 @@ void RGBController_Govee::ResizeZone(int zone, int new_size)
     leds.resize(new_size);
     for(int i = 0; i < new_size; ++i)
     {
-        leds[i].name = "Govee LED";
+        leds[i].name = "Govee LED " + std::to_string(i);
     }
 
-    SetupColors();      // re-sync color buffers with LED count
-    DeviceUpdateLEDs(); // push an updated frame
+    SetupColors();      /* re-sync color buffers with LED count */
+    DeviceUpdateLEDs(); /* push an updated frame */
 }
 
 void RGBController_Govee::DeviceUpdateLEDs()

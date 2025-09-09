@@ -12,9 +12,9 @@
 #include "GoveeSettingsEntry.h"
 #include "ui_GoveeSettingsEntry.h"
 
-GoveeSettingsEntry::GoveeSettingsEntry(QWidget *parent) : 
-BaseManualDeviceEntry(parent),
-                                                          ui(new Ui::GoveeSettingsEntry)
+GoveeSettingsEntry::GoveeSettingsEntry(QWidget *parent) :
+    BaseManualDeviceEntry(parent),
+    ui(new Ui::GoveeSettingsEntry)
 {
     ui->setupUi(this);
 }
@@ -38,17 +38,12 @@ void GoveeSettingsEntry::loadFromSettings(const json& data)
     {
         ui->IPEdit->setText(QString::fromStdString(data["ip"]));
     }
-    if(data.contains("leds"))
-    {
-        ui->LEDsSpin->setValue(static_cast<int>(data["leds"]));
-    }
 }
 
 json GoveeSettingsEntry::saveSettings()
 {
     json result;
     result["ip"] = ui->IPEdit->text().toStdString();
-    result["leds"] = ui->LEDsSpin->value();
     return result;
 }
 

@@ -69,12 +69,6 @@ void DetectGoveeControllers()
                 GoveeController*     controller     = new GoveeController(govee_ip);
                 RGBController_Govee* rgb_controller = new RGBController_Govee(controller);
 
-                if(govee_settings["devices"][device_idx].contains("leds"))
-                {
-                    int leds = std::max(1, std::min(255, (int)govee_settings["devices"][device_idx]["leds"]));
-                    rgb_controller->ResizeZone(0, leds);
-                }
-
                 ResourceManager::get()->RegisterRGBController(rgb_controller);
             }
         }
